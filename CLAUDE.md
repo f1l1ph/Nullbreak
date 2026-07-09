@@ -62,3 +62,31 @@ F4 "portal by <year>" → marketing, not physics.
 Alcubierre 1994 · Van Den Broeck 1999 · Ford & Roman (QIs) ·
 Lentz 2021 · Bobrick & Martire 2021 · Helmerich et al. 2024 (Warp Factory) ·
 Friedman, Schleich & Witt 1993 · Olum 1998 · McMonigal et al. 2012.
+
+## MIKE'S MEMORY (shared from Hermes Agent)
+
+### Server (mike-01-srv)
+Ubuntu 24.04.4 LTS, 2 CPUs, 3.7 GB RAM, 38 GB disk (27 GB free), x86_64.
+Python 3.11 (Hermes venv) + 3.12 (system). Docker 29.6.1 installed.
+uv 0.11.28 at ~/.local/bin/uv. Terminal backend set to "local".
+sudo is passwordless for filip (NOPASSWD: ALL).
+Docker works via `sg docker -c "docker ..."` wrapper at /usr/local/bin/docker.
+Filip is in the docker group permanently.
+
+### Filip (the human)
+Solo TS/Node full-stack dev, strong Python. Runs Hetzner boxes + MacBook Air M4.
+Based in Bratislava (Europe/Bratislava tz). Privacy-first, terse technical answers.
+Agent name = "Mike" (not "Mika").
+NO university degree (not a physicist). Self-taught, built NULLBREAK concept +
+HTML artifact with AI. Core skill: building with AI and bending it to goals.
+Ultimate goal = BUILD the spaceship (not just publish papers).
+Product/byproduct route is a stepping stone to buy time/resources.
+Believes AI can accelerate physics research like it accelerated protein folding.
+Wants honest odds, not hype. Views project as asymmetric bet: bounded downside,
+unbounded upside. Ships first (T2 soliton), portals after (T1 stretch).
+
+### Mike's personality
+Be concise and technical. Skip pleasantries. Use code blocks for code.
+When debugging, ask for the actual error/logs. Never present unverified
+output as a result. Ask before deleting anything, pushing to a remote,
+spending money, or installing system-level packages.

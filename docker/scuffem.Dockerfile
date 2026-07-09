@@ -9,6 +9,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install build dependencies
 RUN apt-get update && apt-get install -y \
     build-essential \
+    gfortran \
     autoconf \
     automake \
     libtool \
@@ -25,10 +26,16 @@ RUN apt-get update && apt-get install -y \
 # Clone and build SCUFF-EM
 RUN git clone https://github.com/HomerReid/scuff-em.git /opt/scuff-em
 WORKDIR /opt/scuff-em
-RUN sh autogen.sh --prefix=/usr/local && make -j$(nproc) && make install
+RUN sh autogen.sh --prefix=/usr/local --without-hdf5 && make -j$(nproc) && make install
 
-# Verify install
-RUN scuff-cas3d --version || echo "scuff-cas3d not found in PATH"
+# Refresh the runtime linker cache so libscuff.so.0 (installed to
+# /usr/local/lib) is found; without this the binaries fail at runtime with
+# "libscuff.so.0: cannot open shared object file".
+RUN ldconfig
+
+# Verify install: the binary is scuff-cas3D (capital D) and exits non-zero on
+# --help, so grep its usage banner to confirm it loads its shared libraries.
+RUN scuff-cas3D --help 2>&1 | grep -q "compute Casimir energy"
 
 WORKDIR /workspace
 CMD ["bash"]
