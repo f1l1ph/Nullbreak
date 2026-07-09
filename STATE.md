@@ -26,9 +26,9 @@ date: 2026-07-09
 ## Next Phase
 
 - **Phase 2: Sprint 0 — Reproductions as unit tests** — IN PROGRESS
-  - R1 (SCUFF-EM parallel plates) — ANALYTIC TESTS PASS (3/3); SCUFF-EM Docker build BLOCKED (docker socket permissions)
+  - R1 (SCUFF-EM parallel plates) — ✅ Docker image built (scuff-cas3D working); numerical test being implemented by Claude Code (unit conversion verified, PEC + periodic BC setup confirmed)
   - R2 (QuTiP squeezed vacuum) — ✅ ALL 11 TESTS PASSED
-  - R3 (Warp Factory) — BLOCKED: needs Octave container (docker socket permissions)
+  - R3 (Warp Factory) — ✅ Octave Docker image built (8.4.0); Warp Factory repo not yet cloned (need repo URL)
   - ADR-001 (pick T1 or T2) — PENDING (after R1–R3)
 
 ## Environment
@@ -48,6 +48,6 @@ date: 2026-07-09
 
 ## Blockers
 
-- **Docker socket permissions** — user not in docker group. Run: `sudo usermod -aG docker $USER && newgrp docker`
-- Octave not installed — needed for R3 (will containerize once docker is fixed)
-- 2 CPUs / 3.7 GB RAM — tight for SCUFF-EM builds + JAX training
+- **Warp Factory repo URL** — need to find the actual GitHub repo to clone into the Octave container for R3
+- 2 CPUs / 3.7 GB RAM — tight for SCUFF-EM BZ integration (single frequency takes minutes)
+- Claude Code running on Opus 4.8 via Claude Max — no Hermes token cost for coding work
