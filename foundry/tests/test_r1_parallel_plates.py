@@ -8,7 +8,6 @@ TODO: implement once SCUFF-EM is built and running in Docker.
 """
 
 import numpy as np
-import pytest
 
 from foundry.casimir import parallel_plates_energy_density, parallel_plates_pressure
 
@@ -43,10 +42,7 @@ def test_scaling_with_distance():
     assert abs(ratio - expected_ratio) / expected_ratio < 0.01
 
 
-@pytest.mark.skip(reason="SCUFF-EM not yet built — implement after Docker image is ready")
-def test_scuff_vs_analytic_parallel_plates():
-    """R1: SCUFF-EM result must match analytic Casimir within 5%."""
-    # TODO: run SCUFF-EM on parallel plates at d = 10 nm
-    # scuff_result = ScuffSolver().evaluate({"geometry": "parallel_plates", "d": D_10NM})
-    # assert abs(scuff_result.energy_density - EXPECTED_ENERGY_DENSITY) / abs(EXPECTED_ENERGY_DENSITY) <= TOLERANCE
-    pass
+# The SCUFF-EM numerical reproduction now lives in test_r1_scuff.py
+# (test_scuff_vs_analytic_parallel_plates): it runs scuff-cas3D on PEC parallel
+# plates in Docker and checks the Casimir energy density against the analytic
+# result within 5%. It is marked `slow`.

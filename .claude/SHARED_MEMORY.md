@@ -27,7 +27,9 @@ Wants Claude Code to do ALL the work — Hermes is just the relay.
 Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
 
 ## Sprint 0 Status (auto-updated by whoever works)
-- R1: Docker image built ✅, numerical test being implemented by Claude Code
+- R1: ✅ GREEN. test_r1_scuff.py runs scuff-cas3D on PEC parallel plates in
+  Docker, matches analytic Casimir density within 2.7% (<5%). Marked `slow`
+  (~6.5 min). Analytic tests still 3/3.
 - R2: ✅ 11/11 tests passed (QuTiP squeezed vacuum)
 - R3: Octave image built ✅, Warp Factory repo not yet cloned
 - ADR-001: pending after R1-R3
@@ -40,10 +42,23 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
 - QuTiP 5.x squeeze() takes z = r*exp(i*theta), not (r, theta) separately
 - Large squeeze params (r>1.5) need large Fock space (sinh²(r) grows fast)
 - docker socket: use `sudo docker` not `sg docker -c "docker ..."` (fork issues on low-RAM)
+- R1/SCUFF Casimir specifics:
+  - Analytic PEC formula needs PEC plates (OBJECT + MESHFILE only, no MATERIAL);
+    the bundled SiliconSlabs example is dielectric and won't match.
+  - scuff-cas3D reports energy PER UNIT CELL (ħc/µm) for a 2D-periodic slab —
+    divide by cell area (period²) to get energy/area. Docs say "per area" but
+    the number is per cell (pinned empirically: exact PEC = -0.0596 = 4×(-0.0149)).
+  - PEC Casimir is scale-invariant (u·d⁴=const); run at d_sim=1µm (mesh-resolvable)
+    and rescale to 10nm by 1/d⁴. A literal 10nm gap is not meshable on 2 cores.
+  - Adaptive frequency integrator is SLOW (35 min). Use a fixed Gauss-Legendre
+    quadrature over ξ (10 nodes on [0,6]) + own 1D integral → deterministic, ~6.5 min.
+  - BZ convergence: order 9-11 CC is enough (order 7 inflates ~1.8%); N=4 mesh ~1%.
+  - gmsh 4.x → use `-format msh2` (SCUFF needs v2.2). numpy 2.x: np.trapezoid.
+  - Kill zombie containers (`docker kill $(docker ps -q)`) — timed-out fg runs keep eating CPU.
 
 ## Open Questions
 - Warp Factory repo URL (need to find on GitHub)
 - GitHub account for Filip (not yet created)
 
 ---
-Last updated: 2026-07-09 by Mike
+Last updated: 2026-07-09 by Claude Code (R1 SCUFF-EM numerical test GREEN)

@@ -26,7 +26,10 @@ date: 2026-07-09
 ## Next Phase
 
 - **Phase 2: Sprint 0 — Reproductions as unit tests** — IN PROGRESS
-  - R1 (SCUFF-EM parallel plates) — ✅ Docker image built (scuff-cas3D working); numerical test being implemented by Claude Code (unit conversion verified, PEC + periodic BC setup confirmed)
+  - R1 (SCUFF-EM parallel plates) — ✅ GREEN. `foundry/tests/test_r1_scuff.py`
+    runs scuff-cas3D on PEC parallel plates (2D-periodic) in Docker; Casimir
+    energy density matches analytic within **2.7%** (< 5% tol). Marked `slow`
+    (~6.5 min, 10 Brillouin-zone integrations). Analytic tests still 3/3.
   - R2 (QuTiP squeezed vacuum) — ✅ ALL 11 TESTS PASSED
   - R3 (Warp Factory) — ✅ Octave Docker image built (8.4.0); Warp Factory repo not yet cloned (need repo URL)
   - ADR-001 (pick T1 or T2) — PENDING (after R1–R3)
@@ -36,12 +39,13 @@ date: 2026-07-09
 | Component | Status |
 |-----------|--------|
 | Python 3.11 | ✅ (venv at .venv) |
-| Docker 29.6.1 | ✅ (but socket permissions need fix) |
+| Docker 29.6.1 | ✅ (works via `docker` wrapper / `sg docker`) |
 | uv 0.11.28 | ✅ |
 | redis 7.0.15 | ✅ |
 | QuTiP 5.3.0 | ✅ installed |
 | JAX 0.10.2 | ✅ installed |
-| octave | ❌ NOT INSTALLED (will containerize) |
+| octave | ✅ containerized (nullbreak/octave-warpfactory, 8.4.0) |
+| scuff-cas3D | ✅ containerized (nullbreak/scuffem) |
 | Disk | 27 GB available ✅ |
 | RAM | 3.7 GB (2.8 GB available) |
 | CPU | 2 cores |
