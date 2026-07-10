@@ -15,6 +15,10 @@ Pinned commit: `03b10cb02e73998af28db87201a43f2fa0e30319` (2024-05-23).
 - `gather.m`     — identity.
 - `pagemtimes.m` — page-wise matrix multiply over leading 2 dims, supporting the
   `'transpose'`/`'none'` option forms Warp Factory uses.
+- `smooth.m`     — MATLAB moving-average smoother (Curve Fitting Toolbox):
+  column-vector return, shrinking end windows, fractional-span rule,
+  vectorized via cumsum. Unlocks the native TOV-backed
+  `metricGet_WarpShellComoving` (10 smooth() calls on 1e5-sample profiles).
 
 Add this dir to the Octave path *before* running Warp Factory.
 
