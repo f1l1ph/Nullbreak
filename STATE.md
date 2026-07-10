@@ -145,6 +145,11 @@ date: 2026-07-09
     Design insight: QI punishes wall-crossing DURATION (tau^4) — thick
     gentle walls violate QI more despite lower peak density, opposite of
     the violation-score preference. T2 relative mapping unaffected.
+  - **Preprint outline drafted** (`docs/preprint-outline.md`): framing =
+    verified pipeline + measure-dependence (4 verdict crossings) + BM
+    mechanism decomposition + QI limits, with the optimized-Lentz S3 result
+    as flagship. Blocking gaps listed (S3 ruling, natario numbers,
+    grid-offset CI, v-scan, co-author).
   - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
