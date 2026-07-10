@@ -50,13 +50,13 @@ at each Ns, then re-fit. This settles whether the +0.68% margin is real or a
 grid-luck artifact.
 Prompt: "Run a grid-offset-averaged continuum sweep on the lentz_smoothed champion vs stock Lentz. For each Ns in [25,33,41,49,57,65], run 3-5 random grid offsets and average the utility margin. Re-fit the continuum model (scripts/fit_continuum.py) on the offset-averaged margins. Compare to the current +0.68% [0.24%, 1.12%] result. Write results to data/t2_search/continuum/offset_averaged.json. Update STATE.md and diary. Commit."
 
-### Task J — JAX surrogate scaffolding [STATUS: DISPATCHED]
+### Task J — JAX surrogate scaffolding [STATUS: DONE]
 Start the T1 surrogate: read the SCUFF-EM data from Task D, scaffold a JAX MLP
 surrogate that predicts Casimir energy from geometry parameters. This is the
 seed for the differentiable adjoint optimization (Phase 4).
 Prompt: "Scaffold surrogate/ package: a JAX MLP that takes (gap, material_id, geometry_hash) → predicted Casimir energy. Train on data/t1_surrogate/sweep-001.jsonl (from Task D). Use JAX 0.10.2 + Optax. Log training metrics (loss, MAE) to data/surrogate/training-log.jsonl. Write tests (surrogate/tests/test_model.py). Commit."
 
-### Task K — 150-eval deep run on lentz_smoothed champion [STATUS: PENDING]
+### Task K — 150-eval deep run on lentz_smoothed champion [STATUS: DISPATCHED]
 The continuum champion came from a 40-eval search. Run a deeper CMA-ES (150 evals,
 3 seeds, wider bounds) on lentz_smoothed to see if there's a better optimum that
 pushes the margin further.

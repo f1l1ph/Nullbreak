@@ -191,7 +191,19 @@ date: 2026-07-09
     **Every computational gate on the S3 candidate is now green under the
     RIGOROUS protocol.** Preprint v5: only Filip-gated TODOs remain
     (authorship, release) + 1 figure map-dump.
-  - Next: FILIP'S S3 RULING (the only remaining gate that isn't paperwork);
+  - **DOMAIN-CLIPPING FALSIFIER (2026-07-10 late): partially FIRED.**
+    Boundary audit: all Lentz-family configs at scale 5 are clipped on box
+    30 (|g01|~2v at faces; champion more clipped than stock). Unclipped
+    box-45 test: **verdict direction survives (+0.0101/+0.0030 at matched
+    dx) but magnitude shrinks up to 4.5×** — part of the box-30 margin was
+    artifact. Preprint v7 revised same hour (qualified abstract, gate-5
+    section, fired-falsifier note). The rigorous chain now certifies the
+    BOX-30 PROTOCOL result; the unclipped rigorous chain (box-45 offset +
+    continuum + re-search) is required work before continuum-flavored
+    claims. Fine-dx unclipped margin is within ~1.5σ of alignment noise.
+  - Next: FILIP'S S3 RULING — now with the revised context (box-30 protocol
+    result stands; unclipped margin smaller and not yet rigorous); box-45
+    program (~1 day solver time) recommended BEFORE outreach per ADR-002;
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

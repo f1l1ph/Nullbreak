@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v6
+status: draft-v7
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v6 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v7 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -23,12 +23,16 @@ five cases studied (the fifth loses under both): the statement "metric A
 requires less exotic matter than metric B" is ill-posed until a
 normalization is declared. Under the
 payload-normalized measure, a smoothed, aspect-stretched variant of the Lentz
-soliton scores 1.6× below the stock Lentz template — a margin stable under
-seed convergence (5/5 seeds to 0.02%), two-resolution common-grid comparison,
-live time derivatives (unchanged to 5 decimal places), a 4× velocity range
-(±0.8%), and grid-offset-averaged continuum extrapolation (Ns→∞ margin
-+0.0077, residual-scaled 95% CI [+0.0048, +0.0106]; 32/32 paired margins
-positive). Decomposing the Bobrick–Martire proposal across
+soliton scores 1.6× below the stock Lentz template on the study's reference
+domain — a margin stable under seed convergence (5/5 seeds to 0.02%),
+two-resolution common-grid comparison, live time derivatives (unchanged to 5
+decimal places), a 4× velocity range (±0.8%), and grid-offset-averaged
+continuum extrapolation (Ns→∞ margin +0.0077, residual-scaled 95% CI
+[+0.0048, +0.0106]; 32/32 paired margins positive). A late-found falsifier
+qualifies the magnitude: both templates are boundary-clipped on that domain,
+and on an unclipped domain the verdict direction survives while the margin
+shrinks to +0.003–0.010 — the rigorous unclipped chain is identified as
+required work. Decomposing the Bobrick–Martire proposal across
 three metric families isolates its energy-reduction mechanism in the TOV
 mass/pressure structure — shell mass monotonically reduces the violation
 (−47% across 1e25–2e27 kg) — rather than interior time dilation, which
@@ -308,7 +312,29 @@ grid-alignment luck. The earlier single-alignment parametric fit
 (c = +0.0068, CI [+0.0024, +0.0112], best model a/Ns²+c with the
 free-power-law model concurring) stands as the consistent cross-check.
 
-**(5) Velocity robustness.** Both champion and stock are shift-linear
+**(5) Domain dependence — a falsifier found late, and what it cost.**
+After the gates above were green, a boundary audit revealed that ALL
+Lentz-family configurations at scale 5 are severely clipped on the box-30
+domain (shift amplitude ~2v at the box faces; the champion's transverse
+stretch extends its lobes to ~26.5 m against a 15 m half-width — *more*
+clipped than stock). This is a domain artifact no other gate could catch:
+clipping is resolution-independent (invisible to continuum extrapolation)
+and offset-invariant (invisible to sub-cell averaging). The decisive test —
+the same paired comparison on an unclipped 45 m box at matched dx — gives
+margins +0.01013 (dx = 1.25) and +0.00304 (dx = 0.94) against the box-30
+values +0.01499 and +0.01364. **The verdict direction survives at both
+resolutions; the magnitude does not**: a material fraction of the box-30
+margin was the champion's violating side-lobes falling off the grid. The
+finer-dx unclipped margin (+0.003) is no longer clearly separated from the
+measured alignment noise (±0.002–0.003), so the rigorous (offset-averaged,
+continuum) chain of gates (1)–(4) — all run on box 30 — establishes the
+box-30-protocol result only; the unclipped rigorous chain, and a re-search
+on the larger domain (the box-30 optimizer partly optimized *into* the
+clip: both winning size parameters sit at bounds), are required work before
+any continuum-physics claim. All headline numbers in this paper are
+therefore box-30-protocol statements unless marked otherwise.
+
+**(6) Velocity robustness.** Both champion and stock are shift-linear
 metrics (β ∝ v) and the co-moving criterion is defined relative to v
 (g₀₁ ≤ −0.95v), so we predicted — in advance of the run — that payload
 volumes would be v-invariant and the margin nearly constant, with only
@@ -478,8 +504,12 @@ of the four crossings un-crosses under protocol variation (none did across
 Ns, v, or Nt); the BM-mechanism claim dies if the TOV mass trend reverses at
 higher resolution or under the intensity objective (it strengthened); and
 the QI verdict is insensitive to any defensible sampling-time choice within
-±3× (band reported). We consider a result publishable only while its
-falsifiers remain standing invitations.
+±3× (band reported). One falsifier on this list was found late and
+partially fired: the domain-clipping audit (§3.3 gate 5) — the verdict
+direction stood, the magnitude did not, and the paper was revised
+accordingly rather than defended. We consider a result publishable only
+while its falsifiers remain standing invitations, and this one demonstrates
+the policy is load-bearing.
 
 **Limitations.** Static-slice-dominant analysis (live-time solves used as
 invariance checks, not dynamics); v ≤ 0.2c; Ns ≤ 81; the single-alignment parametric CI treats

@@ -116,6 +116,15 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   dilation. WF's metricGet_ModifiedTime has 3 bugs (documented in family
   comments — candidate upstream report). 4th S3 verdict crossing. Task D
   (T1 sweep) still queued, not started. Diary: 2026-07-10-bm-modified-time.md.
+- ⚠️ (2026-07-10 late) DOMAIN-CLIPPING falsifier partially fired: box-30
+  Lentz-family margins were inflated by boundary clipping (champion's
+  stretched lobes fall off the grid). Box-45 test: DIRECTION survives,
+  magnitude shrinks to +0.010/+0.003 (fine-dx within ~1.5σ of alignment
+  noise). Paper v7 revised honestly same hour. MIKE: Filip's S3 ruling
+  context CHANGED — relay before he rules. Required before outreach:
+  box-45 re-search + offset/continuum chain (~1 day). Task K: literal
+  command refused (deterministic replay of Task A); intent blocked pending
+  box-45 protocol.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
