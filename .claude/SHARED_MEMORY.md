@@ -100,6 +100,14 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   TIME-DEPENDENT S3-candidate run: utility margin UNCHANGED static↔live
   (+0.01499 both), T00 identical 8.75e-16, NEC delta 0.5% artifact band —
   status-report pivot gate CLEARED. Diary: 2026-07-10-tov-multiseed-td.md.
+- ✅ DONE (2026-07-10): continuum-limit extrapolation. Champion margin
+  positive at all 8 resolutions (Ns 25-81); m(inf)=+0.0068, 95% CI
+  [+0.0024,+0.0112] excludes 0 -> S3 utility verdict SURVIVES continuum.
+  6-pt specified set was inconclusive by 0.0004; Ns=73/81 extension settled
+  it (first dx<smoothing regime). MIKE: all computation gates for utility-S3
+  are now green — Filip needs to RULE whether utility-S3 counts as S3
+  (raw-violation S3 does not hold robustly). If yes -> preprint ladder.
+  Diary: 2026-07-10-continuum-limit.md.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 

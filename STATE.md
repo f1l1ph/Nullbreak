@@ -114,9 +114,22 @@ date: 2026-07-09
     Lentz UNCHANGED (+0.01499 static = +0.01499 live); T00 identical to
     8.75e-16; NEC deltas ~0.5% (artifact band). The status-report pivot
     gate is CLEARED.** F3: everything still violates NEC/WEC.
-  - Next: violation-weighted/multi-objective variant to surface the TOV
-    mass mechanism; continuum-limit (Ns→∞) extrapolation of the champion
-    margin; background T1 surrogate data (Task D).
+  - **Continuum-limit extrapolation: ✅ (2026-07-10).** Champion-vs-stock
+    utility margin at Ns ∈ {25..81} (8 paired solves): positive at ALL 8
+    resolutions; best-model (a/Ns²+c, AICc) extrapolation
+    **m(∞) = +0.0068, 95% CI [+0.0024, +0.0112] — excludes zero → the S3
+    utility verdict SURVIVES the continuum limit.** Honesty: the specified
+    6-point set alone was inconclusive by 0.0004; the Ns=73/81 extension
+    (first dx < smoothing-width regime) settled it. CI is parametric on
+    oscillatory grid-alignment noise (indicative; grid-offset averaging =
+    rigorous follow-up). `data/t2_search/continuum/` + scripts/fit_continuum.py.
+  - **S3 status: all computation gates GREEN for the utility measure**
+    (5/5-seed convergence, 2-res S3, TD-invariant margin, continuum CI > 0).
+    Remaining is Filip's RULING: does utility-S3 count as S3? (Raw-violation
+    S3 does NOT hold robustly.) If accepted → preprint path.
+  - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
+    violation-weighted objective for the TOV mass mechanism; T1 surrogate
+    data (Task D).
 
 ## Environment
 
