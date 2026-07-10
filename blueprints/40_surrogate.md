@@ -2,8 +2,9 @@
 tags: [blueprint, surrogate, ml]
 aliases: [surrogate-spec, ml-model-spec]
 type: blueprint
-status: planned
+status: active
 date: 2026-07-09
+updated: 2026-07-10
 ---
 
 # Blueprint 40 — Surrogate (ML Deliverable)
@@ -29,14 +30,46 @@ surrogate/
     └── test_model_accuracy.py       ← surrogate MAE vs solver-truth
 ```
 
+## Status (2026-07-10) — what exists vs what's planned
+
+**Built and validated:**
+- Sweep runner `scripts/run_t1_sweep.py`: R1-protocol scale-mapped per gap
+  (period = 2×gap, N=4 mesh, BZ order 9, GL-10 on ξ∈[0, 6/d]); resumable
+  JSONL with config hash + git SHA. PEC controls hit the analytic to 2.7%
+  at both scale extremes.
+- **Independent exact anchor**: `scripts/lifshitz_ref.py` (zero-T Lifshitz
+  for dispersive half-spaces; self-check ε→∞ = 0.998 of PEC). SCUFF
+  dielectric rows agree 0.2–8% — every surrogate training point is
+  cross-checked against an exact method, not just protocol-consistent.
+- Scaffold model (`src/surrogate/model.py`): functional-JAX MLP, log10|E/A|
+  target (6-decade span), features = log-gap + material one-hot +
+  geometry-id; trained on the seed rows to <1% interpolation error;
+  differentiable end-to-end (the Phase-4 adjoint requirement).
+- Measured costs: PEC eval 6.4 min, dielectric eval ~10 min (2× BEM
+  unknowns → 8× LU) on the 2-core box. sweep-001 (18 rows + 2 controls)
+  ≈ 3.5 h wall.
+
+**Hard-won constraints (do not relearn):**
+- scuff MATERIAL `Eps(w)` takes w in **rad/s**; `--Xi/--XiFile` take scuff
+  units (3e14 rad/s). Mixing them makes metals transparent (~10³–10⁴× energy
+  error). Gate every new material/geometry against the Lifshitz/PFA anchor
+  band **before** batch-running.
+- Dielectric runs are RAM-safe at this mesh but BEM cost grows O(N²)/O(N³)
+  in panels — corrugation sweeps must budget panels, not just runs.
+
 ## Dataset Generation
 
 Batched SCUFF-EM runs over parameterized geometries:
 
 1. **Phase 1 — Canonical geometries:**
-   - Parallel plates (varying gap `d` ∈ [5nm, 1μm], materials {Au, Si, SiO₂})
-   - Corrugated plates (amplitude `h`, wavelength `λ`, gap `d`)
-   - Sphere–plate (radius `R`, gap `d`)
+   - ✅ sweep-001: parallel plates, gaps {10,20,50,100,200,500} nm ×
+     {Au, Si, SiO₂} + 2 PEC controls — anchor: exact Lifshitz.
+   - sweep-002: corrugated plates (amplitude `h`, wavelength `λ`, gap `d`;
+     sinusoidal gmsh mesh; min feature ≥ 5 nm) — anchor: proximity-force
+     approximation (PFA) in the small-h limit + flat-plate reduction at h→0.
+     This is the first GEOMETRY variation → the first honest holdout axis.
+   - sweep-003: sphere–plate (radius `R`, gap `d`) — anchor: PFA
+     E = 2πR·E_pp(d) regime for R ≫ d; the classic experimental geometry.
 
 2. **Phase 2 — Free-form:**
    - Level-set parameterization on 2D boundary
@@ -78,6 +111,8 @@ Dataset stored as:
 - Train/val split BY GEOMETRY FAMILY to test generalization honestly
   - Train on parallel plates + corrugated plates
   - Validate on sphere–plate (held-out family)
+  - Until sweep-002 exists, report interpolation error ONLY, labeled as such
+    (the scaffold's 0.86% on sweep-001 is interpolation, not generalization)
 - Optimizer: Adam → cosine decay
 - Early stopping on validation loss
 
