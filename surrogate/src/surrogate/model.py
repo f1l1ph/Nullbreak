@@ -1,49 +1,80 @@
-"""JAX model definitions for the Casimir energy surrogate.
+"""JAX MLP surrogate for the T1 Casimir sweep (Task J scaffold).
 
-Stage 1: MLP on geometry descriptors.
-Stage 2: Neural operator (FNO/DeepONet) on mesh/field input.
+Maps (gap, material, geometry) descriptors to the parallel-plate Casimir
+energy per unit area. Design notes:
+
+* **Log target.** |E/A| spans ~6 decades over the sweep (1e-10..1e-4 J/m^2),
+  so the network predicts ``log10|E/A|`` and the sign (always negative for
+  these geometries) is restored on output. Training on linear energy would
+  just fit the largest-magnitude points.
+* **Features** (input_dim = 6): ``log10(gap_nm)``, one-hot material
+  ``[PEC, Au, Si, SiO2]``, and a geometry id (constant 0 for parallel plates
+  — the sweep's only geometry; the slot exists so later sweeps with new
+  geometries extend the space instead of reshaping it). The task's
+  ``geometry_hash`` is provenance, not a feature: a hash carries no metric
+  structure, so it maps to the geometry-id slot.
+* Pure-functional params (dict of jnp arrays): ``init_params`` / ``apply`` /
+  ``save_params`` / ``load_params``. Fully differentiable — the point of the
+  surrogate is Phase-4 adjoint optimization through it.
+
+This is a SEED scaffold: with ~18 training rows the network interpolates the
+sweep, it does not generalize. Holdout evaluation becomes meaningful once
+sweep-002+ adds geometry variation.
 """
 
-from functools import partial
+import json
+from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 
+MATERIALS = ("PEC", "Au", "Si", "SiO2")
+INPUT_DIM = 2 + len(MATERIALS)          # log10(gap) + one-hot + geometry_id
+DEFAULT_HIDDEN = (32, 32)
 
-class CasimirMLP:
-    """Stage 1: MLP mapping geometry parameters → Casimir energy density.
 
-    Input: geometry descriptor vector (gap, material params, shape params)
-    Output: energy density (J/m³), total energy per unit area (J/m²)
-    """
+def featurize(gap_nm: float, material: str, geometry_id: int = 0) -> jnp.ndarray:
+    """Descriptor vector for one configuration."""
+    if material not in MATERIALS:
+        raise ValueError(f"unknown material {material!r}; known: {MATERIALS}")
+    onehot = [1.0 if material == m else 0.0 for m in MATERIALS]
+    return jnp.array([jnp.log10(gap_nm), *onehot, float(geometry_id)])
 
-    def __init__(self, input_dim: int = 8, hidden_dims: list[int] = None):
-        self.input_dim = input_dim
-        self.hidden_dims = hidden_dims or [128, 128, 64, 32]
-        self.params = self._init_params()
 
-    def _init_params(self) -> dict:
-        """Initialize network parameters."""
-        params = {}
-        dims = [self.input_dim] + self.hidden_dims + [2]  # 2 outputs: density + total/area
-        key = jax.random.PRNGKey(42)
+def init_params(key, hidden=DEFAULT_HIDDEN, input_dim=INPUT_DIM) -> dict:
+    """He-initialized MLP parameters."""
+    sizes = (input_dim, *hidden, 1)
+    params = {}
+    for i, (n_in, n_out) in enumerate(zip(sizes[:-1], sizes[1:])):
+        key, sub = jax.random.split(key)
+        params[f"w{i}"] = jax.random.normal(sub, (n_in, n_out)) * jnp.sqrt(2.0 / n_in)
+        params[f"b{i}"] = jnp.zeros(n_out)
+    return params
 
-        for i in range(len(dims) - 1):
-            key, subkey = jax.random.split(key)
-            w = jax.random.normal(subkey, (dims[i], dims[i + 1])) * 0.01
-            b = jnp.zeros(dims[i + 1])
-            params[f"W{i}"] = w
-            params[f"b{i}"] = b
 
-        return params
+def apply(params: dict, x: jnp.ndarray) -> jnp.ndarray:
+    """Forward pass -> predicted log10|E/A| (scalar per row)."""
+    n_layers = len(params) // 2
+    h = x
+    for i in range(n_layers):
+        h = h @ params[f"w{i}"] + params[f"b{i}"]
+        if i < n_layers - 1:
+            h = jax.nn.gelu(h)
+    return h.squeeze(-1)
 
-    @staticmethod
-    def forward(params: dict, x: jnp.ndarray) -> jnp.ndarray:
-        """Forward pass: geometry descriptor → [energy_density, total_energy_per_area]."""
-        n_layers = len([k for k in params if k.startswith("W")])
-        h = x
-        for i in range(n_layers):
-            h = jnp.dot(h, params[f"W{i}"]) + params[f"b{i}"]
-            if i < n_layers - 1:
-                h = jax.nn.gelu(h)
-        return h
+
+def predict_energy(params: dict, gap_nm: float, material: str,
+                   geometry_id: int = 0) -> float:
+    """Predicted E/A in J/m^2 (negative; sign restored from the log model)."""
+    x = featurize(gap_nm, material, geometry_id)[None, :]
+    return -float(10.0 ** apply(params, x)[0])
+
+
+def save_params(params: dict, path) -> None:
+    Path(path).write_text(json.dumps(
+        {k: v.tolist() for k, v in params.items()}) + "\n")
+
+
+def load_params(path) -> dict:
+    raw = json.loads(Path(path).read_text())
+    return {k: jnp.array(v) for k, v in raw.items()}

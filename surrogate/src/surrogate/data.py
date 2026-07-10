@@ -1,39 +1,28 @@
-"""Dataset loading and preprocessing for surrogate training."""
+"""Load the T1 SCUFF-EM sweep JSONL as surrogate training data."""
 
 import json
 from pathlib import Path
 
 import numpy as np
 
+from surrogate.model import MATERIALS
 
-def load_dataset(path: str) -> dict:
-    """Load SCUFF-EM run results as training data.
+
+def load_sweep(path) -> dict:
+    """Load a sweep JSONL (scripts/run_t1_sweep.py format).
 
     Returns dict with:
-        X: geometry parameter vectors
-        y: [energy_density, total_energy_per_area]
-        families: geometry family labels (for train/val split)
+        X: (n, INPUT_DIM) float array of descriptors
+        y: (n,) float array of log10|E/A| targets
+        rows: the raw records (provenance: config_hash, git_sha, ...)
     """
-    artifact_dir = Path(path)
-    samples = []
-
-    for json_file in artifact_dir.glob("*.json"):
-        with open(json_file) as f:
-            data = json.load(f)
-        samples.append(data)
-
-    if not samples:
-        return {"X": np.array([]), "y": np.array([]), "families": []}
-
-    # TODO: implement actual feature extraction once data format is finalized
-    return {"X": np.array([]), "y": np.array([]), "families": []}
-
-
-def split_by_family(X, y, families, test_family: str) -> tuple:
-    """Train/val split by geometry family to test generalization honestly."""
-    train_idx = [i for i, f in enumerate(families) if f != test_family]
-    val_idx = [i for i, f in enumerate(families) if f == test_family]
-    return (
-        (X[train_idx], y[train_idx]),
-        (X[val_idx], y[val_idx]),
-    )
+    rows = [json.loads(ln) for ln in Path(path).read_text().splitlines() if ln]
+    X, y = [], []
+    for r in rows:
+        onehot = [1.0 if r["material"] == m else 0.0 for m in MATERIALS]
+        X.append([np.log10(r["gap_nm"]), *onehot, 0.0])  # geometry_id 0: plates
+        e = r["energy_per_area_J_m2"]
+        if e >= 0:
+            raise ValueError(f"non-negative energy in {r['run_id']}: {e}")
+        y.append(np.log10(-e))
+    return {"X": np.array(X), "y": np.array(y), "rows": rows}
