@@ -132,6 +132,17 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   - ignition has no editable install; importable via cwd. Added ignition/pyproject.toml
     with [tool.pytest.ini_options] markers to register `slow` (pytest rootdir=ignition).
 
+## Autonomous Task Queue (NEW 2026-07-10)
+
+Claude Code now runs autonomously through a task queue:
+- **Queue file:** `.claude/TASK_QUEUE.md` — tasks A-E (variance, TOV shim, leaderboard, T1 data, Ns=41)
+- **Dispatcher:** `~/.hermes/scripts/nullbreak_autopilot.sh` — reads queue, detects idle, dispatches next PENDING task, marks DONE when commits appear
+- **Cron job:** `nullbreak-autopilot` — every 15 min, runs the dispatcher
+- **How it works:** when Claude Code finishes a task (idle + new commits), the script marks it DONE and dispatches the next PENDING task automatically
+- **Mike verifies:** each DONE task's commits + diary before considering it truly complete
+
+Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026-07-10 ~06:00.
+
 ## Open Questions
 - GitHub account for Filip (not yet created)
 
