@@ -1,0 +1,309 @@
+---
+tags: [ignition, preprint, draft]
+type: preprint-draft
+status: draft-v0
+date: 2026-07-10
+---
+
+# Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
+
+**Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
+**Draft v0 — internal.** Pending slots marked `[TODO]`. All numbers below are
+machine-generated from the repository pipeline and traceable to run artifacts.
+
+## Abstract
+
+We present an open, reproducible optimization pipeline for warp-drive
+spacetimes built on the Warp Factory solver [Helmerich et al. 2024], ported to
+GNU Octave, with every result gated by analytic or stock-metric regression
+anchors. We introduce a payload-normalized objective — energy-condition
+violation per unit co-moving volume — and show that metric-family rankings
+**invert** between raw-violation and payload-normalized measures in four of
+four cases studied: the statement "metric A requires less exotic matter than
+metric B" is ill-posed until a normalization is declared. Under the
+payload-normalized measure, a smoothed, aspect-stretched variant of the Lentz
+soliton scores 1.6× below the stock Lentz template — a margin stable under
+seed convergence (5/5 seeds to 0.02%), two-resolution common-grid comparison,
+live time derivatives (unchanged to 5 decimal places), a 4× velocity range
+(±0.8%), and Richardson-style continuum extrapolation (Ns→∞ margin +0.0068,
+95% CI [+0.0024, +0.0112]). Decomposing the Bobrick–Martire proposal across
+three metric families isolates its energy-reduction mechanism in the TOV
+mass/pressure structure — shell mass monotonically reduces the violation
+(−47% across 1e25–2e27 kg) — rather than interior time dilation, which
+strictly increases it. Ford–Roman quantum inequalities nonetheless forbid all
+optima as macroscopic semiclassical field configurations by 70+ orders of
+magnitude, quantifying the gap any realization program must close.
+
+## 1. Introduction
+
+The Alcubierre metric [1] established that general relativity admits
+"warp-drive" spacetimes at the price of negative energy density; Natário [2]
+showed the expansion-based intuition for that price is inessential; Lentz [3]
+and Bobrick & Martire [4] proposed constructions claimed to reduce or
+eliminate the exotic requirement; and Helmerich et al. [5] introduced Warp
+Factory, a numerical stress-energy solver, re-analyzed those proposals, and
+found energy-condition violations throughout.
+
+This paper starts where [5] stops. Given that all known warp metrics violate
+the null and weak energy conditions (NEC/WEC), the productive questions are
+comparative and mechanistic: *by how much* does each family violate, *per what
+unit of usefulness*, *which ingredients* of the positive-energy proposals do
+the work, and *what do quantum inequalities say* about the optimized results?
+We answer these with an optimization pipeline over parameterized metric
+families, and we find that the answers depend on choices usually left
+implicit — most sharply the normalization of the comparison measure.
+
+Contributions:
+
+- **C1 (pipeline).** An open, anchored, reproducible optimization loop:
+  Warp Factory on GNU Octave (no proprietary runtime; compat layer released),
+  parameterized metric families with stock-metric regression anchors, seeded
+  CMA-ES, and a common-grid verdict protocol. ~1,200 Einstein-solver
+  evaluations, zero failures, on 2-core commodity hardware.
+- **C2 (measure dependence).** Rankings invert between raw-violation and
+  payload-normalized objectives in 4/4 family pairs studied. Comparative
+  claims about exotic-matter requirements are measure-relative.
+- **C3 (optimized Lentz).** A smoothed, stretched Lentz variant beats the
+  stock template by 1.6× per m³ of payload, surviving a four-gate
+  verification chain (convergence, common grid, time dependence, continuum
+  limit) plus a velocity scan.
+- **C4 (mechanism decomposition).** The Bobrick–Martire energy reduction
+  traces to TOV mass/pressure structure, not interior time dilation: mass
+  helps only with self-consistent pressure (−47%), and an isolated
+  interior-lapse knob strictly hurts (convex about the unmodified point).
+- **C5 (QI quantification).** At v = 0.1c and metre-scale walls, the
+  optimized configurations violate Ford–Roman bounds by 10^70–10^73;
+  QI-compliant walls would be ~10⁻¹⁸ m. We also find the QI penalty is
+  duration-dominated (τ⁴): thick gentle walls — favored by violation-score
+  optimization — are *more* QI-forbidden than sharp ones.
+
+## 2. Methods
+
+### 2.1 Solver and conventions
+
+Warp Factory (WF) [5], pinned commit 03b10cb, evaluated under GNU Octave 8.4
+via a compatibility layer (five function shims and a six-line patch; the
+Einstein solver itself required no changes). Metrics are supplied as covariant
+Cartesian tensors on a uniform grid (box 30 m, Ns points per axis); WF's
+`einE` returns SI stress-energy (J/m³); with lapse α = 1 the contravariant
+T⁰⁰ is the Eulerian energy density.
+
+Two solve modes: (i) a **static central slice** (single time sample: WF's
+finite-difference stencil returns zero time derivatives), giving the
+Hamiltonian-constraint energy density; (ii) **live time derivatives** with
+Nt ≥ 5 slices, time step gsc(1) = Δx/c seconds (WF applies the 1/c internally
+in `ricciT`), reading only the central slice (edge slices inherit copied
+interior derivatives and are unphysical). The constraint components (T⁰⁰,
+T⁰ⁱ) are bit-identical between modes — a free correctness check on the
+time-coordinate convention that we run as a regression test (agreement
+8.8×10⁻¹⁶ on the reported optimum).
+
+### 2.2 Validation anchors
+
+Every family must reproduce a known result at a stated parameter point:
+
+| Family | Anchor | Measured agreement |
+|---|---|---|
+| gen_alcubierre | stock Alcubierre at w=0, asym=0 | 0.5% NEC (wall-normalization residual) |
+| lentz_smoothed | stock Lentz at s=0 | bit-identical (0.000%) |
+| warp_shell_tov | native WF WarpShell (is the stock code) | — (v² transport scaling 4.00 exact in the no-TOV variant) |
+| modified_time | stock Alcubierre at A=1 | bit-identical (tensor diff 0.0) |
+| natario | expansion θ → 0 with resolution vs Alcubierre's stable lobes | max\|θ\|: 7.7e-3 → 3.4e-3 (Ns 17→21) vs 4.0e-2 stable |
+
+The solver itself is anchored by the closed-form Alcubierre Eulerian density
+ρ = −(c⁴/8πG)·(v²(y²+z²)/4r²)(f′)², matched to 1.35% (L2, Ns=45; converging
+from 9.2% at Ns=25).
+
+### 2.3 Objectives
+
+For a solved metric with energy-condition map minima (negative = violated)
+and a co-moving payload volume V (cells with covariant g₀₁ ≤ −0.95v; the
+signed criterion excludes counter-moving regions, e.g. the Lentz rear lobe,
+which an unsigned criterion overcounts by 44%):
+
+- **violation** = log₁₀(1+|NEC|) + log₁₀(1+|WEC|) + log₁₀(1+|E₋|)
+- **utility** = violation / V  (payload-normalized; V = 0 ⇒ penalty)
+- **intensity** = log₁₀(1+|NEC|) + log₁₀(1+|WEC|) − 2 log₁₀ V
+
+Each closes a specific optimizer exploit discovered under its predecessor:
+raw violation is nearly size-neutral (optima drift to size bounds in both
+directions); utility fixes that but buries violation-magnitude mechanisms
+under volume jitter at ~50:1 (§3.4); intensity rebalances to ~7:1.
+
+### 2.4 Search protocol
+
+Seeded CMA-ES (popsize 4) over normalized parameter boxes; fixed transport
+spec (v = 0.1c, box 30 m, Ns = 25) so the optimizer cannot win by not
+warping. Budget calibration: at 40 evaluations per seed, the champion
+family's seed-to-seed CV was 37%; at 150 evaluations, all five seeds converge
+to one optimum with CV 0.02% — 40-eval results are treated as sightings,
+converged claims require the 150-eval protocol or cross-seed agreement.
+
+### 2.5 Comparison protocol (the only verdicts we report)
+
+Candidate and reference evaluated on one common grid at two resolutions
+(Ns = 25, 33); a verdict requires strict inequality at both. Continuum
+verification: margins at Ns ∈ {25…81}, fit by three convergence models
+(a·Ns^b + c; a/Ns + c; a/Ns² + c), AICc-selected, with a t-based 95% CI on
+the Ns→∞ intercept.
+
+## 3. Results
+
+### 3.1 Family landscape
+
+Utility scores at the common spec (lower = better; converged where noted):
+
+| Family | best utility | evals×seeds | CV | note |
+|---|---|---|---|---|
+| lentz_smoothed | **0.02607** | 150×5 | 0.02% | scale 5, smoothing 0.42 m, aspect 1.77 |
+| stock Lentz (baseline) | 0.04118 | — | — | scale 5 |
+| warp_shell_tov | 0.04730 | 30×5 | 4.0% | mass-flat under utility (§3.4) |
+| modified_time | 0.05141 | 40×1 | — | collapses to A≈1 (§3.4) |
+| gen_alcubierre | 0.05338 | 40×3 | 2.9% | |
+| natario | [TODO: search pending] | | | |
+
+### 3.2 Measure dependence: four verdict crossings
+
+Same candidates, same grids, both measures:
+
+| Comparison (Ns=25/33) | raw-violation verdict | utility verdict |
+|---|---|---|
+| optimized Lentz vs stock Lentz | **loses** at Ns=33 (−0.23) | wins both (+0.0151/+0.0135) |
+| gen_alcubierre vs stock Lentz | wins both (+2.41/+2.06) | loses both (−0.012/−0.015) |
+| modified_time vs stock Lentz | wins both (+2.47/+2.11) | loses both (−0.010/−0.013) |
+| warp_shell_tov vs optimized Lentz | wins both (+1.35/+1.14) | loses both (−0.021/−0.015) |
+
+Every cross-family comparison we ran inverts between measures. Raw violation
+rewards diffuse, low-peak configurations regardless of what they transport;
+per-payload normalization rewards violation-efficient transport. Neither is
+"correct" — they answer different questions — but published comparisons that
+do not declare a normalization inherit this ambiguity.
+
+### 3.3 The optimized-Lentz result and its verification chain
+
+Champion: Lentz template, scale 5 m, Gaussian shift-smoothing 0.424 m,
+transverse aspect 1.77, at v = 0.1c. Utility 0.02607 vs stock 0.04118
+(1.58× less violation per m³ of payload; payload 4834 vs 3076 m³).
+
+Gates: (1) **Convergence** — 5/5 seeds, 150 evals, spread 5×10⁻⁵ relative.
+(2) **Common grid** — below stock at Ns=25 and 33. (3) **Time dependence** —
+live-derivative solve leaves the margin unchanged (+0.01499 static and live);
+T⁰⁰ identical to 8.8×10⁻¹⁶; NEC shifts +0.5%, inside the Lentz-family
+discretization-artifact band. (4) **Continuum** — margin positive at all 8
+resolutions (min +0.0038 at Ns=33); extrapolated margin +0.0068,
+95% CI [+0.0024, +0.0112] (best model a/Ns²+c; the free-power-law model
+concurs). (5) **Velocity scan** — margin +0.0149/+0.0150/+0.0151 at
+v = 0.05/0.1/0.2 with exactly v-invariant payload volumes.
+[TODO: grid-offset-averaged CI (rigorous replacement for the parametric CI);
+TODO: re-derived optimum at v=0.2.]
+
+Honesty box: the six-resolution fit specified in advance was inconclusive
+(CI [−0.0004, +0.0151]); the Ns = 73, 81 extension — the first regime with
+dx below the smoothing width — settled it. Part of the smoothing gain
+suppresses a finite-difference artifact of the discontinuous stock template
+(smoothing alone cuts single-grid NEC >13×); the common-grid and continuum
+gates exist precisely because of this. The margin is a statement about
+discretized metrics under a declared measure, not about Lentz's continuum
+construction.
+
+### 3.4 Bobrick–Martire mechanism decomposition
+
+Three families isolate the ingredients of the BM positive-energy program:
+
+| Ingredient | Family | Measured effect on NEC violation |
+|---|---|---|
+| bare shell mass (no pressure) | warp_shell | monotonically **worse** (−8.0e40 → −8.8e41, M 0→1e27 kg) |
+| TOV mass + pressure + lapse | warp_shell_tov | monotonically **better** (−1.56e41 → −8.3e40, −47%, M 1e25→2e27 kg) |
+| interior time dilation alone | modified_time | strictly **worse**; convex with minimum exactly at the unmodified point (A=1); optimizer collapses to A = 1.02 |
+
+The BM reduction is a property of the self-consistent matter structure, not
+of interior time dilation per se. Two search-design corollaries: (i) under
+the utility objective the TOV mass direction is invisible (winning masses
+scatter over two decades at ~equal scores — the −47% NEC gain is 0.28 log
+units inside a ~125-point numerator); the intensity objective (§2.3)
+rebalances this [TODO: intensity-search result]. (ii) WF's native
+`metricGet_ModifiedTime` carries three implementation bugs (documented in the
+repo; upstream report planned) — our family reproduces the intended physics
+independently.
+
+### 3.5 Natário zero-expansion family
+
+The first solenoidal-shift family in the registry: div X = 0 exactly, so the
+Eulerian expansion vanishes in the continuum — confirmed on-grid (θ falling
+7.7e-3 → 3.4e-3 with resolution, against Alcubierre's resolution-stable
+4.0e-2 lobes) — while the violation is carried by shear (1.4e-3 vs 5.8e-4).
+Zero expansion is kinematic, not thermodynamic: NEC/WEC violations are the
+same order as Alcubierre's at equal v. Its solenoidal field diverts shift
+tangentially near the wall, compacting the co-moving core.
+[TODO: search + S3 verdicts pending.]
+
+### 3.6 Quantum-inequality gate
+
+Applying the Ford–Roman bound (Lorentzian sampling; SI form
+ρ_QI = −3ħ/32π²c³τ⁴ = −3.718×10⁻⁶² /τ⁴ J/m³) in the Pfenning–Ford manner
+with wall-crossing sampling time τ₀ = Δ/(vc):
+
+| Optimum | wall Δ | \|T⁰⁰\|min | violation ratio | τ-sensitivity (τ₀/3–3τ₀) | QI-compliant wall |
+|---|---|---|---|---|---|
+| optimized Lentz | 0.424 m | 2.21e40 J/m³ | 10^70.4 | 10^68.5–10^72.3 | 1.1×10⁻¹⁸ m |
+| gen_alcubierre | 4.2 m | 2.20e39 J/m³ | 10^73.4 | 10^71.4–10^75.3 | 1.9×10⁻¹⁸ m |
+
+Both are forbidden as macroscopic semiclassical field configurations —
+Pfenning & Ford's conclusion [6], quantified at subluminal speed and
+metre scale (the self-consistent inversion gives Δ ≤ 0.098 ℓ_P at v=0.1).
+Two technical points: the QI constrains the observer energy density
+(T⁰⁰ ∝ v²), not the momentum-dominated NEC minimum (∝ v, 37× larger here);
+and the bound's τ⁴ makes it duration-dominated — the thick-walled optimum
+violates it 3 orders *more* despite a 10× smaller peak density, so
+violation-score optimization and QI compliance pull in opposite directions.
+
+## 4. Discussion
+
+**What the optimized-Lentz result is:** a verified, measure-explicit,
+grid-family statement that violation-per-payload can be reduced 1.6× below
+the stock template by smoothing and stretching, stable across every
+verification axis we could build. **What it is not:** a continuum claim about
+Lentz's construction, a reduced-exotic-matter claim under the raw measure
+(it loses there at Ns=33), or a realizability claim (§3.6 forbids it as a
+quantum-field configuration by 70 orders).
+
+**Objective design is physics.** Every optimizer exploit we found traced to a
+missing physical constraint: size-neutrality (fixed by payload
+normalization), artifact-smoothing (fixed by common-grid + continuum gates),
+mass-blindness (fixed by intensity weighting), and — still open — QI
+blindness: none of our objectives charges for wall-crossing *duration*, which
+§3.6 shows is the binding constraint. A QI-weighted objective is the natural
+next iteration.
+
+**For the positive-energy program**, §3.4 sharpens where to look: the TOV
+pressure structure is the active ingredient; parameterizing equations of
+state and shell profiles (rather than kinematic knobs) is the direction this
+pipeline can now search directly.
+
+**Limitations.** Static-slice-dominant analysis (live-time solves used as
+invariance checks, not dynamics); v ≤ 0.2c; Ns ≤ 81; the parametric continuum
+CI treats grid-alignment oscillation as iid noise [TODO: replaced by
+grid-offset averaging]; the classical-source ↔ quantum-field identification
+in §3.6 is the standard Pfenning–Ford heuristic; Lentz-family precision is
+bounded by the non-convergent FD spikes of the discontinuous stock template.
+
+## 5. Reproducibility
+
+Every number regenerates from the repository: pinned solver commit, seeded
+searches, JSONL run logs with config hashes and git SHAs, and a regression
+suite (57 fast + 13 container-backed tests) in which each family's anchor and
+the time-convention invariance are permanent gates. Total compute:
+~1,200 Einstein-solver evaluations, 0 failures, on a 2-core/3.7 GB
+machine — the full study reproduces on commodity hardware in ~2 days.
+[TODO: repo release checklist; data DOI.]
+
+## References
+
+[1] M. Alcubierre, Class. Quantum Grav. 11, L73 (1994).
+[2] J. Natário, Class. Quantum Grav. 19, 1157 (2002).
+[3] E. W. Lentz, Class. Quantum Grav. 38, 075015 (2021).
+[4] A. Bobrick, G. Martire, Class. Quantum Grav. 38, 105009 (2021).
+[5] C. Helmerich et al., Class. Quantum Grav. 41, 095009 (2024), arXiv:2404.03095.
+[6] M. J. Pfenning, L. H. Ford, Class. Quantum Grav. 14, 1743 (1997).
+[7] L. H. Ford, T. A. Roman, Phys. Rev. D 51, 4277 (1995); 55, 2082 (1997).
+[8] J. Fuchs et al., arXiv:2404.10855 (Warp Factory toolkit).
