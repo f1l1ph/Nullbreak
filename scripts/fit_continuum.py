@@ -26,8 +26,9 @@ import numpy as np
 from scipy import optimize, stats
 
 
-def _fit(model, ns, y, p0, bounds):
+def _fit(model, ns, y, p0, bounds, sigma=None):
     popt, pcov = optimize.curve_fit(model, ns, y, p0=p0, bounds=bounds,
+                                    sigma=sigma, absolute_sigma=sigma is not None,
                                     maxfev=20000)
     resid = y - model(ns, *popt)
     n, k = len(y), len(popt)
@@ -64,11 +65,18 @@ def analyze(report_path: Path) -> dict:
     rows = report["resolutions"]
     ns = np.array([r["Ns"] for r in rows], dtype=float)
     margin = np.array([r["margin_utility"] for r in rows], dtype=float)
+    # spread-weighted fit when per-point uncertainties exist (offset studies):
+    # weights are the standard error of the offset MEAN (std / sqrt(n)).
+    stds = [r.get("margin_std") for r in rows]
+    sigma = None
+    if all(v is not None for v in stds):
+        noff = np.array([r.get("n_offsets", 1) for r in rows], dtype=float)
+        sigma = np.array(stds, dtype=float) / np.sqrt(noff)
 
     fits = {}
     for name, (model, p0, bounds) in MODELS.items():
         try:
-            fits[name] = _fit(model, ns, margin, p0, bounds)
+            fits[name] = _fit(model, ns, margin, p0, bounds, sigma=sigma)
         except Exception as exc:  # noqa: BLE001 — report failed fits honestly
             fits[name] = {"error": f"{type(exc).__name__}: {exc}"}
 
@@ -79,6 +87,7 @@ def analyze(report_path: Path) -> dict:
 
     out = {
         "source": str(report_path),
+        "weighted": sigma is not None,
         "candidate": report["candidate"],
         "reference": report.get("reference_family", "lentz (stock)"),
         "Ns": ns.tolist(),

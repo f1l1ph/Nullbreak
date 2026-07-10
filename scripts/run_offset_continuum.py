@@ -36,7 +36,7 @@ from fit_continuum import analyze                                  # noqa: E402
 CHAMPION = {"scaleL_c": 5.0, "smoothS_c": 0.424, "ar_c": 1.77}
 LENTZ_SCALE = 5.0
 DOMAIN, V = 30.0, 0.1
-NS_LIST = (25, 33, 41, 49, 57, 65)
+NS_LIST = (25, 33, 41, 49, 57, 65, 73, 81)
 OUT_DIR = REPO / "data/t2_search/continuum"
 ROWS = OUT_DIR / "offset_rows.jsonl"
 
