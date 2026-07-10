@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v2
+status: draft-v3
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v2 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v3 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -99,7 +99,7 @@ hardware; §5 gives the provenance chain. The remainder is organized as:
 methods and verification gates (§2), the family landscape and the
 measure-dependence result (§3.1–3.2), the optimized-Lentz verification chain
 (§3.3), the Bobrick–Martire decomposition (§3.4), the Natário family (§3.5),
-the QI gate (§3.6), and discussion (§4).
+the QI gate (§3.6), discussion (§4), and conclusions (§5).
 
 Contributions:
 
@@ -404,6 +404,48 @@ pressure structure is the active ingredient; parameterizing equations of
 state and shell profiles (rather than kinematic knobs) is the direction this
 pipeline can now search directly.
 
+**Relation to prior work.** We inherit the solver and the baseline finding
+(all proposals violate NEC/WEC) from Helmerich et al. [5] and add the
+optimization layer, the measure-explicit comparison protocol, and the
+regression-anchor discipline; one refinement flows back — the Lentz
+template's violation magnitude is dominated by finite-difference response to
+its discontinuous shift (smoothing alone cuts the single-grid NEC >13×), so
+grid-level magnitudes for that family should be read as
+discretization-bounded, ours included. With respect to Lentz [3] we claim no
+contradiction: our champion lies *inside* his family — the result is that
+his template admits a 1.6× per-payload improvement via smoothing and
+transverse stretching, part of which is repairing its own discretization.
+For Bobrick & Martire [4] the decomposition **supports the central
+intuition** (ordinary matter structure reduces the exotic requirement) while
+falsifying one popular reading of it (interior time dilation alone helps —
+it does not, §3.4); we note our own earlier pressure-free approximation
+showed the opposite mass trend, an error the native TOV port corrected —
+the two trends bracket how load-bearing the pressure profile is. For
+Natário [2] we supply the on-grid quantification of the expansion/shear
+trade his construction implies. For Pfenning & Ford [6] we extend the
+analysis from analytic v ≈ c estimates to numerically optimized subluminal
+configurations, adding the duration-domination observation. Alongside the
+paper we return two artifacts upstream: the Octave compatibility layer and
+a bug report for WF's ModifiedTime constructor.
+
+**The quantum-inequality gap, quantified.** Two distinct gaps should not be
+conflated. The project-level *sourcing* gap — laboratory negative-energy
+densities (Casimir-class, ~10⁻¹³ kg/m³ equivalent) versus what metre-scale
+warp walls demand — is ~30 orders of magnitude in energy density. The QI
+gap measured here is a different quantity: even *granting* the required
+density, no QI-compliant quantum field state can sustain it over metre-scale
+wall-crossing durations — by factors of 10^70–10^73 at v = 0.1c, or
+equivalently, compliant walls of ~10⁻¹⁸ m against our ~1 m. Three honest
+routes exist. (i) Configurations that need no negative energy at all — the
+TOV direction, where mass/pressure structure demonstrably reduces the
+requirement and the compactness limit is unexplored; QIs constrain nothing
+if nothing is negative. (ii) Objectives that price the QI directly — none
+of ours charges for wall-crossing duration, and §3.6 shows duration is the
+binding term; a QI-weighted objective would let the optimizer trade peak
+against dwell. (iii) Loopholes in QI applicability (curved-space bounds,
+non-free fields) — a physics literature question, not something this
+pipeline can settle. We pursue (i) and (ii).
+
 **What would change these conclusions.** Each claim carries a concrete
 falsifier we could not trigger: the S3 margin dies if the offset-averaged
 continuum CI includes zero [TODO: pending §2.5 run], if any common-grid
@@ -423,7 +465,28 @@ grid-offset averaging]; the classical-source ↔ quantum-field identification
 in §3.6 is the standard Pfenning–Ford heuristic; Lentz-family precision is
 bounded by the non-convergent FD spikes of the discontinuous stock template.
 
-## 5. Reproducibility
+## 5. Conclusions
+
+Treating warp-drive spacetimes as an optimization domain — with declared
+objectives, anchored solvers, and adversarial verification gates — turns a
+literature of one-off constructions into a comparable landscape, and the
+landscape talks back. It says the comparison measure is a physics choice
+(four of four family rankings invert between raw violation and
+violation-per-payload); it says the Lentz template is improvable within its
+own family once its discretization is separated from its physics; it locates
+the Bobrick–Martire mechanism in matter structure and strikes the time-
+dilation reading; and it prices every optimized configuration against the
+Ford–Roman bound at 70+ orders, with the useful twist that the QI penalizes
+exactly the wall geometry the violation score rewards.
+
+None of this makes a warp drive more buildable today. It makes the question
+*better posed*: which measure, which mechanism, which gap. The nearest open
+moves are mechanical — the offset-averaged continuum interval, the Natário
+verdicts, the TOV compactness limit, a QI-weighted objective — and all run
+on the same pipeline, on the same commodity hardware, under the same rule
+that every claim ships with its falsifiers.
+
+## 6. Reproducibility
 
 Every number regenerates from the repository: pinned solver commit, seeded
 searches, JSONL run logs with config hashes and git SHAs, and a regression
@@ -432,6 +495,29 @@ the time-convention invariance are permanent gates. Total compute:
 ~1,200 Einstein-solver evaluations, 0 failures, on a 2-core/3.7 GB
 machine — the full study reproduces on commodity hardware in ~2 days.
 [TODO: repo release checklist; data DOI.]
+
+## Figures and tables (planned; all data exists unless marked)
+
+- **Fig. 1 — Pipeline.** Family constructor → WF Einstein solve → EC maps +
+  payload volume → objective → CMA-ES; verification gates (anchors,
+  common-grid, continuum, QI) drawn as gates, not afterthoughts.
+- **Fig. 2 — T⁰⁰ maps, champion vs stock Lentz** (common grid, central
+  y-slice): the smoothed template's wall structure vs the stock template's
+  edge spikes. *(Data: driver outputs; needs a map-dump run.)*
+- **Fig. 3 — Margin vs Ns with model fits.** The 8-point margin sequence,
+  three convergence models, the AICc winner's CI band; 6-point-inconclusive
+  → 8-point-conclusive shown honestly. [TODO: overlay offset-averaged
+  points when Task I lands.]
+- **Fig. 4 — The BM decomposition.** NEC_min vs shell mass for TOV vs
+  pressure-free shells (opposite monotonicity), inset: NEC_min vs interior
+  lapse A (convex, minimum at unmodified A=1).
+- **Fig. 5 — Verdict crossings.** Four candidate/reference pairs on a
+  raw-violation × utility plane; quadrant occupancy shows measure
+  inversion at a glance.
+- **Fig. 6 — QI compliance plane.** Wall thickness vs |T⁰⁰|: our optima,
+  the Ford–Roman compliance frontier at τ = Δ/(vc), and the ~10¹⁸× gap.
+- **Table 1** = §2.2 families; **Table 2** = §3.1 dual-measure landscape;
+  **Table 3** = §3.2 crossings; **Table 4** = §3.6 QI verdicts.
 
 ## References
 
