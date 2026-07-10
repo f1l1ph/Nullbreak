@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-10-tov-multiseed-td]] — TOV multi-seed (CV 4%, mass-flat in utility); S3 vs champion (3rd crossing); TD solve: S3-candidate margin UNCHANGED
 - [[2026-07-10-tov-warpshell]] — smooth.m shim; native TOV WarpShell: mass now REDUCES NEC (BM mechanism reproduced); ranking unchanged
 - [[2026-07-10-utility-objective]] — utility objective + multi-seed: per-m³ stock Lentz beats all Alcubierre variants; only stretched Lentz wins
 - [[2026-07-10-family-search]] — 3 metric families searched; leaderboard: all below Lentz on common grid, all still violate NEC

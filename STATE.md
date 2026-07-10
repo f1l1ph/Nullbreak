@@ -103,9 +103,20 @@ date: 2026-07-09
     Search (40 evals, seed 1, utility): best 0.05205 at interior mass optimum
     0.9e27 kg; ranking unchanged (lentz_smoothed 0.02607 < stock 0.04118 <
     TOV shell < gen_alc). Still violates NEC/WEC everywhere (F3).
-  - Next: 150-eval multi-seed on warp_shell_tov; v-sweep of the TOV mass
-    trade; S3 for warp_shell_tov; time-dependent run of the S3-candidate;
-    background T1 surrogate data.
+  - **TOV multi-seed + S3 + time-dependent candidate: ✅ (2026-07-10).**
+    warp_shell_tov 5×30 evals: best 0.04730, CV 4.0%; mass direction FLAT in
+    utility (winning Mshell scatters 1.4e25→2e27 kg — the −47% NEC gain is
+    ~0.28 log units inside a ~125-point score; the utility objective can't
+    see the BM mechanism). S3 vs the lentz_smoothed champion (new
+    ref_family support): **3rd verdict crossing** — TOV below champion on
+    raw violation (+1.35/+1.14) but champion wins per m³ at both Ns.
+    **Time-dependent solve of the S3-candidate: utility margin over stock
+    Lentz UNCHANGED (+0.01499 static = +0.01499 live); T00 identical to
+    8.75e-16; NEC deltas ~0.5% (artifact band). The status-report pivot
+    gate is CLEARED.** F3: everything still violates NEC/WEC.
+  - Next: violation-weighted/multi-objective variant to surface the TOV
+    mass mechanism; continuum-limit (Ns→∞) extrapolation of the champion
+    margin; background T1 surrogate data (Task D).
 
 ## Environment
 

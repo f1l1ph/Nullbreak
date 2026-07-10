@@ -93,6 +93,13 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   INTERIOR mass optimum ~0.9e27 kg (first non-bound-pinned winner). Ranking
   unchanged: lentz_smoothed 0.02607 < stock 0.04118 < TOV shell < gen_alc.
   Everything still violates NEC/WEC (F3). Diary: 2026-07-10-tov-warpshell.md.
+- ✅ DONE (2026-07-10): TOV multi-seed (5×30 evals, best 0.04730, CV 4.0%;
+  mass FLAT in utility — objective can't see the BM mechanism, follow-up
+  needed); S3 vs lentz_smoothed champion via new ref_family support: 3rd
+  verdict crossing (TOV wins raw violation, champion wins per-m³, both Ns).
+  TIME-DEPENDENT S3-candidate run: utility margin UNCHANGED static↔live
+  (+0.01499 both), T00 identical 8.75e-16, NEC delta 0.5% artifact band —
+  status-report pivot gate CLEARED. Diary: 2026-07-10-tov-multiseed-td.md.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
