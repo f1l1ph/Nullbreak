@@ -1,0 +1,20 @@
+# T2 Metric-Family Leaderboard
+
+Generated 2026-07-10 by `python -m ignition.leaderboard` (seed 1; do not hand-edit the table).
+
+Objective (lower = better): `log10(1+|NEC_min|) + log10(1+|WEC_min|) + log10(1+|neg_energy|)` at fixed transport spec v=0.1c, Ns=25, box 30 m. S3 verdict: strictly below Lentz at BOTH Ns=25 and Ns=33 on one common grid (`ignition/s3.py`).
+
+| # | Family | Best params | Score | NEC min (J/m³) | WEC min (J/m³) | S3: below Lentz? | Margin (min) |
+|---|--------|-------------|-------|----------------|----------------|------------------|--------------|
+| 1 | `lentz_smoothed` | scaleL_c=2.66, smoothS_c=2.34, ar_c=0.652 | 121.42 | -7.430e+39 | -7.430e+39 | **YES** | +4.91 |
+| 2 | `gen_alcubierre` | R_a=9.95, sig_a=0.301, w_a=2.47, asym_a=0.291 | 121.60 | -6.799e+39 | -6.799e+39 | **YES** | +4.81 |
+| 3 | `warp_shell` | R1_b=6.09, Rthick_b=5.22, Mshell_b=1.98e+24, sigS_b=0.649 | 123.48 | -4.521e+40 | -4.521e+40 | **YES** | +2.40 |
+| — | `lentz` (stock, baseline) | scale=5 | 126.69 | -6.346e+41 | -6.346e+41 | — | — |
+
+## Reading guard-rails (F3)
+
+- Every entry above **violates NEC/WEC** (all minima are negative). Nothing here evades the energy conditions.
+- Scores and verdicts are statements about *discretized metrics on this grid at this v* — not continuum claims. Lentz's discretized violation is template-edge-dominated (see R3 diary).
+- Margins are log10 units of the combined objective.
+
+Per-family physics notes and anchors: `ignition/metrics/families.py`. Run artifacts: `data/t2_search/family-<name>-seed1/`.
