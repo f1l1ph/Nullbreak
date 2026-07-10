@@ -130,6 +130,167 @@ end
 """
 
 
+# Template for CUSTOM metric families (ignition/metrics/families.py). Same
+# preamble/tail physics as _OCTAVE_TEMPLATE (deliberately duplicated rather
+# than shared so the validated R1/R3 legacy path stays byte-identical); the
+# metric construction block is injected as %METRIC_CODE% and family parameters
+# as %PARAM_DEFS%. The snippet must leave a WF-compatible `metric` in scope.
+_CUSTOM_TEMPLATE = r"""
+addpath('/opt/warpfactory-octave-shims');
+addpath(genpath('/opt/warp-factory'));
+
+Ns = %NS%;
+gs = %GRIDSCALE%;
+v  = %V%;
+
+gridSize = [1, Ns, Ns, Ns];
+wc  = [1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+gsc = [1, gs, gs, gs];
+
+%PARAM_DEFS%
+
+%METRIC_CODE%
+
+energy = getEnergyTensor(metric, 0, 'fourth');
+T00 = squeeze(energy.tensor{1,1});   % Eulerian energy density (alpha = 1), J/m^3
+
+% --- pointwise energy conditions (min over the map; negative = violated) ---
+nec = min(vec(getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0)));
+wec = min(vec(getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0)));
+sec = min(vec(getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0)));
+dec = min(vec(getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0)));
+
+dV = prod(gsc(2:4));
+out.family     = '%FAMILY%';
+out.Ns         = Ns;
+out.gridScale  = gs;
+out.v          = v;
+out.t00_min    = min(T00(:));
+out.t00_max    = max(T00(:));
+out.total_energy = sum(T00(:)) * dV;        % integrated Eulerian energy, J
+out.neg_energy   = sum(T00(T00 < 0)) * dV;  % integrated negative part, J
+out.nec_min = nec;
+out.wec_min = wec;
+out.sec_min = sec;
+out.dec_min = dec;
+
+% --- radius of the most-negative energy-density cell (localization) ---
+[I, J, K] = ndgrid(1:Ns, 1:Ns, 1:Ns);
+X = I*gs - wc(2); Y = J*gs - wc(3); Z = K*gs - wc(4);
+r = sqrt(X.^2 + Y.^2 + Z.^2);
+[~, li] = min(T00(:));
+out.min_cell_radius = r(li);
+
+printf('@@@JSON_START@@@\n%s\n@@@JSON_END@@@\n', jsonencode(out));
+
+function y = vec(A)
+    y = A(:);
+end
+"""
+
+
+def _run_octave(script: str, image: str, timeout: int) -> dict:
+    """Run an Octave script in the WF image; parse the delimited JSON payload."""
+    with tempfile.TemporaryDirectory() as td:
+        workdir = Path(td)
+        (workdir / "run.m").write_text(script)
+        proc = subprocess.run(
+            [
+                "docker", "run", "--rm",
+                "-v", f"{workdir}:/work", "-w", "/work",
+                image, "octave", "--no-gui", "run.m",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    stdout = proc.stdout
+    if "@@@JSON_START@@@" not in stdout:
+        raise RuntimeError(
+            "Warp Factory run produced no JSON payload.\n"
+            f"return code: {proc.returncode}\n"
+            f"stdout:\n{stdout}\nstderr:\n{proc.stderr}"
+        )
+    blob = stdout.split("@@@JSON_START@@@", 1)[1].split("@@@JSON_END@@@", 1)[0].strip()
+    return json.loads(blob)
+
+
+def _package_result(metric_family: str, params: dict, raw: dict) -> dict:
+    """Shape the raw Octave JSON into the public result dict."""
+
+    def _satisfied(mn: float, scale: float) -> bool:
+        return mn >= -_EC_NOISE_REL * abs(scale)
+
+    ec_scale = max(abs(raw[k]) for k in ("nec_min", "wec_min", "sec_min", "dec_min"))
+    return {
+        "family": metric_family,
+        "params": params,
+        "status": "ok",
+        "grid": {"Ns": raw["Ns"], "gridScale": raw["gridScale"]},
+        "energy_density": {
+            "min": raw["t00_min"],
+            "max": raw["t00_max"],
+            "total": raw["total_energy"],
+            "negative": raw["neg_energy"],
+        },
+        "energy_conditions": {
+            "nec_min": raw["nec_min"],
+            "wec_min": raw["wec_min"],
+            "sec_min": raw["sec_min"],
+            "dec_min": raw["dec_min"],
+        },
+        "nec": _satisfied(raw["nec_min"], ec_scale),
+        "wec": _satisfied(raw["wec_min"], ec_scale),
+        "sec": _satisfied(raw["sec_min"], ec_scale),
+        "dec": _satisfied(raw["dec_min"], ec_scale),
+        "total_energy": raw["total_energy"],
+        "min_cell_radius": raw["min_cell_radius"],
+    }
+
+
+def evaluate_custom_metric(
+    family_name: str,
+    metric_code: str,
+    params: dict,
+    image: str = OCTAVE_IMAGE,
+    timeout: int = 900,
+) -> dict:
+    """Run Warp Factory on a CUSTOM metric family (ignition/metrics/families.py).
+
+    Args:
+        family_name: label recorded in the result (no Octave dispatch on it).
+        metric_code: Octave code that, given the driver preamble variables
+            (``Ns, gs, v, gridSize, wc, gsc``) and the emitted parameter
+            variables, leaves a WF-compatible ``metric`` struct in scope.
+        params: grid keys ``Ns``, ``gridScale``, ``v`` plus the family's
+            physical parameters (floats; emitted as Octave variables).
+        image / timeout: as in :func:`evaluate_metric`.
+
+    Returns:
+        Same result shape as :func:`evaluate_metric` (no ``analytic`` block).
+    """
+    grid_keys = {"Ns", "gridScale", "v"}
+    defs = []
+    for name, value in params.items():
+        if name in grid_keys:
+            continue
+        if not name.isidentifier():
+            raise ValueError(f"invalid Octave parameter name: {name!r}")
+        defs.append(f"{name} = {float(value)!r};")
+
+    script = (
+        _CUSTOM_TEMPLATE
+        .replace("%NS%", str(int(params["Ns"])))
+        .replace("%GRIDSCALE%", repr(float(params["gridScale"])))
+        .replace("%V%", repr(float(params["v"])))
+        .replace("%FAMILY%", family_name)
+        .replace("%PARAM_DEFS%", "\n".join(defs))
+        .replace("%METRIC_CODE%", metric_code)
+    )
+    raw = _run_octave(script, image, timeout)
+    return _package_result(family_name, params, raw)
+
+
 def _render_script(metric_family: str, params: dict) -> str:
     """Substitute params into the Octave template. Fails on missing keys."""
     tokens = {
@@ -181,61 +342,8 @@ def evaluate_metric(
         for Alcubierre, an ``analytic`` sub-dict (closed-form min + L2 rel error).
     """
     script = _render_script(metric_family, params)
-
-    with tempfile.TemporaryDirectory() as td:
-        workdir = Path(td)
-        (workdir / "run.m").write_text(script)
-        proc = subprocess.run(
-            [
-                "docker", "run", "--rm",
-                "-v", f"{workdir}:/work", "-w", "/work",
-                image, "octave", "--no-gui", "run.m",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
-
-    stdout = proc.stdout
-    if "@@@JSON_START@@@" not in stdout:
-        raise RuntimeError(
-            "Warp Factory run produced no JSON payload.\n"
-            f"return code: {proc.returncode}\n"
-            f"stdout:\n{stdout}\nstderr:\n{proc.stderr}"
-        )
-    blob = stdout.split("@@@JSON_START@@@", 1)[1].split("@@@JSON_END@@@", 1)[0].strip()
-    raw = json.loads(blob)
-
-    def _satisfied(mn: float, scale: float) -> bool:
-        return mn >= -_EC_NOISE_REL * abs(scale)
-
-    # Use the largest EC magnitude as the noise scale for the boolean gate.
-    ec_scale = max(abs(raw[k]) for k in ("nec_min", "wec_min", "sec_min", "dec_min"))
-
-    result = {
-        "family": metric_family,
-        "params": params,
-        "status": "ok",
-        "grid": {"Ns": raw["Ns"], "gridScale": raw["gridScale"]},
-        "energy_density": {
-            "min": raw["t00_min"],
-            "max": raw["t00_max"],
-            "total": raw["total_energy"],
-            "negative": raw["neg_energy"],
-        },
-        "energy_conditions": {
-            "nec_min": raw["nec_min"],
-            "wec_min": raw["wec_min"],
-            "sec_min": raw["sec_min"],
-            "dec_min": raw["dec_min"],
-        },
-        "nec": _satisfied(raw["nec_min"], ec_scale),
-        "wec": _satisfied(raw["wec_min"], ec_scale),
-        "sec": _satisfied(raw["sec_min"], ec_scale),
-        "dec": _satisfied(raw["dec_min"], ec_scale),
-        "total_energy": raw["total_energy"],
-        "min_cell_radius": raw["min_cell_radius"],
-    }
+    raw = _run_octave(script, image, timeout)
+    result = _package_result(metric_family, params, raw)
     if metric_family == "alcubierre":
         result["analytic"] = {
             "analytic_min": raw["analytic_min"],

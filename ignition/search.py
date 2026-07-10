@@ -116,28 +116,48 @@ def _driver_params(physical: dict, reference: dict) -> dict:
     }
 
 
-def make_objective(evaluate=evaluate_metric, log_path=None, reference=REFERENCE):
+def make_objective(evaluate=None, log_path=None, reference=None, family=None):
     """Build the CMA-ES objective: normalized x -> violation score.
 
     Args:
-        evaluate: driver-compatible callable (injectable for tests).
+        evaluate: injectable evaluator. Legacy mode (family=None): called as
+            ``evaluate(family_name, params)`` (driver-compatible), defaulting
+            to :func:`ignition.driver.evaluate_metric`. Family mode: called as
+            ``evaluate(family, params)``, defaulting to
+            :func:`ignition.metrics.families.evaluate_family`.
         log_path: optional JSONL file; one record is appended per evaluation.
-        reference: fixed grid + transport spec (see REFERENCE).
+        reference: fixed grid + transport spec; defaults to REFERENCE (legacy)
+            or ``family.reference`` (family mode).
+        family: optional :class:`ignition.metrics.families.MetricFamily` —
+            switches parameter space (family.bounds) and evaluation path.
 
     Returns:
         (objective, records) — the callable and the in-memory list of records.
     """
+    if family is None:
+        reference = reference if reference is not None else REFERENCE
+        evaluate = evaluate if evaluate is not None else evaluate_metric
+        to_phys = to_physical
+        family_label = reference["family"]
+    else:
+        from ignition.metrics.families import evaluate_family
+
+        reference = reference if reference is not None else family.reference
+        evaluate = evaluate if evaluate is not None else evaluate_family
+        to_phys = family.to_physical
+        family_label = family.name
+
     records = []
     log_file = Path(log_path) if log_path else None
     if log_file:
         log_file.parent.mkdir(parents=True, exist_ok=True)
 
     def objective(x) -> float:
-        physical = to_physical(x)
+        physical = to_phys(x)
         params = _driver_params(physical, reference)
         t0 = time.monotonic()
         try:
-            result = evaluate(reference["family"], params)
+            result = evaluate(family_label if family is None else family, params)
             score = violation_score(result)
             record = {
                 "n": len(records),
@@ -216,23 +236,29 @@ def run_search(
     max_evals: int,
     seed: int,
     out_dir,
-    evaluate=evaluate_metric,
-    reference=REFERENCE,
+    evaluate=None,
+    reference=None,
     popsize: int = 4,
     sigma0: float = 0.25,
     baseline: dict | None = None,
+    family=None,
 ) -> dict:
     """Run a seeded CMA-ES search; write evals.jsonl + summary.json to out_dir.
 
-    Returns the summary dict (best score/params, baseline for context, meta).
+    Pass ``family`` (a MetricFamily) to search a custom family; defaults to the
+    legacy 2-param Alcubierre space. Returns the summary dict.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     log_path = out_dir / "evals.jsonl"
 
+    bounds = family.bounds if family is not None else PARAM_BOUNDS
+    if family is not None and reference is None:
+        reference = family.reference
     meta = {
-        "reference": reference,
-        "bounds": PARAM_BOUNDS,
+        "family": family.name if family is not None else REFERENCE["family"],
+        "reference": reference if reference is not None else REFERENCE,
+        "bounds": bounds,
         "seed": seed,
         "popsize": popsize,
         "sigma0": sigma0,
@@ -241,10 +267,10 @@ def run_search(
     with log_path.open("a") as fh:
         fh.write(json.dumps({"meta": meta}) + "\n")
 
-    objective, records = make_objective(evaluate, log_path, reference)
+    objective, records = make_objective(evaluate, log_path, reference, family=family)
 
     es = cma.CMAEvolutionStrategy(
-        [0.5] * len(PARAM_NAMES),
+        [0.5] * len(bounds),
         sigma0,
         {
             "bounds": [0.0, 1.0],
@@ -283,7 +309,19 @@ def main(argv=None) -> int:
     parser.add_argument("--out", type=Path, required=True, help="run output dir")
     parser.add_argument("--popsize", type=int, default=4)
     parser.add_argument("--skip-baseline", action="store_true")
+    parser.add_argument("--family", default=None,
+                        help="registered MetricFamily name (default: legacy "
+                             "2-param Alcubierre)")
     args = parser.parse_args(argv)
+
+    family = None
+    if args.family:
+        from ignition.metrics.families import FAMILIES
+
+        if args.family not in FAMILIES:
+            parser.error(f"unknown family {args.family!r}; "
+                         f"registered: {sorted(FAMILIES)}")
+        family = FAMILIES[args.family]
 
     baseline = None
     if not args.skip_baseline:
@@ -291,7 +329,8 @@ def main(argv=None) -> int:
         print(f"Lentz baseline: score={baseline['score']:.2f} "
               f"nec_min={baseline['nec_min']:.3e}")
 
-    summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline)
+    summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline,
+                         popsize=args.popsize, family=family)
     best = summary["best"]
     if best:
         print(f"best: score={best['score']:.2f} params={best['params']} "

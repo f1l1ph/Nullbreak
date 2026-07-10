@@ -42,9 +42,8 @@ DEFAULT_RESOLUTIONS = (25, 33)
 DEFAULT_DOMAIN = 30.0  # m; contains both structures (see module docstring)
 
 
-def _eval_scored(evaluate, family: str, params: dict) -> dict:
-    """Evaluate one metric and return its score + key violation numbers."""
-    result = evaluate(family, params)
+def _score_result(result: dict) -> dict:
+    """Score + key violation numbers from a driver result."""
     return {
         "score": violation_score(result),
         "nec_min": result["energy_conditions"]["nec_min"],
@@ -52,6 +51,11 @@ def _eval_scored(evaluate, family: str, params: dict) -> dict:
         "neg_energy": result["energy_density"]["negative"],
         "total_energy": result["total_energy"],
     }
+
+
+def _eval_scored(evaluate, family: str, params: dict) -> dict:
+    """Evaluate one metric and return its score + key violation numbers."""
+    return _score_result(evaluate(family, params))
 
 
 def s3_compare(
@@ -62,28 +66,43 @@ def s3_compare(
     lentz_scale: float = LENTZ_REFERENCE["scale"],
     evaluate=evaluate_metric,
     out_path=None,
+    family=None,
+    evaluate_fam=None,
 ) -> dict:
-    """Compare an Alcubierre-family candidate against Lentz on common grids.
+    """Compare a candidate metric against Lentz on common grids.
 
     Args:
-        candidate: ``{"R": ..., "sigma": ...}`` (metres, 1/metres).
+        candidate: candidate physical params. Legacy (family=None):
+            ``{"R": ..., "sigma": ...}`` evaluated as stock Alcubierre.
+            With ``family`` (a MetricFamily): the family's parameter dict.
         resolutions: Ns values; the verdict must hold at every one.
         domain / v / lentz_scale: shared physical configuration.
-        evaluate: driver-compatible callable (injectable for tests).
+        evaluate: driver-compatible callable for the Lentz side (and the
+            candidate side in legacy mode); injectable for tests.
+        family / evaluate_fam: custom candidate family and its evaluator
+            (defaults to :func:`ignition.metrics.families.evaluate_family`).
         out_path: optional JSON report destination.
 
     Returns:
         Report dict; ``verdict_below_lentz`` is True only if the candidate
         scores strictly below Lentz at EVERY resolution.
     """
-    for key in ("R", "sigma"):
-        if key not in candidate:
-            raise ValueError(f"candidate missing {key!r}: {candidate}")
+    if family is None:
+        for key in ("R", "sigma"):
+            if key not in candidate:
+                raise ValueError(f"candidate missing {key!r}: {candidate}")
+    else:
+        family.validate(candidate)
+        if evaluate_fam is None:
+            from ignition.metrics.families import evaluate_family as evaluate_fam
 
     rows = []
     for ns in resolutions:
         grid = {"Ns": ns, "gridScale": domain / (ns - 1), "v": v}
-        cand = _eval_scored(evaluate, "alcubierre", {**grid, **candidate})
+        if family is None:
+            cand = _eval_scored(evaluate, "alcubierre", {**grid, **candidate})
+        else:
+            cand = _score_result(evaluate_fam(family, {**grid, **candidate}))
         lentz = _eval_scored(evaluate, "lentz", {**grid, "scale": lentz_scale})
         rows.append({
             "Ns": ns,
@@ -98,6 +117,7 @@ def s3_compare(
     margins = [r["margin"] for r in rows]
     report = {
         "candidate": candidate,
+        "candidate_family": family.name if family is not None else "alcubierre",
         "domain": domain,
         "v": v,
         "lentz_scale": lentz_scale,
