@@ -201,9 +201,11 @@ date: 2026-07-09
     BOX-30 PROTOCOL result; the unclipped rigorous chain (box-45 offset +
     continuum + re-search) is required work before continuum-flavored
     claims. Fine-dx unclipped margin is within ~1.5σ of alignment noise.
-  - Next: FILIP'S S3 RULING — now with the revised context (box-30 protocol
-    result stands; unclipped margin smaller and not yet rigorous); box-45
-    program (~1 day solver time) recommended BEFORE outreach per ADR-002;
+  - **S3 RULING (Filip, 2026-07-10): UTILITY measure accepted** —
+    decisions/2026-07-10-s3-ruling.md. Preprint framing = "beats Lentz per
+    m³ of payload". Box-45 program AUTHORIZED and running (re-search with
+    ar capped at 1.5 for boundary cleanliness + offset/continuum chain).
+  - Next: box-45 results → fill paper → ADR-002 outreach sequence;
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

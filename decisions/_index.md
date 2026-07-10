@@ -15,6 +15,8 @@ Directional choices. Never deleted, only superseded.
 
 ## Active
 
+- [[2026-07-10-s3-ruling]] — S3 judged on the UTILITY measure (Filip, 2026-07-10); box-45 program authorized; outreach after it lands.
+
 - [[2026-07-10-adr-002-preprint-before-brand]] — ADR-002 (accepted
   2026-07-10): **paper trail before brand.** No company presence/SEO/social
   until arXiv; sequence = WF PRs → co-author outreach → arXiv + repo +
