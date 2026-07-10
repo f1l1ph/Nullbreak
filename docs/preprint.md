@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v0
+status: draft-v1
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v0 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v1 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -37,21 +37,69 @@ magnitude, quantifying the gap any realization program must close.
 ## 1. Introduction
 
 The Alcubierre metric [1] established that general relativity admits
-"warp-drive" spacetimes at the price of negative energy density; Natário [2]
-showed the expansion-based intuition for that price is inessential; Lentz [3]
-and Bobrick & Martire [4] proposed constructions claimed to reduce or
-eliminate the exotic requirement; and Helmerich et al. [5] introduced Warp
-Factory, a numerical stress-energy solver, re-analyzed those proposals, and
-found energy-condition violations throughout.
+"warp-drive" spacetimes — geometries that transport a co-moving interior
+region at an arbitrary coordinate speed — at the price of a stress-energy
+source violating the null and weak energy conditions (NEC/WEC). Three decades
+of subsequent work have refined both the constructions and the objections.
+Natário [2] showed that the popular contract-space-ahead/expand-behind
+intuition is inessential: a divergence-free shift field yields a warp
+spacetime with identically zero expansion, the exotic requirement migrating
+into shear. Pfenning and Ford [6] argued from quantum inequalities (QIs) that
+even if such stress-energy were available from quantum fields, the negative
+energy could occupy only Planck-scale wall thicknesses. More recently, Lentz
+[3] and Bobrick & Martire [4] proposed soliton and shell constructions
+claimed to reduce — or eliminate — the exotic requirement for subluminal
+transport, and Helmerich et al. [5] introduced Warp Factory, an open
+numerical stress-energy solver, re-analyzed those proposals without their
+simplifying assumptions, and found NEC/WEC violations throughout.
 
-This paper starts where [5] stops. Given that all known warp metrics violate
-the null and weak energy conditions (NEC/WEC), the productive questions are
-comparative and mechanistic: *by how much* does each family violate, *per what
-unit of usefulness*, *which ingredients* of the positive-energy proposals do
-the work, and *what do quantum inequalities say* about the optimized results?
-We answer these with an optimization pipeline over parameterized metric
-families, and we find that the answers depend on choices usually left
-implicit — most sharply the normalization of the comparison measure.
+That numerical turn changes what kind of question is productive. If every
+concrete warp metric evaluated to date violates the energy conditions, then
+the binary question ("does metric X require exotic matter?") is settled and
+uninteresting; the open questions are comparative and mechanistic. *By how
+much* does each family violate — and per what unit of usefulness? A
+kilometre-scale bubble that transports nothing is not obviously "better"
+than a smaller one that carries a payload, yet raw violation measures cannot
+tell them apart. *Which ingredients* of the positive-energy proposals do
+actual work — Bobrick–Martire's construction combines a massive shell, a
+pressure profile, and interior time dilation, and the literature does not
+isolate their separate contributions. And *what do the quantum inequalities
+say* about numerically optimized configurations, as opposed to the analytic
+v ≈ c estimates of [6]?
+
+This paper answers those questions with an optimization pipeline over
+parameterized warp-metric families, built on Warp Factory and gated at every
+step by analytic or stock-metric regression anchors. Treating warp metrics as
+an optimization domain is only informative if the objective is physically
+meaningful, and our central methodological finding is that it is not obvious
+what "better" means: family rankings **invert** between a raw-violation
+measure and a payload-normalized one in every cross-family comparison we ran
+(four of four). Comparative statements of the form "metric A requires less
+exotic matter than metric B" — common in the constructive literature — are
+ill-posed until a normalization is declared.
+
+Our headline physics results are three. First, under the payload-normalized
+measure, optimization finds a smoothed, transversely stretched variant of the
+Lentz soliton carrying 1.6× less violation per cubic metre of payload than
+the stock template, a margin that survives seed convergence, common-grid
+comparison at two resolutions, live time derivatives, a 4× velocity range,
+and continuum extrapolation. Second, a three-family decomposition locates the
+Bobrick–Martire energy reduction in the TOV mass/pressure structure — shell
+mass monotonically reduces violation only when accompanied by a
+self-consistent pressure profile — while the interior-time-dilation
+ingredient, tested in isolation, strictly increases violation and is
+discarded by the optimizer. Third, Ford–Roman quantum inequalities forbid all
+optimized configurations as macroscopic semiclassical field sources by 70+
+orders of magnitude even at v = 0.1c, with a duration-dominated (τ⁴) penalty
+that runs *counter* to the violation-score gradient: the thick, gentle walls
+that minimize peak violation maximize QI non-compliance.
+
+Everything below is reproducible from a public repository on commodity
+hardware; §5 gives the provenance chain. The remainder is organized as:
+methods and verification gates (§2), the family landscape and the
+measure-dependence result (§3.1–3.2), the optimized-Lentz verification chain
+(§3.3), the Bobrick–Martire decomposition (§3.4), the Natário family (§3.5),
+the QI gate (§3.6), and discussion (§4).
 
 Contributions:
 
@@ -221,7 +269,13 @@ of interior time dilation per se. Two search-design corollaries: (i) under
 the utility objective the TOV mass direction is invisible (winning masses
 scatter over two decades at ~equal scores — the −47% NEC gain is 0.28 log
 units inside a ~125-point numerator); the intensity objective (§2.3)
-rebalances this [TODO: intensity-search result]. (ii) WF's native
+rebalances this, and the pre-registered test confirms it: re-searching the
+TOV family under intensity drives the shell mass to the search bound
+(1.96×10²⁷ of 2×10²⁷ kg; previously scattered over two decades) and reaches
+the family's lowest violation (NEC −6.1×10⁴⁰ J/m³ vs −7.5…−9.6×10⁴⁰ under
+utility) — the mass mechanism becomes searchable once the objective can see
+it. The active bound makes the compactness limit (2GM/rc² → 1) the natural
+continuation. (ii) WF's native
 `metricGet_ModifiedTime` carries three implementation bugs (documented in the
 repo; upstream report planned) — our family reproduces the intended physics
 independently.
