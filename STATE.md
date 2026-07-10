@@ -58,8 +58,15 @@ date: 2026-07-09
     NOT an S3 claim: different grids, and Lentz magnitude is
     grid-artifact-dominated (see R3 diary). Sanity: nec_min scales as v²
     vs R3 (400× at v=2 vs v=0.1 ✓).
-  - Next: richer metric families (beyond Alcubierre morphs), common-grid S3
-    comparison protocol, longer seeded runs (40–200 evals ≈ 4–20 min each).
+  - Common-grid S3 protocol: ✅ `ignition/s3.py` (+6 tests green). First
+    verdict: run-001 best (R=5.58, σ=0.262) scores **below Lentz at both
+    Ns=25 and Ns=33** on a shared box-30 grid (margins +4.83 / +4.53 in log10
+    units). Margin direction stable, magnitude grid-flavored; NOT a continuum
+    claim — both metrics still violate NEC/WEC (F3 intact). Report:
+    `data/t2_search/run-001-seed1/s3_common_grid.json`.
+  - Next: richer metric families (beyond Alcubierre morphs), longer seeded
+    runs (40–200 evals ≈ 4–20 min each), third S3 resolution (Ns=41),
+    background T1 surrogate data.
 
 ## Environment
 

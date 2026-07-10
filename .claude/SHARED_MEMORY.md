@@ -47,7 +47,12 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
 - run-001-seed1 (20 evals): best 121.87 @ R=5.58 σ=0.262 (σ at lower bound =
   known gentler-wall scaling) vs Lentz baseline 126.69. NOT an S3 claim —
   grids differ; Lentz magnitude is grid-artifact-dominated. v² scaling vs R3 ✓.
-- Next: richer families, common-grid S3 protocol, longer runs.
+- Common-grid S3 protocol done (ignition/s3.py, 6 tests). First verdict:
+  run-001 best BELOW Lentz at Ns=25 & 33 on shared grid (margin ~+4.5-4.8
+  log10). Grid-level result only; both still violate NEC/WEC (F3 intact).
+- Next: richer families, longer runs, Ns=41 third resolution, T1 surrogate data.
+- Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
+  subject, no push without asking.
 
 ## Lessons Learned
 - scuff-cas3D has capital D, not scuff-cas3d

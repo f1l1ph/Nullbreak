@@ -52,11 +52,39 @@ date: 2026-07-10
   re-evaluation protocol — next task.
 - Sanity: NEC_min scales as v² against R3's v=2 numbers (400× ✓).
 
+## Addendum (same day): common-grid S3 protocol built + first verdict
+
+`ignition/s3.py` (+ 6 tests, all green; slow real test 19.4 s): candidate and
+Lentz evaluated on ONE grid (box 30 m, same Ns, same v=0.1), same objective,
+at two resolutions; verdict requires strictly-below at BOTH.
+
+First real comparison — run-001 best (R=5.58 m, σ=0.262 /m) vs Lentz scale-5:
+
+| Ns | dx (m) | candidate | Lentz | margin |
+|----|--------|-----------|-------|--------|
+| 25 | 1.250  | 121.85    | 126.69| +4.83  |
+| 33 | 0.938  | 121.85    | 126.39| +4.53  |
+
+**Verdict: candidate below Lentz at both resolutions** (margin ~4.5–4.8 in
+log10 units ≈ 10^4.5–4.8× less combined violation). Margin does NOT widen with
+Ns (4.83 → 4.53, mildly narrows — Lentz's peak NEC deepens with resolution per
+R3 but its *integrated* negative energy shrinks as the template-edge spikes
+narrow; the score nets slightly down). Direction is stable; magnitude is
+grid-flavored.
+
+**What this is:** the discretized gentle-wall Alcubierre concentrates far less
+violation than Lentz's piecewise-constant template on a common grid at equal v.
+**What this is NOT:** a continuum claim about Lentz's physics, or any evasion
+of the energy conditions — both metrics still violate NEC/WEC (F3 intact).
+Report: `data/t2_search/run-001-seed1/s3_common_grid.json`.
+
 ## Next steps
 
-1. Common-grid S3 comparison protocol (candidate + Lentz, same box/Ns/v).
+1. ~~Common-grid S3 comparison protocol~~ ✅ done (this session).
 2. Richer metric families beyond Alcubierre morphs (shape-function
    generalizations; Bobrick–Martire class; WF's WarpShell) — the interesting
    search space is *family* space, not Alcubierre's 2 params.
 3. Longer seeded runs (40–200 evals ≈ 4–20 min each at measured cost).
 4. Background T1: start slow-batch SCUFF-EM surrogate data generation (ADR-001).
+5. Add a third resolution (Ns=41) to S3 runs when a candidate is worth the
+   ~40 s — two points can't distinguish margin trend from noise.
