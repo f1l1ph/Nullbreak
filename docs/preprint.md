@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v4
+status: draft-v5
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v4 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v5 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -221,7 +221,15 @@ both evaluated at the same K seeded random sub-cell world-center offsets
 margin differences out common-mode alignment error; per-resolution
 offset-mean margins (with spread) then feed the same model fits. A control
 requires the zero-offset configuration to be bit-identical to the unshifted
-pipeline. [TODO: offset-averaged results.]
+pipeline. Result (K = 4, Ns ∈ {25…81}, 64 solves): **all 32 paired margins
+positive**; offset-mean margins +0.0059…+0.0172 with standard errors
+0.0002–0.0013; weighted fit c = +0.0077 with χ²/dof ≈ 28 (Ns-to-Ns scatter
+exceeds offset noise — residual grid structure), so the reported interval is
+residual-scaled: **95% CI [+0.0048, +0.0106]**, excluding zero with 3×
+the parametric fit's headroom. All three convergence models agree on c
+(+0.0071…+0.0080). Incidentally the offset means reveal the original
+single-alignment Ns = 25 value (+0.0150) was itself slightly *unlucky*
+(offset mean +0.0172 ± 0.0027): alignment noise cuts both ways.
 
 ### 2.6 Quantum-inequality gate
 
@@ -294,8 +302,10 @@ T⁰⁰ identical to 8.8×10⁻¹⁶; NEC shifts +0.5%, inside the Lentz-family
 discretization-artifact band. (4) **Continuum** — margin positive at all 8
 resolutions (min +0.0038 at Ns=33); extrapolated margin +0.0068,
 95% CI [+0.0024, +0.0112] (best model a/Ns²+c; the free-power-law model
-concurs). [TODO: grid-offset-averaged CI (§2.5) — rigorous replacement for
-the parametric CI.]
+concurs). The rigorous offset-averaged protocol (§2.5) **confirms and
+tightens** this: c = +0.0077, residual-scaled 95% CI [+0.0048, +0.0106],
+32/32 paired margins positive — the gate passes without any dependence on
+grid-alignment luck.
 
 **(5) Velocity robustness.** Both champion and stock are shift-linear
 metrics (β ∝ v) and the co-moving criterion is defined relative to v
@@ -459,7 +469,8 @@ pipeline can settle. We pursue (i) and (ii).
 
 **What would change these conclusions.** Each claim carries a concrete
 falsifier we could not trigger: the S3 margin dies if the offset-averaged
-continuum CI includes zero [TODO: pending §2.5 run], if any common-grid
+continuum CI includes zero (it does not: [+0.0048, +0.0106]), if any
+common-grid
 resolution flips sign (8/8 positive so far), or if the live-time margin had
 moved (it did not, to 5 decimals); the measure-dependence claim dies if any
 of the four crossings un-crosses under protocol variation (none did across
@@ -517,8 +528,8 @@ machine — the full study reproduces on commodity hardware in ~2 days.
   edge spikes. *(Data: driver outputs; needs a map-dump run.)*
 - **Fig. 3 — Margin vs Ns with model fits.** The 8-point margin sequence,
   three convergence models, the AICc winner's CI band; 6-point-inconclusive
-  → 8-point-conclusive shown honestly. [TODO: overlay offset-averaged
-  points when Task I lands.]
+  → 8-point-conclusive shown honestly; offset-averaged means with error
+  bars overlaid (data exists: continuum/offset_averaged.json).
 - **Fig. 4 — The BM decomposition.** NEC_min vs shell mass for TOV vs
   pressure-free shells (opposite monotonicity), inset: NEC_min vs interior
   lapse A (convex, minimum at unmodified A=1).

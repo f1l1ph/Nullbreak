@@ -39,7 +39,16 @@ def _fit(model, ns, y, p0, bounds, sigma=None):
             + (2 * k * (k + 1)) / max(n - k - 1, 1))
     c, c_var = popt[-1], pcov[-1, -1]
     half = stats.t.ppf(0.975, dof) * np.sqrt(max(c_var, 0.0))
+    chi2_dof = None
+    if sigma is not None:
+        # With absolute_sigma, the CI is only valid if the model fits within
+        # the stated errors. If chi2/dof > 1 the Ns-to-Ns scatter exceeds the
+        # per-point uncertainty (model misfit / residual grid structure) and
+        # the honest interval scales by sqrt(chi2/dof) — report THAT.
+        chi2_dof = float(np.sum((resid / sigma) ** 2) / dof)
+        half *= np.sqrt(max(chi2_dof, 1.0))
     return {
+        "chi2_dof": chi2_dof,
         "params": [float(v) for v in popt],
         "c": float(c),
         "c_ci95": [float(c - half), float(c + half)],

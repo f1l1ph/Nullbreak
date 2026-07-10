@@ -43,14 +43,14 @@ physically forbidden (F3). If the QIs are satisfied, that's genuinely interestin
 This needs the physicist (Fable 5) — it's a real physics calculation.
 Prompt: "@nullbreak-physicist For the top 2 S3 families (lentz_smoothed, gen_alcubierre), compute the Ford-Roman quantum inequality bound on negative energy density for their optimal parameters. Compare the warp's negative energy magnitude to the QI bound. Does the optimum violate QIs? If yes → F3, flag as forbidden. If no → that's a significant result, document it carefully. Write to docs/qi-analysis.md. Commit."
 
-### Task I — Grid-offset-averaged continuum sweep [STATUS: DISPATCHED]
+### Task I — Grid-offset-averaged continuum sweep [STATUS: DONE]
 The current continuum CI is parametric (treats oscillatory grid-alignment noise
 as iid). Run the rigorous version: average the margin over random grid offsets
 at each Ns, then re-fit. This settles whether the +0.68% margin is real or a
 grid-luck artifact.
 Prompt: "Run a grid-offset-averaged continuum sweep on the lentz_smoothed champion vs stock Lentz. For each Ns in [25,33,41,49,57,65], run 3-5 random grid offsets and average the utility margin. Re-fit the continuum model (scripts/fit_continuum.py) on the offset-averaged margins. Compare to the current +0.68% [0.24%, 1.12%] result. Write results to data/t2_search/continuum/offset_averaged.json. Update STATE.md and diary. Commit."
 
-### Task J — JAX surrogate scaffolding [STATUS: PENDING]
+### Task J — JAX surrogate scaffolding [STATUS: DISPATCHED]
 Start the T1 surrogate: read the SCUFF-EM data from Task D, scaffold a JAX MLP
 surrogate that predicts Casimir energy from geometry parameters. This is the
 seed for the differentiable adjoint optimization (Phase 4).

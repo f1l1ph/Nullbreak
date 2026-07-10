@@ -184,8 +184,14 @@ date: 2026-07-09
     preprint). Zero-expansion anchor test stays as permanent CI. Leaderboard
     regenerated. Physics: eliminating expansion relocates the violation
     (into shear + a compact core), it does not reduce it.
-  - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI, NOW
-    LAUNCHING);
+  - **Offset-averaged continuum (Task I): ✅ PASSES.** 64 paired solves,
+    32/32 margins positive; c=+0.0077, residual-scaled 95% CI
+    **[+0.0048, +0.0106]** (chi²/dof=28 caught by validity check; naive
+    weighted CI was overconfident — tool fixed). Stopping rule honored.
+    **Every computational gate on the S3 candidate is now green under the
+    RIGOROUS protocol.** Preprint v5: only Filip-gated TODOs remain
+    (authorship, release) + 1 figure map-dump.
+  - Next: FILIP'S S3 RULING (the only remaining gate that isn't paperwork);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 
