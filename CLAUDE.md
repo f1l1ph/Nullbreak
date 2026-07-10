@@ -42,7 +42,7 @@ T2 ignition — metric search. Toolkit: Warp Factory (CQG 2024, MATLAB).
 
 ## REPO CONVENTIONS (AgenticOS)
 - Read STATE.md first every session. STATE.md wins all conflicts.
-- Commits: conventional (feat:, fix:, docs:, chore:), small, no force-push.
+- Commits: conventional (feat:, fix:, docs:, chore:), **max 50 chars** subject, one line. No force-push, no remote push without asking.
 - Blueprints spec planned work; docs describe only verified-running behavior.
 - End of work: update STATE.md, write diary entry in diary/.
 - Every folder has _index.md. Decisions are never deleted, only superseded.

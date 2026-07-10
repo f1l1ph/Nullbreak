@@ -31,8 +31,11 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   Docker, matches analytic Casimir density within 2.7% (<5%). Marked `slow`
   (~6.5 min). Analytic tests still 3/3.
 - R2: ✅ 11/11 tests passed (QuTiP squeezed vacuum)
-- R3: Octave image built ✅, Warp Factory repo not yet cloned
-- ADR-001: pending after R1-R3
+- R3: ✅ GREEN. test_r3_warp_factory.py (2 tests, ~67 s). Alcubierre WF Eulerian
+  energy density matches closed-form analytic to 1.35% (L2, converging 9.2%→1.35%),
+  negative energy localized in wall (r≈R). Lentz: WF finds NEC/WEC violated
+  (reproduces Helmerich 2024, contra Lentz positive-energy claim). driver.py done.
+- ADR-001: pending after R1-R3 — ALL THREE reproductions now GREEN
 
 ## Lessons Learned
 - scuff-cas3D has capital D, not scuff-cas3d
@@ -55,10 +58,37 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   - BZ convergence: order 9-11 CC is enough (order 7 inflates ~1.8%); N=4 mesh ~1%.
   - gmsh 4.x → use `-format msh2` (SCUFF needs v2.2). numpy 2.x: np.trapezoid.
   - Kill zombie containers (`docker kill $(docker ps -q)`) — timed-out fg runs keep eating CPU.
+- R3/Warp Factory (Octave) specifics:
+  - Image nullbreak/octave-warpfactory:latest is self-contained: WF at
+    /opt/warp-factory (github.com/NerdsWithAttitudes/WarpFactory, commit 03b10cb),
+    shims at /opt/warpfactory-octave-shims. Every script must addpath BOTH,
+    shims FIRST. Always tryGPU=0.
+  - API: metricGet_Alcubierre(gridSize,worldCenter,v,R,sigma,gridScale) →
+    getEnergyTensor(metric,0,'fourth') → getEnergyConditions(E,metric,cond,20,5,0,0).
+    cond ∈ {Null,Weak,Strong,Dominant}. Map min < 0 = condition VIOLATED.
+  - Lentz: metricGet_Lentz(gridSize,worldCenter,v,scale,gridScale). `scale` is in
+    METRES (compared to x=i*gs-wc directly), NOT grid units → fixed across resolutions.
+  - UNITS: WF metric is geometrized c=1 form; einE multiplies Einstein tensor by
+    c^4/(8πG) → stress-energy in SI J/m^3. With lapse α=1 (Alcubierre & Lentz here),
+    contravariant T^{00} = Eulerian energy density directly.
+  - KEY TRICK: use a SINGLE time slice (gridSize(1)=1). WF's finite-diff returns
+    zero derivative on any axis with <5 samples → time derivatives vanish → static
+    Hamiltonian-constraint energy density. This matches Alcubierre's closed form
+    AND avoids the time-coord c-factor mess (space step=metres, time step=seconds).
+    The orchestrator's smoke test [1,20,20,20] was already single-slice.
+  - Alcubierre analytic Eulerian density (SI, this convention):
+    rho = c^4/(8πG) * [ -(v²(y²+z²)/(4r²)) (f'(r))² ], f' = analytic deriv of WF
+    shape fn. WF T^{00} matches to 1.35% L2 at Ns=45 (converges from 9.2% at Ns=25).
+  - Lentz shift is PIECEWISE-CONSTANT (getWarpFactorByRegion) → discontinuous →
+    finite-diff spikes at region edges → EC-violation magnitude does NOT converge
+    (grows with resolution); only presence/sign is robust. Assert violation
+    persists, don't assert magnitude convergence.
+  - Octave 8.4 in image HAS jsonencode → clean stdout parsing via @@@JSON markers.
+  - ignition has no editable install; importable via cwd. Added ignition/pyproject.toml
+    with [tool.pytest.ini_options] markers to register `slow` (pytest rootdir=ignition).
 
 ## Open Questions
-- Warp Factory repo URL (need to find on GitHub)
 - GitHub account for Filip (not yet created)
 
 ---
-Last updated: 2026-07-09 by Claude Code (R1 SCUFF-EM numerical test GREEN)
+Last updated: 2026-07-09 by Claude Code (R3 Warp Factory numerical test GREEN)

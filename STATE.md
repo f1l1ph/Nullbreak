@@ -31,8 +31,14 @@ date: 2026-07-09
     energy density matches analytic within **2.7%** (< 5% tol). Marked `slow`
     (~6.5 min, 10 Brillouin-zone integrations). Analytic tests still 3/3.
   - R2 (QuTiP squeezed vacuum) — ✅ ALL 11 TESTS PASSED
-  - R3 (Warp Factory) — ✅ Octave Docker image built (8.4.0); Warp Factory repo not yet cloned (need repo URL)
-  - ADR-001 (pick T1 or T2) — PENDING (after R1–R3)
+  - R3 (Warp Factory) — ✅ GREEN. `ignition/tests/test_r3_warp_factory.py`
+    (2 tests, ~67 s). Alcubierre: WF Eulerian energy density matches the
+    closed-form `rho = -(c⁴/8πG)(v²(y²+z²)/4r²)(f')²` to **1.35%** (L2, < 5%),
+    converging (9.2% → 1.35% with resolution); negative energy localized in the
+    wall (r ≈ R). Lentz: WF finds NEC/WEC **violated** (contra Lentz's contested
+    positive-energy claim; reproduces Helmerich et al. 2024). Driver
+    `ignition/driver.py` implemented.
+  - ADR-001 (pick T1 or T2) — PENDING (after R1–R3) — all three reproductions now GREEN
 
 ## Environment
 
@@ -52,6 +58,7 @@ date: 2026-07-09
 
 ## Blockers
 
-- **Warp Factory repo URL** — need to find the actual GitHub repo to clone into the Octave container for R3
+- ~~**Warp Factory repo URL**~~ — RESOLVED: github.com/NerdsWithAttitudes/WarpFactory
+  (pinned commit 03b10cb), baked into `nullbreak/octave-warpfactory:latest`. R3 GREEN.
 - 2 CPUs / 3.7 GB RAM — tight for SCUFF-EM BZ integration (single frequency takes minutes)
 - Claude Code running on Opus 4.8 via Claude Max — no Hermes token cost for coding work

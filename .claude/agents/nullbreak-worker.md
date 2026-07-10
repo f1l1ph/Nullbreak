@@ -28,8 +28,8 @@ and updating STATE.md.
 1. Update .claude/SHARED_MEMORY.md with what you did, lessons learned, and status
 2. Update STATE.md if anything directional changed
 3. Write a diary entry in diary/ if it was a material work session
-4. Git commit with conventional commit messages (feat:, fix:, docs:, chore:)
-5. Never force-push, never push to remote without asking
+4. Git commit: **max 50 chars** subject, conventional prefix (feat:, fix:, docs:, chore:). One line, no multi-line.
+5. Never force-push, never push to remote without asking.
 
 ## Tech stack
 - Python 3.11, uv-managed, venv at ~/nullbreak/.venv

@@ -1,0 +1,59 @@
+diff --git a/Analyzer/utils/generateUniformField.m b/Analyzer/utils/generateUniformField.m
+index 7c25d67..fcf5d88 100644
+--- a/Analyzer/utils/generateUniformField.m
++++ b/Analyzer/utils/generateUniformField.m
+@@ -10,16 +10,16 @@ if strcmpi(type,"timelike")
+     VecField = ones(4,numAngularVec,numTimeVec);
+     for jj = 1:numTimeVec
+         % build vector field in cartesian coordinates
+-        VecField(:,:,jj) = [ones(1,numAngularVec); getEvenPointsOnSphere(1-bb(jj),numAngularVec,1)];
++        VecField(:,:,jj) = [ones(1,numAngularVec); getEvenPointsOnSphere(1-bb(jj),numAngularVec,tryGPU)];
+         VecField(:,:,jj) = VecField(:,:,jj)./(VecField(1,:,jj).^2+VecField(2,:,jj).^2+VecField(3,:,jj).^2+VecField(4,:,jj).^2).^0.5;
+     end
+  
+ 
+ elseif strcmpi(type,"nulllike")
+     % build vector field in cartesian coordinates
+-    getEvenPointsOnSphere(1,numAngularVec,1);
++    getEvenPointsOnSphere(1,numAngularVec,tryGPU);
+     VecField = ones(4,numAngularVec);
+-    VecField(2:end,:) = getEvenPointsOnSphere(1,numAngularVec,1);
++    VecField(2:end,:) = getEvenPointsOnSphere(1,numAngularVec,tryGPU);
+     VecField = VecField./(VecField(1,:).^2+VecField(2,:).^2+VecField(3,:).^2+VecField(4,:).^2).^0.5;
+ end
+ 
+diff --git a/Analyzer/utils/getEulerianTransformationMatrix.m b/Analyzer/utils/getEulerianTransformationMatrix.m
+index 055f3d5..2a91968 100644
+--- a/Analyzer/utils/getEulerianTransformationMatrix.m
++++ b/Analyzer/utils/getEulerianTransformationMatrix.m
+@@ -72,7 +72,7 @@ else
+     warning('Unrecognized matrix size');
+ end
+ 
+-if sum(isinf(M),'all')
++if sum(isinf(M)(:))
+     warning("Eulerian Transformation is Infinite - Numerical Precision Insufficient")
+ end
+ 
+diff --git a/Solver/verifyTensor.m b/Solver/verifyTensor.m
+index 991ad47..f75a6e2 100644
+--- a/Solver/verifyTensor.m
++++ b/Solver/verifyTensor.m
+@@ -51,7 +51,7 @@ if isfield(inputTensor,'type')
+     % Coords
+     if isfield(inputTensor,'coords')
+         if strcmpi(string(inputTensor.coords), "cartesian")
+-            dispMessage("coords: " + string(inputTensor.coords),suppressMsgs);
++            dispMessage(["coords: ", char(inputTensor.coords)],suppressMsgs);
+         else
+             warning("Non-cartesian coordinates are not supported at this time. Set .coords to 'cartesian'.")
+         end
+@@ -65,7 +65,7 @@ if isfield(inputTensor,'type')
+            strcmpi(string(inputTensor.index), "covariant") || ...
+            strcmpi(string(inputTensor.index), "mixedupdown") || ...
+            strcmpi(string(inputTensor.index), "mixeddownup")
+-            dispMessage("index: " + string(inputTensor.index),suppressMsgs);
++            dispMessage(["index: ", char(inputTensor.index)],suppressMsgs);
+         else
+             warning("Unknown index");
+             verified = 0;

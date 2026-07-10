@@ -1,0 +1,28 @@
+# Warp Factory — GNU Octave compatibility layer
+
+Warp Factory (https://github.com/NerdsWithAttitudes/WarpFactory, MIT) is a
+MATLAB toolkit; the maintainers do not officially support Octave. It runs under
+GNU Octave 8.4 with `tryGPU=0` plus this small compatibility layer, verified by
+running the full `metricGet_Alcubierre -> getEnergyTensor -> getEnergyConditions`
+pipeline (the Einstein solver itself needs no changes).
+
+Pinned commit: `03b10cb02e73998af28db87201a43f2fa0e30319` (2024-05-23).
+
+## `shims/` — functions MATLAB provides but this Octave build lacks
+- `string.m`     — MATLAB string type -> return char arrays.
+- `isgpuarray.m` — always false (no GPU under Octave).
+- `gpuArray.m`   — identity (any un-gated call becomes a no-op).
+- `gather.m`     — identity.
+- `pagemtimes.m` — page-wise matrix multiply over leading 2 dims, supporting the
+  `'transpose'`/`'none'` option forms Warp Factory uses.
+
+Add this dir to the Octave path *before* running Warp Factory.
+
+## `octave-compat.patch` — source edits (3 files, 6 lines)
+- `Solver/verifyTensor.m` — MATLAB string `+` concatenation -> `[..., char(...)]`.
+- `Analyzer/utils/getEulerianTransformationMatrix.m` — `sum(X,'all')` -> `sum(X(:))`.
+- `Analyzer/utils/generateUniformField.m` — pass `tryGPU` to `getEvenPointsOnSphere`
+  instead of a hard-coded `1` (it was forcing the GPU `zeros(...,'gpuArray')`
+  code path even when `tryGPU=0`).
+
+These are baked into `docker/octave-warpfactory.Dockerfile`.

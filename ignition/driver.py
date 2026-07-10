@@ -1,44 +1,246 @@
-"""Python driver for Warp Factory metric evaluation.
+"""Python driver for Warp Factory metric evaluation (T2 / ignition).
 
-Calls Octave/MATLAB via subprocess to evaluate metric families.
+`evaluate_metric` builds a warp-drive metric with Warp Factory
+(github.com/NerdsWithAttitudes/WarpFactory, pinned commit 03b10cb) inside the
+``nullbreak/octave-warpfactory`` Docker image, solves the Einstein field
+equations for the full stress-energy tensor, and evaluates the four pointwise
+energy conditions (Null / Weak / Strong / Dominant).
+
+Physics / units
+---------------
+* Warp Factory writes the metric in geometrized ``c = 1`` form (time and space
+  in the same units) on a Cartesian grid whose spatial step is ``gridScale``
+  metres. The Einstein solver (``met2den`` -> ``einE``) multiplies the Einstein
+  tensor by ``c**4 / (8 pi G)``, so the returned stress-energy is in **SI**
+  units of Joules / m^3.
+* We evaluate a **single time slice** (``gridSize(1) = 1``). Warp Factory's
+  finite-difference stencil returns a zero derivative along any axis with fewer
+  than 5 samples, so a single slice zeroes the time derivatives and yields the
+  *static* Hamiltonian-constraint energy density. This is exactly the quantity
+  Alcubierre (1994) wrote in closed form, and it avoids reconciling the
+  time-coordinate factor of ``c`` (the space step is metres, the time step is
+  seconds). The orchestrator's confirmed smoke test likewise used a t=1 grid.
+* With lapse ``alpha = 1`` (true for both metrics here) the Eulerian energy
+  density measured by normal observers equals the contravariant ``T^{00}``
+  component, so ``energy.tensor{1,1}`` *is* the Eulerian energy density.
+
+Energy-condition sign convention
+--------------------------------
+``getEnergyConditions`` returns, at every gridpoint, the most-violating value of
+the relevant contraction of the stress-energy over a family of observer/null
+vectors. **Negative => the condition is violated** (exotic / negative energy
+required). We report the per-map minimum and a boolean ``<condition>`` that is
+True when the condition is *satisfied* (min value above a small negative
+tolerance that absorbs finite-difference noise).
 """
 
 import json
 import subprocess
+import tempfile
 from pathlib import Path
-
 
 METRICS_DIR = Path(__file__).parent / "metrics"
 
+OCTAVE_IMAGE = "nullbreak/octave-warpfactory:latest"
 
-def evaluate_metric(metric_family: str, params: dict, octave_bin: str = "octave") -> dict:
-    """Run Warp Factory on a metric, return energy-condition results.
+# Small negative tolerance (relative to the map magnitude) below which a
+# min-value is treated as numerical noise rather than a genuine violation.
+_EC_NOISE_REL = 1e-6
+
+# Octave template. Tokens %NAME% are substituted by ``evaluate_metric``.
+# Uses jsonencode (available in the pinned Octave 8.4 build) delimited by
+# markers so the driver can parse a single clean JSON blob from stdout.
+_OCTAVE_TEMPLATE = r"""
+addpath('/opt/warpfactory-octave-shims');
+addpath(genpath('/opt/warp-factory'));
+
+family = '%FAMILY%';
+Ns = %NS%;
+gs = %GRIDSCALE%;
+v  = %V%;
+
+gridSize = [1, Ns, Ns, Ns];
+wc  = [1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+gsc = [1, gs, gs, gs];
+
+if strcmp(family, 'alcubierre')
+    R = %R%; sigma = %SIGMA%;
+    metric = metricGet_Alcubierre(gridSize, wc, v, R, sigma, gsc);
+elseif strcmp(family, 'lentz')
+    scale = %SCALE%;
+    metric = metricGet_Lentz(gridSize, wc, v, scale, gsc);
+else
+    error('unknown metric family: %s', family);
+end
+
+energy = getEnergyTensor(metric, 0, 'fourth');
+T00 = squeeze(energy.tensor{1,1});   % Eulerian energy density (alpha = 1), J/m^3
+
+% --- pointwise energy conditions (min over the map; negative = violated) ---
+nec = min(vec(getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0)));
+wec = min(vec(getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0)));
+sec = min(vec(getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0)));
+dec = min(vec(getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0)));
+
+dV = prod(gsc(2:4));
+out.family     = family;
+out.Ns         = Ns;
+out.gridScale  = gs;
+out.v          = v;
+out.t00_min    = min(T00(:));
+out.t00_max    = max(T00(:));
+out.total_energy = sum(T00(:)) * dV;        % integrated Eulerian energy, J
+out.neg_energy   = sum(T00(T00 < 0)) * dV;  % integrated negative part, J
+out.nec_min = nec;
+out.wec_min = wec;
+out.sec_min = sec;
+out.dec_min = dec;
+
+% --- radius of the most-negative energy-density cell (localization) ---
+[I, J, K] = ndgrid(1:Ns, 1:Ns, 1:Ns);
+X = I*gs - wc(2); Y = J*gs - wc(3); Z = K*gs - wc(4);
+r = sqrt(X.^2 + Y.^2 + Z.^2);
+[~, li] = min(T00(:));
+out.min_cell_radius = r(li);
+
+if strcmp(family, 'alcubierre')
+    % Closed-form Alcubierre Eulerian energy density (SI):
+    %   rho = c^4/(8 pi G) * [ -(v^2 (y^2+z^2)/(4 r^2)) (f'(r))^2 ]
+    pref = c()^4 / (8*pi*G());
+    s2 = @(u) (1./cosh(u)).^2;   % sech^2
+    fp = sigma*(s2(sigma*(R+r)) - s2(sigma*(R-r))) / (2*tanh(R*sigma));
+    rho_an = pref * ( -(v^2*(Y.^2+Z.^2)./(4*r.^2)) .* fp.^2 );
+    rho_an(r == 0) = 0;
+    out.analytic_min = min(rho_an(:));
+    out.R = R;
+    % L2 relative error on the interior (drop 2 boundary cells) where the
+    % analytic density is appreciable (> 1e-3 of its peak magnitude).
+    keep = false(size(T00)); keep(3:end-2, 3:end-2, 3:end-2) = true;
+    big  = abs(rho_an) > 1e-3*max(abs(rho_an(:)));
+    m = keep & big;
+    out.l2_relerr = norm(T00(m) - rho_an(m)) / norm(rho_an(m));
+    out.n_compare = sum(m(:));
+end
+
+printf('@@@JSON_START@@@\n%s\n@@@JSON_END@@@\n', jsonencode(out));
+
+function y = vec(A)
+    y = A(:);
+end
+"""
+
+
+def _render_script(metric_family: str, params: dict) -> str:
+    """Substitute params into the Octave template. Fails on missing keys."""
+    tokens = {
+        "%FAMILY%": metric_family,
+        "%NS%": params["Ns"],
+        "%GRIDSCALE%": params["gridScale"],
+        "%V%": params["v"],
+    }
+    if metric_family == "alcubierre":
+        tokens["%R%"] = params["R"]
+        tokens["%SIGMA%"] = params["sigma"]
+        tokens["%SCALE%"] = 0  # unused
+    elif metric_family == "lentz":
+        tokens["%SCALE%"] = params["scale"]
+        tokens["%R%"] = 0  # unused
+        tokens["%SIGMA%"] = 0  # unused
+    else:
+        raise ValueError(f"unsupported metric family: {metric_family!r}")
+
+    script = _OCTAVE_TEMPLATE
+    for tok, val in tokens.items():
+        script = script.replace(tok, repr(float(val)) if isinstance(val, float) else str(val))
+    return script
+
+
+def evaluate_metric(
+    metric_family: str,
+    params: dict,
+    image: str = OCTAVE_IMAGE,
+    timeout: int = 900,
+) -> dict:
+    """Run Warp Factory on a warp-drive metric; return energy-condition results.
 
     Args:
-        metric_family: "alcubierre", "lentz", or "bobrick_martire"
-        params: metric parameters (R, Delta, v, etc.)
-        octave_bin: path to octave or matlab binary
+        metric_family: ``"alcubierre"`` or ``"lentz"``.
+        params: metric + grid parameters. Required keys:
+            ``Ns`` (int, points per spatial axis), ``gridScale`` (float, metres
+            per step), ``v`` (float, speed in units of c). Alcubierre also needs
+            ``R`` (bubble radius, m) and ``sigma`` (wall thickness, 1/m); Lentz
+            needs ``scale`` (soliton template size).
+        image: Docker image tag holding Warp Factory + the Octave shim layer.
+        timeout: subprocess timeout in seconds.
 
     Returns:
-        Dict with energy_density, energy conditions, total_energy
+        dict with keys ``family``, ``params``, ``status`` and, on success,
+        ``energy_density`` (min/max/total/negative, J/m^3 & J), the four
+        energy-condition min-values, boolean ``nec``/``wec``/``sec``/``dec``
+        (True = satisfied), ``total_energy`` (J), ``min_cell_radius`` (m) and,
+        for Alcubierre, an ``analytic`` sub-dict (closed-form min + L2 rel error).
     """
-    metric_file = METRICS_DIR / f"{metric_family}.m"
-    if not metric_file.exists():
-        raise FileNotFoundError(f"Metric file not found: {metric_file}")
+    script = _render_script(metric_family, params)
 
-    # TODO: implement actual Octave call once Warp Factory is set up
-    # result = subprocess.run(
-    #     [octave_bin, "--no-gui", "--eval", str(metric_file)],
-    #     capture_output=True, text=True, timeout=300
-    # )
-    return {
+    with tempfile.TemporaryDirectory() as td:
+        workdir = Path(td)
+        (workdir / "run.m").write_text(script)
+        proc = subprocess.run(
+            [
+                "docker", "run", "--rm",
+                "-v", f"{workdir}:/work", "-w", "/work",
+                image, "octave", "--no-gui", "run.m",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+
+    stdout = proc.stdout
+    if "@@@JSON_START@@@" not in stdout:
+        raise RuntimeError(
+            "Warp Factory run produced no JSON payload.\n"
+            f"return code: {proc.returncode}\n"
+            f"stdout:\n{stdout}\nstderr:\n{proc.stderr}"
+        )
+    blob = stdout.split("@@@JSON_START@@@", 1)[1].split("@@@JSON_END@@@", 1)[0].strip()
+    raw = json.loads(blob)
+
+    def _satisfied(mn: float, scale: float) -> bool:
+        return mn >= -_EC_NOISE_REL * abs(scale)
+
+    # Use the largest EC magnitude as the noise scale for the boolean gate.
+    ec_scale = max(abs(raw[k]) for k in ("nec_min", "wec_min", "sec_min", "dec_min"))
+
+    result = {
         "family": metric_family,
         "params": params,
-        "energy_density": None,
-        "nec": None,
-        "wec": None,
-        "sec": None,
-        "dec": None,
-        "total_energy": None,
-        "status": "not_implemented",
+        "status": "ok",
+        "grid": {"Ns": raw["Ns"], "gridScale": raw["gridScale"]},
+        "energy_density": {
+            "min": raw["t00_min"],
+            "max": raw["t00_max"],
+            "total": raw["total_energy"],
+            "negative": raw["neg_energy"],
+        },
+        "energy_conditions": {
+            "nec_min": raw["nec_min"],
+            "wec_min": raw["wec_min"],
+            "sec_min": raw["sec_min"],
+            "dec_min": raw["dec_min"],
+        },
+        "nec": _satisfied(raw["nec_min"], ec_scale),
+        "wec": _satisfied(raw["wec_min"], ec_scale),
+        "sec": _satisfied(raw["sec_min"], ec_scale),
+        "dec": _satisfied(raw["dec_min"], ec_scale),
+        "total_energy": raw["total_energy"],
+        "min_cell_radius": raw["min_cell_radius"],
     }
+    if metric_family == "alcubierre":
+        result["analytic"] = {
+            "analytic_min": raw["analytic_min"],
+            "l2_relerr": raw["l2_relerr"],
+            "R": raw["R"],
+            "n_compare": raw["n_compare"],
+        }
+    return result

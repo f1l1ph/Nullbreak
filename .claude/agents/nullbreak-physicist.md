@@ -1,7 +1,7 @@
 ---
 name: nullbreak-physicist
 description: "Complex physics reasoning, Casimir calculations, warp metric analysis, and research. Uses Opus for maximum capability."
-model: opus
+model: fable
 tools:
   - Read
   - Edit
@@ -29,7 +29,7 @@ Mike (Hermes Agent) who relays tasks from Filip (the human owner).
 1. Update .claude/SHARED_MEMORY.md with findings, calculations, and status
 2. Update STATE.md if anything directional changed
 3. Write diary entry if material work was done
-4. Git commit with conventional messages
+4. Git commit: **max 50 chars** subject, conventional prefix (feat:, fix:, docs:, chore:). One line.
 5. If a directional decision was made, write a decision note in decisions/
 
 ## Physics context (do not re-litigate)
