@@ -239,11 +239,12 @@ def test_intensity_score_sees_violation_mechanisms():
     less_violating = _stub_result(nec_min=-0.53e41, wec_min=-0.53e41,
                                   volume=2250.0)  # -47% NEC, -10% volume
     assert intensity_score(less_violating) < intensity_score(base)
-    # utility barely moves for the same pair (documented blindness)
+    # ...while utility MIS-RANKS the same pair: its numerator barely moves
+    # (0.28 of ~125 log-points) so the 10% volume shrink dominates and the
+    # 47%-less-violating candidate scores WORSE. That inversion is the
+    # documented blindness this objective exists to fix.
     from ignition.search import utility_score
-    du = abs(utility_score(less_violating) - utility_score(base))
-    di = abs(intensity_score(less_violating) - intensity_score(base))
-    assert di > 5 * du * 2500 / 125  # normalized scales: intensity signal >> utility's
+    assert utility_score(less_violating) > utility_score(base)
 
 
 def test_intensity_zero_transport_penalty():

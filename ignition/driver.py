@@ -72,7 +72,10 @@ else
     gsc1 = 1;
 end
 gridSize = [Nt, Ns, Ns, Ns];
-wc  = [m*gsc1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+% optional sub-cell world-center offsets (grid-offset averaging studies):
+% shifting the bubble relative to the grid by a fraction of dx samples the
+% grid-alignment noise that oscillatory continuum fits otherwise inherit.
+wc  = [m*gsc1, (Ns+1)/2*gs + %OFFX%, (Ns+1)/2*gs + %OFFY%, (Ns+1)/2*gs + %OFFZ%];
 gsc = [gsc1, gs, gs, gs];
 
 if strcmp(family, 'alcubierre')
@@ -182,7 +185,10 @@ else
     gsc1 = 1;
 end
 gridSize = [Nt, Ns, Ns, Ns];
-wc  = [m*gsc1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+% optional sub-cell world-center offsets (grid-offset averaging studies):
+% shifting the bubble relative to the grid by a fraction of dx samples the
+% grid-alignment noise that oscillatory continuum fits otherwise inherit.
+wc  = [m*gsc1, (Ns+1)/2*gs + %OFFX%, (Ns+1)/2*gs + %OFFY%, (Ns+1)/2*gs + %OFFZ%];
 gsc = [gsc1, gs, gs, gs];
 
 %PARAM_DEFS%
@@ -326,7 +332,7 @@ def evaluate_custom_metric(
     Returns:
         Same result shape as :func:`evaluate_metric` (no ``analytic`` block).
     """
-    grid_keys = {"Ns", "gridScale", "v", "Nt"}
+    grid_keys = {"Ns", "gridScale", "v", "Nt", "offX", "offY", "offZ"}
     defs = []
     for name, value in params.items():
         if name in grid_keys:
@@ -341,6 +347,9 @@ def evaluate_custom_metric(
         .replace("%NT%", str(_valid_nt(params)))
         .replace("%GRIDSCALE%", repr(float(params["gridScale"])))
         .replace("%V%", repr(float(params["v"])))
+        .replace("%OFFX%", repr(float(params.get("offX", 0.0))))
+        .replace("%OFFY%", repr(float(params.get("offY", 0.0))))
+        .replace("%OFFZ%", repr(float(params.get("offZ", 0.0))))
         .replace("%FAMILY%", family_name)
         .replace("%PARAM_DEFS%", "\n".join(defs))
         .replace("%METRIC_CODE%", metric_code)
@@ -369,6 +378,9 @@ def _render_script(metric_family: str, params: dict) -> str:
         "%NT%": _valid_nt(params),
         "%GRIDSCALE%": params["gridScale"],
         "%V%": params["v"],
+        "%OFFX%": float(params.get("offX", 0.0)),
+        "%OFFY%": float(params.get("offY", 0.0)),
+        "%OFFZ%": float(params.get("offZ", 0.0)),
     }
     if metric_family == "alcubierre":
         tokens["%R%"] = params["R"]
