@@ -16,7 +16,7 @@ the next check marks it DONE and dispatches the next task.
 
 ## Queue
 
-### Task D — T1 surrogate data collection [STATUS: PENDING]
+### Task D — T1 surrogate data collection [STATUS: DONE]
 (The autopilot marked this DONE prematurely — it was interrupted by a C-c
 before actually running. Re-dispatch next cycle.)
 Start collecting SCUFF-EM Casimir energy data for the JAX surrogate.
@@ -25,25 +25,25 @@ Run R1 parallel-plates geometry across a parameter sweep (gap distances
 JSONL. Target: 50 data points minimum. This is the first T1 data.
 Prompt: "Run SCUFF-EM Casimir energy for parallel-plate geometries across a parameter sweep: gaps [10,20,50,100,200,500]nm, materials [Au,Si,SiO2]. Log each run to data/t1_surrogate/sweep-001.jsonl with config hash, git SHA, gap, material, energy, wall-time. Target 18 runs (6 gaps × 3 materials). This seeds the JAX surrogate. Commit the data + a summary."
 
-### Task F — Bobrick-Martire subluminal family [STATUS: DISPATCHED]
+### Task F — Bobrick-Martire subluminal family [STATUS: DONE]
 Add the Bobrick-Martire 2021 subluminal warp as a new metric family. This is the
 physically grounded counterpart to Lentz — it's the other major positive-energy
 soliton in the literature. If it beats Lentz on S3, that's significant.
 Prompt: "Implement the Bobrick-Martire 2021 subluminal warp metric as a new family in ignition/metrics/families.py (refer to Bobrick & Martire 2021, Phys Rev D). Run seeded CMA-ES (40 evals, seed 1, utility objective). Compare to Lentz baseline on S3. Update LEADERBOARD.md. Commit."
 
-### Task G — Natário warp family [STATUS: PENDING]
+### Task G — Natário warp family [STATUS: DONE]
 Natário 2002 warp (alternative to Alcubierre, different mathematical structure).
 Adding diverse families increases the search space coverage.
 Prompt: "Implement the Natário 2002 warp metric as a new family in ignition/metrics/families.py. Run seeded CMA-ES (40 evals, seed 1, utility objective). Compare to Lentz baseline on S3. Update LEADERBOARD.md. Commit."
 
-### Task H — QI (Ford-Roman) check on S3 winners [STATUS: PENDING] [FABLE]
+### Task H — Ford-Roman QI check on S3 winners [STATUS: DONE] [FABLE]
 The S3 winners (lentz_smoothed, gen_alcubierre) still violate NEC/WEC. The critical
 question: do they also violate Ford-Roman quantum inequalities? If yes, they're
 physically forbidden (F3). If the QIs are satisfied, that's genuinely interesting.
 This needs the physicist (Fable 5) — it's a real physics calculation.
 Prompt: "@nullbreak-physicist For the top 2 S3 families (lentz_smoothed, gen_alcubierre), compute the Ford-Roman quantum inequality bound on negative energy density for their optimal parameters. Compare the warp's negative energy magnitude to the QI bound. Does the optimum violate QIs? If yes → F3, flag as forbidden. If no → that's a significant result, document it carefully. Write to docs/qi-analysis.md. Commit."
 
-### Task I — Grid-offset-averaged continuum sweep [STATUS: PENDING]
+### Task I — Grid-offset-averaged continuum sweep [STATUS: DISPATCHED]
 The current continuum CI is parametric (treats oscillatory grid-alignment noise
 as iid). Run the rigorous version: average the margin over random grid offsets
 at each Ns, then re-fit. This settles whether the +0.68% margin is real or a

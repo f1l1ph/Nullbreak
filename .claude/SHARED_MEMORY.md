@@ -207,6 +207,10 @@ Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026
 - NOTE for objective design: sharper walls are marginally LESS QI-forbidden than
   gentler ones (duration penalty) — opposite of peak-|T00| minimization.
 
+## Active Task
+- **Task I — Grid-offset-averaged continuum sweep** — RUNNING. Background shell (`run_offset_continuum.py --k 4`, 32 paired Octave solves, ~45 min). ADR-002 committed. Weighted fit + Ns extension to 81 committed.
+- **Next: Task J — JAX surrogate scaffolding** (queue up after I finishes + commits)
+
 ## Open Questions
 - GitHub account for Filip (not yet created)
 
