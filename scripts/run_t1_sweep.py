@@ -15,15 +15,16 @@ which is what the two PEC control rows verify against -pi^2 hbar c/(720 d^3)
 per unit area. For dispersive materials the same numerics apply but eps(i xi)
 breaks scale invariance — that gap dependence is the data.
 
-Materials (SCUFF MATERIAL blocks; scuff frequency unit w0 = 3e14 rad/s)
+Materials (SCUFF MATERIAL blocks; w in Eps(w) is in rad/s — libmatprop
+docs: material functions use SI rad/s, UNLIKE the --Xi/--XiFile arguments
+which use scuff units of 3e14 rad/s. Mixing these up makes metals
+transparent and was caught by the in-flight sanity gate on 2026-07-10.)
 -----------------------------------------------------------------------
-- Au   : Drude, hbar*wp = 9.02 eV (wp = 45.67 w0), hbar*gamma = 0.035 eV
-         (gamma = 0.177 w0). Standard Casimir-literature gold model.
+- Au   : Drude, hbar*wp = 9.02 eV (1.37e16 rad/s), hbar*gamma = 0.035 eV
+         (5.32e13 rad/s). Standard Casimir-literature gold model.
 - Si   : SCUFF's own SiliconSlabs model (epsf 1.035, eps0 11.87,
-         wp 6.6e15 rad/s = 22.0 w0).
-- SiO2 : two-oscillator model, eps(i xi) = 1 + 1.703/(1+(xi/0.627)^2)
-         + 1.098/(1+(xi/67.8)^2)  (IR 1.88e14, UV 2.033e16 rad/s);
-         eps(0) = 3.80.
+         wp 6.6e15 rad/s).
+- SiO2 : two-oscillator model (IR 1.88e14, UV 2.033e16 rad/s); eps(0) = 3.80.
 
 Half-space slabs (infinite thickness) via the SiliconSlabs REGIONS pattern.
 
@@ -61,21 +62,21 @@ UM = 1e-6
 
 MATERIAL_BLOCKS = {
     "Au": """MATERIAL GOLD
-    wp = 45.67;        # 9.02 eV Drude plasma frequency, units of 3e14 rad/s
-    gamma = 0.177;     # 0.035 eV relaxation
+    wp = 1.37e16;      # 9.02 eV Drude plasma frequency, rad/s (scuff material
+    gamma = 5.32e13;   # functions take w in rad/s, NOT scuff units — docs
     Eps(w) = 1 - wp^2/(w*(w+i*gamma));
 ENDMATERIAL""",
     "Si": """MATERIAL SILICON
     epsf = 1.035;      # eps_infinity (SCUFF SiliconSlabs example model)
     eps0 = 11.87;
-    wp = 22.0;         # 6.6e15 rad/s
+    wp = 6.6e15;       # rad/s (raw SI, as in the upstream example)
     Eps(w) = epsf + (eps0-epsf)/(1-(w/wp)^2);
 ENDMATERIAL""",
     "SiO2": """MATERIAL SILICA
     cIR = 1.703;       # two-oscillator SiO2: eps(0)=3.80
-    wIR = 0.6267;      # 1.88e14 rad/s
+    wIR = 1.88e14;     # rad/s
     cUV = 1.098;
-    wUV = 67.77;       # 2.033e16 rad/s
+    wUV = 2.033e16;    # rad/s
     Eps(w) = 1 + cIR/(1-(w/wIR)^2) + cUV/(1-(w/wUV)^2);
 ENDMATERIAL""",
 }
