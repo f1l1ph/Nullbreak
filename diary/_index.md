@@ -11,7 +11,8 @@ Session logs. Newest first.
 
 ## 2026-07
 
-- [[2026-07-10-adr-001]] — ADR-001 drafted: recommends T2 primary / T1 background (awaiting Filip)
+- [[2026-07-10-t2-search-harness]] — ADR-001 ACTIVE; T2 CMA-ES harness built, first run (20 evals, 5.9 s/eval)
+- [[2026-07-10-adr-001]] — ADR-001 drafted: recommends T2 primary / T1 background (accepted same day)
 - [[2026-07-09-sprint0-r3-warpfactory]] — R3 Warp Factory energy conditions GREEN (Alcubierre 1.35% vs analytic; Lentz violations reproduced)
 - [[2026-07-09-sprint0-r1-scuff]] — R1 SCUFF-EM numerical test GREEN (2.7% vs analytic)
 - [[2026-07-09-sprint0-r2]] — R2 QuTiP squeezed vacuum GREEN (11/11)

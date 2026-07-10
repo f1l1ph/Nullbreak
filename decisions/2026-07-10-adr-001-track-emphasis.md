@@ -2,15 +2,15 @@
 tags: [decision, adr, sprint0]
 aliases: [ADR-001]
 type: decision
-status: proposed
+status: active
 date: 2026-07-10
 ---
 
 # ADR-001 — Track emphasis after Sprint 0: T1 (foundry) vs T2 (ignition)
 
-**Status: PROPOSED — decision belongs to Filip.** This ADR presents the R1/R2/R3
-evidence and a recommendation. It takes effect only when Filip accepts it (flip
-`status:` to `active` and note the choice).
+**Status: ACTIVE — accepted by Filip 2026-07-10.** Decision: Option 2 as
+recommended (T2 primary, T1 background). Next sprint: T2 search harness
+(blueprint 30).
 
 ## Context
 

@@ -35,10 +35,19 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   energy density matches closed-form analytic to 1.35% (L2, converging 9.2%→1.35%),
   negative energy localized in wall (r≈R). Lentz: WF finds NEC/WEC violated
   (reproduces Helmerich 2024, contra Lentz positive-energy claim). driver.py done.
-- ADR-001: ✍️ DRAFTED (decisions/2026-07-10-adr-001-track-emphasis.md), status
-  PROPOSED — Filip decides. Recommendation: T2 primary (metric search; ~15 s/eval,
-  Lentz baseline broken) / T1 background (surrogate data + bounding note;
-  386 s/eval floor, RAM-blocked at realistic geometry scale). MIKE: relay to Filip.
+- ADR-001: ✅ ACTIVE (accepted by Filip 2026-07-10). T2 primary / T1 background.
+  SPRINT 0 COMPLETE.
+
+## Phase 3 — T2 search (current)
+- Harness live: ignition/search.py (seeded CMA-ES, fixed transport spec v=0.1
+  so the optimizer can't win by not warping; log-compressed NEC/WEC+neg-energy
+  objective; JSONL logs; Lentz baseline cached in data/t2_search/).
+  CLI: scripts/run_t2_search.sh <name> [max_evals] [seed]. ~6 s/eval at Ns=25.
+- Tests: 8 fast + 1 slow smoke green; repo fast suite 22 passed.
+- run-001-seed1 (20 evals): best 121.87 @ R=5.58 σ=0.262 (σ at lower bound =
+  known gentler-wall scaling) vs Lentz baseline 126.69. NOT an S3 claim —
+  grids differ; Lentz magnitude is grid-artifact-dominated. v² scaling vs R3 ✓.
+- Next: richer families, common-grid S3 protocol, longer runs.
 
 ## Lessons Learned
 - scuff-cas3D has capital D, not scuff-cas3d

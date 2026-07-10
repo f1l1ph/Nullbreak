@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-09 (Phase 1 complete)
+**Last updated:** 2026-07-10 (Sprint 0 complete; ADR-001 active; T2 search harness live)
 
 ## Current Phase
 
@@ -38,11 +38,28 @@ date: 2026-07-09
     wall (r ≈ R). Lentz: WF finds NEC/WEC **violated** (contra Lentz's contested
     positive-energy claim; reproduces Helmerich et al. 2024). Driver
     `ignition/driver.py` implemented.
-  - ADR-001 (pick T1 or T2) — ✍️ DRAFTED, awaiting Filip's call:
-    `decisions/2026-07-10-adr-001-track-emphasis.md`. Recommends **T2 primary**
-    (metric search: ~15 s/eval, Lentz baseline broken by R3) / **T1 background**
-    (surrogate training data + Casimir bounding note; 386 s/eval floor,
-    RAM-blocked for realistic geometries on 2-core/3.7 GB box).
+  - ADR-001 — ✅ **ACTIVE** (accepted by Filip 2026-07-10):
+    `decisions/2026-07-10-adr-001-track-emphasis.md`. **T2 primary / T1
+    background.** Sprint 0 is COMPLETE.
+
+- **Phase 3: T2 search (blueprint 30, per ADR-001)** — STARTED
+  - Harness: ✅ `ignition/search.py` — seeded CMA-ES over Alcubierre shape
+    params (R ∈ [2,7] m, σ ∈ [0.25,4] /m) at fixed transport spec (v=0.1,
+    Ns=25, box 20 m — the optimizer must trade wall shape, not turn off the
+    warp). Objective: log-compressed NEC/WEC violation + integrated negative
+    energy. JSONL + summary logging; Lentz S3 baseline cached
+    (`data/t2_search/lentz_baseline.json`). CLI: `scripts/run_t2_search.sh`.
+  - Tests: ✅ 8 fast (stubbed evaluator) + 1 slow real smoke — all green.
+    Full repo fast suite: 22 passed.
+  - First run (`data/t2_search/run-001-seed1`, 20 evals, 0 failed,
+    **5.9 s/eval**): best score 121.87 at R=5.58, σ=0.262 vs Lentz baseline
+    126.69. σ pinned at its lower bound — reproduces the known scaling
+    (gentler walls → lower peak violation, (f')² ∝ σ²). "Below baseline" is
+    NOT an S3 claim: different grids, and Lentz magnitude is
+    grid-artifact-dominated (see R3 diary). Sanity: nec_min scales as v²
+    vs R3 (400× at v=2 vs v=0.1 ✓).
+  - Next: richer metric families (beyond Alcubierre morphs), common-grid S3
+    comparison protocol, longer seeded runs (40–200 evals ≈ 4–20 min each).
 
 ## Environment
 
