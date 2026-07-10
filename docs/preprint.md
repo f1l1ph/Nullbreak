@@ -113,7 +113,7 @@ Contributions:
 - **C1 (pipeline).** An open, anchored, reproducible optimization loop:
   Warp Factory on GNU Octave (no proprietary runtime; compat layer released),
   parameterized metric families with stock-metric regression anchors, seeded
-  CMA-ES, and a common-grid verdict protocol. ~1,200 Einstein-solver
+  CMA-ES, and a common-grid verdict protocol. >1,500 Einstein-solver
   evaluations, zero failures, on 2-core commodity hardware.
 - **C2 (measure dependence).** Rankings invert between raw-violation and
   payload-normalized objectives in 4/5 family pairs studied (the fifth
@@ -545,7 +545,7 @@ Every number regenerates from the repository: pinned solver commit, seeded
 searches, JSONL run logs with config hashes and git SHAs, and a regression
 suite (57 fast + 13 container-backed tests) in which each family's anchor and
 the time-convention invariance are permanent gates. Total compute:
-~1,200 Einstein-solver evaluations, 0 failures, on a 2-core/3.7 GB
+>1,500 Einstein-solver evaluations, 0 failures, on a 2-core/3.7 GB
 machine — the full study reproduces on commodity hardware in ~2 days.
 [TODO: repo release checklist; data DOI.]
 
