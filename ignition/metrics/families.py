@@ -71,3 +71,170 @@ def register(family: MetricFamily) -> MetricFamily:
         raise ValueError(f"duplicate family name: {family.name}")
     FAMILIES[family.name] = family
     return family
+
+
+# =============================================================================
+# Family (a) — Generalized Alcubierre: flat-top wall + front-back asymmetry.
+#
+# Standard Alcubierre shift beta^x = -v f, spatial-flat, but the single tanh
+# wall is replaced by the average of two tanh steps at r = Rdir -+ w (a flat-top
+# plateau splitting the (f')^2 energy shell into two gentler shells) with a
+# smooth directional radius Rdir = R + asym*(x/r). Reduces to stock Alcubierre
+# at w=0, asym=0 (container-verified: NEC_min matches metricGet_Alcubierre to
+# 0.5%; residual is the sigma*R large-argument wall-normalization difference).
+# Landscape (Ns=21, v=0.1): w sweep -2.87e40 -> -1.73e40 -> -2.73e40 (interior
+# optimum near w~2); asym enters through |asym| only (weak knob).
+# =============================================================================
+GEN_ALCUBIERRE = register(MetricFamily(
+    name="gen_alcubierre",
+    bounds={
+        "R_a": (3.0, 10.0),      # bubble radius, m
+        "sig_a": (0.3, 1.0),     # wall sharpness, 1/m (full width ~4/sigma)
+        "w_a": (0.0, 4.0),       # flat-top half-width, m
+        "asym_a": (-3.0, 3.0),   # front-back radius offset, m
+    },
+    doc=("Alcubierre shift with flat-top wall (width 2w) and front-back "
+         "asymmetry; reduces to stock Alcubierre at w=0, asym=0. Trades wall "
+         "geometry against peak exotic density; still violates NEC/WEC."),
+    anchor="w_a=0, asym_a=0 -> stock metricGet_Alcubierre(R,sigma) to ~0.5%",
+    code=r"""
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3); z=k*gsc(4)-wc(4);
+   for t=1:gridSize(1)
+    xp=(x-(t*gsc(1)-wc(1))*v*c);
+    r=sqrt(xp^2+y^2+z^2); rr=max(r,1e-9);
+    Rdir=R_a+asym_a*(xp/rr);
+    f=0.25*((1-tanh(sig_a*(r-Rdir+w_a)))+(1-tanh(sig_a*(r-Rdir-w_a))));
+    beta{1}(t,i,j,k)=-v*f;
+   end
+  end
+ end
+end
+metric=struct(); metric.type="metric"; metric.name="GenAlcubierre";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
+
+# =============================================================================
+# Family (b) — Bobrick-Martire-CLASS shell (self-implemented).
+#
+# Smooth positive-mass shell (enclosed mass a tanh ramp 0 -> Mshell across
+# [R1, R1+Rthick]) curving space via gamma_ij = delta_ij + (B-1) n_i n_j with
+# B = 1/(1 - 2GM(r)/rc^2), Schwarzschild lapse alpha = sqrt(1 - 2GM/rc^2),
+# plus a warp shift beta^x = -v*shiftP(r) transitioning through the shell.
+# Exterior = exact Schwarzschild; interior = flat; fully smooth, Octave-native.
+#
+# HONEST CAVEAT: WF's native WarpShell is MATLAB-only under this image (calls
+# toolbox smooth(); confirmed failure), so this is a BM-class GEOMETRY without
+# the TOV pressure/EOS Bobrick-Martire use to argue reduced exotic matter.
+# Container-measured: adding shell mass makes NEC WORSE here (monotonic in M),
+# so this family does NOT reproduce the BM positive-energy claim — it maps a
+# physically-parameterized shell+shift trade space. Mshell=0 = pure spherical
+# shift limit (v^2 scaling of T00 verified exactly: ratio 4.00 at v 0.1->0.2).
+# =============================================================================
+WARP_SHELL = register(MetricFamily(
+    name="warp_shell",
+    bounds={
+        "R1_b": (2.0, 7.0),        # inner shell radius, m
+        "Rthick_b": (2.0, 6.0),    # shell thickness, m (R2 = R1 + Rthick)
+        "Mshell_b": (0.0, 2e27),   # shell mass, kg (0 = pure shift)
+        "sigS_b": (0.3, 1.5),      # shell/shift edge sharpness, 1/m
+    },
+    doc=("BM-class shell: positive-mass tanh shell (Schwarzschild exterior, "
+         "flat interior) + warp shift through the shell. No TOV pressure -> "
+         "does NOT reproduce the Bobrick-Martire low-energy claim; maps the "
+         "shell+shift geometry trade space. Violation localizes at the shell."),
+    anchor="Mshell_b=0 -> pure spherical-shift limit; T00 ~ v^2 verified (4.00)",
+    code=r"""
+Gc=6.67430e-11; cc=299792458; R2_b=R1_b+Rthick_b; mid_b=(R1_b+R2_b)/2;
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3); z=k*gsc(4)-wc(4);
+   r=sqrt(x^2+y^2+z^2); rr=max(r,1e-6);
+   Mr=Mshell_b*0.5*(1+tanh(sigS_b*(r-mid_b)));
+   rsf=min(2*Gc*Mr/(rr*cc^2),0.9);
+   B=1/(1-rsf); al=sqrt(1-rsf);
+   shiftP=0.5*(1-tanh(sigS_b*(r-mid_b)));
+   nx=x/rr; ny=y/rr; nz=z/rr;
+   alpha(1,i,j,k)=al;
+   gamma{1,1}(1,i,j,k)=1+(B-1)*nx*nx; gamma{2,2}(1,i,j,k)=1+(B-1)*ny*ny; gamma{3,3}(1,i,j,k)=1+(B-1)*nz*nz;
+   gamma{1,2}(1,i,j,k)=(B-1)*nx*ny; gamma{2,1}(1,i,j,k)=gamma{1,2}(1,i,j,k);
+   gamma{1,3}(1,i,j,k)=(B-1)*nx*nz; gamma{3,1}(1,i,j,k)=gamma{1,3}(1,i,j,k);
+   gamma{2,3}(1,i,j,k)=(B-1)*ny*nz; gamma{3,2}(1,i,j,k)=gamma{2,3}(1,i,j,k);
+   beta{1}(1,i,j,k)=-v*shiftP;
+  end
+ end
+end
+metric=struct(); metric.type="metric"; metric.name="BMShell";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
+
+# =============================================================================
+# Family (c) — Parameterized Lentz with template smoothing.
+#
+# Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)
+# rebuilt on the grid, then Gaussian-smoothed via convn with width s (metres)
+# before metric assembly, plus template scale and a y-aspect stretch. At s=0
+# this is BIT-IDENTICAL to stock metricGet_Lentz (container-verified: NEC_min
+# -1.567005e41 both, 0.000%). Headline landscape (Ns=21): smoothing cuts the
+# NEC violation >13x monotonically (s=0 -> 2: -1.57e41 -> -1.17e40),
+# confirming R3's finding that the violation is FD-spike-dominated at the
+# template edges. NOTE: part of that gain suppresses a grid artifact, not
+# necessarily better continuum physics — judge on the S3 common grid only.
+# =============================================================================
+LENTZ_SMOOTHED = register(MetricFamily(
+    name="lentz_smoothed",
+    bounds={
+        "scaleL_c": (2.5, 5.0),    # template size, m (extent ~3*scale)
+        "smoothS_c": (0.0, 2.5),   # Gaussian smoothing sigma, m (0 = stock)
+        "ar_c": (0.6, 1.8),        # y-axis aspect stretch
+    },
+    doc=("Lentz soliton template with Gaussian shift-field smoothing and "
+         "aspect stretch; s=0 is bit-identical to stock metricGet_Lentz. "
+         "Asks directly: does smoothing the template discontinuities reduce "
+         "the (FD-spike-dominated) violation? Yes, >13x at Ns=21."),
+    anchor="smoothS_c=0, ar_c=1 -> stock metricGet_Lentz(scale) bit-identical",
+    code=r"""
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+BX=zeros(gridSize); BY=zeros(gridSize);
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3);
+   for t=1:gridSize(1)
+    xp=x-(t*gsc(1)-wc(1))*v*c;
+    xr=xp; yr=abs(y/ar_c); s=scaleL_c; wfx=0; wfy=0;
+    if (xr>=s && xr<=2*s) && (xr-s>=yr), wfx=-2; wfy=0;
+    elseif (xr>s && xr<=2*s) && (xr-s<=yr) && (-yr+3*s>=xr), wfx=-1; wfy=1;
+    elseif (xr>0 && xr<=s) && (xr+s>yr) && (-yr+s<xr), wfx=0; wfy=1;
+    elseif (xr>0 && xr<=s) && (xr+s<=yr) && (-yr+3*s>=xr), wfx=-0.5; wfy=0.5;
+    elseif (xr>-s && xr<=0) && (-xr+s<yr) && (-yr+3*s>=-xr), wfx=0.5; wfy=0.5;
+    elseif (xr>-s && xr<=0) && (xr+s<=yr) && (-yr+s>=xr), wfx=1; wfy=0;
+    elseif (xr>=-s && xr<=s) && (xr+s>yr), wfx=1; wfy=0;
+    end
+    wfy=sign(y/ar_c)*wfy;
+    BX(t,i,j,k)=-wfx*v; BY(t,i,j,k)=wfy*v;
+   end
+  end
+ end
+end
+if smoothS_c>0
+  sc=smoothS_c/gsc(2); L=2*ceil(3*sc)+1; ax=(-(L-1)/2:(L-1)/2);
+  g1=exp(-(ax.^2)/(2*sc^2)); g1=g1/sum(g1);
+  K=reshape(g1,[1 L 1 1]).*reshape(g1,[1 1 L 1]).*reshape(g1,[1 1 1 L]);
+  BX=convn(BX,K,'same'); BY=convn(BY,K,'same');
+end
+beta{1}=BX; beta{2}=BY;
+metric=struct(); metric.type="metric"; metric.name="ParamLentz";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
