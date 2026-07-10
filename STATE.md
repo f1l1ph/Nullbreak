@@ -74,12 +74,23 @@ date: 2026-07-09
     Leaderboard: `ignition/LEADERBOARD.md` (winner lentz_smoothed 121.42 vs
     baseline 126.69). ALL still violate NEC/WEC — F3 intact; grid-level
     result, winner partly suppresses an FD artifact.
-  - Known objective gap: score is nearly size-neutral (bubbles drifted to
-    bounds both ways) → next objective needs utility normalization
-    (violation per transported volume).
-  - Next: utility-normalized objective; smooth.m shim to port native
-    (TOV-backed) WarpShell; multi-seed runs on the two leaders; background
-    T1 surrogate data.
+  - **Utility objective + multi-seed: ✅ DONE (2026-07-10).**
+    `utility_score = violation / transported_volume` (signed co-moving cells,
+    `g01 ≤ -0.95v`; zero transport → penalty). 2 families × 3 seeds × 40
+    evals (0 failures) + common-grid S3 with utility margins. **Headline:
+    per m³ of payload, stock Lentz beats every Alcubierre variant (0/3
+    seeds; S3-confirmed both Ns). Only the stretched, lightly-smoothed Lentz
+    variant beats stock (utility 0.0249–0.0261 vs 0.0384–0.0412, both Ns) —
+    while LOSING on raw violation at Ns=33.** Verdicts cross ⇒ objective
+    choice decides the ranking; the old leaderboard's "everything beats
+    Lentz" was a size-neutrality artifact. Ranking lentz_smoothed <
+    gen_alcubierre holds at every seed; lentz_smoothed landscape is rugged
+    (cv 37% vs 2.9%) — its best is not converged at 40 evals. F3 intact:
+    everything violates NEC/WEC everywhere. Diary:
+    2026-07-10-utility-objective.md.
+  - Next: dual-objective leaderboard regen; 150+ eval budget on
+    lentz_smoothed; smooth.m shim → native TOV WarpShell (real BM test);
+    background T1 surrogate data.
 
 ## Environment
 

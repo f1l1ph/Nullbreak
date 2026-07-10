@@ -68,6 +68,17 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   - Gaussian-smoothing the Lentz template cuts NEC violation >13× at Ns=21 —
     the violation is FD-spike-dominated (confirms R3).
   - Reset `metric=struct();` before assembling in a shared Octave session.
+- ✅ DONE (2026-07-10): utility objective + multi-seed runs. utility_score =
+  violation/transported_volume (SIGNED co-moving cells g01<=-0.95v — unsigned
+  counted Lentz's counter-moving rear lobe, 44% overcount; zero transport =
+  penalty). 6 runs (2 fams × seeds 1-3), S3 with utility margins. HEADLINE:
+  per-m³ stock Lentz beats ALL Alcubierre variants (0/3 seeds, S3 both Ns);
+  only stretched lightly-smoothed Lentz beats stock (2/3 seeds; S3 robust) —
+  and it LOSES on raw violation at Ns=33. Verdict crossing ⇒ objective choice
+  decides ranking. lentz_smoothed landscape rugged (cv 37%), gen_alc converged
+  (cv 2.9%). Under utility the optimizer flipped strategies: sharp walls +
+  no flat-top (volume max), light smoothing only (heavy smoothing erodes the
+  0.95v plateau). F3 intact. Diary: 2026-07-10-utility-objective.md.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
