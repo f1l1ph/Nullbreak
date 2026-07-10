@@ -150,6 +150,26 @@ date: 2026-07-09
     mechanism decomposition + QI limits, with the optimized-Lentz S3 result
     as flagship. Blocking gaps listed (S3 ruling, natario numbers,
     grid-offset CI, v-scan, co-author).
+  - **v-scan: ✅ (2026-07-10).** Champion margin vs stock at v=0.05/0.1/0.2:
+    +0.01486/+0.01499/+0.01511 (±0.8%), payload volumes EXACTLY v-invariant
+    — S3 margin is v-robust over a 4× subluminal range (reviewer question
+    pre-empted). v=0.2 re-optimization queued (is the optimum itself
+    v-universal?). data/t2_search/v_scan.json.
+  - **Intensity objective: ✅ (2026-07-10).** Third objective mode
+    (log-violation − 2·log-volume) rebalances the TOV mass signal from 50:1
+    buried to 7:1 dominant. Pre-registered test PASSED: warp_shell_tov
+    intensity search drove Mshell to the 2e27 kg bound (was mass-flat under
+    utility) and reached the lowest TOV NEC yet (−6.1e40). The BM mechanism
+    is now searchable; mass bound is active → widening (toward compactness
+    limits) is future work.
+  - **Preprint draft v0: ✅** (`docs/preprint.md`) — full structure with all
+    verified numbers; TODO slots: natario results, offset-averaged CI,
+    intensity result [now available], v=0.2 re-opt, authorship.
+  - **Offset-continuum runner ready** (`scripts/run_offset_continuum.py`,
+    Task I): paired champion/stock at 4 seeded sub-cell offsets × 6
+    resolutions (driver offset hook validated: zero-offset bit-identical,
+    sub-cell offset perturbs NEC 3.6%). LAUNCH AFTER natario chain frees
+    the cores (~1.5-2 h run).
   - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
