@@ -140,6 +140,12 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   - BZ convergence: order 9-11 CC is enough (order 7 inflates ~1.8%); N=4 mesh ~1%.
   - gmsh 4.x → use `-format msh2` (SCUFF needs v2.2). numpy 2.x: np.trapezoid.
   - Kill zombie containers (`docker kill $(docker ps -q)`) — timed-out fg runs keep eating CPU.
+  - UNITS TRAP (cost us 10 runs, 2026-07-10): scuff MATERIAL Eps(w) functions
+    take w in RAD/S (SI), but --Xi/--XiFile/--omega take scuff units
+    (3e14 rad/s). Feeding scuff-unit wp into Eps(w) makes metals transparent
+    (E/A ~1e3-1e4x too small). Caught by the in-flight sanity gate: always
+    check dielectric E/A against the PEC analytic band before batch-running.
+    Dielectric BEM runs ~10 min vs PEC ~6.4 min (2x unknowns -> 8x LU).
 - R3/Warp Factory (Octave) specifics:
   - Image nullbreak/octave-warpfactory:latest is self-contained: WF at
     /opt/warp-factory (github.com/NerdsWithAttitudes/WarpFactory, commit 03b10cb),
