@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-10-family-search]] — 3 metric families searched; leaderboard: all below Lentz on common grid, all still violate NEC
 - [[2026-07-10-t2-search-harness]] — ADR-001 ACTIVE; T2 CMA-ES harness built, first run (20 evals, 5.9 s/eval)
 - [[2026-07-10-adr-001]] — ADR-001 drafted: recommends T2 primary / T1 background (accepted same day)
 - [[2026-07-09-sprint0-r3-warpfactory]] — R3 Warp Factory energy conditions GREEN (Alcubierre 1.35% vs analytic; Lentz violations reproduced)

@@ -50,7 +50,24 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
 - Common-grid S3 protocol done (ignition/s3.py, 6 tests). First verdict:
   run-001 best BELOW Lentz at Ns=25 & 33 on shared grid (margin ~+4.5-4.8
   log10). Grid-level result only; both still violate NEC/WEC (F3 intact).
-- Next: richer families, longer runs, Ns=41 third resolution, T1 surrogate data.
+- ✅ DONE (2026-07-10): richer metric families search — all 6 steps complete.
+  3 families in ignition/metrics/families.py (gen_alcubierre, warp_shell,
+  lentz_smoothed), 13 new tests green, CMA-ES 40 evals each (0 failures),
+  common-grid S3: ALL THREE below stock Lentz at Ns=25 & 33.
+  Leaderboard: ignition/LEADERBOARD.md — lentz_smoothed 121.42 wins vs
+  baseline 126.69. F3 intact: everything still violates NEC/WEC; winner
+  partly suppresses an FD artifact (smoothing); objective is size-neutral
+  (known gap → utility normalization next). Diary:
+  2026-07-10-family-search.md. All committed (no push).
+- WF/Octave lessons from family work:
+  - Native WarpShell is MATLAB-only (toolbox smooth(); needs a smooth.m shim
+    = moving average — rest of its deps run fine under Octave).
+  - threePlusOneBuilder treats beta{i} as COVARIANT shift (g_{1,i+1}=beta_i).
+  - NEC_min scales ~LINEARLY in v (momentum density T0i ∝ v dominates the
+    null contraction); T00 ∝ v². Correct GR, not a bug (F3 note).
+  - Gaussian-smoothing the Lentz template cuts NEC violation >13× at Ns=21 —
+    the violation is FD-spike-dominated (confirms R3).
+  - Reset `metric=struct();` before assembling in a shared Octave session.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 

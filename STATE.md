@@ -64,9 +64,22 @@ date: 2026-07-09
     units). Margin direction stable, magnitude grid-flavored; NOT a continuum
     claim — both metrics still violate NEC/WEC (F3 intact). Report:
     `data/t2_search/run-001-seed1/s3_common_grid.json`.
-  - Next: richer metric families (beyond Alcubierre morphs), longer seeded
-    runs (40–200 evals ≈ 4–20 min each), third S3 resolution (Ns=41),
-    background T1 surrogate data.
+  - **Family search: ✅ DONE (2026-07-10).** 3 families implemented +
+    container-validated (`ignition/metrics/families.py`): `gen_alcubierre`
+    (flat-top/asym wall; 0.5% anchor to stock), `warp_shell` (BM-class
+    geometry, NO TOV — does not test the BM low-energy claim; native WF
+    WarpShell is MATLAB-only), `lentz_smoothed` (s=0 bit-identical to stock;
+    smoothing cuts NEC >13×). CMA-ES 40 evals each (seed 1, 0 failures) +
+    common-grid S3: **all three below stock Lentz at Ns=25 & 33**.
+    Leaderboard: `ignition/LEADERBOARD.md` (winner lentz_smoothed 121.42 vs
+    baseline 126.69). ALL still violate NEC/WEC — F3 intact; grid-level
+    result, winner partly suppresses an FD artifact.
+  - Known objective gap: score is nearly size-neutral (bubbles drifted to
+    bounds both ways) → next objective needs utility normalization
+    (violation per transported volume).
+  - Next: utility-normalized objective; smooth.m shim to port native
+    (TOV-backed) WarpShell; multi-seed runs on the two leaders; background
+    T1 surrogate data.
 
 ## Environment
 
