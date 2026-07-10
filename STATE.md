@@ -38,7 +38,11 @@ date: 2026-07-09
     wall (r ≈ R). Lentz: WF finds NEC/WEC **violated** (contra Lentz's contested
     positive-energy claim; reproduces Helmerich et al. 2024). Driver
     `ignition/driver.py` implemented.
-  - ADR-001 (pick T1 or T2) — PENDING (after R1–R3) — all three reproductions now GREEN
+  - ADR-001 (pick T1 or T2) — ✍️ DRAFTED, awaiting Filip's call:
+    `decisions/2026-07-10-adr-001-track-emphasis.md`. Recommends **T2 primary**
+    (metric search: ~15 s/eval, Lentz baseline broken by R3) / **T1 background**
+    (surrogate training data + Casimir bounding note; 386 s/eval floor,
+    RAM-blocked for realistic geometries on 2-core/3.7 GB box).
 
 ## Environment
 

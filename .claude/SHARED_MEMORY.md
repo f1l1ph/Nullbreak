@@ -35,7 +35,10 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   energy density matches closed-form analytic to 1.35% (L2, converging 9.2%→1.35%),
   negative energy localized in wall (r≈R). Lentz: WF finds NEC/WEC violated
   (reproduces Helmerich 2024, contra Lentz positive-energy claim). driver.py done.
-- ADR-001: pending after R1-R3 — ALL THREE reproductions now GREEN
+- ADR-001: ✍️ DRAFTED (decisions/2026-07-10-adr-001-track-emphasis.md), status
+  PROPOSED — Filip decides. Recommendation: T2 primary (metric search; ~15 s/eval,
+  Lentz baseline broken) / T1 background (surrogate data + bounding note;
+  386 s/eval floor, RAM-blocked at realistic geometry scale). MIKE: relay to Filip.
 
 ## Lessons Learned
 - scuff-cas3D has capital D, not scuff-cas3d
