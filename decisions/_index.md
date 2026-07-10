@@ -15,6 +15,11 @@ Directional choices. Never deleted, only superseded.
 
 ## Active
 
+- [[2026-07-10-adr-002-preprint-before-brand]] — ADR-002 (accepted
+  2026-07-10): **paper trail before brand.** No company presence/SEO/social
+  until arXiv; sequence = WF PRs → co-author outreach → arXiv + repo +
+  one-page site → selective posting; LSI + EU routes; NIAC only via US
+  collaborator (eligibility).
 - [[2026-07-10-adr-001-track-emphasis]] — ADR-001 (accepted 2026-07-10):
   **T2 primary / T1 background.** Evidence: R1 2.7% but 386 s/eval +
   RAM-blocked; R3 1.35% at ~15 s/eval + Lentz baseline broken; R2 QI ceiling.
