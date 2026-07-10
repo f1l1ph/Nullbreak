@@ -16,70 +16,16 @@ the next check marks it DONE and dispatches the next task.
 
 ## Queue
 
-### Task A — lentz_smoothed budget increase [STATUS: DONE]
-The 37% CV from multi-seed is a red flag — the best score may be a lucky draw.
-Run lentz_smoothed with 150 evals, seeds 1-5, utility objective. Compare CV
-before/after. If CV drops below 10%, the result is trustworthy. If not, the
-landscape is genuinely rugged and we flag it. Update LEADERBOARD.md with
-the new aggregated results.
-Prompt: "Run lentz_smoothed with --utility --max-evals 150 --seeds 1,2,3,4,5. Compute CV across seeds. Compare to the 37% CV from the 40-eval run. Update LEADERBOARD.md with aggregated utility results (median, best, CV). Write a short variance analysis to docs/variance-analysis.md. Commit."
-
-### Task B — smooth.m shim → native TOV WarpShell [STATUS: DISPATCHED]
-The warp_shell family currently uses a smoothing approximation. The real
-Bobrick-Martire test needs the TOV solver. Write a smooth.m shim that bridges
-Warp Factory's expected interface to our Octave environment, then re-run
-warp_shell with native TOV. This is the physically meaningful version of that
-family.
-Prompt: "Implement smooth.m shim in the Octave Warp Factory environment (image nullbreak/octave-warpfactory) so warp_shell can use native TOV instead of the smoothing approximation. Re-run warp_shell family search (seed 1, 40 evals, utility objective). Compare NEC/WEC violation to the smoothed version. Update ignition/metrics/families.py and LEADERBOARD.md. Commit."
-
-### Task C — Dual-objective leaderboard regen [STATUS: PENDING]
-Regenerate LEADERBOARD.md with both raw and utility scores side by side,
-so we can see whether utility normalization changes rankings.
-Prompt: "Regenerate ignition/LEADERBOARD.md with a dual-objective table: both raw score and utility score columns for all families (lentz, lentz_smoothed, gen_alcubierre, warp_shell) across seeds 1-3. Note any ranking changes. Commit."
-
 ### Task D — T1 surrogate data collection [STATUS: PENDING]
+(The autopilot marked this DONE prematurely — it was interrupted by a C-c
+before actually running. Re-dispatch next cycle.)
 Start collecting SCUFF-EM Casimir energy data for the JAX surrogate.
 Run R1 parallel-plates geometry across a parameter sweep (gap distances
 10nm-500nm, materials Au/Si/SiO2). Each run logs to data/t1_surrogate/ in
 JSONL. Target: 50 data points minimum. This is the first T1 data.
 Prompt: "Run SCUFF-EM Casimir energy for parallel-plate geometries across a parameter sweep: gaps [10,20,50,100,200,500]nm, materials [Au,Si,SiO2]. Log each run to data/t1_surrogate/sweep-001.jsonl with config hash, git SHA, gap, material, energy, wall-time. Target 18 runs (6 gaps × 3 materials). This seeds the JAX surrogate. Commit the data + a summary."
 
-### Task E — Ns=41 third resolution S3 [STATUS: PENDING]
-Run S3 comparison at Ns=41 (third resolution) for the top 2 families vs Lentz.
-If the S3 verdict holds at Ns=41, it's robust. If not, discretization artifact.
-Prompt: "Run ignition/s3.py at Ns=41 for lentz_smoothed and gen_alcubierre (top 2) vs lentz baseline. Compare to Ns=25 and Ns=33 verdicts. If verdict holds at all 3 resolutions, mark S3 as robust in LEADERBOARD.md. Commit."
-
----
-
-## Strategic Direction (for auto-replenishment)
-
-When the active queue above runs empty, generate the next batch from this ladder.
-The goal: T2 metric search → S3 result → preprint + NIAC/LSI application. T1 surrogate in parallel.
-
-**Phase 3 (current): T2 metric search**
-- [x] 3 families + utility objective + multi-seed variance (done)
-- [ ] Tasks A-E (in queue above)
-- [ ] More metric families: Bobrick-Martire (subluminal), Natário warp, higher-dimensional metrics
-- [ ] QI (Ford-Roman) check on best S3 candidates — does the optimum violate QIs?
-- [ ] Longer CMA-ES runs (200+ evals) on top 2 families
-- [ ] Convergence study: Ns=49, Ns=57 (does S3 verdict stabilize?)
-
-**Phase 4: T1 Casimir surrogate**
-- [ ] Collect 100+ SCUFF-EM data points (Task D starts this)
-- [ ] Train JAX surrogate (MLP or NeRF-like) on solver outputs
-- [ ] Differentiable surrogate → adjoint optimization → manufacturable geometry optimization
-- [ ] S2: beat any published negative-energy figure by ≥1%
-
-**Phase 5: Paper + grants**
-- [ ] Write up S3 result as preprint (if S3 holds at 3 resolutions)
-- [ ] NIAC/LSI application draft
-- [ ] Find credentialed co-author (Bobrick at LSI, Lentz, Helmerich)
-
----
-
-## Backlog (next batch when queue runs low)
-
-### Task F — Bobrick-Martire subluminal family [STATUS: PENDING]
+### Task F — Bobrick-Martire subluminal family [STATUS: DISPATCHED]
 Add the Bobrick-Martire 2021 subluminal warp as a new metric family. This is the
 physically grounded counterpart to Lentz — it's the other major positive-energy
 soliton in the literature. If it beats Lentz on S3, that's significant.
@@ -95,17 +41,80 @@ The S3 winners (lentz_smoothed, gen_alcubierre) still violate NEC/WEC. The criti
 question: do they also violate Ford-Roman quantum inequalities? If yes, they're
 physically forbidden (F3). If the QIs are satisfied, that's genuinely interesting.
 This needs the physicist (Fable 5) — it's a real physics calculation.
-Prompt: "For the top 2 S3 families (lentz_smoothed, gen_alcubierre), compute the Ford-Roman quantum inequality bound on negative energy density for their optimal parameters. Compare the warp's negative energy magnitude to the QI bound. Does the optimum violate QIs? If yes → F3, flag as forbidden. If no → that's a significant result, document it carefully. Write to docs/qi-analysis.md. Commit."
+Prompt: "@nullbreak-physicist For the top 2 S3 families (lentz_smoothed, gen_alcubierre), compute the Ford-Roman quantum inequality bound on negative energy density for their optimal parameters. Compare the warp's negative energy magnitude to the QI bound. Does the optimum violate QIs? If yes → F3, flag as forbidden. If no → that's a significant result, document it carefully. Write to docs/qi-analysis.md. Commit."
 
-### Task I — JAX surrogate scaffolding [STATUS: PENDING]
+### Task I — Grid-offset-averaged continuum sweep [STATUS: PENDING]
+The current continuum CI is parametric (treats oscillatory grid-alignment noise
+as iid). Run the rigorous version: average the margin over random grid offsets
+at each Ns, then re-fit. This settles whether the +0.68% margin is real or a
+grid-luck artifact.
+Prompt: "Run a grid-offset-averaged continuum sweep on the lentz_smoothed champion vs stock Lentz. For each Ns in [25,33,41,49,57,65], run 3-5 random grid offsets and average the utility margin. Re-fit the continuum model (scripts/fit_continuum.py) on the offset-averaged margins. Compare to the current +0.68% [0.24%, 1.12%] result. Write results to data/t2_search/continuum/offset_averaged.json. Update STATE.md and diary. Commit."
+
+### Task J — JAX surrogate scaffolding [STATUS: PENDING]
 Start the T1 surrogate: read the SCUFF-EM data from Task D, scaffold a JAX MLP
 surrogate that predicts Casimir energy from geometry parameters. This is the
 seed for the differentiable adjoint optimization (Phase 4).
 Prompt: "Scaffold surrogate/ package: a JAX MLP that takes (gap, material_id, geometry_hash) → predicted Casimir energy. Train on data/t1_surrogate/sweep-001.jsonl (from Task D). Use JAX 0.10.2 + Optax. Log training metrics (loss, MAE) to data/surrogate/training-log.jsonl. Write tests (surrogate/tests/test_model.py). Commit."
 
-### Task J — 200-eval deep run on top family [STATUS: PENDING]
-After Task A resolves the CV question, take whichever family is the trusted winner
-and run a deep CMA-ES search (200 evals, 3 seeds) to find the true optimum.
-Prompt: "Based on the variance analysis (docs/variance-analysis.md), pick the family with CV < 10% and the best utility score. Run CMA-ES with --utility --max-evals 200 --seeds 1,2,3 on that family. Compare best score to the 40-eval and 150-eval results. Does it converge? Update LEADERBOARD.md. Commit."
+### Task K — 150-eval deep run on lentz_smoothed champion [STATUS: PENDING]
+The continuum champion came from a 40-eval search. Run a deeper CMA-ES (150 evals,
+3 seeds, wider bounds) on lentz_smoothed to see if there's a better optimum that
+pushes the margin further.
+Prompt: "Run lentz_smoothed with --utility --max-evals 150 --seeds 1,2,3. Compare best score to the current champion (scaleL_c=5.0, smoothS_c=0.424, ar_c=1.77). Does the margin improve? Update LEADERBOARD.md. Commit."
 
 ---
+
+## Completed
+
+### Task A — lentz_smoothed budget increase [STATUS: DONE]
+150-eval multi-seed variance resolved (CV 37% → 0.02%).
+
+### Task B — smooth.m shim → native TOV WarpShell [STATUS: DONE]
+TOV WarpShell implemented, multi-seed search done. TOV flips mass trend (−47% NEC).
+
+### Task C — Dual-objective leaderboard regen [STATUS: DONE]
+Dual columns (raw + utility) in LEADERBOARD.md.
+
+### Task E — Ns=41 third resolution S3 [STATUS: DONE]
+Superseded by continuum-limit extrapolation (8 resolutions, Ns=25..81).
+
+---
+
+## Backlog (next batch when queue runs low)
+
+### Task L — Higher-dimensional metric families [STATUS: PENDING]
+Explore 5D or warped-extra-dimension metrics that could change the energy-condition
+calculus. Literature: Shiromizu et al. (brane world), Randall-Sundrum.
+Prompt: "Research metric families from higher-dimensional gravity (brane world, Randall-Sundrum) that could reduce energy-condition violation. Implement one promising family in ignition/metrics/families.py. Run seeded CMA-ES (40 evals, seed 1, utility objective). Compare to Lentz baseline. Update LEADERBOARD.md. Commit."
+
+### Task M — NIAC/LSI application draft [STATUS: PENDING] [FABLE]
+If S3 is accepted, draft the first 2 pages of a NIAC Phase I application or
+a short LSI white paper. Focus on the project narrative, not the physics results.
+Prompt: "@nullbreak-physicist Draft 2 pages of a NIAC Phase I application or LSI white paper for NULLBREAK. Focus on: (1) the problem (positive-energy warp ships exist in theory, need to find the best one), (2) the approach (metric search + Casimir inverse design), (3) what we've achieved (S3 margin over Lentz, validated pipeline), (4) proposed work (2-year plan). Write to docs/niac-draft.md. Do NOT submit — just draft. Commit."
+
+---
+
+## Strategic Direction
+
+When the active queue runs empty, generate the next batch from this ladder:
+
+**Phase 3 (current): T2 metric search**
+- [x] 3 families + utility objective + multi-seed variance
+- [x] TOV WarpShell implementation
+- [x] Time-dependent solves
+- [x] S3 continuum-limit extrapolation (margin survives)
+- [ ] More metric families (Bobrick-Martire, Natário, higher-D)
+- [ ] QI (Ford-Roman) check on S3 winners — does the optimum violate QIs?
+- [ ] Grid-offset-averaged continuum (rigorous CI)
+- [ ] Deeper CMA-ES on champion families
+
+**Phase 4: T1 Casimir surrogate**
+- [ ] Collect 100+ SCUFF-EM data points (Task D)
+- [ ] Train JAX surrogate (MLP or NeRF-like) on solver outputs
+- [ ] Differentiable surrogate → adjoint optimization → manufacturable geometry
+- [ ] S2: beat any published negative-energy figure by ≥1%
+
+**Phase 5: Paper + grants**
+- [ ] Write up S3 result as preprint
+- [ ] NIAC/LSI application draft
+- [ ] Find credentialed co-author (Bobrick at LSI, Lentz, Helmerich)

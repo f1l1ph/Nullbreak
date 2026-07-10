@@ -108,6 +108,14 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   are now green — Filip needs to RULE whether utility-S3 counts as S3
   (raw-violation S3 does not hold robustly). If yes -> preprint ladder.
   Diary: 2026-07-10-continuum-limit.md.
+- ✅ DONE (2026-07-10, Task F): modified_time family (BM 2021 isolated
+  interior-lapse hypothesis; citation is CQG 38 105009 NOT PRD). VERDICT:
+  lapse knob strictly WORSENS NEC (convex, min at A=1, bit-identical stock
+  anchor); search collapsed to A=1.02 as predicted. Mechanism decomposition
+  complete across 3 families: BM benefit = TOV mass/pressure, NOT time
+  dilation. WF's metricGet_ModifiedTime has 3 bugs (documented in family
+  comments — candidate upstream report). 4th S3 verdict crossing. Task D
+  (T1 sweep) still queued, not started. Diary: 2026-07-10-bm-modified-time.md.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 

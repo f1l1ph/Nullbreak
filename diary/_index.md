@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-10-bm-modified-time]] — BM modified-time family: isolated lapse knob WORSENS NEC (convex, min at A=1); search collapsed to stock Alcubierre
 - [[2026-07-10-continuum-limit]] — continuum extrapolation: S3 margin +0.0068, CI [+0.0024,+0.0112] excludes 0 — verdict SURVIVES (8-pt; 6-pt was inconclusive)
 - [[2026-07-10-tov-multiseed-td]] — TOV multi-seed (CV 4%, mass-flat in utility); S3 vs champion (3rd crossing); TD solve: S3-candidate margin UNCHANGED
 - [[2026-07-10-tov-warpshell]] — smooth.m shim; native TOV WarpShell: mass now REDUCES NEC (BM mechanism reproduced); ranking unchanged

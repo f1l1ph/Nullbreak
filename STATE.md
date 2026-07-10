@@ -127,9 +127,20 @@ date: 2026-07-09
     (5/5-seed convergence, 2-res S3, TD-invariant margin, continuum CI > 0).
     Remaining is Filip's RULING: does utility-S3 count as S3? (Raw-violation
     S3 does NOT hold robustly.) If accepted → preprint path.
+  - **BM modified-time family: ✅ (Task F, 2026-07-10).** `modified_time`
+    (Alcubierre + free interior lapse α_int=1/A; A=1 anchor BIT-IDENTICAL to
+    stock). Measured: **the isolated time-rate knob strictly WORSENS NEC
+    (convex in A, min exactly at A=1)**; the 40-eval utility search
+    confirmed by collapsing to A=1.02. With no-TOV (mass hurts) and TOV
+    (mass helps −47%) shells, the BM mechanism decomposition is clean: the
+    benefit lives in TOV mass/pressure structure, NOT interior time
+    dilation. S3 vs stock: 4th verdict crossing (below on violation,
+    above per m³). Citation corrected: BM 2021 is CQG 38 105009, not PRD.
+    WF's native metricGet_ModifiedTime has 3 bugs (documented; possible
+    upstream report). F3 intact.
   - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
-    data (Task D).
+    data (Task D, preempted mid-setup — not started).
 
 ## Environment
 

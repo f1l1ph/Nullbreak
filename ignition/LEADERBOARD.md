@@ -11,7 +11,7 @@ Objective (lower = better): `log10(1+|NEC_min|) + log10(1+|WEC_min|) + log10(1+|
 | 3 | `warp_shell` | R1_b=6.09, Rthick_b=5.22, Mshell_b=1.98e+24, sigS_b=0.649 | 123.48 | -4.521e+40 | -4.521e+40 | **YES** | +2.40 |
 | — | `lentz` (stock, baseline) | scale=5 | 126.69 | -6.346e+41 | -6.346e+41 | — | — |
 
-Missing artifacts for: warp_shell_tov.
+Missing artifacts for: modified_time, warp_shell_tov.
 
 ## Utility objective — aggregated across seeds
 
@@ -22,6 +22,7 @@ Objective: violation score / transported volume (m³ of co-moving interior, sign
 | `lentz_smoothed` | 150 | 5 | 0.02607 | 0.02607 | 0.0% | scaleL_c=5, smoothS_c=0.424, ar_c=1.77 (s1) |
 | `lentz_smoothed` | 40 | 3 | 0.02609 | 0.03278 | 37.1% | scaleL_c=5, smoothS_c=0.381, ar_c=1.8 (s1) |
 | `warp_shell_tov` | 30 | 5 | 0.04730 | 0.04870 | 4.0% | Mshell_t=1.04e+27, R1_t=6.95, Rthick_t=5.39, smoothF_t=701 (s4) |
+| `modified_time` | 40 | 1 | 0.05141 | 0.05141 | — | R_mt=9.97, sig_mt=0.893, A_mt=1.02 (s1) |
 | `warp_shell_tov` | 40 | 1 | 0.05205 | 0.05205 | — | Mshell_t=9.25e+26, R1_t=6.97, Rthick_t=4.62, smoothF_t=94.6 (s1) |
 | `gen_alcubierre` | 40 | 3 | 0.05338 | 0.05339 | 2.9% | R_a=9.46, sig_a=0.953, w_a=0.216, asym_a=-2.97 (s3) |
 | `lentz` (stock, baseline) | — | — | 0.04118 | — | — | scale=5 |
