@@ -226,3 +226,41 @@ def test_search_smoke_real(tmp_path):
     # Alcubierre at any wall shape violates NEC (R3 ground truth).
     assert summary["best"]["nec_min"] < 0
     assert isinstance(summary["below_baseline"], bool)
+
+
+# --- fast: intensity (violation-per-volume, log-log) objective --------------------
+
+def test_intensity_score_sees_violation_mechanisms():
+    """A 47% NEC change (the TOV mass effect) must dominate 10% volume jitter
+    under intensity — the failure mode of utility_score it exists to fix."""
+    from ignition.search import intensity_score
+
+    base = _stub_result(nec_min=-1e41, wec_min=-1e41, volume=2500.0)
+    less_violating = _stub_result(nec_min=-0.53e41, wec_min=-0.53e41,
+                                  volume=2250.0)  # -47% NEC, -10% volume
+    assert intensity_score(less_violating) < intensity_score(base)
+    # utility barely moves for the same pair (documented blindness)
+    from ignition.search import utility_score
+    du = abs(utility_score(less_violating) - utility_score(base))
+    di = abs(intensity_score(less_violating) - intensity_score(base))
+    assert di > 5 * du * 2500 / 125  # normalized scales: intensity signal >> utility's
+
+
+def test_intensity_zero_transport_penalty():
+    from ignition.search import intensity_score
+    assert intensity_score(_stub_result(volume=0.0)) == PENALTY
+
+
+def test_run_search_objective_mode(tmp_path):
+    def stub(family, params):
+        return _stub_result(volume=100.0)
+
+    s = run_search(8, seed=1, out_dir=tmp_path, evaluate=stub,
+                   objective="intensity")
+    assert s["meta"]["objective"] == "intensity"
+    from ignition.search import intensity_score
+    assert s["best"]["score"] == pytest.approx(
+        intensity_score(_stub_result(volume=100.0)))
+    with pytest.raises(ValueError, match="unknown objective"):
+        from ignition.search import make_objective
+        make_objective(evaluate=stub, objective="nonsense")

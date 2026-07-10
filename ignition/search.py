@@ -123,6 +123,36 @@ def utility_score(result: dict) -> float:
     return violation_score(result) / vol
 
 
+def intensity_score(result: dict) -> float:
+    """Violation INTENSITY: log of peak NEC/WEC violation per unit payload
+    volume — ``log10(1+|nec|) + log10(1+|wec|) - 2*log10(volume)``.
+
+    Why a third objective: under :func:`utility_score` the numerator is the
+    full ~125-point log-compressed score, so a mechanism that changes peak
+    violation by tens of percent (e.g. the TOV shell-mass effect, -47% NEC =
+    0.28 log units) is invisible against ~10% payload-volume jitter (50:1).
+    Keeping BOTH terms in log space rebalances that to ~7:1 in favour of the
+    violation term, making violation-magnitude mechanisms searchable while
+    still charging for payload. Zero transport -> PENALTY, as in utility.
+    """
+    vol = result["transport"]["volume"]
+    if vol <= 0:
+        return PENALTY
+    ec = result["energy_conditions"]
+    return (
+        math.log10(1.0 + abs(min(0.0, ec["nec_min"])))
+        + math.log10(1.0 + abs(min(0.0, ec["wec_min"])))
+        - 2.0 * math.log10(vol)
+    )
+
+
+_SCORE_FNS = {
+    "violation": violation_score,
+    "utility": utility_score,
+    "intensity": intensity_score,
+}
+
+
 def _driver_params(physical: dict, reference: dict) -> dict:
     """Assemble the evaluate_metric params dict for a candidate."""
     ns = reference["Ns"]
@@ -138,7 +168,7 @@ def _driver_params(physical: dict, reference: dict) -> dict:
 
 
 def make_objective(evaluate=None, log_path=None, reference=None, family=None,
-                   utility=False):
+                   utility=False, objective=None):
     """Build the CMA-ES objective: normalized x -> violation score.
 
     Args:
@@ -156,6 +186,10 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None,
     Returns:
         (objective, records) — the callable and the in-memory list of records.
     """
+    mode = objective if objective is not None else ("utility" if utility else "violation")
+    if mode not in _SCORE_FNS:
+        raise ValueError(f"unknown objective {mode!r}; known: {sorted(_SCORE_FNS)}")
+    score_fn = _SCORE_FNS[mode]
     if family is None:
         reference = reference if reference is not None else REFERENCE
         evaluate = evaluate if evaluate is not None else evaluate_metric
@@ -180,7 +214,7 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None,
         t0 = time.monotonic()
         try:
             result = evaluate(family_label if family is None else family, params)
-            score = utility_score(result) if utility else violation_score(result)
+            score = score_fn(result)
             record = {
                 "n": len(records),
                 "x": [float(v) for v in x],
@@ -270,6 +304,7 @@ def run_search(
     baseline: dict | None = None,
     family=None,
     utility: bool = False,
+    objective: str = None,
 ) -> dict:
     """Run a seeded CMA-ES search; write evals.jsonl + summary.json to out_dir.
 
@@ -284,9 +319,10 @@ def run_search(
     bounds = family.bounds if family is not None else PARAM_BOUNDS
     if family is not None and reference is None:
         reference = family.reference
+    mode = objective if objective is not None else ("utility" if utility else "violation")
     meta = {
         "family": family.name if family is not None else REFERENCE["family"],
-        "objective": "utility" if utility else "violation",
+        "objective": mode,
         "reference": reference if reference is not None else REFERENCE,
         "bounds": bounds,
         "seed": seed,
@@ -297,8 +333,8 @@ def run_search(
     with log_path.open("a") as fh:
         fh.write(json.dumps({"meta": meta}) + "\n")
 
-    objective, records = make_objective(evaluate, log_path, reference,
-                                        family=family, utility=utility)
+    objective_fn, records = make_objective(evaluate, log_path, reference,
+                                           family=family, objective=mode)
 
     es = cma.CMAEvolutionStrategy(
         [0.5] * len(bounds),
@@ -313,12 +349,13 @@ def run_search(
     )
     while not es.stop() and len(records) < max_evals:
         xs = es.ask()
-        es.tell(xs, [objective(x) for x in xs])
+        es.tell(xs, [objective_fn(x) for x in xs])
 
     ok = [r for r in records if r["status"] == "ok"]
     best = min(ok, key=lambda r: r["score"]) if ok else None
-    # Compare like-for-like: utility runs against the baseline's utility score.
-    _bkey = "utility_score" if utility else "score"
+    # Compare like-for-like; intensity has no cached baseline key -> None.
+    _bkey = {"violation": "score", "utility": "utility_score",
+             "intensity": "intensity_score"}[mode]
     summary = {
         "meta": meta,
         "n_evals": len(records),
@@ -348,6 +385,9 @@ def main(argv=None) -> int:
     parser.add_argument("--utility", action="store_true",
                         help="volume-normalized objective (violation per m^3 "
                              "of transported interior)")
+    parser.add_argument("--objective", default=None,
+                        choices=["violation", "utility", "intensity"],
+                        help="objective mode (overrides --utility)")
     args = parser.parse_args(argv)
 
     family = None
@@ -367,7 +407,7 @@ def main(argv=None) -> int:
 
     summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline,
                          popsize=args.popsize, family=family,
-                         utility=args.utility)
+                         utility=args.utility, objective=args.objective)
     best = summary["best"]
     if best:
         print(f"best: score={best['score']:.2f} params={best['params']} "
