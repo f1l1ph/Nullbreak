@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v5
+status: draft-v6
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v5 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v6 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -26,8 +26,9 @@ payload-normalized measure, a smoothed, aspect-stretched variant of the Lentz
 soliton scores 1.6× below the stock Lentz template — a margin stable under
 seed convergence (5/5 seeds to 0.02%), two-resolution common-grid comparison,
 live time derivatives (unchanged to 5 decimal places), a 4× velocity range
-(±0.8%), and Richardson-style continuum extrapolation (Ns→∞ margin +0.0068,
-95% CI [+0.0024, +0.0112]). Decomposing the Bobrick–Martire proposal across
+(±0.8%), and grid-offset-averaged continuum extrapolation (Ns→∞ margin
++0.0077, residual-scaled 95% CI [+0.0048, +0.0106]; 32/32 paired margins
+positive). Decomposing the Bobrick–Martire proposal across
 three metric families isolates its energy-reduction mechanism in the TOV
 mass/pressure structure — shell mass monotonically reduces the violation
 (−47% across 1e25–2e27 kg) — rather than interior time dilation, which
@@ -300,12 +301,12 @@ Gates: (1) **Convergence** — 5/5 seeds, 150 evals, spread 5×10⁻⁵ relative
 live-derivative solve leaves the margin unchanged (+0.01499 static and live);
 T⁰⁰ identical to 8.8×10⁻¹⁶; NEC shifts +0.5%, inside the Lentz-family
 discretization-artifact band. (4) **Continuum** — margin positive at all 8
-resolutions (min +0.0038 at Ns=33); extrapolated margin +0.0068,
-95% CI [+0.0024, +0.0112] (best model a/Ns²+c; the free-power-law model
-concurs). The rigorous offset-averaged protocol (§2.5) **confirms and
-tightens** this: c = +0.0077, residual-scaled 95% CI [+0.0048, +0.0106],
-32/32 paired margins positive — the gate passes without any dependence on
-grid-alignment luck.
+resolutions (min +0.0038 at Ns=33). The primary (rigorous) verdict is the
+grid-offset-averaged fit of §2.5: **c = +0.0077, residual-scaled 95% CI
+[+0.0048, +0.0106], 32/32 paired margins positive** — no dependence on
+grid-alignment luck. The earlier single-alignment parametric fit
+(c = +0.0068, CI [+0.0024, +0.0112], best model a/Ns²+c with the
+free-power-law model concurring) stands as the consistent cross-check.
 
 **(5) Velocity robustness.** Both champion and stock are shift-linear
 metrics (β ∝ v) and the co-moving criterion is defined relative to v
@@ -481,9 +482,9 @@ the QI verdict is insensitive to any defensible sampling-time choice within
 falsifiers remain standing invitations.
 
 **Limitations.** Static-slice-dominant analysis (live-time solves used as
-invariance checks, not dynamics); v ≤ 0.2c; Ns ≤ 81; the parametric continuum
-CI treats grid-alignment oscillation as iid noise [TODO: replaced by
-grid-offset averaging]; the classical-source ↔ quantum-field identification
+invariance checks, not dynamics); v ≤ 0.2c; Ns ≤ 81; the single-alignment parametric CI treats
+grid-alignment oscillation as iid noise — superseded by the offset-averaged
+interval, which is the reported one; the classical-source ↔ quantum-field identification
 in §3.6 is the standard Pfenning–Ford heuristic; Lentz-family precision is
 bounded by the non-convergent FD spikes of the discontinuous stock template.
 
