@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v3
+status: draft-v4
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v3 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v4 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -19,8 +19,9 @@ GNU Octave, with every result gated by analytic or stock-metric regression
 anchors. We introduce a payload-normalized objective — energy-condition
 violation per unit co-moving volume — and show that metric-family rankings
 **invert** between raw-violation and payload-normalized measures in four of
-four cases studied: the statement "metric A requires less exotic matter than
-metric B" is ill-posed until a normalization is declared. Under the
+five cases studied (the fifth loses under both): the statement "metric A
+requires less exotic matter than metric B" is ill-posed until a
+normalization is declared. Under the
 payload-normalized measure, a smoothed, aspect-stretched variant of the Lentz
 soliton scores 1.6× below the stock Lentz template — a margin stable under
 seed convergence (5/5 seeds to 0.02%), two-resolution common-grid comparison,
@@ -73,8 +74,9 @@ step by analytic or stock-metric regression anchors. Treating warp metrics as
 an optimization domain is only informative if the objective is physically
 meaningful, and our central methodological finding is that it is not obvious
 what "better" means: family rankings **invert** between a raw-violation
-measure and a payload-normalized one in every cross-family comparison we ran
-(four of four). Comparative statements of the form "metric A requires less
+measure and a payload-normalized one in four of the five cross-family
+comparisons we ran; the fifth (Natário vs stock Lentz) loses under both
+measures, the exception that shows crossings are common, not universal. Comparative statements of the form "metric A requires less
 exotic matter than metric B" — common in the constructive literature — are
 ill-posed until a normalization is declared.
 
@@ -109,8 +111,9 @@ Contributions:
   CMA-ES, and a common-grid verdict protocol. ~1,200 Einstein-solver
   evaluations, zero failures, on 2-core commodity hardware.
 - **C2 (measure dependence).** Rankings invert between raw-violation and
-  payload-normalized objectives in 4/4 family pairs studied. Comparative
-  claims about exotic-matter requirements are measure-relative.
+  payload-normalized objectives in 4/5 family pairs studied (the fifth
+  loses under both). Comparative claims about exotic-matter requirements
+  are measure-relative.
 - **C3 (optimized Lentz).** A smoothed, stretched Lentz variant beats the
   stock template by 1.6× per m³ of payload, surviving a four-gate
   verification chain (convergence, common grid, time dependence, continuum
@@ -253,7 +256,7 @@ note the two columns do NOT induce the same order (§3.2):
 | warp_shell_tov | 0.04730 | 125.28 | 30×5 | 4.0% | mass-flat under utility (§3.4) |
 | modified_time | 0.05141 | 124.21 | 40×1 | — | collapses to A≈1 (§3.4) |
 | gen_alcubierre | 0.05338 | **124.27** | 40×3 | 2.9% | raw-violation leader |
-| natario | [TODO: search pending] | [TODO] | | | |
+| natario | 0.07265 | 127.29 | 40×1 | — | worst under BOTH measures (§3.5) |
 
 Read down the raw column and the ranking nearly reverses: the utility
 winner is the raw-violation *loser* among optimized families, and vice
@@ -269,8 +272,10 @@ Same candidates, same grids, both measures:
 | gen_alcubierre vs stock Lentz | wins both (+2.41/+2.06) | loses both (−0.012/−0.015) |
 | modified_time vs stock Lentz | wins both (+2.47/+2.11) | loses both (−0.010/−0.013) |
 | warp_shell_tov vs optimized Lentz | wins both (+1.35/+1.14) | loses both (−0.021/−0.015) |
+| natario vs stock Lentz | loses both (−0.60/−1.05) | loses both (−0.031/−0.034) — no crossing |
 
-Every cross-family comparison we ran inverts between measures. Raw violation
+Four of the five cross-family comparisons invert between measures; the
+Natário family is the exception, losing under both. Raw violation
 rewards diffuse, low-peak configurations regardless of what they transport;
 per-payload normalization rewards violation-efficient transport. Neither is
 "correct" — they answer different questions — but published comparisons that
@@ -358,8 +363,14 @@ Eulerian expansion vanishes in the continuum — confirmed on-grid (θ falling
 4.0e-2 lobes) — while the violation is carried by shear (1.4e-3 vs 5.8e-4).
 Zero expansion is kinematic, not thermodynamic: NEC/WEC violations are the
 same order as Alcubierre's at equal v. Its solenoidal field diverts shift
-tangentially near the wall, compacting the co-moving core.
-[TODO: search + S3 verdicts pending.]
+tangentially near the wall, compacting the co-moving core — and the search
+confirms the predicted cost: the optimum (R = 9.98 m at the bound,
+σ = 0.91 /m; 40 evals, seed 1) scores utility 0.0727, the worst of any
+family, and loses the common-grid comparison to stock Lentz under BOTH
+measures (violation −0.60/−1.05; utility −0.031/−0.034 at Ns = 25/33) — the
+only family with no verdict crossing. Eliminating expansion neither reduces
+the violation nor buys payload efficiency; it relocates the cost, exactly as
+Natário's own construction implies.
 
 ### 3.6 Quantum-inequality gate
 

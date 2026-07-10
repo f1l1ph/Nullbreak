@@ -178,7 +178,14 @@ date: 2026-07-09
     retrained on 20 rows: 1.8% interpolation across 6 decades. Incidents
     (units trap; my false alarm) logged in docs/t1-sweep-001.md. T1
     background track now has its seed dataset + trained scaffold.
-  - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
+  - **Natário (Task G): ✅ COMPLETE.** Search: utility 0.07265 (worst of
+    any family; R at bound, σ=0.91). S3: loses BOTH measures at both Ns —
+    first non-crossing pair (C2 updated to 4/5 crossings across the
+    preprint). Zero-expansion anchor test stays as permanent CI. Leaderboard
+    regenerated. Physics: eliminating expansion relocates the violation
+    (into shear + a compact core), it does not reduce it.
+  - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI, NOW
+    LAUNCHING);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 
