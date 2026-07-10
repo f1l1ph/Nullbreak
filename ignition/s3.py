@@ -44,8 +44,12 @@ DEFAULT_DOMAIN = 30.0  # m; contains both structures (see module docstring)
 
 def _score_result(result: dict) -> dict:
     """Score + key violation numbers from a driver result."""
+    vol = result.get("transport", {}).get("volume")
     return {
         "score": violation_score(result),
+        "utility_score": (violation_score(result) / vol
+                          if vol and vol > 0 else None),
+        "transport_volume": vol,
         "nec_min": result["energy_conditions"]["nec_min"],
         "wec_min": result["energy_conditions"]["wec_min"],
         "neg_energy": result["energy_density"]["negative"],
@@ -104,6 +108,8 @@ def s3_compare(
         else:
             cand = _score_result(evaluate_fam(family, {**grid, **candidate}))
         lentz = _eval_scored(evaluate, "lentz", {**grid, "scale": lentz_scale})
+        has_util = (cand["utility_score"] is not None
+                    and lentz["utility_score"] is not None)
         rows.append({
             "Ns": ns,
             "dx": domain / (ns - 1),
@@ -111,9 +117,17 @@ def s3_compare(
             "lentz": lentz,
             "margin": lentz["score"] - cand["score"],  # >0 = candidate better
             "candidate_below": cand["score"] < lentz["score"],
+            "margin_utility": (lentz["utility_score"] - cand["utility_score"]
+                               if has_util else None),
+            "candidate_below_utility": (
+                cand["utility_score"] < lentz["utility_score"]
+                if has_util else None),
         })
 
     verdict = all(r["candidate_below"] for r in rows)
+    utility_flags = [r["candidate_below_utility"] for r in rows]
+    verdict_utility = (all(utility_flags)
+                       if all(f is not None for f in utility_flags) else None)
     margins = [r["margin"] for r in rows]
     report = {
         "candidate": candidate,
@@ -123,6 +137,7 @@ def s3_compare(
         "lentz_scale": lentz_scale,
         "resolutions": rows,
         "verdict_below_lentz": verdict,
+        "verdict_below_lentz_utility": verdict_utility,
         "margin_widens_with_ns": margins == sorted(margins) and len(margins) > 1,
     }
     if out_path:

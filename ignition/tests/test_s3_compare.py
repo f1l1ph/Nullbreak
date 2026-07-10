@@ -82,6 +82,37 @@ def test_verdict_requires_all_resolutions():
     assert report["verdict_below_lentz"] is False
 
 
+def test_utility_verdict_when_transport_reported():
+    # Candidate: milder violation but small payload; Lentz: worse violation,
+    # big payload -> violation verdict and utility verdict DISAGREE.
+    def evaluate_with_vol(family, params):
+        nec = -1e40 if family == "alcubierre" else -1e42
+        vol = 100.0 if family == "alcubierre" else 5000.0
+        return {
+            "energy_conditions": {"nec_min": nec, "wec_min": nec,
+                                  "sec_min": 0.0, "dec_min": 0.0},
+            "energy_density": {"min": nec, "max": 0.0, "total": 0.0,
+                               "negative": nec},
+            "total_energy": 0.0,
+            "transport": {"cells": int(vol), "volume": vol},
+        }
+
+    report = s3_compare(CAND, resolutions=(25,), evaluate=evaluate_with_vol)
+    row = report["resolutions"][0]
+    assert report["verdict_below_lentz"] is True          # 40 < 42 log-units
+    assert row["candidate"]["utility_score"] == pytest.approx(row["candidate"]["score"] / 100.0)
+    # per-m^3 the big-payload Lentz wins: 42/5000 < 40/100
+    assert report["verdict_below_lentz_utility"] is False
+    assert row["margin_utility"] < 0
+
+
+def test_utility_verdict_none_without_transport():
+    evaluate, _ = _stub({"alcubierre": -1e40, "lentz": -1e42})
+    report = s3_compare(CAND, resolutions=(25,), evaluate=evaluate)
+    assert report["verdict_below_lentz_utility"] is None
+    assert report["resolutions"][0]["margin_utility"] is None
+
+
 def test_tie_is_not_strictly_below():
     evaluate, _ = _stub({"alcubierre": -1e40, "lentz": -1e40})
     report = s3_compare(CAND, resolutions=(25,), evaluate=evaluate)
