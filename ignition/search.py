@@ -1,0 +1,309 @@
+"""T2 search harness: CMA-ES over warp-metric parameters (blueprint 30, ADR-001).
+
+Minimizes an energy-condition-violation score over a parameterized metric
+family, evaluated by Warp Factory via :func:`ignition.driver.evaluate_metric`
+(Docker, ~15 s/eval on the reference grid). First family: Alcubierre shape
+parameters at a **fixed transport spec** — the bubble speed ``v`` and the grid
+are pinned so the optimizer cannot "win" by simply not warping (v -> 0 zeroes
+every violation trivially); it must trade wall shape instead.
+
+Objective
+---------
+For a driver result with energy-condition minima ``nec_min``/``wec_min``
+(negative = violated, magnitudes ~1e40+ J/m^3) and integrated negative energy
+``neg_energy`` (J):
+
+    score = log10(1 + |min(0, nec_min)|)
+          + log10(1 + |min(0, wec_min)|)
+          + log10(1 + |neg_energy|)
+
+Log-compression keeps the landscape O(100) and smooth for CMA-ES across the
+~40-order dynamic range. A perfect (violation-free, no-negative-energy) metric
+scores exactly 0; failed evaluations receive ``PENALTY`` (1e3) so the search
+routes around crashing regions without dying.
+
+S3 baseline
+-----------
+``lentz_baseline()`` evaluates the Lentz soliton on its R3-validated geometry at
+the same ``v`` as the search reference and caches the result + its score in
+``data/t2_search/lentz_baseline.json``. S3 success = a candidate scoring below
+that baseline *after* re-evaluating both on one common grid (the cached baseline
+uses the Lentz-validated box, so treat it as a reference line, not a verdict —
+Lentz's violation magnitude is grid-artifact-dominated; see the R3 diary).
+
+Determinism
+-----------
+Warp Factory is deterministic on a fixed grid; CMA-ES is seeded. A run is fully
+reproducible from (seed, reference, bounds), all of which are recorded in the
+run's ``meta`` record and ``summary.json``.
+
+Usage
+-----
+    python -m ignition.search --max-evals 40 --seed 1 --out data/t2_search/run1
+"""
+
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+
+import cma
+
+from ignition.driver import evaluate_metric
+
+# --- fixed transport spec + grid (R3-validated Alcubierre coarse config) -------
+REFERENCE = {
+    "family": "alcubierre",
+    "Ns": 25,            # grid points per spatial axis
+    "domain": 20.0,      # full box side, metres -> gridScale = domain/(Ns-1)
+    "v": 0.1,            # bubble speed in units of c (fixed: subluminal spec)
+}
+
+# Search space: normalized x in [0,1]^n mapped to physical parameter bounds.
+# R floor = 2 m is a realizability constraint (bubble must hold a payload);
+# sigma bounds keep the wall resolvable on the reference grid.
+PARAM_BOUNDS = {
+    "R": (2.0, 7.0),         # bubble radius, m
+    "sigma": (0.25, 4.0),    # wall sharpness, 1/m
+}
+PARAM_NAMES = tuple(PARAM_BOUNDS)  # ("R", "sigma")
+
+PENALTY = 1e3  # score assigned to failed evaluations (normal scores are ~130)
+
+DEFAULT_BASELINE_PATH = Path("data/t2_search/lentz_baseline.json")
+
+# Lentz reference geometry: the R3-validated coarse configuration, with v taken
+# from REFERENCE so baseline and candidates share the same transport spec.
+LENTZ_REFERENCE = {
+    "family": "lentz",
+    "Ns": 25,
+    "domain": 30.0,
+    "scale": 5.0,
+}
+
+
+def to_physical(x) -> dict:
+    """Map normalized search coordinates x in [0,1]^n to physical parameters."""
+    if len(x) != len(PARAM_NAMES):
+        raise ValueError(f"expected {len(PARAM_NAMES)} coords, got {len(x)}")
+    out = {}
+    for xi, name in zip(x, PARAM_NAMES):
+        lo, hi = PARAM_BOUNDS[name]
+        out[name] = lo + float(xi) * (hi - lo)
+    return out
+
+
+def violation_score(result: dict) -> float:
+    """Scalar objective from a driver result. 0 = no violation, no negative energy."""
+    ec = result["energy_conditions"]
+    neg = result["energy_density"]["negative"]
+    return (
+        math.log10(1.0 + abs(min(0.0, ec["nec_min"])))
+        + math.log10(1.0 + abs(min(0.0, ec["wec_min"])))
+        + math.log10(1.0 + abs(min(0.0, neg)))
+    )
+
+
+def _driver_params(physical: dict, reference: dict) -> dict:
+    """Assemble the evaluate_metric params dict for a candidate."""
+    ns = reference["Ns"]
+    return {
+        "Ns": ns,
+        "gridScale": reference["domain"] / (ns - 1),
+        "v": reference["v"],
+        **physical,
+    }
+
+
+def make_objective(evaluate=evaluate_metric, log_path=None, reference=REFERENCE):
+    """Build the CMA-ES objective: normalized x -> violation score.
+
+    Args:
+        evaluate: driver-compatible callable (injectable for tests).
+        log_path: optional JSONL file; one record is appended per evaluation.
+        reference: fixed grid + transport spec (see REFERENCE).
+
+    Returns:
+        (objective, records) — the callable and the in-memory list of records.
+    """
+    records = []
+    log_file = Path(log_path) if log_path else None
+    if log_file:
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+
+    def objective(x) -> float:
+        physical = to_physical(x)
+        params = _driver_params(physical, reference)
+        t0 = time.monotonic()
+        try:
+            result = evaluate(reference["family"], params)
+            score = violation_score(result)
+            record = {
+                "n": len(records),
+                "x": [float(v) for v in x],
+                "params": physical,
+                "score": score,
+                "nec_min": result["energy_conditions"]["nec_min"],
+                "wec_min": result["energy_conditions"]["wec_min"],
+                "neg_energy": result["energy_density"]["negative"],
+                "total_energy": result["total_energy"],
+                "status": "ok",
+                "t_wall_s": round(time.monotonic() - t0, 2),
+            }
+        except Exception as exc:  # noqa: BLE001 — any eval failure -> penalty
+            score = PENALTY
+            record = {
+                "n": len(records),
+                "x": [float(v) for v in x],
+                "params": physical,
+                "score": score,
+                "status": "error",
+                "error": f"{type(exc).__name__}: {exc}",
+                "t_wall_s": round(time.monotonic() - t0, 2),
+            }
+        records.append(record)
+        if log_file:
+            with log_file.open("a") as fh:
+                fh.write(json.dumps(record) + "\n")
+        return score
+
+    return objective, records
+
+
+def lentz_baseline(
+    evaluate=evaluate_metric,
+    path: Path = DEFAULT_BASELINE_PATH,
+    v: float = REFERENCE["v"],
+    force: bool = False,
+) -> dict:
+    """Compute (or load cached) Lentz S3 reference: driver result + score.
+
+    The baseline shares the search's transport spec ``v`` but keeps the Lentz
+    R3-validated domain; see the module docstring for the comparability caveat.
+    """
+    path = Path(path)
+    if path.exists() and not force:
+        cached = json.loads(path.read_text())
+        if cached.get("v") == v and cached.get("reference") == LENTZ_REFERENCE:
+            return cached
+
+    ns = LENTZ_REFERENCE["Ns"]
+    result = evaluate(
+        "lentz",
+        {
+            "Ns": ns,
+            "gridScale": LENTZ_REFERENCE["domain"] / (ns - 1),
+            "v": v,
+            "scale": LENTZ_REFERENCE["scale"],
+        },
+    )
+    baseline = {
+        "v": v,
+        "reference": LENTZ_REFERENCE,
+        "score": violation_score(result),
+        "nec_min": result["energy_conditions"]["nec_min"],
+        "wec_min": result["energy_conditions"]["wec_min"],
+        "neg_energy": result["energy_density"]["negative"],
+        "total_energy": result["total_energy"],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(baseline, indent=2) + "\n")
+    return baseline
+
+
+def run_search(
+    max_evals: int,
+    seed: int,
+    out_dir,
+    evaluate=evaluate_metric,
+    reference=REFERENCE,
+    popsize: int = 4,
+    sigma0: float = 0.25,
+    baseline: dict | None = None,
+) -> dict:
+    """Run a seeded CMA-ES search; write evals.jsonl + summary.json to out_dir.
+
+    Returns the summary dict (best score/params, baseline for context, meta).
+    """
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    log_path = out_dir / "evals.jsonl"
+
+    meta = {
+        "reference": reference,
+        "bounds": PARAM_BOUNDS,
+        "seed": seed,
+        "popsize": popsize,
+        "sigma0": sigma0,
+        "max_evals": max_evals,
+    }
+    with log_path.open("a") as fh:
+        fh.write(json.dumps({"meta": meta}) + "\n")
+
+    objective, records = make_objective(evaluate, log_path, reference)
+
+    es = cma.CMAEvolutionStrategy(
+        [0.5] * len(PARAM_NAMES),
+        sigma0,
+        {
+            "bounds": [0.0, 1.0],
+            "seed": seed,
+            "popsize": popsize,
+            "maxfevals": max_evals,
+            "verbose": -9,
+        },
+    )
+    while not es.stop() and len(records) < max_evals:
+        xs = es.ask()
+        es.tell(xs, [objective(x) for x in xs])
+
+    ok = [r for r in records if r["status"] == "ok"]
+    best = min(ok, key=lambda r: r["score"]) if ok else None
+    summary = {
+        "meta": meta,
+        "n_evals": len(records),
+        "n_failed": len(records) - len(ok),
+        "best": best,
+        "baseline": baseline,
+        "below_baseline": (
+            bool(best and baseline and best["score"] < baseline["score"])
+            if baseline
+            else None
+        ),
+    }
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="T2 metric search (CMA-ES / Warp Factory)")
+    parser.add_argument("--max-evals", type=int, default=40)
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--out", type=Path, required=True, help="run output dir")
+    parser.add_argument("--popsize", type=int, default=4)
+    parser.add_argument("--skip-baseline", action="store_true")
+    args = parser.parse_args(argv)
+
+    baseline = None
+    if not args.skip_baseline:
+        baseline = lentz_baseline()
+        print(f"Lentz baseline: score={baseline['score']:.2f} "
+              f"nec_min={baseline['nec_min']:.3e}")
+
+    summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline)
+    best = summary["best"]
+    if best:
+        print(f"best: score={best['score']:.2f} params={best['params']} "
+              f"nec_min={best['nec_min']:.3e}")
+        if summary["below_baseline"] is not None:
+            print(f"below Lentz baseline: {summary['below_baseline']} "
+                  "(S3 claim requires a common-grid re-run; see module docstring)")
+    else:
+        print("no successful evaluations")
+    print(f"wrote {args.out}/evals.jsonl and summary.json ({summary['n_evals']} evals)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
