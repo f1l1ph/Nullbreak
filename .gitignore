@@ -4,12 +4,12 @@
 *.pem
 *.secret
 
-# Data artifacts (large files)
-data/
+# Data artifacts (large files). NOTE: must be data/* not data/ — git never
+# descends into an ignored directory, so !-negations inside would be dead.
+data/*
 !data/.gitkeep
 # ...except surrogate training data (small JSONL, versioned provenance)
 !data/t1_surrogate/
-!data/t1_surrogate/**
 
 # Python
 __pycache__/

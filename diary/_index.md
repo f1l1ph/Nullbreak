@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-10-t1-sweep]] — T1 sweep-001: 20 rows, all Lifshitz/analytic-validated (median 2.7%); surrogate retrained (1.8% interp)
 - [[2026-07-10-qi-analysis]] — Ford-Roman QI gate: both S3 optima FORBIDDEN by ~1e70-1e73 as macroscopic semiclassical configs (PF-1997 quantified; F3)
 - [[2026-07-10-bm-modified-time]] — BM modified-time family: isolated lapse knob WORSENS NEC (convex, min at A=1); search collapsed to stock Alcubierre
 - [[2026-07-10-continuum-limit]] — continuum extrapolation: S3 margin +0.0068, CI [+0.0024,+0.0112] excludes 0 — verdict SURVIVES (8-pt; 6-pt was inconclusive)

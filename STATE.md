@@ -172,6 +172,12 @@ date: 2026-07-09
     resolutions (driver offset hook validated: zero-offset bit-identical,
     sub-cell offset perturbs NEC 3.6%). LAUNCH AFTER natario chain frees
     the cores (~1.5-2 h run).
+  - **T1 sweep-001: ✅ COMPLETE (Task D, 2026-07-10).** 18 dielectric rows
+    + 2 PEC controls, ALL validated vs exact references (Lifshitz/analytic):
+    median 2.7%, max 7.8%. Data committed (data/t1_surrogate/). Surrogate
+    retrained on 20 rows: 1.8% interpolation across 6 decades. Incidents
+    (units trap; my false alarm) logged in docs/t1-sweep-001.md. T1
+    background track now has its seed dataset + trained scaffold.
   - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
