@@ -105,6 +105,24 @@ def violation_score(result: dict) -> float:
     )
 
 
+def utility_score(result: dict) -> float:
+    """Violation score per m^3 of transported (co-moving) volume.
+
+    The raw violation score is nearly size-neutral, so the optimizer drifts
+    bubble size to its bounds (seen in the seed-1 family runs). Dividing by
+    the transported volume — the driver's count of cells whose x-shift is
+    within 5% of full bubble velocity — makes payload capacity count: bigger
+    useful interiors score better per unit of violation. A candidate that
+    transports NOTHING (e.g. a wall smoothed into nonexistence, or a shift
+    that never reaches v) gets PENALTY: it is not a transport metric at all,
+    which also closes the "smooth everything away" exploit.
+    """
+    vol = result["transport"]["volume"]
+    if vol <= 0:
+        return PENALTY
+    return violation_score(result) / vol
+
+
 def _driver_params(physical: dict, reference: dict) -> dict:
     """Assemble the evaluate_metric params dict for a candidate."""
     ns = reference["Ns"]
@@ -116,7 +134,8 @@ def _driver_params(physical: dict, reference: dict) -> dict:
     }
 
 
-def make_objective(evaluate=None, log_path=None, reference=None, family=None):
+def make_objective(evaluate=None, log_path=None, reference=None, family=None,
+                   utility=False):
     """Build the CMA-ES objective: normalized x -> violation score.
 
     Args:
@@ -158,12 +177,14 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None):
         t0 = time.monotonic()
         try:
             result = evaluate(family_label if family is None else family, params)
-            score = violation_score(result)
+            score = utility_score(result) if utility else violation_score(result)
             record = {
                 "n": len(records),
                 "x": [float(v) for v in x],
                 "params": physical,
                 "score": score,
+                "violation_score": violation_score(result),
+                "transport_volume": result.get("transport", {}).get("volume"),
                 "nec_min": result["energy_conditions"]["nec_min"],
                 "wec_min": result["energy_conditions"]["wec_min"],
                 "neg_energy": result["energy_density"]["negative"],
@@ -205,7 +226,8 @@ def lentz_baseline(
     path = Path(path)
     if path.exists() and not force:
         cached = json.loads(path.read_text())
-        if cached.get("v") == v and cached.get("reference") == LENTZ_REFERENCE:
+        if (cached.get("v") == v and cached.get("reference") == LENTZ_REFERENCE
+                and "utility_score" in cached):
             return cached
 
     ns = LENTZ_REFERENCE["Ns"]
@@ -222,6 +244,8 @@ def lentz_baseline(
         "v": v,
         "reference": LENTZ_REFERENCE,
         "score": violation_score(result),
+        "utility_score": utility_score(result),
+        "transport_volume": result["transport"]["volume"],
         "nec_min": result["energy_conditions"]["nec_min"],
         "wec_min": result["energy_conditions"]["wec_min"],
         "neg_energy": result["energy_density"]["negative"],
@@ -242,11 +266,13 @@ def run_search(
     sigma0: float = 0.25,
     baseline: dict | None = None,
     family=None,
+    utility: bool = False,
 ) -> dict:
     """Run a seeded CMA-ES search; write evals.jsonl + summary.json to out_dir.
 
     Pass ``family`` (a MetricFamily) to search a custom family; defaults to the
-    legacy 2-param Alcubierre space. Returns the summary dict.
+    legacy 2-param Alcubierre space. ``utility=True`` switches the objective to
+    the volume-normalized :func:`utility_score`. Returns the summary dict.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -257,6 +283,7 @@ def run_search(
         reference = family.reference
     meta = {
         "family": family.name if family is not None else REFERENCE["family"],
+        "objective": "utility" if utility else "violation",
         "reference": reference if reference is not None else REFERENCE,
         "bounds": bounds,
         "seed": seed,
@@ -267,7 +294,8 @@ def run_search(
     with log_path.open("a") as fh:
         fh.write(json.dumps({"meta": meta}) + "\n")
 
-    objective, records = make_objective(evaluate, log_path, reference, family=family)
+    objective, records = make_objective(evaluate, log_path, reference,
+                                        family=family, utility=utility)
 
     es = cma.CMAEvolutionStrategy(
         [0.5] * len(bounds),
@@ -286,6 +314,8 @@ def run_search(
 
     ok = [r for r in records if r["status"] == "ok"]
     best = min(ok, key=lambda r: r["score"]) if ok else None
+    # Compare like-for-like: utility runs against the baseline's utility score.
+    _bkey = "utility_score" if utility else "score"
     summary = {
         "meta": meta,
         "n_evals": len(records),
@@ -293,8 +323,8 @@ def run_search(
         "best": best,
         "baseline": baseline,
         "below_baseline": (
-            bool(best and baseline and best["score"] < baseline["score"])
-            if baseline
+            bool(best and best["score"] < baseline[_bkey])
+            if baseline and best and _bkey in baseline
             else None
         ),
     }
@@ -312,6 +342,9 @@ def main(argv=None) -> int:
     parser.add_argument("--family", default=None,
                         help="registered MetricFamily name (default: legacy "
                              "2-param Alcubierre)")
+    parser.add_argument("--utility", action="store_true",
+                        help="volume-normalized objective (violation per m^3 "
+                             "of transported interior)")
     args = parser.parse_args(argv)
 
     family = None
@@ -330,7 +363,8 @@ def main(argv=None) -> int:
               f"nec_min={baseline['nec_min']:.3e}")
 
     summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline,
-                         popsize=args.popsize, family=family)
+                         popsize=args.popsize, family=family,
+                         utility=args.utility)
     best = summary["best"]
     if best:
         print(f"best: score={best['score']:.2f} params={best['params']} "

@@ -103,6 +103,16 @@ r = sqrt(X.^2 + Y.^2 + Z.^2);
 [~, li] = min(T00(:));
 out.min_cell_radius = r(li);
 
+% --- transported (co-moving payload) volume: cells riding WITH the bubble,
+% i.e. x-shift within 5% of full bubble velocity in the travel direction.
+% g_{01} is the covariant shift beta_1 for every family here and the payload
+% region has g01 = -v (so the signed test excludes counter-moving regions,
+% e.g. the wfx=-2 rear lobe of the Lentz template, which is not payload).
+% Zero cells => the metric transports nothing.
+g01 = squeeze(metric.tensor{1,2});
+out.transport_cells  = sum(g01(:) <= -0.95*v);
+out.transport_volume = out.transport_cells * dV;
+
 if strcmp(family, 'alcubierre')
     % Closed-form Alcubierre Eulerian energy density (SI):
     %   rho = c^4/(8 pi G) * [ -(v^2 (y^2+z^2)/(4 r^2)) (f'(r))^2 ]
@@ -181,6 +191,16 @@ r = sqrt(X.^2 + Y.^2 + Z.^2);
 [~, li] = min(T00(:));
 out.min_cell_radius = r(li);
 
+% --- transported (co-moving payload) volume: cells riding WITH the bubble,
+% i.e. x-shift within 5% of full bubble velocity in the travel direction.
+% g_{01} is the covariant shift beta_1 for every family here and the payload
+% region has g01 = -v (so the signed test excludes counter-moving regions,
+% e.g. the wfx=-2 rear lobe of the Lentz template, which is not payload).
+% Zero cells => the metric transports nothing.
+g01 = squeeze(metric.tensor{1,2});
+out.transport_cells  = sum(g01(:) <= -0.95*v);
+out.transport_volume = out.transport_cells * dV;
+
 printf('@@@JSON_START@@@\n%s\n@@@JSON_END@@@\n', jsonencode(out));
 
 function y = vec(A)
@@ -245,6 +265,10 @@ def _package_result(metric_family: str, params: dict, raw: dict) -> dict:
         "dec": _satisfied(raw["dec_min"], ec_scale),
         "total_energy": raw["total_energy"],
         "min_cell_radius": raw["min_cell_radius"],
+        "transport": {
+            "cells": raw["transport_cells"],
+            "volume": raw["transport_volume"],   # m^3 of co-moving interior
+        },
     }
 
 

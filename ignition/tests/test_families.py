@@ -109,3 +109,9 @@ def test_family_smoke_real(family):
         assert isinstance(ec[key], float)
     # Any genuinely warping metric at v=0.1 shows T00 structure on the grid.
     assert result["energy_density"]["min"] < 0 or result["energy_density"]["max"] > 0
+    # Transport reporting (utility objective input): present and sane.
+    assert result["transport"]["cells"] >= 0
+    assert result["transport"]["volume"] == pytest.approx(
+        result["transport"]["cells"]
+        * (family.reference["domain"] / (17 - 1)) ** 3
+    )

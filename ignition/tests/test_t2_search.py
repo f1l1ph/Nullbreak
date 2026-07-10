@@ -24,11 +24,13 @@ from ignition.search import (
     make_objective,
     run_search,
     to_physical,
+    utility_score,
     violation_score,
 )
 
 
-def _stub_result(nec_min=-1e40, wec_min=-2e40, neg=-3e45, total=1e44):
+def _stub_result(nec_min=-1e40, wec_min=-2e40, neg=-3e45, total=1e44,
+                 volume=100.0):
     """Minimal driver-shaped result dict."""
     return {
         "energy_conditions": {"nec_min": nec_min, "wec_min": wec_min,
@@ -36,6 +38,7 @@ def _stub_result(nec_min=-1e40, wec_min=-2e40, neg=-3e45, total=1e44):
         "energy_density": {"min": nec_min, "max": 0.0, "total": total,
                            "negative": neg},
         "total_energy": total,
+        "transport": {"cells": int(volume), "volume": volume},
     }
 
 
@@ -58,6 +61,55 @@ def test_violation_score_monotone_in_violation():
     assert violation_score(_stub_result(nec_min=-1e42)) > violation_score(
         _stub_result(nec_min=-1e40)
     )
+
+
+# --- fast: utility (volume-normalized) objective ----------------------------------
+
+def test_utility_score_divides_by_volume():
+    r = _stub_result(volume=200.0)
+    assert utility_score(r) == pytest.approx(violation_score(r) / 200.0)
+
+
+def test_utility_score_rewards_bigger_bubbles():
+    # Same violation, double the payload volume -> better (lower) score.
+    small = _stub_result(volume=50.0)
+    big = _stub_result(volume=500.0)
+    assert utility_score(big) < utility_score(small)
+
+
+def test_utility_score_penalizes_zero_transport():
+    # A metric that transports nothing is not a candidate at all.
+    assert utility_score(_stub_result(volume=0.0)) == PENALTY
+
+
+def test_make_objective_utility_mode(tmp_path):
+    def stub(family, params):
+        return _stub_result(volume=250.0)
+
+    objective, records = make_objective(evaluate=stub,
+                                        log_path=tmp_path / "e.jsonl",
+                                        utility=True)
+    score = objective([0.5, 0.5])
+    assert score == pytest.approx(utility_score(_stub_result(volume=250.0)))
+    rec = records[0]
+    assert rec["transport_volume"] == 250.0
+    assert rec["violation_score"] == pytest.approx(
+        violation_score(_stub_result()))
+    assert rec["score"] < rec["violation_score"]  # divided by 250 m^3
+
+
+def test_run_search_utility_meta_and_baseline(tmp_path):
+    def stub(family, params):
+        return _stub_result(volume=100.0)
+
+    baseline = {"score": 126.0, "utility_score": 2.0}
+    summary = run_search(8, seed=3, out_dir=tmp_path, evaluate=stub,
+                         baseline=baseline, utility=True)
+    assert summary["meta"]["objective"] == "utility"
+    # Like-for-like: compared against baseline utility_score (2.0), not 126.0.
+    expected = utility_score(_stub_result(volume=100.0))
+    assert summary["best"]["score"] == pytest.approx(expected)
+    assert summary["below_baseline"] is (expected < 2.0)
 
 
 # --- fast: parameter mapping ----------------------------------------------------
