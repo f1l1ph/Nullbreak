@@ -19,7 +19,7 @@ from ignition.driver import OCTAVE_IMAGE
 from ignition.metrics.families import FAMILIES, evaluate_family
 
 EXPECTED_FAMILIES = {"gen_alcubierre", "warp_shell", "warp_shell_tov",
-                     "lentz_smoothed", "modified_time"}
+                     "lentz_smoothed", "modified_time", "natario"}
 
 ALL_FAMILIES = sorted(FAMILIES.values(), key=lambda f: f.name)
 
@@ -167,6 +167,48 @@ def test_family_smoke_real(family):
         result["transport"]["cells"]
         * (family.reference["domain"] / (17 - 1)) ** 3
     )
+
+
+@pytest.mark.slow
+def test_natario_zero_expansion_signature():
+    """Natario's defining property: solenoidal shift => Eulerian expansion
+    theta -> 0 in the continuum. Assert max|theta| is far below stock
+    Alcubierre's (same R, sigma, v, grid) and SHRINKS with resolution —
+    no hard threshold (grid theta is FD truncation, exactly 0 analytically).
+    (~15 s: 4 small solves + getScalars.)"""
+    if not _octave_available():
+        pytest.skip(f"docker or {OCTAVE_IMAGE} not available")
+
+    import ignition.driver as drv
+    fam = FAMILIES["natario"]
+    results = {}
+    for ns in (17, 21):
+        gs = 30.0 / (ns - 1)
+        script = f"""
+addpath('/opt/warpfactory-octave-shims');
+addpath(genpath('/opt/warp-factory'));
+Ns={ns}; gs={gs!r}; v=0.1; Nt=1; m=1;
+gridSize=[1,Ns,Ns,Ns];
+wc=[1,(Ns+1)/2*gs,(Ns+1)/2*gs,(Ns+1)/2*gs]; gsc=[1,gs,gs,gs];
+R_n=6.0; sig_n=0.5;
+{fam.code}
+nat = metric;
+metric_alc = metricGet_Alcubierre(gridSize, wc, 0.1, 6.0, 0.5, gsc);
+[te_n,~,~] = getScalars(nat);
+[te_a,~,~] = getScalars(metric_alc);
+out.nat_theta = max(abs(te_n(:)));
+out.alc_theta = max(abs(te_a(:)));
+printf('@@@JSON_START@@@\\n%s\\n@@@JSON_END@@@\\n', jsonencode(out));
+"""
+        results[ns] = drv._run_octave(script, OCTAVE_IMAGE, 600)
+
+    for ns, r in results.items():
+        # far below Alcubierre's physical expansion at the same grid
+        assert r["nat_theta"] < 0.3 * r["alc_theta"], (
+            f"Ns={ns}: Natario theta {r['nat_theta']:.2e} not << "
+            f"Alcubierre {r['alc_theta']:.2e}")
+    # and converging toward the analytic zero with resolution
+    assert results[21]["nat_theta"] < results[17]["nat_theta"]
 
 
 @pytest.mark.slow

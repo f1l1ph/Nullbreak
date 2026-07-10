@@ -283,6 +283,70 @@ metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
 ))
 
 # =============================================================================
+# Family (e) — Natário 2002 zero-expansion warp (Task G).
+#
+# Natário (Class. Quantum Grav. 19, 1157 (2002), gr-qc/0110086): the warp
+# drive as a DIVERGENCE-FREE shift field X on flat slices (alpha=1,
+# gamma=delta), so the Eulerian expansion theta = div X vanishes identically —
+# rebutting the "contract front / expand rear" picture. The EC violation does
+# not vanish: it is carried by SHEAR instead (container-measured: Natario
+# max|shear^2| 1.4e-3 vs Alcubierre 5.8e-4 interior, while max|theta| falls
+# 7.7e-3 -> 3.4e-3 with Ns 17->21 vs Alcubierre's resolution-stable 4.0e-2).
+# First solenoidal-shift family in the registry; every other family has
+# nonzero expansion lobes.
+#
+# Spherical form X^r = 2 v f cos(th), X^th = -v(2f + r f') sin(th) with
+# f: 1/2 (interior, uniform co-motion X = v x_hat -> g01 = -v, transport
+# criterion satisfied; LAB frame deliberately — the comoving variant would
+# register zero transport) -> 0 (exterior, Minkowski to 6e-9 at the box
+# boundary). div X = 0 exactly for ANY f(r) (verified analytically and by
+# central-difference div X on the grid). Origin regularized (rr = max(r,1e-9);
+# all 1/r terms carry vanishing numerators).
+#
+# F3: still violates NEC/WEC everywhere (NEC_min ~ -8.4e40 at defaults, same
+# order as Alcubierre at v=0.1) — zero expansion is a kinematic statement,
+# not an energy reduction. Compact co-moving core (solenoidal field diverts
+# shift tangentially near the wall) => expect a worse utility score at equal
+# R than Alcubierre-types; that is physics, not a bug.
+# =============================================================================
+NATARIO = register(MetricFamily(
+    name="natario",
+    bounds={
+        "R_n": (3.0, 10.0),    # bubble radius, m (keep R + 3/sigma <~ 14)
+        "sig_n": (0.3, 1.0),   # wall sharpness, 1/m
+    },
+    doc=("Natario 2002 zero-expansion warp: divergence-free shift, violation "
+         "carried by shear not expansion. Kinematic counterpoint to the "
+         "Alcubierre family; still violates NEC/WEC everywhere."),
+    anchor=("solenoidal: max|expansion| << stock Alcubierre at matched grid "
+            "AND decreasing with Ns (continuum theta = 0); f=1/2 core -> "
+            "uniform co-motion g01 = -v"),
+    time_dependent=True,
+    code=r"""
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3); z=k*gsc(4)-wc(4);
+   rho2=y^2+z^2;
+   for t=1:gridSize(1)
+    xp=x-(t*gsc(1)-wc(1))*v*c;
+    r=sqrt(xp^2+rho2); rr=max(r,1e-9);
+    f =0.25*(1-tanh(sig_n*(r-R_n)));
+    fp=-0.25*sig_n*(sech(sig_n*(r-R_n)))^2;
+    Xx=v*(2*f+fp*rho2/rr); Xy=-v*fp*xp*y/rr; Xz=-v*fp*xp*z/rr;
+    beta{1}(t,i,j,k)=-Xx; beta{2}(t,i,j,k)=-Xy; beta{3}(t,i,j,k)=-Xz;
+   end
+  end
+ end
+end
+metric=struct(); metric.type="metric"; metric.name="Natario";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
+
+# =============================================================================
 # Family (c) — Parameterized Lentz with template smoothing.
 #
 # Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)
