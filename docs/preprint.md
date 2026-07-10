@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v1
+status: draft-v2
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v1 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v2 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -146,7 +146,19 @@ T⁰ⁱ) are bit-identical between modes — a free correctness check on the
 time-coordinate convention that we run as a regression test (agreement
 8.8×10⁻¹⁶ on the reported optimum).
 
-### 2.2 Validation anchors
+### 2.2 Metric families and validation anchors
+
+Six families, each a parameterized covariant-metric constructor (≤4 CMA-ES
+parameters; v fixed by the transport spec):
+
+| Family | Free parameters (bounds) | Construction |
+|---|---|---|
+| gen_alcubierre | R (3–10 m), σ (0.3–1 /m), w (0–4 m), asym (±3 m) | Alcubierre shift, flat-top + fore-aft asymmetric wall |
+| lentz_smoothed | scale (2.5–5 m), s (0–2.5 m), ar (0.6–1.8) | Lentz template, Gaussian shift smoothing + transverse stretch |
+| warp_shell | R1 (2–7 m), Rthick (2–6 m), M (0–2e27 kg), σ (0.3–1.5 /m) | shell + shift, Schwarzschild lapse, **no** pressure |
+| warp_shell_tov | M (1e25–2e27 kg), R1 (2–7 m), Rthick (2–6 m), smooth (50–1500) | native WF WarpShell: TOV pressure + numeric lapse |
+| modified_time | R (3–10 m), σ (0.3–1 /m), A (0.5–4) | Alcubierre + free interior lapse α_int = 1/A |
+| natario | R (3–10 m), σ (0.3–1 /m) | divergence-free (solenoidal) shift, zero expansion |
 
 Every family must reproduce a known result at a stated parameter point:
 
@@ -208,20 +220,44 @@ offset-mean margins (with spread) then feed the same model fits. A control
 requires the zero-offset configuration to be bit-identical to the unshifted
 pipeline. [TODO: offset-averaged results.]
 
+### 2.6 Quantum-inequality gate
+
+Optimized configurations are checked against the Ford–Roman quantum
+inequality [7] in the Pfenning–Ford manner [6]: the classical negative
+energy density in the bubble wall is treated as if it had to be supplied by
+a free quantum field, whose time-sampled energy density along a static
+observer's worldline obeys ⟨ρ⟩_τ ≥ −3ħ/(32π²c³τ⁴) (Lorentzian sampling,
+massless scalar; SI form −3.718×10⁻⁶²/τ⁴ J/m³). The sampling time is the
+wall-crossing time τ₀ = Δ/(vc), with a ±3× sensitivity band reported so the
+verdict cannot be an artifact of that choice; at v = 0.1c the relativistic
+correction Pfenning–Ford require at v ≈ c is negligible (γ = 1.005). Two
+technical points matter: the bound constrains the **observer energy density**
+(T⁰⁰, ∝ v²), not the momentum-dominated NEC map minimum (∝ v, an order of
+magnitude larger here), so the gate is evaluated on T⁰⁰; and the
+identification of classical Einstein-tensor sources with quantum ⟨T̂⟩ is the
+standard-but-heuristic step of this literature, stated as such.
+
 ## 3. Results
 
 ### 3.1 Family landscape
 
-Utility scores at the common spec (lower = better; converged where noted):
+Both measures at the common spec (lower = better; converged where noted).
+The utility column ranks families per m³ of payload; the raw-violation
+column is each best-candidate's common-grid violation score at Ns=25 —
+note the two columns do NOT induce the same order (§3.2):
 
-| Family | best utility | evals×seeds | CV | note |
-|---|---|---|---|---|
-| lentz_smoothed | **0.02607** | 150×5 | 0.02% | scale 5, smoothing 0.42 m, aspect 1.77 |
-| stock Lentz (baseline) | 0.04118 | — | — | scale 5 |
-| warp_shell_tov | 0.04730 | 30×5 | 4.0% | mass-flat under utility (§3.4) |
-| modified_time | 0.05141 | 40×1 | — | collapses to A≈1 (§3.4) |
-| gen_alcubierre | 0.05338 | 40×3 | 2.9% | |
-| natario | [TODO: search pending] | | | |
+| Family | best utility | raw violation (Ns=25) | evals×seeds | CV | note |
+|---|---|---|---|---|---|
+| lentz_smoothed | **0.02607** | 126.10 | 150×5 | 0.02% | scale 5, smoothing 0.42 m, aspect 1.77 |
+| stock Lentz (baseline) | 0.04118 | 126.69 | — | — | scale 5 |
+| warp_shell_tov | 0.04730 | 125.28 | 30×5 | 4.0% | mass-flat under utility (§3.4) |
+| modified_time | 0.05141 | 124.21 | 40×1 | — | collapses to A≈1 (§3.4) |
+| gen_alcubierre | 0.05338 | **124.27** | 40×3 | 2.9% | raw-violation leader |
+| natario | [TODO: search pending] | [TODO] | | | |
+
+Read down the raw column and the ranking nearly reverses: the utility
+winner is the raw-violation *loser* among optimized families, and vice
+versa — §3.2 makes this pairwise-precise.
 
 ### 3.2 Measure dependence: four verdict crossings
 
@@ -363,6 +399,18 @@ next iteration.
 pressure structure is the active ingredient; parameterizing equations of
 state and shell profiles (rather than kinematic knobs) is the direction this
 pipeline can now search directly.
+
+**What would change these conclusions.** Each claim carries a concrete
+falsifier we could not trigger: the S3 margin dies if the offset-averaged
+continuum CI includes zero [TODO: pending §2.5 run], if any common-grid
+resolution flips sign (8/8 positive so far), or if the live-time margin had
+moved (it did not, to 5 decimals); the measure-dependence claim dies if any
+of the four crossings un-crosses under protocol variation (none did across
+Ns, v, or Nt); the BM-mechanism claim dies if the TOV mass trend reverses at
+higher resolution or under the intensity objective (it strengthened); and
+the QI verdict is insensitive to any defensible sampling-time choice within
+±3× (band reported). We consider a result publishable only while its
+falsifiers remain standing invitations.
 
 **Limitations.** Static-slice-dominant analysis (live-time solves used as
 invariance checks, not dynamics); v ≤ 0.2c; Ns ≤ 81; the parametric continuum
