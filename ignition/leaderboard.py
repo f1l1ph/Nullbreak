@@ -14,6 +14,8 @@ verdicts, margins). Anything interpretive belongs in the diary, not here.
 
 import argparse
 import json
+import re
+import statistics
 from datetime import date
 from pathlib import Path
 
@@ -21,9 +23,49 @@ from ignition.metrics.families import FAMILIES
 
 DATA_ROOT = Path("data/t2_search")
 
+_UTIL_DIR_RE = re.compile(r"^family-(?P<family>.+?)-util\d*-seed(?P<seed>\d+)$")
+
 
 def _load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
+
+
+def collect_utility(data_root: Path = DATA_ROOT) -> list:
+    """Aggregate utility-objective runs per (family, evals-per-seed) group.
+
+    Scans ``family-<name>-util*-seed<S>/summary.json`` dirs whose meta records
+    the utility objective; per group reports seeds, best, median and CV
+    (sample stdev / mean of the per-seed best scores; None below 2 seeds).
+    """
+    groups = {}
+    for summary_path in sorted(data_root.glob("family-*-util*-seed*/summary.json")):
+        m = _UTIL_DIR_RE.match(summary_path.parent.name)
+        s = _load(summary_path)
+        if not m or not s or not s.get("best"):
+            continue
+        if s["meta"].get("objective") != "utility":
+            continue
+        key = (m["family"], s["meta"]["max_evals"])
+        groups.setdefault(key, []).append((int(m["seed"]), s["best"]))
+
+    rows = []
+    for (family, max_evals), seed_bests in sorted(groups.items()):
+        seed_bests.sort()
+        scores = [b["score"] for _, b in seed_bests]
+        best_seed, best = min(seed_bests, key=lambda sb: sb[1]["score"])
+        mean = statistics.mean(scores)
+        rows.append({
+            "family": family,
+            "max_evals": max_evals,
+            "seeds": [s for s, _ in seed_bests],
+            "best": best["score"],
+            "best_seed": best_seed,
+            "best_params": best["params"],
+            "median": statistics.median(scores),
+            "cv": (statistics.stdev(scores) / mean if len(scores) >= 2 and mean
+                   else None),
+        })
+    return rows
 
 
 def collect(seed: int = 1, data_root: Path = DATA_ROOT) -> list:
@@ -43,7 +85,8 @@ def _fmt_params(params: dict) -> str:
     return ", ".join(f"{k}={v:.3g}" for k, v in params.items())
 
 
-def render(rows: list, baseline: dict, run_date: str, seed: int) -> str:
+def render(rows: list, baseline: dict, run_date: str, seed: int,
+           util_rows: list | None = None) -> str:
     ranked = sorted(
         (r for r in rows if r["summary"] and r["summary"].get("best")),
         key=lambda r: r["summary"]["best"]["score"],
@@ -88,6 +131,32 @@ def render(rows: list, baseline: dict, run_date: str, seed: int) -> str:
     if missing:
         lines += [f"Missing artifacts for: {', '.join(missing)}.", ""]
 
+    if util_rows and "utility_score" in baseline:
+        lines += [
+            "## Utility objective — aggregated across seeds",
+            "",
+            "Objective: violation score / transported volume (m³ of co-moving"
+            " interior, signed `g01 ≤ -0.95v`); lower = better. Per-seed BEST"
+            " scores aggregated; CV = sample stdev / mean.",
+            "",
+            "| Family | Evals/seed | Seeds | Best | Median | CV |"
+            " Best params (seed) |",
+            "|--------|-----------:|-------|------|--------|----|"
+            "--------------------|",
+        ]
+        for r in sorted(util_rows, key=lambda r: r["best"]):
+            cv = f"{r['cv']:.1%}" if r["cv"] is not None else "—"
+            lines.append(
+                f"| `{r['family']}` | {r['max_evals']} | {len(r['seeds'])} "
+                f"| {r['best']:.5f} | {r['median']:.5f} | {cv} "
+                f"| {_fmt_params(r['best_params'])} (s{r['best_seed']}) |"
+            )
+        lines += [
+            f"| `lentz` (stock, baseline) | — | — "
+            f"| {baseline['utility_score']:.5f} | — | — | scale=5 |",
+            "",
+        ]
+
     lines += [
         "## Reading guard-rails (F3)",
         "",
@@ -117,7 +186,9 @@ def main(argv=None) -> int:
     if baseline is None:
         parser.error("missing Lentz baseline (run ignition.search first)")
     rows = collect(args.seed, args.data_root)
-    args.out.write_text(render(rows, baseline, date.today().isoformat(), args.seed))
+    util_rows = collect_utility(args.data_root)
+    args.out.write_text(render(rows, baseline, date.today().isoformat(),
+                               args.seed, util_rows=util_rows))
     print(f"wrote {args.out}")
     return 0
 
