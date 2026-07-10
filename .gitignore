@@ -7,6 +7,9 @@
 # Data artifacts (large files)
 data/
 !data/.gitkeep
+# ...except surrogate training data (small JSONL, versioned provenance)
+!data/t1_surrogate/
+!data/t1_surrogate/**
 
 # Python
 __pycache__/
