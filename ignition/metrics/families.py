@@ -223,6 +223,66 @@ metric = metricGet_WarpShellComoving(gridSize, wc, Mshell_t, R1_t, ...
 ))
 
 # =============================================================================
+# Family (d) — Bobrick-Martire modified interior time rate (Task F).
+#
+# BM 2021 (Class. Quantum Grav. 38, 105009 — NOT Phys Rev D; citation
+# corrected) propose subluminal positive-energy warp shells, with a modified
+# interior time rate among the claimed energy-reducing ingredients. This
+# family isolates that knob: standard Alcubierre shift g01 = -v f plus a free
+# interior lapse alpha = (1-f) + f/A (A>1 = slowed interior clocks, the BM
+# direction). Reduces BIT-IDENTICALLY to stock metricGet_Alcubierre at A=1
+# (max tensor diff 0.0 — reuses WF's own shapeFunction_Alcubierre).
+#
+# CONTAINER-MEASURED VERDICT (F3-honest): the isolated lapse modification
+# STRICTLY WORSENS the violation — NEC_min is convex in A with its global
+# minimum exactly at A=1 (Ns=17: A=0.25 -> -3.2e41, A=1 -> -2.8e40,
+# A=4 -> -1.5e41; confirmed at Ns=21). The BM low-energy mechanism therefore
+# requires the self-consistent TOV mass/pressure structure (warp_shell_tov),
+# not the time-rate trick alone. Under the utility objective this family is
+# expected to collapse to A~1 (stock Alcubierre): it is a hypothesis test
+# that falsifies the isolated-lapse claim, not a champion candidate.
+#
+# NOTE: WF's native Metrics/ModifiedTime/metricGet_ModifiedTime.m is buggy
+# against the 4-vector grid convention (gridScaling(1/2/3) for x/y/z, an
+# undefined gridScale in the time loop, a tensor{2,1} index typo), so the
+# intended physics is reproduced directly via threePlusOneBuilder instead.
+# Lab-frame variant deliberately (comoving would zero the transport test).
+# =============================================================================
+MODIFIED_TIME = register(MetricFamily(
+    name="modified_time",
+    bounds={
+        "R_mt": (3.0, 10.0),     # bubble radius, m
+        "sig_mt": (0.3, 1.0),    # wall sharpness, 1/m
+        "A_mt": (0.5, 4.0),      # interior lapse mod (alpha_int = 1/A); 1 = stock
+    },
+    doc=("Alcubierre + free interior time-rate knob (BM 2021 isolated-lapse "
+         "hypothesis). Measured: lapse mod strictly worsens NEC (convex, "
+         "min at A=1); falsifies the isolated-lapse energy-reduction claim."),
+    anchor="A_mt=1 -> stock metricGet_Alcubierre BIT-IDENTICAL (tensor diff 0.0)",
+    time_dependent=True,
+    code=r"""
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3); z=k*gsc(4)-wc(4);
+   for t=1:gridSize(1)
+    xp=(x-(t*gsc(1)-wc(1))*v*c);
+    r=sqrt(xp^2+y^2+z^2);
+    fs=shapeFunction_Alcubierre(r,R_mt,sig_mt);
+    beta{1}(t,i,j,k)=-v*fs;
+    alpha(t,i,j,k)=(1-fs)+fs/A_mt;
+   end
+  end
+ end
+end
+metric=struct(); metric.type="metric"; metric.name="ModifiedTime";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
+
+# =============================================================================
 # Family (c) — Parameterized Lentz with template smoothing.
 #
 # Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)
