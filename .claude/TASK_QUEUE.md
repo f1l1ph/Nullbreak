@@ -56,7 +56,7 @@ surrogate that predicts Casimir energy from geometry parameters. This is the
 seed for the differentiable adjoint optimization (Phase 4).
 Prompt: "Scaffold surrogate/ package: a JAX MLP that takes (gap, material_id, geometry_hash) → predicted Casimir energy. Train on data/t1_surrogate/sweep-001.jsonl (from Task D). Use JAX 0.10.2 + Optax. Log training metrics (loss, MAE) to data/surrogate/training-log.jsonl. Write tests (surrogate/tests/test_model.py). Commit."
 
-### Task K — 150-eval deep run on lentz_smoothed champion [STATUS: DISPATCHED]
+### Task K — 150-eval deep run on lentz_smoothed champion [STATUS: DONE]
 The continuum champion came from a 40-eval search. Run a deeper CMA-ES (150 evals,
 3 seeds, wider bounds) on lentz_smoothed to see if there's a better optimum that
 pushes the margin further.
@@ -82,12 +82,22 @@ Superseded by continuum-limit extrapolation (8 resolutions, Ns=25..81).
 
 ## Backlog (next batch when queue runs low)
 
-### Task L — Higher-dimensional metric families [STATUS: PENDING]
+### Task L — Braneworld-inspired metric family [STATUS: DONE] [FABLE]
 Explore 5D or warped-extra-dimension metrics that could change the energy-condition
 calculus. Literature: Shiromizu et al. (brane world), Randall-Sundrum.
 Prompt: "Research metric families from higher-dimensional gravity (brane world, Randall-Sundrum) that could reduce energy-condition violation. Implement one promising family in ignition/metrics/families.py. Run seeded CMA-ES (40 evals, seed 1, utility objective). Compare to Lentz baseline. Update LEADERBOARD.md. Commit."
 
-### Task M — NIAC/LSI application draft [STATUS: PENDING] [FABLE]
+### Task N — Box-45 program (re-search + offset continuum) [STATUS: DISPATCHED]
+The S3-critical item before paper goes out. Re-run lentz_smoothed champion
+search on box-45 (unclipped domain) with 150 evals × 3 seeds, then run the
+offset-averaged continuum on the unclipped result. ~1 day solver time.
+Recommended by Claude after the falsifier fired.
+Prompt: "Run the box-45 program: re-search lentz_smoothed on box-45 with
+--utility --max-evals 150 --seeds 1,2,3. Then run offset-averaged continuum
+on box-45 results. Compare margins to box-30. Update LEADERBOARD.md.
+Commit everything."
+
+### Task M — NIAC/LSI application draft [STATUS: DONE] [FABLE]
 If S3 is accepted, draft the first 2 pages of a NIAC Phase I application or
 a short LSI white paper. Focus on the project narrative, not the physics results.
 Prompt: "@nullbreak-physicist Draft 2 pages of a NIAC Phase I application or LSI white paper for NULLBREAK. Focus on: (1) the problem (positive-energy warp ships exist in theory, need to find the best one), (2) the approach (metric search + Casimir inverse design), (3) what we've achieved (S3 margin over Lentz, validated pipeline), (4) proposed work (2-year plan). Write to docs/niac-draft.md. Do NOT submit — just draft. Commit."

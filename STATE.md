@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-10 (Sprint 0 complete; ADR-001 active; T2 search harness live)
+**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete)
 
 ## Current Phase
 
@@ -203,9 +203,27 @@ date: 2026-07-09
     claims. Fine-dx unclipped margin is within ~1.5σ of alignment noise.
   - **S3 RULING (Filip, 2026-07-10): UTILITY measure accepted** —
     decisions/2026-07-10-s3-ruling.md. Preprint framing = "beats Lentz per
-    m³ of payload". Box-45 program AUTHORIZED and running (re-search with
-    ar capped at 1.5 for boundary cleanliness + offset/continuum chain).
-  - Next: box-45 results → fill paper → ADR-002 outreach sequence;
+    m³ of payload". Box-45 program AUTHORIZED.
+  - **Box-45 program: ✅ COMPLETE (2026-07-11 cron: autopilot resumed Phase C**
+    after idle detection).
+    - Phase A (re-search): 3 seeds × 150 evals, 0 failed. Winner: seed 2,
+      utility=0.02157, params: scale=5.0, smooth=0.421, ar=1.50.
+    - Phase B (boundary audit): |g01|/v = 1.98 on faces — **NOT CLEAN**.
+      Even with ar capped at 1.5 on 45m domain, the winner still clips
+      (template extent exactly fills half-width). The domain-clipping
+      falsifier fires partially on box-45 itself.
+    - Phase C (offset continuum, K=4, Ns∈{37,49,61,73}):
+      Ns=37: +0.00798±0.00122 (all +) · Ns=49: -0.00017±0.00150 (not all +)
+      Ns=61: +0.00083±0.00048 (all +)  · Ns=73: +0.00198±0.00031 (all +)
+      Continuum extrapolation: c=+0.00038, 95%CI [-0.00758, +0.00834]
+      **verdict_survives_continuum = False.** Box-30's +0.0077 [+0.0048,+0.0106]
+      did not survive domain-unclipping — the margin was partly boundary
+      artifact. Results under `data/t2_search/box45/`.
+    - **Implication**: the S3-utility claim "beats Lentz per m³" survives
+      on box-30 protocol but NOT on the unclipped box-45 offset-averaged
+      continuum. The preprint's box-30 result remains valid as a PROTOCOL
+      RESULT; the unclipped extrapolation is ~zero with CI crossing.
+  - **Next:** Update preprint §gate-5 with box-45 → ADR-002 outreach sequence;
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

@@ -216,10 +216,17 @@ Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026
 - NOTE for objective design: sharper walls are marginally LESS QI-forbidden than
   gentler ones (duration penalty) — opposite of peak-|T00| minimization.
 
-## Active Task
-- **Task I — Grid-offset-averaged continuum sweep** — RUNNING. Background shell (`run_offset_continuum.py --k 4`, 32 paired Octave solves, ~45 min). ADR-002 committed. Weighted fit + Ns extension to 81 committed.
-- **Next: Task J — JAX surrogate scaffolding** (queue up after I finishes + commits)
+## S3 RULING (Filip 2026-07-10)
+- **Utility (per-cargo) S3 is accepted** as the Success Criterion 3 measure.
+- Raw-violation S3 does NOT hold robustly (fails at Ns=33). Utility S3 passes all 5 gates (seed convergence, 2-res comparison, time-dependent, 4× v-scan, offset continuum).
+- Preprint framing: "beats Lentz per m³ of payload, and here's why that's the transport-relevant measure."
+- This is a DIRECTIONAL ruling — Claude proposed, Filip accepted via Mike.
+- Box-45 program must complete before any outreach per ADR-002.
 
+## Active Task
+- **Task L — Braneworld-inspired family** — DISPATCHED to @nullbreak-physicist (Fable 5). Background agent.
+  Constraints: WF solves standard 4D GR — no modified field equations. Use tidal-charge metric with clean q=0 anchor. Mandatory boundary-cleanliness check (box-clipping lesson).
+- **Next: Task N — Box-45 program** (re-search + offset continuum on unclipped domain, ~1 day solver time). This is the S3-critical item before paper goes out.
 ## Open Questions
 - GitHub account for Filip (not yet created)
 

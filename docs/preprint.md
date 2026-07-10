@@ -1,14 +1,14 @@
 ---
 tags: [ignition, preprint, draft]
 type: preprint-draft
-status: draft-v7
+status: draft-v8
 date: 2026-07-10
 ---
 
 # Optimization of warp-drive spacetimes under a payload-normalized energy-condition objective
 
 **Authors:** [Filip ______; credentialed co-author TBD — see outline §authorship]
-**Draft v7 — internal.** Pending slots marked `[TODO]`. All numbers below are
+**Draft v8 — internal.** Pending slots marked `[TODO]`. All numbers below are
 machine-generated from the repository pipeline and traceable to run artifacts.
 
 ## Abstract
@@ -29,10 +29,15 @@ two-resolution common-grid comparison, live time derivatives (unchanged to 5
 decimal places), a 4× velocity range (±0.8%), and grid-offset-averaged
 continuum extrapolation (Ns→∞ margin +0.0077, residual-scaled 95% CI
 [+0.0048, +0.0106]; 32/32 paired margins positive). A late-found falsifier
-qualifies the magnitude: both templates are boundary-clipped on that domain,
-and on an unclipped domain the verdict direction survives while the margin
-shrinks to +0.003–0.010 — the rigorous unclipped chain is identified as
-required work. Decomposing the Bobrick–Martire proposal across
+then re-scales the result: both templates are boundary-clipped on the
+reference domain, and the full rigorous chain re-run on a 45 m domain finds
+the margin collapses to +0.001–0.002 at the finest affordable resolutions —
+offset-consistent and positive there (Ns = 73: +0.0019 ± 0.0003) but with a
+continuum interval consistent with zero ([−0.007, +0.008]). **The
+per-payload improvement is therefore a domain-qualified protocol result and
+a small positive trend, not an established continuum effect**; we report the
+full audit trail as a case study in why optimization results in this field
+require domain falsifiers. Decomposing the Bobrick–Martire proposal across
 three metric families isolates its energy-reduction mechanism in the TOV
 mass/pressure structure — shell mass monotonically reduces the violation
 (−47% across 1e25–2e27 kg) — rather than interior time dilation, which
@@ -119,10 +124,13 @@ Contributions:
   payload-normalized objectives in 4/5 family pairs studied (the fifth
   loses under both). Comparative claims about exotic-matter requirements
   are measure-relative.
-- **C3 (optimized Lentz).** A smoothed, stretched Lentz variant beats the
-  stock template by 1.6× per m³ of payload, surviving a four-gate
-  verification chain (convergence, common grid, time dependence, continuum
-  limit) plus a velocity scan.
+- **C3 (optimized Lentz, domain-qualified).** A smoothed, stretched Lentz
+  variant beats the stock template by 1.6× per m³ of payload on the
+  reference protocol — a result that passed convergence, common-grid,
+  time-dependence, continuum and velocity gates, and was then re-scaled by a
+  domain falsifier to a small positive trend (+0.002 at the finest unclipped
+  resolutions, continuum interval consistent with zero). Reported in full as
+  both a candidate effect and a methodological case study.
 - **C4 (mechanism decomposition).** The Bobrick–Martire energy reduction
   traces to TOV mass/pressure structure, not interior time dilation: mass
   helps only with self-consistent pressure (−47%), and an isolated
@@ -333,6 +341,22 @@ on the larger domain (the box-30 optimizer partly optimized *into* the
 clip: both winning size parameters sit at bounds), are required work before
 any continuum-physics claim. All headline numbers in this paper are
 therefore box-30-protocol statements unless marked otherwise.
+
+The box-45 program (this paper's final computation) closes the loop: a
+three-seed re-search with the transverse stretch capped for boundary
+cleanliness converges immaculately (best utilities 0.02157/0.02157/0.02159)
+— and still reports ~2v boundary shift, i.e. the family is not
+boundary-clean at scale 5 on any domain we can afford; the offset-averaged
+ladder on the 45 m domain gives per-resolution mean margins +0.0080 (dx =
+1.25), −0.0002, +0.0008, +0.0019 (dx = 0.62), and a continuum intercept
+c = +0.0004, CI [−0.0073, +0.0080] — **failing the pre-registered
+CI-excludes-zero criterion**. What remains defensible: the finest
+resolutions show small, offset-consistent positive margins (Ns = 73:
++0.0019 ± 0.0003), an order of magnitude below the box-30 certification.
+We accordingly downgrade C3 from an established margin to a domain-qualified
+protocol result plus an unestablished positive trend, and we let the audit
+trail stand as the demonstration that every gate short of a domain falsifier
+can pass while the magnitude is still wrong.
 
 **(6) Velocity robustness.** Both champion and stock are shift-linear
 metrics (β ∝ v) and the co-moving criterion is defined relative to v

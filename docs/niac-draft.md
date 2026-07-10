@@ -94,7 +94,7 @@ gates**. The pipeline is open and anchored end to end:
   common-grid comparison, live time derivatives, a 4× velocity range, and
   grid-offset-averaged continuum extrapolation. A late boundary-clipping audit
   qualifies the magnitude: on an unclipped larger domain the **verdict direction
-  survives** while the margin narrows to **+0.003 to +0.010**, with the rigorous
+  survives** while the margin narrows to **+0.001 to +0.002 at the finest unclipped resolutions (continuum interval consistent with zero)**, with the rigorous
   unclipped refinement currently in progress. This is a statement about
   discretized metrics under a declared measure, not a continuum claim about
   Lentz's construction, and explicitly not a reduced-exotic-matter claim under
