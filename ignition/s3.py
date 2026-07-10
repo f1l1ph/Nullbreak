@@ -72,8 +72,10 @@ def s3_compare(
     out_path=None,
     family=None,
     evaluate_fam=None,
+    ref_family=None,
+    ref_params=None,
 ) -> dict:
-    """Compare a candidate metric against Lentz on common grids.
+    """Compare a candidate metric against a reference on common grids.
 
     Args:
         candidate: candidate physical params. Legacy (family=None):
@@ -81,15 +83,20 @@ def s3_compare(
             With ``family`` (a MetricFamily): the family's parameter dict.
         resolutions: Ns values; the verdict must hold at every one.
         domain / v / lentz_scale: shared physical configuration.
-        evaluate: driver-compatible callable for the Lentz side (and the
-            candidate side in legacy mode); injectable for tests.
+        evaluate: driver-compatible callable for the stock-Lentz reference
+            (and the candidate side in legacy mode); injectable for tests.
         family / evaluate_fam: custom candidate family and its evaluator
             (defaults to :func:`ignition.metrics.families.evaluate_family`).
+        ref_family / ref_params: optional custom REFERENCE — a MetricFamily
+            plus its params — replacing stock Lentz as the comparison side
+            (e.g. compare a challenger against the current champion). The
+            report's ``lentz`` row key then holds the custom reference
+            (see ``reference_family`` / ``reference_params`` in the report).
         out_path: optional JSON report destination.
 
     Returns:
         Report dict; ``verdict_below_lentz`` is True only if the candidate
-        scores strictly below Lentz at EVERY resolution.
+        scores strictly below the reference at EVERY resolution.
     """
     if family is None:
         for key in ("R", "sigma"):
@@ -97,8 +104,12 @@ def s3_compare(
                 raise ValueError(f"candidate missing {key!r}: {candidate}")
     else:
         family.validate(candidate)
-        if evaluate_fam is None:
-            from ignition.metrics.families import evaluate_family as evaluate_fam
+    if (ref_family is None) != (ref_params is None):
+        raise ValueError("ref_family and ref_params must be given together")
+    if ref_family is not None:
+        ref_family.validate(ref_params)
+    if evaluate_fam is None and (family is not None or ref_family is not None):
+        from ignition.metrics.families import evaluate_family as evaluate_fam
 
     rows = []
     for ns in resolutions:
@@ -107,7 +118,10 @@ def s3_compare(
             cand = _eval_scored(evaluate, "alcubierre", {**grid, **candidate})
         else:
             cand = _score_result(evaluate_fam(family, {**grid, **candidate}))
-        lentz = _eval_scored(evaluate, "lentz", {**grid, "scale": lentz_scale})
+        if ref_family is None:
+            lentz = _eval_scored(evaluate, "lentz", {**grid, "scale": lentz_scale})
+        else:
+            lentz = _score_result(evaluate_fam(ref_family, {**grid, **ref_params}))
         has_util = (cand["utility_score"] is not None
                     and lentz["utility_score"] is not None)
         rows.append({
@@ -132,6 +146,10 @@ def s3_compare(
     report = {
         "candidate": candidate,
         "candidate_family": family.name if family is not None else "alcubierre",
+        "reference_family": (ref_family.name if ref_family is not None
+                             else "lentz (stock)"),
+        "reference_params": (ref_params if ref_params is not None
+                             else {"scale": lentz_scale}),
         "domain": domain,
         "v": v,
         "lentz_scale": lentz_scale,

@@ -135,6 +135,41 @@ def test_load_candidate_from_run(tmp_path):
         load_candidate_from_run(tmp_path)
 
 
+def test_custom_reference_family():
+    """ref_family replaces stock Lentz as the comparison side."""
+    from ignition.metrics.families import FAMILIES
+
+    tov = FAMILIES["warp_shell_tov"]
+    champ = FAMILIES["lentz_smoothed"]
+    calls = []
+
+    def fam_eval(fam, params):
+        calls.append(fam.name)
+        nec = -1e40 if fam.name == "warp_shell_tov" else -5e39
+        return {
+            "energy_conditions": {"nec_min": nec, "wec_min": nec,
+                                  "sec_min": 0.0, "dec_min": 0.0},
+            "energy_density": {"min": nec, "max": 0.0, "total": 0.0,
+                               "negative": nec},
+            "total_energy": 0.0,
+            "transport": {"cells": 100, "volume": 100.0},
+        }
+
+    cand = {"Mshell_t": 9e26, "R1_t": 6.0, "Rthick_t": 4.0, "smoothF_t": 100.0}
+    ref = {"scaleL_c": 5.0, "smoothS_c": 0.42, "ar_c": 1.77}
+    report = s3_compare(cand, resolutions=(25,), family=tov,
+                        evaluate_fam=fam_eval,
+                        ref_family=champ, ref_params=ref)
+    assert calls == ["warp_shell_tov", "lentz_smoothed"]
+    assert report["reference_family"] == "lentz_smoothed"
+    assert report["reference_params"] == ref
+    # challenger violates MORE than the champion reference -> not below
+    assert report["verdict_below_lentz"] is False
+
+    with pytest.raises(ValueError, match="together"):
+        s3_compare(cand, family=tov, evaluate_fam=fam_eval, ref_family=champ)
+
+
 # --- slow: real common-grid comparison (Docker + Warp Factory) -------------------
 
 def _octave_available() -> bool:
