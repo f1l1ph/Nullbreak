@@ -79,6 +79,20 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   (cv 2.9%). Under utility the optimizer flipped strategies: sharp walls +
   no flat-top (volume max), light smoothing only (heavy smoothing erodes the
   0.95v plateau). F3 intact. Diary: 2026-07-10-utility-objective.md.
+- ✅ DONE (2026-07-10): time-dependent solves. Convention pinned: gsc(1) is
+  SECONDS (ricciT.m applies 1/c internally, L21-33); recipe gsc(1)=gs/c,
+  wc(1)=m*gsc(1), Nt=5 odd, read CENTRAL slice only (edges copy interior
+  derivatives = polluted). T00/T0i are constraint eqns -> bit-identical
+  static<->live = free correctness check (now a CI test). Alcubierre NEC
+  +0.9% live (real, T^ij); Lentz delta inside artifact band. Driver: Nt param.
+- ✅ DONE (2026-07-10, Task B): smooth.m shim -> NATIVE TOV WarpShell runs
+  under Octave (metricGet_WarpShellComoving, builds 5.8s at Ns=17). PHYSICS:
+  TOV flips the mass trend — shell mass monotonically REDUCES NEC (-47% over
+  1e25->2e27 kg), the Bobrick-Martire mechanism; our no-TOV family showed the
+  opposite (artifact of missing pressure). Search: best utility 0.05205 at
+  INTERIOR mass optimum ~0.9e27 kg (first non-bound-pinned winner). Ranking
+  unchanged: lentz_smoothed 0.02607 < stock 0.04118 < TOV shell < gen_alc.
+  Everything still violates NEC/WEC (F3). Diary: 2026-07-10-tov-warpshell.md.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
