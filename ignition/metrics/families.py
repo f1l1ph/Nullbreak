@@ -33,6 +33,10 @@ class MetricFamily:
     doc: str              # one-paragraph physics description
     anchor: str = ""      # regression anchor (documented, tested)
     reference: dict = field(default_factory=lambda: dict(DEFAULT_REFERENCE))
+    # True if the snippet fills ALL time slices (loops t=1:gridSize(1) with the
+    # moving-bubble displacement); families that hardcode slice 1 must refuse
+    # Nt>1 or the extra slices are silently Minkowski (wrong physics).
+    time_dependent: bool = False
 
     @property
     def param_names(self) -> tuple:
@@ -54,6 +58,10 @@ class MetricFamily:
         missing = [p for p in self.param_names if p not in params]
         if missing:
             raise ValueError(f"{self.name}: missing params {missing}")
+        if int(params.get("Nt", 1)) > 1 and not self.time_dependent:
+            raise ValueError(
+                f"{self.name} does not support time-dependent solves "
+                "(its snippet only fills time slice 1)")
 
 
 def evaluate_family(family: MetricFamily, params: dict,
@@ -97,6 +105,7 @@ GEN_ALCUBIERRE = register(MetricFamily(
          "asymmetry; reduces to stock Alcubierre at w=0, asym=0. Trades wall "
          "geometry against peak exotic density; still violates NEC/WEC."),
     anchor="w_a=0, asym_a=0 -> stock metricGet_Alcubierre(R,sigma) to ~0.5%",
+    time_dependent=True,
     code=r"""
 [alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
 for i=1:gridSize(2)
@@ -202,6 +211,7 @@ LENTZ_SMOOTHED = register(MetricFamily(
          "Asks directly: does smoothing the template discontinuities reduce "
          "the (FD-spike-dominated) violation? Yes, >13x at Ns=21."),
     anchor="smoothS_c=0, ar_c=1 -> stock metricGet_Lentz(scale) bit-identical",
+    time_dependent=True,
     code=r"""
 [alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
 BX=zeros(gridSize); BY=zeros(gridSize);

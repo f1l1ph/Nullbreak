@@ -80,6 +80,57 @@ def test_evaluate_family_contract(family):
         evaluate_family(family, missing, evaluate_custom=stub)
 
 
+# --- fast: time-dependent solve support -------------------------------------------
+
+def test_nt_validation():
+    from ignition.driver import _valid_nt
+    assert _valid_nt({}) == 1
+    assert _valid_nt({"Nt": 1}) == 1
+    assert _valid_nt({"Nt": 5}) == 5
+    assert _valid_nt({"Nt": 7}) == 7
+    for bad in (3, 4, 6, 0, -5):
+        with pytest.raises(ValueError, match="Nt must be"):
+            _valid_nt({"Nt": bad})
+
+
+def test_static_only_family_refuses_time_dependent():
+    ws = FAMILIES["warp_shell"]
+    params = _mid_params(ws)
+    params["Nt"] = 5
+    with pytest.raises(ValueError, match="time-dependent"):
+        evaluate_family(ws, params, evaluate_custom=lambda *a: {})
+    # time-capable families pass validation with Nt=5
+    ga = FAMILIES["gen_alcubierre"]
+    p = _mid_params(ga)
+    p["Nt"] = 5
+    assert evaluate_family(ga, p, evaluate_custom=lambda *a: {"ok": 1}) == {"ok": 1}
+
+
+def test_nt_is_grid_key_not_param_def():
+    """Nt must configure the grid, never leak into the Octave param defs."""
+    from ignition.driver import _CUSTOM_TEMPLATE  # noqa: F401 (import guard)
+    import ignition.driver as drv
+
+    captured = {}
+
+    def fake_run(script, image, timeout):
+        captured["script"] = script
+        raise RuntimeError("stop before docker")
+
+    orig = drv._run_octave
+    drv._run_octave = fake_run
+    try:
+        with pytest.raises(RuntimeError, match="stop before docker"):
+            drv.evaluate_custom_metric(
+                "x", "metric = 1;", {"Ns": 17, "gridScale": 1.0, "v": 0.1,
+                                     "Nt": 5, "R_a": 6.0})
+    finally:
+        drv._run_octave = orig
+    assert "Nt = 5;" in captured["script"]          # grid config line
+    assert "Nt = 5.0;" not in captured["script"]    # not a float param def
+    assert "R_a = 6.0;" in captured["script"]       # real params still emitted
+
+
 # --- slow: one real container run per family -------------------------------------
 
 def _octave_available() -> bool:
@@ -115,3 +166,31 @@ def test_family_smoke_real(family):
         result["transport"]["cells"]
         * (family.reference["domain"] / (17 - 1)) ** 3
     )
+
+
+@pytest.mark.slow
+def test_time_dependent_constraint_invariance():
+    """T00 (a constraint equation, purely spatial derivatives) must be
+    bit-identical between the static slice and a live-time solve — the free
+    correctness check for the time-coordinate convention. NEC may shift
+    slightly (live T^ij) but must stay violated. (~20 s)"""
+    if not _octave_available():
+        pytest.skip(f"docker or {OCTAVE_IMAGE} not available")
+
+    from ignition.driver import evaluate_metric
+    ns = 17
+    base = {"Ns": ns, "gridScale": 30.0 / (ns - 1), "v": 0.1,
+            "R": 6.0, "sigma": 0.5}
+    static = evaluate_metric("alcubierre", base)
+    live = evaluate_metric("alcubierre", {**base, "Nt": 5})
+
+    assert live["grid"]["Nt"] == 5 and static["grid"]["Nt"] == 1
+    # Constraint invariance: T00 identical to machine precision.
+    assert live["energy_density"]["min"] == pytest.approx(
+        static["energy_density"]["min"], rel=1e-12)
+    assert live["energy_density"]["total"] == pytest.approx(
+        static["energy_density"]["total"], rel=1e-12)
+    # NEC still violated; live differs from static only at the percent level.
+    assert live["energy_conditions"]["nec_min"] < 0
+    assert live["energy_conditions"]["nec_min"] == pytest.approx(
+        static["energy_conditions"]["nec_min"], rel=0.05)

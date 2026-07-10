@@ -126,12 +126,15 @@ def utility_score(result: dict) -> float:
 def _driver_params(physical: dict, reference: dict) -> dict:
     """Assemble the evaluate_metric params dict for a candidate."""
     ns = reference["Ns"]
-    return {
+    params = {
         "Ns": ns,
         "gridScale": reference["domain"] / (ns - 1),
         "v": reference["v"],
         **physical,
     }
+    if "Nt" in reference:  # optional time-dependent solves (driver validates)
+        params["Nt"] = reference["Nt"]
+    return params
 
 
 def make_objective(evaluate=None, log_path=None, reference=None, family=None,

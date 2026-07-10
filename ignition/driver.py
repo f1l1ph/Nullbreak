@@ -59,9 +59,21 @@ Ns = %NS%;
 gs = %GRIDSCALE%;
 v  = %V%;
 
-gridSize = [1, Ns, Ns, Ns];
-wc  = [1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
-gsc = [1, gs, gs, gs];
+Nt = %NT%;                 % time slices; 1 = static Hamiltonian constraint
+m  = (Nt+1)/2;             % central (only trustworthy) time slice
+% Time-dependent recipe (validated vs Alcubierre closed form): gsc(1) is a
+% time step in SECONDS — ricciT.m applies the 1/c internally — chosen as
+% gs/c so the geometrized x0 step equals the spatial step; wc(1) = m*gsc(1)
+% puts the bubble at the origin on the central slice. At Nt=1 this reduces
+% exactly to the legacy static configuration (gsc(1) value irrelevant).
+if Nt > 1
+    gsc1 = gs / c();
+else
+    gsc1 = 1;
+end
+gridSize = [Nt, Ns, Ns, Ns];
+wc  = [m*gsc1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+gsc = [gsc1, gs, gs, gs];
 
 if strcmp(family, 'alcubierre')
     R = %R%; sigma = %SIGMA%;
@@ -74,17 +86,21 @@ else
 end
 
 energy = getEnergyTensor(metric, 0, 'fourth');
-T00 = squeeze(energy.tensor{1,1});   % Eulerian energy density (alpha = 1), J/m^3
+T00 = squeeze(energy.tensor{1,1}(m,:,:,:));   % central-slice Eulerian energy density, J/m^3
 
 % --- pointwise energy conditions (min over the map; negative = violated) ---
-nec = min(vec(getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0)));
-wec = min(vec(getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0)));
-sec = min(vec(getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0)));
-dec = min(vec(getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0)));
+% read every map on the CENTRAL time slice only: WF's finite difference
+% COPIES interior derivatives onto the edge slices, so edge slices mix local
+% metric values with foreign derivatives and are unphysical.
+tmp = getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0); nec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0); wec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0); sec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0); dec = min(vec(tmp(m,:,:,:)));
 
 dV = prod(gsc(2:4));
 out.family     = family;
 out.Ns         = Ns;
+out.Nt         = Nt;
 out.gridScale  = gs;
 out.v          = v;
 out.t00_min    = min(T00(:));
@@ -109,7 +125,7 @@ out.min_cell_radius = r(li);
 % region has g01 = -v (so the signed test excludes counter-moving regions,
 % e.g. the wfx=-2 rear lobe of the Lentz template, which is not payload).
 % Zero cells => the metric transports nothing.
-g01 = squeeze(metric.tensor{1,2});
+g01 = squeeze(metric.tensor{1,2}(m,:,:,:));
 out.transport_cells  = sum(g01(:) <= -0.95*v);
 out.transport_volume = out.transport_cells * dV;
 
@@ -153,26 +169,42 @@ Ns = %NS%;
 gs = %GRIDSCALE%;
 v  = %V%;
 
-gridSize = [1, Ns, Ns, Ns];
-wc  = [1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
-gsc = [1, gs, gs, gs];
+Nt = %NT%;                 % time slices; 1 = static Hamiltonian constraint
+m  = (Nt+1)/2;             % central (only trustworthy) time slice
+% Time-dependent recipe (validated vs Alcubierre closed form): gsc(1) is a
+% time step in SECONDS — ricciT.m applies the 1/c internally — chosen as
+% gs/c so the geometrized x0 step equals the spatial step; wc(1) = m*gsc(1)
+% puts the bubble at the origin on the central slice. At Nt=1 this reduces
+% exactly to the legacy static configuration (gsc(1) value irrelevant).
+if Nt > 1
+    gsc1 = gs / c();
+else
+    gsc1 = 1;
+end
+gridSize = [Nt, Ns, Ns, Ns];
+wc  = [m*gsc1, (Ns+1)/2*gs, (Ns+1)/2*gs, (Ns+1)/2*gs];  % bubble centred at x=y=z=0
+gsc = [gsc1, gs, gs, gs];
 
 %PARAM_DEFS%
 
 %METRIC_CODE%
 
 energy = getEnergyTensor(metric, 0, 'fourth');
-T00 = squeeze(energy.tensor{1,1});   % Eulerian energy density (alpha = 1), J/m^3
+T00 = squeeze(energy.tensor{1,1}(m,:,:,:));   % central-slice Eulerian energy density, J/m^3
 
 % --- pointwise energy conditions (min over the map; negative = violated) ---
-nec = min(vec(getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0)));
-wec = min(vec(getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0)));
-sec = min(vec(getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0)));
-dec = min(vec(getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0)));
+% read every map on the CENTRAL time slice only: WF's finite difference
+% COPIES interior derivatives onto the edge slices, so edge slices mix local
+% metric values with foreign derivatives and are unphysical.
+tmp = getEnergyConditions(energy, metric, 'Null',     20, 5, 0, 0); nec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Weak',     20, 5, 0, 0); wec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Strong',   20, 5, 0, 0); sec = min(vec(tmp(m,:,:,:)));
+tmp = getEnergyConditions(energy, metric, 'Dominant', 20, 5, 0, 0); dec = min(vec(tmp(m,:,:,:)));
 
 dV = prod(gsc(2:4));
 out.family     = '%FAMILY%';
 out.Ns         = Ns;
+out.Nt         = Nt;
 out.gridScale  = gs;
 out.v          = v;
 out.t00_min    = min(T00(:));
@@ -197,7 +229,7 @@ out.min_cell_radius = r(li);
 % region has g01 = -v (so the signed test excludes counter-moving regions,
 % e.g. the wfx=-2 rear lobe of the Lentz template, which is not payload).
 % Zero cells => the metric transports nothing.
-g01 = squeeze(metric.tensor{1,2});
+g01 = squeeze(metric.tensor{1,2}(m,:,:,:));
 out.transport_cells  = sum(g01(:) <= -0.95*v);
 out.transport_volume = out.transport_cells * dV;
 
@@ -246,7 +278,8 @@ def _package_result(metric_family: str, params: dict, raw: dict) -> dict:
         "family": metric_family,
         "params": params,
         "status": "ok",
-        "grid": {"Ns": raw["Ns"], "gridScale": raw["gridScale"]},
+        "grid": {"Ns": raw["Ns"], "Nt": raw.get("Nt", 1),
+                 "gridScale": raw["gridScale"]},
         "energy_density": {
             "min": raw["t00_min"],
             "max": raw["t00_max"],
@@ -293,7 +326,7 @@ def evaluate_custom_metric(
     Returns:
         Same result shape as :func:`evaluate_metric` (no ``analytic`` block).
     """
-    grid_keys = {"Ns", "gridScale", "v"}
+    grid_keys = {"Ns", "gridScale", "v", "Nt"}
     defs = []
     for name, value in params.items():
         if name in grid_keys:
@@ -305,6 +338,7 @@ def evaluate_custom_metric(
     script = (
         _CUSTOM_TEMPLATE
         .replace("%NS%", str(int(params["Ns"])))
+        .replace("%NT%", str(_valid_nt(params)))
         .replace("%GRIDSCALE%", repr(float(params["gridScale"])))
         .replace("%V%", repr(float(params["v"])))
         .replace("%FAMILY%", family_name)
@@ -315,11 +349,24 @@ def evaluate_custom_metric(
     return _package_result(family_name, params, raw)
 
 
+def _valid_nt(params: dict) -> int:
+    """Validated time-slice count: 1 (static) or odd >= 5 (live derivatives).
+
+    WF's stencil needs >= 5 samples for a live derivative, and only the central
+    slice is physical (edges copy interior derivatives), so Nt must be odd.
+    """
+    nt = int(params.get("Nt", 1))
+    if nt != 1 and (nt < 5 or nt % 2 == 0):
+        raise ValueError(f"Nt must be 1 (static) or an odd value >= 5, got {nt}")
+    return nt
+
+
 def _render_script(metric_family: str, params: dict) -> str:
     """Substitute params into the Octave template. Fails on missing keys."""
     tokens = {
         "%FAMILY%": metric_family,
         "%NS%": params["Ns"],
+        "%NT%": _valid_nt(params),
         "%GRIDSCALE%": params["gridScale"],
         "%V%": params["v"],
     }
