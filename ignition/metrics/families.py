@@ -187,6 +187,42 @@ metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
 ))
 
 # =============================================================================
+# Family (b2) — NATIVE Warp Factory WarpShell (TOV-backed Bobrick-Martire).
+#
+# Wraps WF's own metricGet_WarpShellComoving (Helmerich/Fuchs et al., the
+# Applied Physics implementation behind the CQG paper): constant-density shell
+# rho on [R1,R2], TOV pressure profile, numerically-solved lapse, smoothed
+# radial profiles (10 smooth() calls on 1e5-sample vectors — enabled under
+# Octave by our smooth.m shim, a faithful MATLAB moving-average), plus a
+# compact-sigmoid warp shift through the shell (doWarp=1, vWarp=v).
+#
+# THE physics contrast with our no-TOV `warp_shell` family: container-measured
+# NEC_min vs shell mass is MONOTONICALLY IMPROVING here (-1.56e41 at 1e25 kg
+# -> -8.3e40 at 2e27 kg, Ns=17 box 30 v=0.1) — the TOV pressure structure is
+# exactly what the Bobrick-Martire reduced-exotic-matter argument needs, and
+# our approximation showed the opposite trend without it. Fixed internals:
+# Rbuff=0.2 m, sigma=0.5 (shift sigmoid sharpness).
+# =============================================================================
+WARP_SHELL_TOV = register(MetricFamily(
+    name="warp_shell_tov",
+    bounds={
+        "Mshell_t": (1e25, 2e27),   # shell mass, kg (TOV: more mass = LESS violation)
+        "R1_t": (2.0, 7.0),         # inner shell radius, m
+        "Rthick_t": (2.0, 6.0),     # shell thickness, m (R2 = R1 + Rthick)
+        "smoothF_t": (50.0, 1500.0),  # profile smoothing span (1e5-sample profiles)
+    },
+    doc=("Native WF WarpShell (comoving): constant-density shell + TOV "
+         "pressure + numeric lapse + warp shift. The real Bobrick-Martire "
+         "test: mass monotonically REDUCES the NEC violation (opposite of "
+         "the no-TOV warp_shell family). Still violates NEC/WEC at v=0.1."),
+    anchor="NEC vs Mshell monotone improving (TOV mechanism); cf. warp_shell",
+    code=r"""
+metric = metricGet_WarpShellComoving(gridSize, wc, Mshell_t, R1_t, ...
+    R1_t + Rthick_t, 0.2, 0.5, smoothF_t, v, 1, gsc);
+""",
+))
+
+# =============================================================================
 # Family (c) — Parameterized Lentz with template smoothing.
 #
 # Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)
