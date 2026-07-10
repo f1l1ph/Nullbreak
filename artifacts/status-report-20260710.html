@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULLBREAK — Status Report 2026-07-10</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb;
+    --surface-2: #f4f4f1;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a786f;
+    --series-1: #2a78d6;      /* validated categorical slot 1 (light) */
+    --ref-fill: #b5b3aa;      /* neutral reference entity (baseline) */
+    --good: #0ca30c;
+    --warning: #fab219;
+    --critical: #d03b3b;
+    --border: #e3e2dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8d83;
+      --series-1: #3987e5;    /* validated dark step */
+      --ref-fill: #5a5852;
+      --border: #3a3936;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1rem 4rem;
+    background: var(--surface-1); color: var(--text-primary);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .2rem; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; }
+  h3 { font-size: .95rem; margin: 1.2rem 0 .4rem; color: var(--text-secondary); }
+  p, li { color: var(--text-primary); }
+  .sub { color: var(--text-secondary); margin: 0 0 1rem; }
+  .muted { color: var(--text-muted); }
+  code { background: var(--surface-2); padding: .05em .35em; border-radius: 4px; font-size: .88em; }
+  a { color: var(--series-1); }
+
+  .banner {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--warning);
+    border-radius: 6px; padding: .7rem 1rem; margin: 1.2rem 0; font-size: .92rem;
+  }
+  .banner strong { color: var(--text-primary); }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; margin: 1.4rem 0; }
+  .tile {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: .9rem 1rem;
+  }
+  .tile .v { font-size: 1.45rem; font-weight: 650; letter-spacing: -.01em; }
+  .tile .k { font-size: .8rem; color: var(--text-secondary); margin-top: .15rem; }
+
+  .pill {
+    display: inline-block; border-radius: 999px; padding: .05em .6em;
+    font-size: .78rem; font-weight: 600; border: 1px solid var(--border);
+  }
+  .pill.good { color: var(--good); }
+  .pill.warn { color: var(--warning); }
+  .pill.crit { color: var(--critical); }
+
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0 1.2rem; font-size: .9rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 600; font-size: .82rem; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tblwrap { overflow-x: auto; }
+
+  /* --- bar chart (thin marks, rounded data end, 2px gaps, direct labels) --- */
+  .chart { margin: 1rem 0 1.6rem; }
+  .chart .title { font-size: .9rem; font-weight: 600; margin-bottom: .55rem; }
+  .chart .title .muted { font-weight: 400; }
+  .row { display: grid; grid-template-columns: 190px 1fr; align-items: center; margin-bottom: 2px; }
+  .row .lab { font-size: .84rem; color: var(--text-secondary); padding-right: .8rem; }
+  .track { position: relative; height: 22px; background: transparent; }
+  .bar {
+    height: 20px; margin-top: 1px; background: var(--series-1);
+    border-radius: 0 4px 4px 0; min-width: 2px;
+    transition: filter .1s;
+  }
+  .bar.ref { background: var(--ref-fill); }
+  .track:hover .bar { filter: brightness(1.12); }
+  .val {
+    position: absolute; top: 0; line-height: 22px; font-size: .82rem;
+    color: var(--text-primary); font-variant-numeric: tabular-nums;
+    padding-left: .45rem; white-space: nowrap;
+  }
+  .axis { display: grid; grid-template-columns: 190px 1fr; font-size: .74rem; color: var(--text-muted); margin-top: .25rem; }
+  .axis .scale { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: .2rem; }
+  .note { font-size: .8rem; color: var(--text-muted); margin-top: .35rem; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  ul.tight { margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+  ul.tight li { margin-bottom: .3rem; }
+  .verdict {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.2rem; background: var(--surface-2); margin: 1rem 0;
+  }
+  footer { margin-top: 3rem; font-size: .78rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: .8rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>NULLBREAK — Project Status Report</h1>
+<p class="sub">2026-07-10 · Phase 3 (T2 metric search) · generated by Claude Code from repo artifacts</p>
+
+<div class="banner">
+  <strong>F3 firewall, up front:</strong> every metric evaluated to date — including our best —
+  <strong>violates the Null and Weak Energy Conditions</strong>. All comparisons below are about
+  <em>how much</em> violation per unit of usefulness, on a fixed computational grid at v&nbsp;=&nbsp;0.1c.
+  Nothing here evades quantum inequalities or energy conditions, and no result below is a continuum claim.
+</div>
+
+<div class="tiles">
+  <div class="tile"><div class="v">S1 ✓</div><div class="k">Sprint 0 green — R1 2.7%, R2 11/11, R3 1.35% vs analytic</div></div>
+  <div class="tile"><div class="v">0.02607</div><div class="k">Best utility score (violation / m³ payload) — 1.58× better than stock Lentz</div></div>
+  <div class="tile"><div class="v">37% → 0.02%</div><div class="k">Seed variance collapse, 40 → 150 evals (5/5 seeds converged to one optimum)</div></div>
+  <div class="tile"><div class="v">1,140 / 0</div><div class="k">Warp Factory evaluations logged / failures</div></div>
+</div>
+
+<h2>1 · What we have built</h2>
+<ul class="tight">
+  <li><strong>Sprint 0 — all three reproductions green</strong> (permanent regression tests):
+    R1 SCUFF-EM Casimir vs analytic (2.7%), R2 QuTiP squeezed vacuum (11/11, QI ceiling enforced in CI),
+    R3 Warp Factory Alcubierre vs closed form (1.35% L2) + Lentz energy-condition re-analysis (reproduces Helmerich et&nbsp;al. 2024).</li>
+  <li><strong>Warp Factory on GNU Octave</strong> — the MATLAB-only toolkit runs containerized
+    (<code>nullbreak/octave-warpfactory</code>) via a 5-shim + 6-line-patch compat layer we wrote. No MATLAB license needed.
+    This is a capability the upstream project does not ship.</li>
+  <li><strong>T2 search harness</strong> (<code>ignition/</code>): seeded CMA-ES over pluggable metric families,
+    ~6–10&nbsp;s per Einstein-solver evaluation, JSONL provenance, penalty-guarded, fully reproducible from (seed, spec, bounds).</li>
+  <li><strong>3 parameterized metric families</strong>, each container-validated with regression anchors:
+    generalized Alcubierre (flat-top + asymmetric wall; 0.5% anchor to stock), a Bobrick–Martire-<em>class</em> shell
+    (geometry only — see §3 caveat), and smoothed-template Lentz (bit-identical to stock at s=0).</li>
+  <li><strong>Two objectives</strong>: raw violation (log-compressed NEC/WEC + negative energy) and
+    <strong>utility</strong> (violation per m³ of co-moving payload volume) — the latter closed two optimizer exploits
+    (shrink-to-win, smooth-the-warp-away) and reversed the naive ranking.</li>
+  <li><strong>Common-grid S3 protocol</strong> (<code>ignition/s3.py</code>): candidate vs stock Lentz on one shared grid,
+    two resolutions, both objectives — the only comparison we treat as a verdict.</li>
+  <li><strong>Leaderboard + analyses</strong>: <code>ignition/LEADERBOARD.md</code> (generated, both objectives),
+    <code>docs/variance-analysis.md</code>, decision record ADR-001, 5 diary entries.
+    55 tests (47 fast, 8 container-backed slow), 32 commits in two days.</li>
+</ul>
+
+<h2>2 · What still needs to be built</h2>
+<div class="cols">
+  <div>
+    <h3>T2 (primary, per ADR-001)</h3>
+    <ul class="tight">
+      <li><span class="pill warn">⚠ open</span> <strong>Time-dependent metrics.</strong> Everything so far is a single
+        static time slice (Hamiltonian constraint). A moving bubble's full stress-energy needs ≥5 time samples and
+        the time-coordinate unit fix — the biggest physics gap in our pipeline.</li>
+      <li><span class="pill warn">⚠ open</span> <strong>Continuum-limit extrapolation</strong> (Ns → ∞ Richardson-style)
+        so grid-level verdicts can graduate into defensible claims.</li>
+      <li><span class="pill warn">⚠ open</span> <strong>Native TOV-backed WarpShell port</strong> (needs a
+        <code>smooth.m</code> shim) — the real Bobrick–Martire positive-energy test we have not yet run.</li>
+      <li><span class="pill warn">⚠ open</span> Wider bounds study — 2 of 3 winning params sit at their bounds.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>T1 + infrastructure (background)</h3>
+    <ul class="tight">
+      <li><span class="pill warn">⚠ open</span> <strong>T1 surrogate training data</strong> — SCUFF-EM batch generation
+        hasn't started; it is the only route to T1 search on this hardware (386&nbsp;s/eval floor, RAM-blocked).</li>
+      <li><span class="pill warn">⚠ open</span> Casimir frontier <strong>bounding note</strong> (publishable; serves the
+        mission's "or bound" clause).</li>
+      <li><span class="pill warn">⚠ open</span> Harness queue package (redis/rq) still unused; fine at current scale.</li>
+      <li><span class="pill warn">⚠ open</span> No remote backup — repo exists only on this box (32 commits at risk).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3 · How we compare — our families vs the Lentz baseline</h2>
+
+<div class="chart">
+  <div class="title">Utility score — energy-condition violation per m³ of payload <span class="muted">(lower is better · common spec: v=0.1c, Ns=25, box 30&nbsp;m)</span></div>
+  <div class="row"><div class="lab">lentz_smoothed (ours, 150-eval)</div>
+    <div class="track" title="0.02607 — converged, 5/5 seeds; scale 5, smoothing 0.41 m, aspect 1.8"><div class="bar" style="width:43.5%"></div><span class="val" style="left:43.5%">0.02607</span></div></div>
+  <div class="row"><div class="lab">stock Lentz (baseline)</div>
+    <div class="track" title="0.04118 — stock template, scale 5"><div class="bar ref" style="width:68.6%"></div><span class="val" style="left:68.6%">0.04118</span></div></div>
+  <div class="row"><div class="lab">gen_alcubierre (ours, best)</div>
+    <div class="track" title="0.05338 — converged (CV 2.9%); loses to stock Lentz per m³"><div class="bar" style="width:89%"></div><span class="val" style="left:89%">0.05338</span></div></div>
+  <div class="axis"><span></span><span class="scale"><span>0</span><span>0.06</span></span></div>
+  <div class="note">Blue = our searched families · gray = published-template baseline. Our smoothed-Lentz variant carries 1.58× less violation per m³ than stock; the entire Alcubierre family loses to stock per m³ (0/3 seeds).</div>
+</div>
+
+<div class="chart">
+  <div class="title">Transported payload volume <span class="muted">(m³ of co-moving interior, same spec — higher is better)</span></div>
+  <div class="row"><div class="lab">lentz_smoothed (ours)</div>
+    <div class="track" title="4,834 m³"><div class="bar" style="width:96.7%"></div><span class="val" style="right:1%; padding-left:0">4,834</span></div></div>
+  <div class="row"><div class="lab">stock Lentz (baseline)</div>
+    <div class="track" title="3,076 m³"><div class="bar ref" style="width:61.5%"></div><span class="val" style="left:61.5%">3,076</span></div></div>
+  <div class="row"><div class="lab">gen_alcubierre (ours)</div>
+    <div class="track" title="2,328 m³"><div class="bar" style="width:46.6%"></div><span class="val" style="left:46.6%">2,328</span></div></div>
+  <div class="axis"><span></span><span class="scale"><span>0</span><span>5,000 m³</span></span></div>
+</div>
+
+<h3>Common-grid S3 verdicts (the numbers that count)</h3>
+<div class="tblwrap">
+<table>
+  <tr><th>Candidate (best)</th><th class="num">Raw violation, Ns=25 / 33</th><th>Raw verdict</th><th class="num">Utility, Ns=25 / 33</th><th>Utility verdict</th></tr>
+  <tr><td>lentz_smoothed<br><span class="muted">scale 5 · smooth 0.4 m · aspect 1.8</span></td>
+      <td class="num">126.10 / 126.62<br><span class="muted">vs 126.69 / 126.39</span></td>
+      <td><span class="pill crit">✗ loses at Ns=33</span></td>
+      <td class="num">0.0261 / 0.0249<br><span class="muted">vs 0.0412 / 0.0384</span></td>
+      <td><span class="pill good">✓ below, both Ns</span></td></tr>
+  <tr><td>gen_alcubierre<br><span class="muted">R 9.5 m · σ 0.95 · w 0.2</span></td>
+      <td class="num">124.27 / 124.33<br><span class="muted">vs 126.69 / 126.39</span></td>
+      <td><span class="pill good">✓ below, both Ns</span></td>
+      <td class="num">0.0534 / 0.0533<br><span class="muted">vs 0.0412 / 0.0384</span></td>
+      <td><span class="pill crit">✗ above, both Ns</span></td></tr>
+</table>
+</div>
+<p class="note">The verdicts <strong>cross</strong>: which family "beats Lentz" depends on the measure. Per raw violation
+the Alcubierre variant wins; per unit of payload the Lentz-family variant wins. Scores are log₁₀ units
+(NEC/WEC minima ~10⁴¹ J/m³ range at v=0.1c). <strong>Bobrick–Martire caveat:</strong> our <code>warp_shell</code> family is a
+BM-<em>class</em> geometry without the TOV pressure structure their positive-energy argument needs — it does <em>not</em>
+test the actual BM claim (it placed last: utility 0.053, and shell mass only worsened violations). The genuine BM
+comparison is queued behind the native WarpShell port.</p>
+
+<h2>4 · Viability assessment</h2>
+<ul class="tight">
+  <li><strong>Is T2 still viable?</strong> Yes, on the evidence. The full loop — parameterize → solve Einstein equations →
+    energy conditions → optimize → verify on common grid — works end-to-end, cheaply (~6–10&nbsp;s/eval), deterministically
+    (1,140 evals, 0 failures), and it finds <em>converged, reproducible</em> optima (5/5 seeds to within 0.02%).</li>
+  <li><strong>Progress toward S3?</strong> Qualified yes. Under the utility measure — arguably the right one for a transport
+    mission — a searched family sits <strong>strictly below the stock Lentz baseline at both test resolutions, 5/5 seeds,
+    converged</strong>. Under raw violation it does not (loses at Ns=33). We recommend treating this as an
+    <strong>S3-candidate</strong>, not S3-achieved: it needs the time-dependent solve, a continuum-limit extrapolation,
+    and Filip's ruling on which measure S3 means.</li>
+  <li><strong>Are numbers moving the right way?</strong> Yes: eval cost 386&nbsp;s (T1) → 6&nbsp;s (T2) per candidate;
+    seed variance 37% → 0.02%; optimizer exploits found and closed (size-neutrality, artifact-smoothing); every claimed
+    number is anchored to an analytic or stock-template regression test.</li>
+  <li><strong>Honest ceiling:</strong> everything violates NEC/WEC — expected for shift-vector metrics at this stage; the
+    interesting question T2 can actually answer is <em>how low the violation floor goes per unit of utility</em>, and whether
+    the TOV-backed shell changes the picture. The static-slice limitation means we have not yet evaluated what Lentz's
+    construction claims to be good at (soliton dynamics).</li>
+</ul>
+
+<h2>5 · Continue / kill recommendation</h2>
+<div class="verdict">
+  <p style="margin:.2rem 0 .6rem"><strong>Recommendation: CONTINUE.</strong> <span class="pill good">✓ no kill criterion tripped</span></p>
+  <p style="margin:0 0 .5rem">Against AGENTS.md kill criteria (<em>"6 months, no S1→S2 progress, no novel solver capability ⇒ archive"</em>):</p>
+  <ul class="tight">
+    <li><strong>Timeline:</strong> we are 2 days in, not 6 months. S1 is complete.</li>
+    <li><strong>Progress beyond S1:</strong> an S3-candidate exists (converged, 5/5 seeds, common-grid verified) — the
+      S-metric after S1 is genuinely in play, not stalled.</li>
+    <li><strong>Novel solver capability:</strong> demonstrably built — Warp Factory runs on Octave (upstream is
+      MATLAB-only), plus a reproducible family-search + common-grid-verdict pipeline upstream does not have.</li>
+    <li><strong>QI-violation branches:</strong> none — every "too good" result was hunted down as an artifact
+      (size-neutral objective, smoothing artifact, counter-moving-volume overcount) before being believed. F3 discipline held.</li>
+  </ul>
+  <p style="margin:.5rem 0 0">Suggested order of work: time-dependent solves → continuum extrapolation of the S3-candidate →
+    native TOV WarpShell (real BM test) → T1 surrogate data in background. Re-evaluate at the next natural gate
+    (S3 ruling by Filip, or the TOV result). A pivot/archive discussion is warranted only if the time-dependent solve
+    erases the utility margin <em>and</em> the TOV shell shows nothing new.</p>
+</div>
+
+<footer>
+  NULLBREAK · status report generated 2026-07-10 by Claude Code (Opus/Fable) from repo artifacts:
+  <code>ignition/LEADERBOARD.md</code>, <code>docs/variance-analysis.md</code>, <code>data/t2_search/*</code>,
+  <code>STATE.md</code>, diary 2026-07-09…10. Sources for baselines: Lentz 2021 (CQG), Bobrick &amp; Martire 2021 (CQG),
+  Helmerich et&nbsp;al. 2024 (CQG, arXiv:2404.03095). All results grid-level, v=0.1c, single static slice; every metric
+  evaluated violates NEC/WEC (F3).
+</footer>
+
+</main>
+</body>
+</html>
