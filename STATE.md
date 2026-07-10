@@ -153,8 +153,10 @@ date: 2026-07-09
   - **v-scan: ✅ (2026-07-10).** Champion margin vs stock at v=0.05/0.1/0.2:
     +0.01486/+0.01499/+0.01511 (±0.8%), payload volumes EXACTLY v-invariant
     — S3 margin is v-robust over a 4× subluminal range (reviewer question
-    pre-empted). v=0.2 re-optimization queued (is the optimum itself
-    v-universal?). data/t2_search/v_scan.json.
+    pre-empted). v=0.2 re-optimization: ✅ CONFIRMED
+    v-universal — from-scratch optimum at v=0.2 = the v=0.1 optimum at equal
+    budget (scale 5, s 0.381, ar 1.8); S3-at-v0.2 holds (+0.0152/+0.0136).
+    data/t2_search/v_scan.json + family-lentz_smoothed-util-v02-seed1/.
   - **Intensity objective: ✅ (2026-07-10).** Third objective mode
     (log-violation − 2·log-volume) rebalances the TOV mass signal from 50:1
     buried to 7:1 dominant. Pre-registered test PASSED: warp_shell_tov

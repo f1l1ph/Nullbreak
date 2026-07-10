@@ -307,9 +307,13 @@ mixing in the EC contraction). Measured, fixed champion parameters:
 
 Payload volumes are *exactly* v-invariant (4834 and 3076 m³ at every v) and
 the margin varies by ±0.8% over a 4× velocity range — the S3 comparison is
-not an artifact of the particular v = 0.1 spec. A stronger check —
-re-deriving the optimum from scratch at v = 0.2 to test whether the optimal
-*shape* is v-universal — [TODO: v=0.2 re-optimization result].
+not an artifact of the particular v = 0.1 spec. A stronger check: re-deriving
+the optimum from scratch at v = 0.2 (40 evals, seed 1) lands on scale 5,
+s = 0.381, ar = 1.8 — the same point the v = 0.1 search found at equal
+budget (the 150-eval refinement is what distinguishes s = 0.424 from 0.381),
+i.e. the optimal shape is v-universal at search resolution; and the
+common-grid S3 verdict at v = 0.2 holds at both resolutions
+(+0.01517 / +0.01364).
 
 Honesty box: the six-resolution fit specified in advance was inconclusive
 (CI [−0.0004, +0.0151]); the Ns = 73, 81 extension — the first regime with
