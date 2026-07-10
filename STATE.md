@@ -223,7 +223,13 @@ date: 2026-07-09
       on box-30 protocol but NOT on the unclipped box-45 offset-averaged
       continuum. The preprint's box-30 result remains valid as a PROTOCOL
       RESULT; the unclipped extrapolation is ~zero with CI crossing.
-  - **Next:** Update preprint §gate-5 with box-45 → ADR-002 outreach sequence;
+  - **Preprint v8 DONE (a1aeb9c):** abstract, C3 and §3.3 downgraded to
+    "domain-qualified protocol result + small unestablished trend
+    (Ns=73: +0.0019±0.0003; continuum CI consistent with zero)"; LSI draft
+    re-qualified same hour. C1/C2/C4/C5 untouched.
+  - **Next: FILIP DECIDES the paper framing** — recommend (b): methodology
+    + BM mechanism + QI + candidate trend, no S3-achieved headline; then
+    ADR-002 sequence (WF PRs → co-author outreach → arXiv);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

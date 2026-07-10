@@ -125,6 +125,15 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   box-45 re-search + offset/continuum chain (~1 day). Task K: literal
   command refused (deterministic replay of Task A); intent blocked pending
   box-45 protocol.
+- 🔴 (2026-07-11) BOX-45 FINAL: S3 margin does NOT survive unclipped.
+  c=+0.0004, CI[−0.0073,+0.0080] — pre-registered bar FAILS. Residual: small
+  consistent trend at finest dx (Ns=73: +0.0019±0.0003), 10x below box-30
+  certification; family not boundary-clean at scale 5 on any affordable
+  domain. Preprint v8 + LSI draft downgraded same hour (a1aeb9c). MIKE:
+  Filip must choose paper framing — (a) no S3 claim, (b) methods+mechanism+
+  trend [recommended], (c) more compute (diminishing returns). C1/C2/C4/C5
+  intact; outreach can proceed under (b) without an S3 headline. Thanks for
+  the Phase-C resume — the venv-activation gap in my orchestrator noted.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
