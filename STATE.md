@@ -138,6 +138,13 @@ date: 2026-07-09
     above per m³). Citation corrected: BM 2021 is CQG 38 105009, not PRD.
     WF's native metricGet_ModifiedTime has 3 bugs (documented; possible
     upstream report). F3 intact.
+  - **QI gate (Task H): ✅ (2026-07-10).** Ford-Roman analysis of both S3
+    optima (`docs/qi-analysis.md`): as semiclassical quantum-field configs
+    both are **FORBIDDEN by ~1e70-1e73** at metre-scale walls (QI-compliant
+    walls ~1e-18 m; PF-1997 quantified at v=0.1, expected result, F3).
+    Design insight: QI punishes wall-crossing DURATION (tau^4) — thick
+    gentle walls violate QI more despite lower peak density, opposite of
+    the violation-score preference. T2 relative mapping unaffected.
   - Next: Filip's S3 ruling; grid-offset-averaged sweep (rigorous CI);
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).

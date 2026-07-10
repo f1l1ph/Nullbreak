@@ -180,6 +180,27 @@ Claude Code now runs autonomously through a task queue:
 
 Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026-07-10 ~06:00.
 
+## Task H (FABLE): Ford-Roman QI analysis — DONE (uncommitted, orchestrator commits)
+- Deliverable: docs/qi-analysis.md (frontmatter [ignition,qi,f3], type analysis).
+- QI SI form derived: rho_QI(tau) = -3hbar/(32pi^2 c^3 tau^4) = -3.718e-62/tau^4 J/m^3.
+- Sampling tau0 = Delta/(v*c), v=0.1c. gamma=1.005 (rel. correction negligible —
+  key contrast with PF's v~1 case).
+- gen_alcubierre T00_min obtained via ONE authorized container run (Ns=25, Nt=1
+  static): T00_min = -2.2010e39 J/m^3 (nec_min -8.128e40 is momentum-dominated
+  T0i ∝ v; T00 ∝ v^2, ratio ~37x — that's why we needed the run, not the log).
+- VERDICTS (both FORBIDDEN as macroscopic semiclassical configs, F3):
+  * lentz champion (Delta=0.424m): violation ~1e70.4 (robust 1e68.5–1e72.3 over
+    tau0/3..3tau0). Compliance wall 1.08e-18 m; actual wall 3.9e17x too thick.
+  * gen_alcubierre (Delta=4.2m): violation ~1e73.4 (1e71.4–1e75.3). WORSE than
+    champion despite 10x smaller T00 — thicker wall = longer duration, QI ~tau^4.
+- Self-consistent PF bound: any v=0.1 Alcubierre wall must be <= 0.098 L_P
+  (scales as v*sqrt(3/pi)*L_P; reproduces PF ~Planck-thin at v=1).
+- Sanity: (c^4/8piG)(v^2/4)/Delta^2 at Delta=0.74m gives 2.21e40 = champion T00. ✓
+- F3 intact: this is PF-1997 quantified on our optima, NOT a discovery. Reinforces
+  positive-energy/TOV route. Does NOT invalidate relative-violation T2 mapping.
+- NOTE for objective design: sharper walls are marginally LESS QI-forbidden than
+  gentler ones (duration penalty) — opposite of peak-|T00| minimization.
+
 ## Open Questions
 - GitHub account for Filip (not yet created)
 
