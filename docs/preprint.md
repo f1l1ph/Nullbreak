@@ -195,6 +195,19 @@ verification: margins at Ns ∈ {25…81}, fit by three convergence models
 (a·Ns^b + c; a/Ns + c; a/Ns² + c), AICc-selected, with a t-based 95% CI on
 the Ns→∞ intercept.
 
+**Grid-offset averaging.** The single-alignment margin sequence oscillates
+because the discretized templates beat against cell boundaries; a fit that
+treats this as iid noise yields an indicative CI, not a defensible one. We
+therefore measure the alignment sensitivity directly — shifting the bubble
+by a sub-cell offset perturbs the NEC minimum by ~3.6% at Ns = 17 — and run
+a **paired** offset study: at each resolution, candidate and reference are
+both evaluated at the same K seeded random sub-cell world-center offsets
+(δ ∈ [0, Δx)³ drawn once, up front, for reproducible resumption), so the
+margin differences out common-mode alignment error; per-resolution
+offset-mean margins (with spread) then feed the same model fits. A control
+requires the zero-offset configuration to be bit-identical to the unshifted
+pipeline. [TODO: offset-averaged results.]
+
 ## 3. Results
 
 ### 3.1 Family landscape
@@ -240,10 +253,27 @@ T⁰⁰ identical to 8.8×10⁻¹⁶; NEC shifts +0.5%, inside the Lentz-family
 discretization-artifact band. (4) **Continuum** — margin positive at all 8
 resolutions (min +0.0038 at Ns=33); extrapolated margin +0.0068,
 95% CI [+0.0024, +0.0112] (best model a/Ns²+c; the free-power-law model
-concurs). (5) **Velocity scan** — margin +0.0149/+0.0150/+0.0151 at
-v = 0.05/0.1/0.2 with exactly v-invariant payload volumes.
-[TODO: grid-offset-averaged CI (rigorous replacement for the parametric CI);
-TODO: re-derived optimum at v=0.2.]
+concurs). [TODO: grid-offset-averaged CI (§2.5) — rigorous replacement for
+the parametric CI.]
+
+**(5) Velocity robustness.** Both champion and stock are shift-linear
+metrics (β ∝ v) and the co-moving criterion is defined relative to v
+(g₀₁ ≤ −0.95v), so we predicted — in advance of the run — that payload
+volumes would be v-invariant and the margin nearly constant, with only
+v²-order corrections (the g₀₀ = −(1 − v²f²) term and the momentum-density
+mixing in the EC contraction). Measured, fixed champion parameters:
+
+| v/c | champion utility | stock utility | margin |
+|---|---|---|---|
+| 0.05 | 0.02596 | 0.04082 | +0.01486 |
+| 0.10 | 0.02619 | 0.04118 | +0.01499 |
+| 0.20 | 0.02639 | 0.04149 | +0.01511 |
+
+Payload volumes are *exactly* v-invariant (4834 and 3076 m³ at every v) and
+the margin varies by ±0.8% over a 4× velocity range — the S3 comparison is
+not an artifact of the particular v = 0.1 spec. A stronger check —
+re-deriving the optimum from scratch at v = 0.2 to test whether the optimal
+*shape* is v-universal — [TODO: v=0.2 re-optimization result].
 
 Honesty box: the six-resolution fit specified in advance was inconclusive
 (CI [−0.0004, +0.0151]); the Ns = 73, 81 extension — the first regime with
