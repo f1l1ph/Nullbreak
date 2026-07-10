@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-10-tov-warpshell]] — smooth.m shim; native TOV WarpShell: mass now REDUCES NEC (BM mechanism reproduced); ranking unchanged
 - [[2026-07-10-utility-objective]] — utility objective + multi-seed: per-m³ stock Lentz beats all Alcubierre variants; only stretched Lentz wins
 - [[2026-07-10-family-search]] — 3 metric families searched; leaderboard: all below Lentz on common grid, all still violate NEC
 - [[2026-07-10-t2-search-harness]] — ADR-001 ACTIVE; T2 CMA-ES harness built, first run (20 evals, 5.9 s/eval)

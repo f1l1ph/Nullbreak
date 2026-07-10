@@ -88,8 +88,23 @@ date: 2026-07-09
     (cv 37% vs 2.9%) — its best is not converged at 40 evals. F3 intact:
     everything violates NEC/WEC everywhere. Diary:
     2026-07-10-utility-objective.md.
-  - Next: dual-objective leaderboard regen; 150+ eval budget on
-    lentz_smoothed; smooth.m shim → native TOV WarpShell (real BM test);
+  - **Time-dependent solves: ✅ (2026-07-10).** Convention pinned from WF
+    source (gsc(1) in SECONDS, solver applies 1/c in ricciT.m); recipe
+    gsc(1)=gs/c, wc(1)=m·gsc(1), Nt=5, central slice only. Validated:
+    Alcubierre T00 bit-identical static↔live (constraint eqn = free
+    correctness check, now a CI test); NEC +0.9% (live T^ij, real); Lentz
+    static↔live delta inside its artifact band. Driver supports Nt param.
+  - **150-eval variance: ✅** CV 37.1% → 0.02% (5/5 seeds to one optimum,
+    utility 0.02607; 40-eval CV was budget artifact). docs/variance-analysis.md.
+  - **Native TOV WarpShell: ✅ (Task B).** smooth.m shim unlocks WF's own
+    metricGet_WarpShellComoving under Octave. **TOV flips the mass trend:
+    shell mass now monotonically REDUCES NEC violation (−47% over sweep) —
+    the Bobrick–Martire mechanism, opposite of our no-TOV approximation.**
+    Search (40 evals, seed 1, utility): best 0.05205 at interior mass optimum
+    0.9e27 kg; ranking unchanged (lentz_smoothed 0.02607 < stock 0.04118 <
+    TOV shell < gen_alc). Still violates NEC/WEC everywhere (F3).
+  - Next: 150-eval multi-seed on warp_shell_tov; v-sweep of the TOV mass
+    trade; S3 for warp_shell_tov; time-dependent run of the S3-candidate;
     background T1 surrogate data.
 
 ## Environment

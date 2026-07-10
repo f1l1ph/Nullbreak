@@ -24,7 +24,7 @@ landscape is genuinely rugged and we flag it. Update LEADERBOARD.md with
 the new aggregated results.
 Prompt: "Run lentz_smoothed with --utility --max-evals 150 --seeds 1,2,3,4,5. Compute CV across seeds. Compare to the 37% CV from the 40-eval run. Update LEADERBOARD.md with aggregated utility results (median, best, CV). Write a short variance analysis to docs/variance-analysis.md. Commit."
 
-### Task B — smooth.m shim → native TOV WarpShell [STATUS: PENDING]
+### Task B — smooth.m shim → native TOV WarpShell [STATUS: DISPATCHED]
 The warp_shell family currently uses a smoothing approximation. The real
 Bobrick-Martire test needs the TOV solver. Write a smooth.m shim that bridges
 Warp Factory's expected interface to our Octave environment, then re-run
