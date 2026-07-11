@@ -221,7 +221,14 @@ Active batch (2026-07-11, written by Claude Code at queue-empty):
   Diary: 2026-07-11-task-x-poly-search-ns41.md. MIKE: Task AA (preprint v9)
   can now quote the EOS result with third-resolution backing.
 - Y sweep-002 QC audit (gated on sweep completion; ~6/35 rows as of writing)
-- Z surrogate retrain — the HOLDOUT number (gated on Y)
+- Z surrogate retrain — ✅ DONE (2026-07-11): 45 rows, material-transfer
+  split per blueprint 40. **TRAIN 0.89% median rel err (interpolation, 37
+  rows) vs HOLDOUT 42.79% (8 Si+SiO2 corrugated rows) — the honest number,
+  and it's bad: no cross-material transfer of the corrugation response yet.**
+  Not optimization-grade for material transfer. F3 clean (no anomalies).
+  Log data/surrogate/retrain-2026-07-11.log; levers in blueprint 40
+  (eta-ratio target / material-coupled features / more non-Au rows).
+  MIKE: relay the holdout number to Filip AS-IS — do not soften it.
 - AA preprint v9 [FABLE] — EOS + qi-withdrawal integration
 - AB Gamma x compactness ridge map
 Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.

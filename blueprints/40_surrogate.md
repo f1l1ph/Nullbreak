@@ -4,7 +4,7 @@ aliases: [surrogate-spec, ml-model-spec]
 type: blueprint
 status: active
 date: 2026-07-09
-updated: 2026-07-10
+updated: 2026-07-11
 ---
 
 # Blueprint 40 — Surrogate (ML Deliverable)
@@ -30,7 +30,34 @@ surrogate/
     └── test_model_accuracy.py       ← surrogate MAE vs solver-truth
 ```
 
-## Status (2026-07-10) — what exists vs what's planned
+## Status (2026-07-11) — what exists vs what's planned
+
+**Retrain on sweep-001 + sweep-002 (2026-07-11, Task Z) — first honest
+generalization number:**
+- Dataset: 45 rows (20 sweep-001 flat incl. 2 PEC controls + 25 sweep-002
+  corrugated; h/d=0 baseline rows excluded by design, 0 QC-skipped).
+- Split (material-transfer holdout per this blueprint): train = 37 rows
+  (all flat + 17 Au corrugated); **holdout = 8 rows (Si + SiO2 corrugated)**.
+- Model: functional-JAX MLP (32, 32), 8 features (log10 gap, 4-way material
+  one-hot, geometry_id, h/d, log10 λ/d), target log10|E/A|; Adam + cosine
+  decay, 4000 steps, seed 0.
+- **TRAIN (interpolation): 0.89% median rel. err** (final loss 3.9e-5,
+  MAE_log10 0.0047).
+- **HOLDOUT (Si+SiO2 corrugated, the headline): 42.79% median rel. err.**
+  The surrogate does NOT yet transfer the corrugation response across
+  materials — it interpolates beautifully and generalizes poorly. Recorded
+  as-is; this is the number that matters, and it is bad.
+- No hard numeric threshold existed in this blueprint (criterion 1 is
+  "optima beat random/grid on solver truth" — untested at this error level;
+  42.79% is plainly not optimization-grade for material transfer).
+- Log: `data/surrogate/retrain-2026-07-11.log`; history appended to
+  `data/surrogate/training-log.jsonl` (phase `sweep002-retrain`);
+  params saved to `data/surrogate/params.json`.
+- Likely causes / next levers: only 8 non-Au corrugated points and no
+  material-dependent corrugation feature — the eta(h/d, λ/d) response is
+  material-coupled but the model must infer that from 25 rows; candidate
+  fixes: eta-ratio target (predict eta, multiply by exact Lifshitz flat
+  reference), per-material eta features, or more Si/SiO2 corrugated rows.
 
 **Built and validated:**
 - Sweep runner `scripts/run_t1_sweep.py`: R1-protocol scale-mapped per gap

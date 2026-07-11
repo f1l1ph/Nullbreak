@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete; sweep-002 complete)
+**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete; sweep-002 complete; surrogate retrained — holdout 42.79%)
 
 ## Current Phase
 
@@ -290,9 +290,17 @@ date: 2026-07-09
       Ns=41 (poly +18%, const +11%); the robust claim is the ratio.
       Leaderboard regenerated w/ new intensity section. F3: all evals
       violate NEC/WEC. Diary: 2026-07-11-task-x-poly-search-ns41.md.
-    - Queued: (superseded EOS-design line);
-      surrogate retrain w/ (h/d, log λ/d) features when sweep-002 lands;
-      qi-winner proxy re-derivation → paper addendum.
+    - **Task Z ✅ (2026-07-11): surrogate retrain on sweep-001+002.**
+      45 rows (0 QC-skipped); material-transfer holdout per blueprint 40.
+      **TRAIN 0.89% median rel err (37 rows, interpolation) vs
+      HOLDOUT 42.79% (8 Si+SiO2 corrugated rows) — the honest headline.**
+      The surrogate interpolates but does NOT transfer the corrugation
+      response across materials yet; not optimization-grade for material
+      transfer. Recorded truthfully. Log: data/surrogate/retrain-2026-07-11.log.
+      Next levers (blueprint 40): eta-ratio target, per-material eta
+      features, or more non-Au corrugated rows. No F3 concerns (no QI or
+      magnitude anomalies; energies within Lifshitz-anchored band).
+    - Queued: qi-winner proxy re-derivation → paper addendum.
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
