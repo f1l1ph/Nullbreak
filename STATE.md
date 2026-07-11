@@ -245,7 +245,17 @@ date: 2026-07-09
     Every remaining action in the project queue is Filip's own: sign the
     author block, file the WF issues/PRs, send the emails, then arXiv +
     repo release + one-page site per ADR-002.
-  - **Next: FILIP.**
+- **Phase 6 (ADR-003): two-gap attack — IN PROGRESS**
+  - **D1 ✅** QI-violation-factor objective (`qi`): wall-thickness proxy in
+    driver, log10(F) score, 3 tests, committed.
+  - **D3 ✅** Compactness map, robustness-gated: **constant-density TOV
+    route is BOUNDED** — 37% peak reduction saturating at Buchdahl
+    (floor ≈ −6.2e40 at R1=6), while total negative energy grows 27×.
+    Next lever: EOS parameterization. Diary: 2026-07-11-compactness-map.md.
+  - **D2 RUNNING:** QI-weighted searches (3 families × 40 evals).
+    Pre-registered: optimizer sharpens walls; measure the orders bought.
+  - ADR-002 outreach package remains staged, on Filip.
+  - **Next: FILIP** (outreach) **+ D2 results** (physics).
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

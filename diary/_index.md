@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-11-compactness-map]] — D3: constant-density TOV route BOUNDED (37% peak reduction, saturates at Buchdahl; total neg. energy grows 27x)
 - [[2026-07-10-box45-verdict]] — box-45 chain FAILS pre-registered CI; S3 downgraded to domain-qualified protocol result + small trend; paper v8
 - [[2026-07-10-domain-clipping]] — falsifier fired: box-30 margins partly domain-clipping artifact; direction survives on box 45, magnitude shrinks; paper v7
 - [[2026-07-10-offset-continuum]] — Task I: rigorous CI [+0.0048,+0.0106] excludes 0; 32/32 margins positive; S3 chain fully green
