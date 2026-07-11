@@ -242,7 +242,23 @@ Active batch (2026-07-11, written by Claude Code at queue-empty):
   (eta-ratio target / material-coupled features / more non-Au rows).
   MIKE: relay the holdout number to Filip AS-IS — do not soften it.
 - AA preprint v9 [FABLE] — EOS + qi-withdrawal integration
-- AB Gamma x compactness ridge map
+- AB Gamma x compactness ridge map — ✅ DONE (2026-07-11): 25-pt grid
+  (Γ 1.6–3.0 × rsf 0.35–0.88, D3 geometry R1=6/Rthick=5/v=0.1/Ns=21,
+  masses bit-paired to D3 rows), 37/37 evals ok, anchor exact.
+  **Optimal Γ RISES with compactness: ≲1.6 (edge-pinned, res-stable) at
+  rsf ≤ 0.65 → ≈1.7 at rsf 0.8/0.88.** Γ=1.6 "wins" at high rsf are FD
+  drift (+14.2/+33.8% Ns21→25); Ns=25 flips the ordering, Ns=33 tiebreak
+  confirms Γ=1.7 by ~13% at both points; Γ=1.7@rsf=0.8 res-flat (+0.1%)
+  — eos-floor Γ≈1.7 headline CONFIRMED vs finer Γ grid. EOS gain vs
+  const-density GROWS with compactness: peak-NEC −22.5%→−42%, ∫negE
+  −37%→−45% (paired ratios, same grid); best floor −3.67e40 @ (1.7, 0.88)
+  vs D3 −6.32e40. F3 intact (all 37 violate NEC/WEC). Filip's mid-task
+  parallelize directive applied: sweep script now 2-wide + idempotent
+  (2 concurrent Octave containers OK, 2.4 GB RAM headroom, no swap).
+  docs/poly-gamma-rsf-sweep.md, data/t2_search/poly_gamma_rsf/,
+  diary/2026-07-11-poly-gamma-rsf.md. MIKE: when relaying, don't quote
+  the raw Ns=21 table alone (it says Γ=1.6 everywhere — misleading);
+  quote the resolution-vetted ridge.
 Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 
 ## Task H (FABLE): Ford-Roman QI analysis — DONE (uncommitted, orchestrator commits)
@@ -280,6 +296,19 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 | EOS polytrope design | @nullbreak-physicist (Fable 5) | RUNNING (background agent) | 🟢 CPU/design |
 | qi-winner re-derivation | default | PENDING (queued after EOS) | 🟢 CPU/light |
 | D4 synthesis | default | PENDING (queued) | ⚪ writing |
+## PARALLELISM POLICY (Filip 2026-07-11, standing order)
+- Default to PARALLEL and FAST. Subagents are cheap — spawn N workers if N
+  finish faster. Classify by resource profile: CPU-bound Octave/SCUFF solves
+  → 2 concurrent containers (box has exactly 2 cores; >2 thrashes, watch
+  3.7 GB RAM). Zero-contention work (docs, diary, STATE, analysis, plots,
+  paper) → dispatch to background agents ALONGSIDE compute. Post-processing
+  may start on partial sweep results.
+- NOTE: an earlier "spend money over time" clause was Mike's addition, NOT
+  Filip's instruction (retracted 2026-07-11). Cost discipline per CLAUDE.md
+  still applies: parallelism is for SPEED, not license to burn tokens.
+- Correctness gates NON-NEGOTIABLE: QI checks, higher-Ns verification,
+  regression gates stay. Parallelize exploration/generation, never validation-skipping.
+
 ## Direction (Filip 2026-07-11)
 - Option (b) ACCEPTED: reframe paper as methodology + mechanism + QI, S3 as cautionary case study
 - Next batch queued: Task O (preprint, FABLE), Task P (WF bugs), Task Q (figures), Task R (outreach emails)
@@ -289,4 +318,4 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - GitHub account for Filip (not yet created)
 
 ---
-Last updated: 2026-07-11 by Claude Code (Task W anisotropic shell DONE)
+Last updated: 2026-07-11 by Claude Code (Task AB Gamma x rsf ridge DONE)

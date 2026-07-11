@@ -315,6 +315,21 @@ date: 2026-07-09
       (P_t/ρc² ≤ 0.059), cs² causal. Data: data/t2_search/aniso/. F3: all
       configs still violate NEC/WEC. Diary: 2026-07-11-aniso-shell.md.
       Next: joint (Γ,λ) intensity search.
+    - **Task AB ✅ (2026-07-11): Γ × compactness ridge map.** 25-pt grid
+      (Γ ∈ {1.6..3.0} × rsf ∈ {0.35..0.88}, R1=6/Rthick=5/v=0.1/Ns=21,
+      masses bit-paired to D3 rows; 37/37 evals ok, anchor exact).
+      **The optimal Γ RISES with compactness: ≲1.6 (edge-pinned, stable)
+      at rsf ≤ 0.65 → ≈1.7 at rsf 0.8–0.88.** Γ=1.6's apparent wins at
+      high rsf are FD drift (+14–34% Ns21→25) — ordering flips at Ns=25,
+      Ns=33 tiebreak confirms Γ=1.7 by ~13% at both points; Γ=1.7@rsf=0.8
+      is resolution-flat (+0.1%). EOS gain vs const-density GROWS with
+      compactness: peak-NEC −22.5% → −42%, ∫negE −37% → −45% (paired
+      ratios, same grid); best floor −3.67e40 at (Γ=1.7, rsf=0.88) vs
+      D3's −6.32e40. Γ≈1.7 headline confirmed vs finer Γ grid. F3: all
+      37 evals violate NEC/WEC. Sweep script now runs evals 2-wide
+      (Filip parallelize directive; no swap at 2 concurrent Octaves).
+      docs/poly-gamma-rsf-sweep.md; data/t2_search/poly_gamma_rsf/;
+      diary/2026-07-11-poly-gamma-rsf.md.
     - Queued: qi-winner proxy re-derivation → paper addendum.
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).
