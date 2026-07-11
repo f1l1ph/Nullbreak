@@ -146,10 +146,42 @@ def intensity_score(result: dict) -> float:
     )
 
 
+def qi_score(result: dict) -> float:
+    """log10 of the Ford-Roman QI violation factor — ADR-003 D1.
+
+    F = |T00_min| / rho_QI(tau), tau = Delta/(v c), with the wall thickness
+    Delta estimated geometry-agnostically as V_half / (4 pi r_min^2): the
+    volume of cells deeper than half the peak negative density, spread over
+    the shell at the reported violation radius. rho_QI = 3hbar/(32 pi^2 c^3
+    tau^4) = 3.718e-62/tau^4 J/m^3 (docs/qi-analysis.md). Minimizing this is
+    minimizing DISTANCE TO QI COMPLIANCE: the tau^4 term rewards thin walls
+    even at higher peak density — deliberately opposing the violation-score
+    gradient (the paper's duration-domination finding). The Delta proxy is
+    crude but consistent across configurations, which is what an optimizer
+    ranks on; absolute F values quote the per-optimum analysis, not this.
+    Zero transport, zero wall cells, or non-negative T00 -> PENALTY.
+    """
+    if result["transport"]["volume"] <= 0:
+        return PENALTY
+    t00_min = result["energy_density"]["min"]
+    cells = result.get("t00_half_cells", 0)
+    r_min = result.get("min_cell_radius", 0.0)
+    if t00_min >= 0 or cells <= 0 or r_min <= 0:
+        return PENALTY
+    ns = result["grid"]["Ns"]
+    dv = result["grid"]["gridScale"] ** 3
+    delta = cells * dv / (4.0 * math.pi * r_min**2)
+    v = result["params"]["v"]
+    tau = delta / (v * 2.998e8)
+    rho_qi = 3.718e-62 / tau**4
+    return math.log10(abs(t00_min) / rho_qi)
+
+
 _SCORE_FNS = {
     "violation": violation_score,
     "utility": utility_score,
     "intensity": intensity_score,
+    "qi": qi_score,
 }
 
 
@@ -386,7 +418,7 @@ def main(argv=None) -> int:
                         help="volume-normalized objective (violation per m^3 "
                              "of transported interior)")
     parser.add_argument("--objective", default=None,
-                        choices=["violation", "utility", "intensity"],
+                        choices=["violation", "utility", "intensity", "qi"],
                         help="objective mode (overrides --utility)")
     args = parser.parse_args(argv)
 

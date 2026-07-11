@@ -265,3 +265,45 @@ def test_run_search_objective_mode(tmp_path):
     with pytest.raises(ValueError, match="unknown objective"):
         from ignition.search import make_objective
         make_objective(evaluate=stub, objective="nonsense")
+
+
+# --- fast: QI-violation-factor objective (ADR-003 D1) ------------------------------
+
+def _qi_stub(t00_min=-2.2e40, cells=40, r_min=5.0, ns=25, gs=1.25, v=0.1):
+    r = _stub_result(nec_min=t00_min, volume=3000.0)
+    r["energy_density"]["min"] = t00_min
+    r["t00_half_cells"] = cells
+    r["min_cell_radius"] = r_min
+    r["grid"] = {"Ns": ns, "Nt": 1, "gridScale": gs}
+    r["params"] = {"v": v}
+    return r
+
+
+def test_qi_score_matches_hand_formula():
+    import math
+    from ignition.search import qi_score
+    r = _qi_stub()
+    delta = 40 * 1.25**3 / (4 * math.pi * 25.0)          # V_half / 4 pi r^2
+    tau = delta / (0.1 * 2.998e8)
+    expected = math.log10(2.2e40 / (3.718e-62 / tau**4))
+    assert qi_score(r) == pytest.approx(expected)
+    # sanity: the champion-scale numbers land in the ~1e70 regime of the
+    # per-optimum analysis (docs/qi-analysis.md) within a couple of orders
+    assert 66 < expected < 74
+
+
+def test_qi_score_rewards_thin_walls():
+    """tau^4 must beat linear peak growth: half thickness at 8x the peak
+    density is still a big QI win — the duration-domination physics."""
+    from ignition.search import qi_score
+    thick = _qi_stub(t00_min=-1e40, cells=80)
+    thin = _qi_stub(t00_min=-8e40, cells=10)   # 8x peak, 1/8 thickness
+    assert qi_score(thin) < qi_score(thick)
+
+
+def test_qi_score_penalties():
+    from ignition.search import qi_score
+    assert qi_score(_qi_stub(t00_min=1.0)) == PENALTY       # no negative T00
+    assert qi_score(_qi_stub(cells=0)) == PENALTY           # no wall
+    r = _qi_stub(); r["transport"]["volume"] = 0.0
+    assert qi_score(r) == PENALTY                           # no transport

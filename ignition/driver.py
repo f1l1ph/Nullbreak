@@ -121,6 +121,11 @@ X = I*gs - wc(2); Y = J*gs - wc(3); Z = K*gs - wc(4);
 r = sqrt(X.^2 + Y.^2 + Z.^2);
 [~, li] = min(T00(:));
 out.min_cell_radius = r(li);
+% cells deeper than half the most-negative density: with min_cell_radius this
+% yields a geometry-agnostic wall-thickness proxy Delta ~ V_half/(4 pi r^2)
+% (an axis-line FWHM would fail for Alcubierre-types, whose Eulerian density
+% vanishes on the motion axis).
+out.t00_half_cells = sum(T00(:) < out.t00_min/2);
 
 % --- transported (co-moving payload) volume: cells riding WITH the bubble,
 % i.e. x-shift within 5% of full bubble velocity in the travel direction.
@@ -228,6 +233,11 @@ X = I*gs - wc(2); Y = J*gs - wc(3); Z = K*gs - wc(4);
 r = sqrt(X.^2 + Y.^2 + Z.^2);
 [~, li] = min(T00(:));
 out.min_cell_radius = r(li);
+% cells deeper than half the most-negative density: with min_cell_radius this
+% yields a geometry-agnostic wall-thickness proxy Delta ~ V_half/(4 pi r^2)
+% (an axis-line FWHM would fail for Alcubierre-types, whose Eulerian density
+% vanishes on the motion axis).
+out.t00_half_cells = sum(T00(:) < out.t00_min/2);
 
 % --- transported (co-moving payload) volume: cells riding WITH the bubble,
 % i.e. x-shift within 5% of full bubble velocity in the travel direction.
@@ -304,6 +314,7 @@ def _package_result(metric_family: str, params: dict, raw: dict) -> dict:
         "dec": _satisfied(raw["dec_min"], ec_scale),
         "total_energy": raw["total_energy"],
         "min_cell_radius": raw["min_cell_radius"],
+        "t00_half_cells": raw.get("t00_half_cells", 0),
         "transport": {
             "cells": raw["transport_cells"],
             "volume": raw["transport_volume"],   # m^3 of co-moving interior
