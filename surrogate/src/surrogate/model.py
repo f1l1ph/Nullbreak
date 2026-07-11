@@ -29,16 +29,22 @@ import jax
 import jax.numpy as jnp
 
 MATERIALS = ("PEC", "Au", "Si", "SiO2")
-INPUT_DIM = 2 + len(MATERIALS)          # log10(gap) + one-hot + geometry_id
+# log10(gap) + one-hot + geometry_id + corrugation descriptors (sweep-002:
+# h_over_d linear — analytic in even powers near h=0, keeps h->0 == flat
+# exact; log10(lambda_over_d) — PFA validity is a multiplicative threshold).
+# Flat rows carry (0, 0) in the new slots by convention.
+INPUT_DIM = 4 + len(MATERIALS)
 DEFAULT_HIDDEN = (32, 32)
 
 
-def featurize(gap_nm: float, material: str, geometry_id: int = 0) -> jnp.ndarray:
-    """Descriptor vector for one configuration."""
+def featurize(gap_nm: float, material: str, geometry_id: int = 0,
+              h_over_d: float = 0.0, log10_lambda_over_d: float = 0.0) -> jnp.ndarray:
+    """Descriptor vector for one configuration (flat defaults = sweep-001)."""
     if material not in MATERIALS:
         raise ValueError(f"unknown material {material!r}; known: {MATERIALS}")
     onehot = [1.0 if material == m else 0.0 for m in MATERIALS]
-    return jnp.array([jnp.log10(gap_nm), *onehot, float(geometry_id)])
+    return jnp.array([jnp.log10(gap_nm), *onehot, float(geometry_id),
+                      float(h_over_d), float(log10_lambda_over_d)])
 
 
 def init_params(key, hidden=DEFAULT_HIDDEN, input_dim=INPUT_DIM) -> dict:

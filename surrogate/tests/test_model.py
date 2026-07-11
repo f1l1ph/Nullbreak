@@ -40,6 +40,10 @@ def test_featurize_shape_and_validation():
     assert x.shape == (INPUT_DIM,)
     assert float(x[0]) == pytest.approx(2.0)      # log10(100)
     assert [float(v) for v in x[1:5]] == [0.0, 1.0, 0.0, 0.0]
+    assert [float(v) for v in x[6:8]] == [0.0, 0.0]   # flat: (h/d, log lam/d)
+    xc = featurize(50.0, "Au", geometry_id=1, h_over_d=0.5,
+                   log10_lambda_over_d=0.6)
+    assert [round(float(v), 3) for v in xc[5:8]] == [1.0, 0.5, 0.6]
     with pytest.raises(ValueError, match="unknown material"):
         featurize(100.0, "unobtainium")
 
