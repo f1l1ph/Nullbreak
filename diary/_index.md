@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-11-aniso-shell]] — Task W: anisotropic TOV shell (P_t=P_r(1+λ)); λ=0 bit-identical to poly (dev 0.0); λ sweep: peak T00 −40% at λ=2, NEC slightly worse, ∫negE grows — first peak-vs-total trade
 - [[2026-07-11-task-x-poly-search-ns41]] — Task X: warp_shell_poly intensity search (best NEC −2.96e40, Γ=1.84 interior optimum, box-45-clean) + Ns=41 insurance: 38-42% claim HOLDS (38.3%)
 - [[2026-07-11-eos-floor]] — THE FLOOR MOVES: causal polytrope Γ≈1.7 lowers the TOV bound 38-42%, peak AND total together; D3 reframed
 - [[2026-07-11-sweep002-design]] — sweep-002: infinite corrugated plates UNCOMPUTABLE in SCUFF (exact-0 bug class); validated ribbon-η protocol launched (~35 runs)

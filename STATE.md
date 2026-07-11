@@ -300,6 +300,21 @@ date: 2026-07-09
       Next levers (blueprint 40): eta-ratio target, per-material eta
       features, or more non-Au corrugated rows. No F3 concerns (no QI or
       magnitude anomalies; energies within Lifshitz-anchored band).
+    - **Task W ✅ (2026-07-11): anisotropic TOV shell.** New builder
+      metricGet_AnisoWarpShell (Bowers–Liang-style P_t = P_r(1+λ); radial
+      TOV gains +2λP_r/r, exactly zero at λ=0) + family `warp_shell_aniso`
+      (6 params: poly's 4 + λ∈[0,5] + smoothF∈[50,1500] as the carried 6th
+      knob). λ=0 reduction vs warp_shell_poly at the anchor (Γ=1.7, R1=6,
+      Rthick=5, M=2e27): **max tensor dev 0.0 — bit-identical** (CI slow
+      test). λ sweep [0,0.5,1,2,5] at Ns=17: peak radial pressure falls 5.7×
+      (mechanism works); **peak T00 improves −40% to λ=2 then reverses at
+      λ=5; SEC/DEC improve ~5%; NEC/WEC min slightly WORSENS (+5.4% at λ=5,
+      momentum-dominated); ∫negE grows monotonically (+28%)** — first EOS
+      lever with a peak-vs-total trade (Γ=1.7 improved both). No pathologies:
+      no 2m crossing (max 2GM/rc² 0.287, decreasing in λ), fluid EC-clean
+      (P_t/ρc² ≤ 0.059), cs² causal. Data: data/t2_search/aniso/. F3: all
+      configs still violate NEC/WEC. Diary: 2026-07-11-aniso-shell.md.
+      Next: joint (Γ,λ) intensity search.
     - Queued: qi-winner proxy re-derivation → paper addendum.
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).

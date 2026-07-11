@@ -210,7 +210,19 @@ Claude Code now runs autonomously through a task queue:
 - **Mike verifies:** each DONE task's commits + diary before considering it truly complete
 
 Active batch (2026-07-11, written by Claude Code at queue-empty):
-- W anisotropic shell design [FABLE] — next EOS lever; source-fluid EC check mandatory
+- W anisotropic shell design [FABLE] — ✅ DONE (2026-07-11): builder
+  metricGet_AnisoWarpShell (Bowers-Liang P_t=P_r(1+λ), +2λP_r/r in radial
+  TOV; SI units) + family warp_shell_aniso (6 params: poly's 4 + λ[0,5] +
+  smoothF[50,1500]). λ=0 reduction vs poly at anchor: **max tensor dev 0.0,
+  bit-identical** (slow CI test). λ sweep Ns=17: P_r peak −5.7× (mechanism
+  confirmed); peak T00 −40% at λ=2 then reverses at λ=5; SEC/DEC −5%;
+  NEC/WEC min slightly WORSE (+5.4% at λ=5; momentum-dominated); ∫negE +28%
+  monotone — FIRST peak-vs-total trade among EOS levers. Source-fluid EC
+  check: clean (P_t/ρc² ≤ 0.059, cs² ≤ 0.06, no 2m crossing, horizon ratio
+  DECREASES with λ). Data data/t2_search/aniso/; diary
+  2026-07-11-aniso-shell.md. Image rebuilt (shim COPY layer). NOTE: relaxed
+  the tests' <=4-param CMA-ES assert to <=6 per task spec. Next lever:
+  joint (Γ,λ) intensity search (Phase 8 joint search unblocked).
 - X warp_shell_poly search + Ns=41 headline insurance — ✅ DONE (2026-07-11):
   intensity best 73.72, NEC −2.96e40 (lowest TOV-shell peak; Γ=1.84 interior
   optimum, mass toward bound; box-45 check: peak NOT boundary-inflated, but
@@ -277,4 +289,4 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - GitHub account for Filip (not yet created)
 
 ---
-Last updated: 2026-07-09 by Claude Code (R3 Warp Factory numerical test GREEN)
+Last updated: 2026-07-11 by Claude Code (Task W anisotropic shell DONE)
