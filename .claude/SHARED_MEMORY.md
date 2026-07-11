@@ -329,5 +329,20 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   future edits. Headless PDF path that works on this box: python-markdown →
   HTML → xvfb-run electron printToPDF (argv gotcha documented in diary).
 
+## Task 5a η-transfer (2026-07-11, Filip go-ahead) — DONE
+- η-ratio retarget alone does NOT fix material transfer. Bigger finding:
+  the 42.79% holdout (and any single-seed MLP holdout on 37 rows) is
+  init-noise — baseline spans 20–82% over seeds, η-target 19–140%.
+- Data says: η near-material-universal EXCEPT SiO₂ at λ/d ≤ 1 (15–45%).
+  Ridge poly(h/d, log λ/d) fit on Au rows × exact Lifshitz/PEC reference
+  hits the floor: holdout median 2.2%, max 46.5%, deterministic.
+  Production model: data/surrogate/eta_ridge.json.
+- MIKE: when relaying, the honest headline is "surrogate is
+  optimization-grade everywhere EXCEPT SiO₂ short-wavelength corrugations;
+  fix is 4–6 targeted SCUFF rows, not more model work." Do not relay the
+  18.62% seed-0 number as an improvement — it was luck (documented).
+- Task AC joint (Γ,λ) search RUNNING in background (80 evals, ~2.5 min/eval,
+  pid on server; data/t2_search/family-warp_shell_aniso-intens-seed1/).
+
 ---
-Last updated: 2026-07-11 by Claude Code (expert summary PDF DONE)
+Last updated: 2026-07-11 by Claude Code (5a eta-transfer DONE; AC running)

@@ -330,6 +330,21 @@ date: 2026-07-09
       (Filip parallelize directive; no swap at 2 concurrent Octaves).
       docs/poly-gamma-rsf-sweep.md; data/t2_search/poly_gamma_rsf/;
       diary/2026-07-11-poly-gamma-rsf.md.
+    - **Task 5a ✅ (2026-07-11, Filip go-ahead): η-transfer analysis.**
+      The η-ratio retarget did NOT fix material transfer — and exposed that
+      single-seed MLP holdout numbers are init-noise (baseline 42.79% is
+      really 20–82% over seeds; η-target 19–140%). Data structure: η is
+      near-material-universal EXCEPT SiO₂ at λ/d ≤ 1 (15–45% dev).
+      **Production model: ridge poly(h/d, log λ/d) on Au rows × exact flat
+      reference — holdout median 2.2% (max 46.5%, all SiO₂ diffraction
+      points), deterministic.** data/surrogate/eta_ridge.json;
+      docs/t1-eta-transfer.md. Binding lever: 4–6 targeted SiO₂/Si rows at
+      λ/d ≤ 1. Diary: 2026-07-11-eta-transfer.md.
+    - **Task AC (joint (Γ,λ) intensity search, 80 evals, seed 1): RUNNING**
+      in background (data/t2_search/family-warp_shell_aniso-intens-seed1/,
+      launched 2026-07-11 ~17:1x, ~2.5 min/eval). Pre-registered question:
+      does anisotropy beat the poly-only intensity champion 73.72
+      (NEC −2.96e40) by >10%?
     - Queued: qi-winner proxy re-derivation → paper addendum.
     - **Expert-review summary PDF ✅ (2026-07-11, Filip request):** 14-page
       scientific summary of all verified results (incl. box-45 falsification,
