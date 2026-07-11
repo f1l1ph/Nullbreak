@@ -173,11 +173,20 @@ def main() -> int:
                              capture_output=True, text=True).stdout.strip()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     done = set()
+    flat_cache, costs, first_diel_checked = {}, [], False
     if OUT.exists():
         for ln in OUT.read_text().splitlines():
-            done.add(json.loads(ln)["run_id"])
-
-    flat_cache, costs, first_diel_checked = {}, [], False
+            row = json.loads(ln)
+            done.add(row["run_id"])
+            # Re-seed session state from completed rows so a resumed run
+            # doesn't fail the G1 flat-baseline precondition on corrugated
+            # rows whose flat row landed before the interruption.
+            if row["status"] == "ok" and row["h_over_d"] == 0.0:
+                flat_cache[(row["material"], row["gap_nm"],
+                            row["lam_over_d"], row["nwave"])] = \
+                    row["energy_cell_scuff"]
+                if row["material"] != "PEC":
+                    first_diel_checked = True
     plan = [(m, g, lod, hod, 2) for (m, g, lod, hod) in GRID]
     plan.append((*WIDTH_PROBE, 3))  # G6 probe
 
