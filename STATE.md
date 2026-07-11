@@ -258,10 +258,16 @@ date: 2026-07-09
     geometry inverts the utility geometry. Kill trigger not tripped.
     Follow-up before quoting: careful per-optimum QI re-derivation of the
     qi-winners (proxy-based scores).
-  - **Phase 7 (Filip, 2026-07-11): S2 pivot** — corrugated T1 sweep
-    (physicist designing), polytropic EOS TOV (queued next), Octave compat
-    layer PR hardening (in progress), D1-D3 paper addendum (after proxy
-    re-derivation).
+  - **Phase 7 (Filip, 2026-07-11): S2 pivot — EXECUTING.**
+    - sweep-002 design ✅ (major catch: infinite corrugated plates return
+      EXACT ZERO in SCUFF's periodic GF — 6-way validated; the naive sweep
+      would have been 12 h of fake data). Validated ribbon-η protocol
+      RUNNING (~35 runs, 7 QC gates, cost-gated). Diary:
+      2026-07-11-sweep002-design.md.
+    - Compat layer hardened ✅ (test_shims.m all-PASS + PR-split notes).
+    - Queued: polytropic EOS design (physicist, after sweep launch);
+      surrogate retrain w/ (h/d, log λ/d) features when sweep-002 lands;
+      qi-winner proxy re-derivation → paper addendum.
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).
     violation-weighted objective for the TOV mass mechanism; T1 surrogate

@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-11-sweep002-design]] — sweep-002: infinite corrugated plates UNCOMPUTABLE in SCUFF (exact-0 bug class); validated ribbon-η protocol launched (~35 runs)
 - [[2026-07-11-qi-searches]] — D2: duration channel buys ~4 orders (70.4→66.4); walls sharpen as pre-registered; still 66+ orders forbidden
 - [[2026-07-11-compactness-map]] — D3: constant-density TOV route BOUNDED (37% peak reduction, saturates at Buchdahl; total neg. energy grows 27x)
 - [[2026-07-10-box45-verdict]] — box-45 chain FAILS pre-registered CI; S3 downgraded to domain-qualified protocol result + small trend; paper v8
