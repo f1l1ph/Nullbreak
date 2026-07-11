@@ -307,3 +307,18 @@ def test_qi_score_penalties():
     assert qi_score(_qi_stub(cells=0)) == PENALTY           # no wall
     r = _qi_stub(); r["transport"]["volume"] = 0.0
     assert qi_score(r) == PENALTY                           # no transport
+
+
+def test_every_objective_mode_runs_end_to_end(tmp_path):
+    """Adding a score fn without wiring run_search's baseline-key map crashed
+    D2 (KeyError: 'qi'). Every registered mode must survive a full search."""
+    from ignition.search import _SCORE_FNS
+
+    def stub(family, params):
+        return _qi_stub()
+
+    for mode in _SCORE_FNS:
+        s = run_search(4, seed=1, out_dir=tmp_path / mode, evaluate=stub,
+                       objective=mode)
+        assert s["meta"]["objective"] == mode
+        assert s["best"] is not None, mode

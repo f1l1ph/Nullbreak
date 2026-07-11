@@ -387,7 +387,7 @@ def run_search(
     best = min(ok, key=lambda r: r["score"]) if ok else None
     # Compare like-for-like; intensity has no cached baseline key -> None.
     _bkey = {"violation": "score", "utility": "utility_score",
-             "intensity": "intensity_score"}[mode]
+             "intensity": "intensity_score", "qi": "qi_score"}[mode]
     summary = {
         "meta": meta,
         "n_evals": len(records),
