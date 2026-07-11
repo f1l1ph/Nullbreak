@@ -211,7 +211,15 @@ Claude Code now runs autonomously through a task queue:
 
 Active batch (2026-07-11, written by Claude Code at queue-empty):
 - W anisotropic shell design [FABLE] — next EOS lever; source-fluid EC check mandatory
-- X warp_shell_poly search + Ns=41 headline insurance
+- X warp_shell_poly search + Ns=41 headline insurance — ✅ DONE (2026-07-11):
+  intensity best 73.72, NEC −2.96e40 (lowest TOV-shell peak; Γ=1.84 interior
+  optimum, mass toward bound; box-45 check: peak NOT boundary-inflated, but
+  integrated negE is domain-flavored). Ns=41 verdict: 38–42% claim HOLDS
+  (38.2/42.0/38.3% at Ns=21/25/41; ∫negE reduction tightens 43→58→65%);
+  caveat: absolute NEC drifts +18%/+11% at Ns=41 — quote the paired ratio,
+  not the floor value. Leaderboard has a new intensity section.
+  Diary: 2026-07-11-task-x-poly-search-ns41.md. MIKE: Task AA (preprint v9)
+  can now quote the EOS result with third-resolution backing.
 - Y sweep-002 QC audit (gated on sweep completion; ~6/35 rows as of writing)
 - Z surrogate retrain — the HOLDOUT number (gated on Y)
 - AA preprint v9 [FABLE] — EOS + qi-withdrawal integration

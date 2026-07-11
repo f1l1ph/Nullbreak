@@ -16,7 +16,7 @@ the next check marks it DONE and dispatches the next task.
 
 ## Queue
 
-### Task W — Pressure-anisotropy shell design [STATUS: PENDING] [FABLE]
+### Task W — Pressure-anisotropy shell design [STATUS: DONE] [FABLE]
 The EOS result (floor moves 38-42% at Gamma~1.7) identified anisotropy as the
 next lever: polytropes are isotropic (P_r = P_t); the BM program's remaining
 mechanism headroom plausibly lives in anisotropic stress. CRITICAL constraint
@@ -27,7 +27,10 @@ matter into the shell and the result is circular. Anchor: the isotropy limit
 must reproduce warp_shell_poly numerically.
 Prompt: "Design a pressure-anisotropic generalization of metricGet_PolyWarpShell (e.g. Bowers-Liang-style anisotropy parameter, P_t = P_r*(1 + a*f(r)) or a standard anisotropic-TOV ansatz — verify literature). Requirements: (1) anisotropic TOV solved self-consistently; (2) SOURCE-fluid energy conditions checked and reported at every design point — the shell matter must itself be physical; (3) anchor: a=0 reproduces warp_shell_poly at the Gamma=1.7/rsf=0.8 headline point; (4) the headline experiment: anisotropy sweep at fixed (M, R1, R2, Gamma=1.7) — does the floor move further?; (5) boundary + causality + horizon checks as standing protocol; (6) <=4 CMA-ES params. Container-validate; NO repo edits; orchestrator integrates."
 
-### Task X — warp_shell_poly first search + headline robustness [STATUS: PENDING]
+### Task X — warp_shell_poly first search + headline robustness [STATUS: DONE]
+Result: intensity best 73.72 (NEC −2.96e40, Γ=1.84 interior optimum,
+box-45-clean peak); Ns=41 verdict: 38–42% claim HOLDS (38.2/42.0/38.3%).
+Diary: 2026-07-11-task-x-poly-search-ns41.md.
 The new 4-param EOS family has never been searched, and the 38-42% headline
 rests on Ns=21/25 — add the third resolution before the preprint quotes it.
 Prompt: "Run ignition.search on warp_shell_poly (--objective intensity, 40 evals, seed 1) — intensity makes mass/EOS mechanisms visible. Separately: re-evaluate the Gamma=1.7 rsf=0.8 optimum and its const-density reference at Ns=41 (third-resolution insurance on the 38-42% claim). Record results + leaderboard regen. Commit."

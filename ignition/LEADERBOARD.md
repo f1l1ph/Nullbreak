@@ -1,6 +1,6 @@
 # T2 Metric-Family Leaderboard
 
-Generated 2026-07-10 by `python -m ignition.leaderboard` (seed 1; do not hand-edit the table).
+Generated 2026-07-11 by `python -m ignition.leaderboard` (seed 1; do not hand-edit the table).
 
 Objective (lower = better): `log10(1+|NEC_min|) + log10(1+|WEC_min|) + log10(1+|neg_energy|)` at fixed transport spec v=0.1c, Ns=25, box 30 m. S3 verdict: strictly below Lentz at BOTH Ns=25 and Ns=33 on one common grid (`ignition/s3.py`).
 
@@ -11,7 +11,7 @@ Objective (lower = better): `log10(1+|NEC_min|) + log10(1+|WEC_min|) + log10(1+|
 | 3 | `warp_shell` | R1_b=6.09, Rthick_b=5.22, Mshell_b=1.98e+24, sigS_b=0.649 | 123.48 | -4.521e+40 | -4.521e+40 | **YES** | +2.40 |
 | — | `lentz` (stock, baseline) | scale=5 | 126.69 | -6.346e+41 | -6.346e+41 | — | — |
 
-Missing artifacts for: modified_time, natario, warp_shell_tov.
+Missing artifacts for: modified_time, natario, warp_shell_poly, warp_shell_tov.
 
 ## Utility objective — aggregated across seeds
 
@@ -27,6 +27,16 @@ Objective: violation score / transported volume (m³ of co-moving interior, sign
 | `gen_alcubierre` | 40 | 3 | 0.05338 | 0.05339 | 2.9% | R_a=9.46, sig_a=0.953, w_a=0.216, asym_a=-2.97 (s3) |
 | `natario` | 40 | 1 | 0.07265 | 0.07265 | — | R_n=9.98, sig_n=0.91 (s1) |
 | `lentz` (stock, baseline) | — | — | 0.04118 | — | — | scale=5 |
+
+## Intensity objective — aggregated across seeds
+
+Objective: `log10(1+|NEC_min|) + log10(1+|WEC_min|) - 2*log10(transported volume)`; lower = better. Rebalances the violation term to ~7:1 over volume jitter so violation-magnitude mechanisms (TOV mass, EOS) are searchable.
+
+| Family | Evals/seed | Seeds | Best | NEC min (J/m³) | Median | CV | Best params (seed) |
+|--------|-----------:|-------|------|----------------|--------|----|--------------------|
+| `warp_shell_poly` | 40 | 1 | 73.71560 | -2.959e+40 | 73.71560 | — | Mshell_p=3.52e+27, R1_p=8, Rthick_p=6.57, Gamma_p=1.84 (s1) |
+| `warp_shell_tov` | 40 | 1 | 74.72558 | -6.106e+40 | 74.72558 | — | Mshell_t=1.96e+27, R1_t=6.91, Rthick_t=5.93, smoothF_t=52.2 (s1) |
+| `lentz` (stock, baseline) | — | — | 76.62902 | -6.346e+41 | — | — | scale=5 |
 
 ## Reading guard-rails (F3)
 

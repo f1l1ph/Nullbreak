@@ -273,6 +273,21 @@ date: 2026-07-09
       const-density = worst causal polytrope. Family warp_shell_poly
       integrated + smoked. Next: anisotropy; poly search post-sweep.
       Diary: 2026-07-11-eos-floor.md.
+    - **Task X ✅ (2026-07-11): warp_shell_poly search + Ns=41 insurance.**
+      Intensity search (40 evals, seed 1, 0 failed): best 73.72 at
+      M=3.52e27 kg, R1=8.0 (bound), Rthick=6.57, **Γ=1.84 interior optimum**
+      — NEC −2.96e40, lowest TOV-shell peak of any run (tov best −6.11e40).
+      Both mechanisms exploited: mass toward bound (corr −0.44), soft Γ
+      beats stiff ~15% at matched geometry; R1/Rthick payload preference
+      dominates (−0.80/−0.74). R1-at-bound clipping suspicion CHECKED:
+      box-45 matched-dx re-eval, NEC −0.26% ⇒ not boundary-inflated
+      (integrated negE IS domain-flavored — quote peaks, not the integral).
+      **Ns=41 ladder: the 38–42% headline HOLDS at the third resolution** —
+      paired peak-NEC reduction 38.2%/42.0%/38.3% at Ns=21/25/41; ∫negE
+      reduction tightens 43%→58%→65%. Caveat: absolute magnitudes drift at
+      Ns=41 (poly +18%, const +11%); the robust claim is the ratio.
+      Leaderboard regenerated w/ new intensity section. F3: all evals
+      violate NEC/WEC. Diary: 2026-07-11-task-x-poly-search-ns41.md.
     - Queued: (superseded EOS-design line);
       surrogate retrain w/ (h/d, log λ/d) features when sweep-002 lands;
       qi-winner proxy re-derivation → paper addendum.
