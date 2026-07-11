@@ -30,3 +30,18 @@ Add this dir to the Octave path *before* running Warp Factory.
   code path even when `tryGPU=0`).
 
 These are baked into `docker/octave-warpfactory.Dockerfile`.
+
+## PR packaging (upstream readiness)
+
+- `test_shims.m` — direct unit tests for every shim (run in the image:
+  `octave --no-gui test_shims.m`; all-PASS as of 2026-07-11). An upstream PR
+  ships these alongside the shims so the WF maintainers can verify each
+  function in isolation, not just through the physics pipeline.
+- Suggested PR split (per docs/upstream/wf-bugs.md offer): (1) the Octave
+  compat layer (shims + this README + tests) as an optional `octave/`
+  directory upstream; (2) the `metricGet_ModifiedTime` fixes as a separate
+  small PR (three one-line diffs, or the combined patch); (3) the
+  `octave-compat.patch` source edits proposed individually, since two of the
+  three are Octave-syntax-compatibility only and one
+  (`generateUniformField` tryGPU passthrough) is an upstream bug in its own
+  right on MATLAB too.
