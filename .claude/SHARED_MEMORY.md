@@ -209,7 +209,14 @@ Claude Code now runs autonomously through a task queue:
 - **How it works:** when Claude Code finishes a task (idle + new commits), the script marks it DONE and dispatches the next PENDING task automatically
 - **Mike verifies:** each DONE task's commits + diary before considering it truly complete
 
-Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026-07-10 ~06:00.
+Active batch (2026-07-11, written by Claude Code at queue-empty):
+- W anisotropic shell design [FABLE] — next EOS lever; source-fluid EC check mandatory
+- X warp_shell_poly search + Ns=41 headline insurance
+- Y sweep-002 QC audit (gated on sweep completion; ~6/35 rows as of writing)
+- Z surrogate retrain — the HOLDOUT number (gated on Y)
+- AA preprint v9 [FABLE] — EOS + qi-withdrawal integration
+- AB Gamma x compactness ridge map
+Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 
 ## Task H (FABLE): Ford-Roman QI analysis — DONE (uncommitted, orchestrator commits)
 - Deliverable: docs/qi-analysis.md (frontmatter [ignition,qi,f3], type analysis).
