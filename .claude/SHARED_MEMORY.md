@@ -343,6 +343,12 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   18.62% seed-0 number as an improvement — it was luck (documented).
 - Task AC joint (Γ,λ) search RUNNING in background (80 evals, ~2.5 min/eval,
   pid on server; data/t2_search/family-warp_shell_aniso-intens-seed1/).
+- sweep-003 RUNNING alongside (Filip directive): 9 targeted SCUFF rows
+  (SiO₂ λ/d∈{0.5,2}, Si λ/d=0.5 control; 6 corr + 3 flat) to close the
+  diffraction-regime η gap. scripts/run_t1_sweep3.py →
+  data/t1_surrogate/sweep-003.jsonl. 2 concurrent containers, RAM 2.3 GB
+  free — within the parallelism policy. On completion: extend floor table,
+  refit eta_ridge, THEN quote SiO₂ error bands.
 
 ---
 Last updated: 2026-07-11 by Claude Code (5a eta-transfer DONE; AC running)

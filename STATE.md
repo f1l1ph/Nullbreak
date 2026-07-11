@@ -340,6 +340,13 @@ date: 2026-07-09
       points), deterministic.** data/surrogate/eta_ridge.json;
       docs/t1-eta-transfer.md. Binding lever: 4–6 targeted SiO₂/Si rows at
       λ/d ≤ 1. Diary: 2026-07-11-eta-transfer.md.
+    - **sweep-003 RUNNING (2026-07-11, Filip directive):** 9 targeted
+      SCUFF rows (6 corrugated + 3 flat baselines) closing the SiO₂
+      diffraction-regime gap from docs/t1-eta-transfer.md — SiO₂ λ/d∈{0.5,2}
+      + Si λ/d=0.5 control, all at Au-matched grid points.
+      scripts/run_t1_sweep3.py → data/t1_surrogate/sweep-003.jsonl
+      (resumable; G1/G2/G3 + cost gates inherited from sweep-002).
+      On completion: extend the universal-η floor table + refit eta_ridge.
     - **Task AC (joint (Γ,λ) intensity search, 80 evals, seed 1): RUNNING**
       in background (data/t2_search/family-warp_shell_aniso-intens-seed1/,
       launched 2026-07-11 ~17:1x, ~2.5 min/eval). Pre-registered question:
