@@ -331,6 +331,12 @@ date: 2026-07-09
       docs/poly-gamma-rsf-sweep.md; data/t2_search/poly_gamma_rsf/;
       diary/2026-07-11-poly-gamma-rsf.md.
     - Queued: qi-winner proxy re-derivation → paper addendum.
+    - **Expert-review summary PDF ✅ (2026-07-11, Filip request):** 14-page
+      scientific summary of all verified results (incl. box-45 falsification,
+      D2 withdrawal, 42.79% holdout — nothing softened) at
+      `/home/filip/nullbreak-docs/nullbreak_scientific_summary.{md,pdf}`
+      (own git repo, commit adc8d0e). Headless build: markdown → HTML →
+      Electron printToPDF under xvfb. Diary: 2026-07-11-expert-summary-pdf.md.
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).
     violation-weighted objective for the TOV mass mechanism; T1 surrogate

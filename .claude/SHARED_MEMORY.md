@@ -317,5 +317,17 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 ## Open Questions
 - GitHub account for Filip (not yet created)
 
+## Expert-review summary PDF (2026-07-11, Filip request) — DONE
+- 14-page scientific summary for an expert (GR/QFT) reviewer:
+  /home/filip/nullbreak-docs/nullbreak_scientific_summary.{md,pdf}
+  (nullbreak-docs is its own git repo; commit adc8d0e; md is the editable
+  source — rebuild recipe in diary/2026-07-11-expert-summary-pdf.md).
+- Honest by construction: box-45 S3 falsification, D2 qi withdrawal, and the
+  42.79% surrogate holdout are all in, unsoftened; novelty-vs-reproduction
+  section separates our claims from Helmerich/PF reproductions.
+- MIKE: when relaying to Filip, the PDF is the deliverable; the md is for
+  future edits. Headless PDF path that works on this box: python-markdown →
+  HTML → xvfb-run electron printToPDF (argv gotcha documented in diary).
+
 ---
-Last updated: 2026-07-11 by Claude Code (Task AB Gamma x rsf ridge DONE)
+Last updated: 2026-07-11 by Claude Code (expert summary PDF DONE)
