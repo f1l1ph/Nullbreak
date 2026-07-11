@@ -347,11 +347,17 @@ date: 2026-07-09
       scripts/run_t1_sweep3.py → data/t1_surrogate/sweep-003.jsonl
       (resumable; G1/G2/G3 + cost gates inherited from sweep-002).
       On completion: extend the universal-η floor table + refit eta_ridge.
-    - **Task AC (joint (Γ,λ) intensity search, 80 evals, seed 1): RUNNING**
-      in background (data/t2_search/family-warp_shell_aniso-intens-seed1/,
-      launched 2026-07-11 ~17:1x, ~2.5 min/eval). Pre-registered question:
-      does anisotropy beat the poly-only intensity champion 73.72
-      (NEC −2.96e40) by >10%?
+    - **Task AC ✅ (2026-07-11): joint (Γ,λ) intensity search — NOT
+      extraordinary; anisotropy is a passenger.** 80 evals seed 1: best
+      73.62447 (new intensity best; NEC −2.664e40) at Rthick=7.0 (bound),
+      Γ=1.84, λ=0.109. Attribution (3 solves): λ=0 at same geometry costs
+      only −0.005 score / −0.54% NEC — the 10% peak gain over poly is
+      GEOMETRY (Rthick bound + 80-vs-40 evals), not anisotropy; score-λ
+      corr +0.76 (large λ harmful). Box-45 matched-dx: peak not
+      boundary-inflated (−2.4%). λ's real T00-peak benefit (−40% @ λ=2)
+      stays invisible to NEC-based objectives — 5th objective-is-physics
+      data point. F3: all 80 evals violate NEC/WEC. Leaderboard regen'd.
+      Diary: 2026-07-11-joint-aniso-search.md.
     - Queued: qi-winner proxy re-derivation → paper addendum.
     - **Expert-review summary PDF ✅ (2026-07-11, Filip request):** 14-page
       scientific summary of all verified results (incl. box-45 falsification,

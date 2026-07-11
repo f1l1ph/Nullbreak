@@ -11,7 +11,7 @@ Objective (lower = better): `log10(1+|NEC_min|) + log10(1+|WEC_min|) + log10(1+|
 | 3 | `warp_shell` | R1_b=6.09, Rthick_b=5.22, Mshell_b=1.98e+24, sigS_b=0.649 | 123.48 | -4.521e+40 | -4.521e+40 | **YES** | +2.40 |
 | — | `lentz` (stock, baseline) | scale=5 | 126.69 | -6.346e+41 | -6.346e+41 | — | — |
 
-Missing artifacts for: modified_time, natario, warp_shell_poly, warp_shell_tov.
+Missing artifacts for: modified_time, natario, warp_shell_aniso, warp_shell_poly, warp_shell_tov.
 
 ## Utility objective — aggregated across seeds
 
@@ -34,6 +34,7 @@ Objective: `log10(1+|NEC_min|) + log10(1+|WEC_min|) - 2*log10(transported volume
 
 | Family | Evals/seed | Seeds | Best | NEC min (J/m³) | Median | CV | Best params (seed) |
 |--------|-----------:|-------|------|----------------|--------|----|--------------------|
+| `warp_shell_aniso` | 80 | 1 | 73.62447 | -2.664e+40 | 73.62447 | — | Mshell_an=3.56e+27, R1_an=7.91, Rthick_an=7, Gamma_an=1.84, lambda_an=0.109, smoothF_an=326 (s1) |
 | `warp_shell_poly` | 40 | 1 | 73.71560 | -2.959e+40 | 73.71560 | — | Mshell_p=3.52e+27, R1_p=8, Rthick_p=6.57, Gamma_p=1.84 (s1) |
 | `warp_shell_tov` | 40 | 1 | 74.72558 | -6.106e+40 | 74.72558 | — | Mshell_t=1.96e+27, R1_t=6.91, Rthick_t=5.93, smoothF_t=52.2 (s1) |
 | `lentz` (stock, baseline) | — | — | 76.62902 | -6.346e+41 | — | — | scale=5 |

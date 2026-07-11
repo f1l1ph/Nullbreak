@@ -341,8 +341,14 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   optimization-grade everywhere EXCEPT SiO₂ short-wavelength corrugations;
   fix is 4–6 targeted SCUFF rows, not more model work." Do not relay the
   18.62% seed-0 number as an improvement — it was luck (documented).
-- Task AC joint (Γ,λ) search RUNNING in background (80 evals, ~2.5 min/eval,
-  pid on server; data/t2_search/family-warp_shell_aniso-intens-seed1/).
+- Task AC joint (Γ,λ) search ✅ DONE (2026-07-11): NOT extraordinary.
+  Best 73.62447 (new intensity best, NEC −2.664e40) but λ contributes
+  ~nothing (attribution: λ=0 same geometry → −0.005 score / −0.54% NEC);
+  gain over poly = geometry (Rthick→bound) + eval budget. Large λ harmful
+  (corr +0.76). Box-45 check: peak clean (−2.4%). F3 intact (80/80 violate).
+  MIKE: relay as "anisotropy dead on the NEC floor under intensity; λ's
+  T00-peak benefit needs a different objective" — do NOT relay the 10%
+  peak number as an anisotropy win. Diary: 2026-07-11-joint-aniso-search.md.
 - sweep-003 RUNNING alongside (Filip directive): 9 targeted SCUFF rows
   (SiO₂ λ/d∈{0.5,2}, Si λ/d=0.5 control; 6 corr + 3 flat) to close the
   diffraction-regime η gap. scripts/run_t1_sweep3.py →
