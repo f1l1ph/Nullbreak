@@ -234,7 +234,13 @@ date: 2026-07-09
     falsifier caught it) is the citable claim. Review-gated: numbers
     audited vs v8, figures independently regenerated, F4 clean. Remaining
     blanks: author surname + credentialed co-author.
-  - **Next: ADR-002 sequence** — WF upstream PRs → co-author outreach →
+  - **ADR-002 step-1 material READY:** `docs/upstream/wf-bugs.md` — three
+    ModifiedTime bugs, container-verified repros, per-bug minimal diffs +
+    combined patch, masking analysis (fatal bug 2 hides silent bugs 1/3;
+    both invisible on cubic demo grids), co-author-grade tone. Compat-layer
+    PR material lives in docker/warpfactory-octave/.
+  - **Next: FILIP FIRES the outreach clock** — file the WF issues/PRs from
+    wf-bugs.md + compat layer → co-author outreach (paper + merged PRs) →
     arXiv + repo release + one-page site;
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
