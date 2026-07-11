@@ -16,6 +16,22 @@ the next check marks it DONE and dispatches the next task.
 
 ## Queue
 
+### Task S — T1 corrugated sweep-002 [STATUS: DISPATCHED]
+35-row SCUFF-EM sweep over (λ/d ∈ [0.25,4], h/d ∈ [0.1,1.0]), resumable from row 3
+(2 rows done before kill). Running in background shell alongside EOS design.
+
+### Task T — EOS polytrope design [STATUS: DISPATCHED] [FABLE]
+D3: constant-density TOV saturates at −6.2e40. Does polytropic EOS
+(P = K ρ^γ) move that floor? @nullbreak-physicist (Fable 5) dispatched.
+
+### Task U — qi-winner re-derivation → paper addendum [STATUS: PENDING]
+D2 winners were proxy-based. Re-derive actual Ford-Roman QI numbers
+for the qi-optimized geometries. Addendum for preprint.
+
+### Task V — D4 synthesis [STATUS: PENDING]
+Compile ADR-003 two-gap attack results (D1, D2, D3, EOS, QI) into
+docs/adr-003-synthesis.md.
+
 ### Task O — Full preprint under option (b) framing [STATUS: DONE] [FABLE]
 Write the full NULLBREAK preprint (methods + mechanism + QI as the core claims,
 S3 as a cautionary case study). Build on the v8 downgrade. Produce a real,

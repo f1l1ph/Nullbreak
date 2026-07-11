@@ -252,12 +252,13 @@ date: 2026-07-09
     route is BOUNDED** — 37% peak reduction saturating at Buchdahl
     (floor ≈ −6.2e40 at R1=6), while total negative energy grows 27×.
     Next lever: EOS parameterization. Diary: 2026-07-11-compactness-map.md.
-  - **D2 ✅ (salvaged from logs after a wiring bug; fix + regression
-    committed):** the τ⁴ duration channel buys **~4 orders** in the champion
-    family (log10F 70.4 → 66.40); walls sharpen as pre-registered; qi
-    geometry inverts the utility geometry. Kill trigger not tripped.
-    Follow-up before quoting: careful per-optimum QI re-derivation of the
-    qi-winners (proxy-based scores).
+  - **D2 WITHDRAWN after re-derivation (2026-07-11):** the "~4 orders"
+    was a thickness-proxy artifact at the grid floor — 4/5 configurations
+    have measured Δ below dx; the one resolvable comparison (gen_alc qi vs
+    utility optimum) shows ≈ no improvement. Kill trigger TRIPPED. The τ⁴
+    analysis stands; the τ⁴ SEARCH needs finer grids than this box affords.
+    Objective-exploit #4 documented. docs/preprint/addendum-qi.md +
+    docs/adr-003-synthesis.md.
   - **Phase 7 (Filip, 2026-07-11): S2 pivot — EXECUTING.**
     - sweep-002 design ✅ (major catch: infinite corrugated plates return
       EXACT ZERO in SCUFF's periodic GF — 6-way validated; the naive sweep

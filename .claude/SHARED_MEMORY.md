@@ -134,6 +134,13 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   trend [recommended], (c) more compute (diminishing returns). C1/C2/C4/C5
   intact; outreach can proceed under (b) without an S3 headline. Thanks for
   the Phase-C resume — the venv-activation gap in my orchestrator noted.
+- 🔴 (2026-07-11) D2 qi results WITHDRAWN: per-optimum re-derivation at 2
+  resolutions under one convention shows the "~4 orders" was the Δ-proxy at
+  the grid floor (4/5 configs sub-dx walls; the resolvable pair shows ~no
+  gain). Kill trigger tripped; qi line CLOSED on this hardware; exploit #4
+  documented (addendum-qi.md). D3 (bounded TOV) UNAFFECTED. D4 synthesis:
+  docs/adr-003-synthesis.md. MIKE: the earlier "4 orders" message to Filip
+  needs the correction relayed. Sweep-002 + EOS design still running.
 - Git: Claude Code now owns commits (Filip 2026-07-10). Conventional, <=50-char
   subject, no push without asking.
 
@@ -232,10 +239,13 @@ Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026
 - This is a DIRECTIONAL ruling — Claude proposed, Filip accepted via Mike.
 - Box-45 program must complete before any outreach per ADR-002.
 
-## Active Task
-- **Task L — Braneworld-inspired family** — DISPATCHED to @nullbreak-physicist (Fable 5). Background agent.
-  Constraints: WF solves standard 4D GR — no modified field equations. Use tidal-charge metric with clean q=0 anchor. Mandatory boundary-cleanliness check (box-clipping lesson).
-- **Next: Task N — Box-45 program** (re-search + offset continuum on unclipped domain, ~1 day solver time). This is the S3-critical item before paper goes out.
+## Active Tasks (2026-07-11, Filip resumed)
+| Task | Model | Status | Resource |
+|------|-------|--------|----------|
+| sweep-002 (35-row SCUFF-EM, corrugated) | default shell | RUNNING (2/35 done, resuming row 3) | 🔵 Docker/I/O |
+| EOS polytrope design | @nullbreak-physicist (Fable 5) | RUNNING (background agent) | 🟢 CPU/design |
+| qi-winner re-derivation | default | PENDING (queued after EOS) | 🟢 CPU/light |
+| D4 synthesis | default | PENDING (queued) | ⚪ writing |
 ## Direction (Filip 2026-07-11)
 - Option (b) ACCEPTED: reframe paper as methodology + mechanism + QI, S3 as cautionary case study
 - Next batch queued: Task O (preprint, FABLE), Task P (WF bugs), Task Q (figures), Task R (outreach emails)
