@@ -227,9 +227,15 @@ date: 2026-07-09
     "domain-qualified protocol result + small unestablished trend
     (Ns=73: +0.0019±0.0003; continuum CI consistent with zero)"; LSI draft
     re-qualified same hour. C1/C2/C4/C5 untouched.
-  - **Next: FILIP DECIDES the paper framing** — recommend (b): methodology
-    + BM mechanism + QI + candidate trend, no S3-achieved headline; then
-    ADR-002 sequence (WF PRs → co-author outreach → arXiv);
+  - **PAPER COMPLETE under option (b)** (Filip's decision, 2026-07-11):
+    `docs/preprint/paper.md` (~6,400 words, arXiv-style) + 5 reproducible
+    figures (`docs/preprint/figures/`). C1/C2/C4/C5 core; C3 = case study
+    whose lesson (five gates passed, magnitude still wrong, domain
+    falsifier caught it) is the citable claim. Review-gated: numbers
+    audited vs v8, figures independently regenerated, F4 clean. Remaining
+    blanks: author surname + credentialed co-author.
+  - **Next: ADR-002 sequence** — WF upstream PRs → co-author outreach →
+    arXiv + repo release + one-page site;
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 
