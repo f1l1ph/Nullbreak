@@ -344,6 +344,15 @@ comparative claims, not about any single metric.
 
 ![Figure 2](figures/fig2.png)
 
+![Figure 6](figures/fig6.png)
+
+**Figure 6.** The dual-measure landscape as a heatmap (lighter = better,
+per-column normalization; rows sorted by the utility measure). The raw-
+violation column is visibly non-monotone under that sort — the rank
+inversion of contribution C2 in a single image. The optimized-Lentz utility
+value is the domain-qualified box-30 protocol number (see §4).
+
+
 **Figure 2.** The five candidate/reference comparisons on a (raw-violation
 margin) × (utility margin) plane. Positive = the candidate beats the reference
 under that measure. Points in an off-diagonal quadrant are *crossings*: the two

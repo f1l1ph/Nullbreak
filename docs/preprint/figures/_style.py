@@ -41,3 +41,8 @@ def apply_style():
 def save(fig, path):
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     print("wrote", path)
+    # publication-quality vector sibling alongside every raster output
+    import os
+    svg = os.path.splitext(path)[0] + ".svg"
+    fig.savefig(svg, bbox_inches="tight", facecolor="white")
+    print("wrote", svg)
