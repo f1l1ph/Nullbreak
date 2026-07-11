@@ -252,8 +252,16 @@ date: 2026-07-09
     route is BOUNDED** — 37% peak reduction saturating at Buchdahl
     (floor ≈ −6.2e40 at R1=6), while total negative energy grows 27×.
     Next lever: EOS parameterization. Diary: 2026-07-11-compactness-map.md.
-  - **D2 RUNNING:** QI-weighted searches (3 families × 40 evals).
-    Pre-registered: optimizer sharpens walls; measure the orders bought.
+  - **D2 ✅ (salvaged from logs after a wiring bug; fix + regression
+    committed):** the τ⁴ duration channel buys **~4 orders** in the champion
+    family (log10F 70.4 → 66.40); walls sharpen as pre-registered; qi
+    geometry inverts the utility geometry. Kill trigger not tripped.
+    Follow-up before quoting: careful per-optimum QI re-derivation of the
+    qi-winners (proxy-based scores).
+  - **Phase 7 (Filip, 2026-07-11): S2 pivot** — corrugated T1 sweep
+    (physicist designing), polytropic EOS TOV (queued next), Octave compat
+    layer PR hardening (in progress), D1-D3 paper addendum (after proxy
+    re-derivation).
   - ADR-002 outreach package remains staged, on Filip.
   - **Next: FILIP** (outreach) **+ D2 results** (physics).
     violation-weighted objective for the TOV mass mechanism; T1 surrogate

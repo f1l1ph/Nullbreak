@@ -236,6 +236,11 @@ Task A (lentz_smoothed 150 evals, 5 seeds, variance analysis) DISPATCHED at 2026
 - **Task L — Braneworld-inspired family** — DISPATCHED to @nullbreak-physicist (Fable 5). Background agent.
   Constraints: WF solves standard 4D GR — no modified field equations. Use tidal-charge metric with clean q=0 anchor. Mandatory boundary-cleanliness check (box-clipping lesson).
 - **Next: Task N — Box-45 program** (re-search + offset continuum on unclipped domain, ~1 day solver time). This is the S3-critical item before paper goes out.
+## Direction (Filip 2026-07-11)
+- Option (b) ACCEPTED: reframe paper as methodology + mechanism + QI, S3 as cautionary case study
+- Next batch queued: Task O (preprint, FABLE), Task P (WF bugs), Task Q (figures), Task R (outreach emails)
+- Phase 6 DIRECTIVE: ADR-003 two-gap attack (D1-D4), then Phase 7 S2 push (T1 corrugated sweep, surrogate training, EOS parameterization, WF upstream PR)
+
 ## Open Questions
 - GitHub account for Filip (not yet created)
 
