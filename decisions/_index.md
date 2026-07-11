@@ -15,6 +15,8 @@ Directional choices. Never deleted, only superseded.
 
 ## Active
 
+- [[2026-07-11-adr-003-two-gap-attack]] — ADR-003 (Phase 6): QI-violation-factor objective + QI-weighted searches + TOV compactness mapping — attack both quantified gaps.
+
 - [[2026-07-10-s3-ruling]] — S3 judged on the UTILITY measure (Filip, 2026-07-10); box-45 program authorized; outreach after it lands.
 
 - [[2026-07-10-adr-002-preprint-before-brand]] — ADR-002 (accepted
