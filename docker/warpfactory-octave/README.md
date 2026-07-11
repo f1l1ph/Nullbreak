@@ -54,3 +54,13 @@ downstream metric assembly byte-identical to metricGet_WarpShellComoving.
 Lives here because this directory is already on every container script's
 Octave path. Anchor: Gamma=8 reproduces the native constant-density family
 to 4.1%. See diary/2026-07-11-eos-floor.md for the physics result.
+
+## `shims/metricGet_AnisoWarpShell.m` — NOT a shim: anisotropic-pressure builder
+
+metricGet_PolyWarpShell + Bowers-Liang-style proportional anisotropy
+P_t = P_r*(1 + lambda); the radial TOV equation gains the conservation-law
+term `+2*lambda*P_r/r` (exactly zero at lambda = 0, so the isotropic path is
+bit-identical to the poly builder — container-verified: max tensor deviation
+0.0 at Gamma=1.7, R1=6, Rthick=5, M=2e27). Extra diagnostics report
+source-fluid DEC ratios (diag.max_Pt_over_rhoc2 / max_Pr_over_rhoc2).
+See diary/2026-07-11-aniso-shell.md.
