@@ -239,9 +239,13 @@ date: 2026-07-09
     combined patch, masking analysis (fatal bug 2 hides silent bugs 1/3;
     both invisible on cubic demo grids), co-author-grade tone. Compat-layer
     PR material lives in docker/warpfactory-octave/.
-  - **Next: FILIP FIRES the outreach clock** — file the WF issues/PRs from
-    wf-bugs.md + compat layer → co-author outreach (paper + merged PRs) →
-    arXiv + repo release + one-page site;
+  - **ADR-002 steps 1+2 material COMPLETE:** wf-bugs.md (upstream reports
+    + patches) and docs/outreach/email-{helmerich,bobrick,lentz}.md (three
+    reviewed drafts, DO NOT SEND, Filip's voice, abstracts attached).
+    Every remaining action in the project queue is Filip's own: sign the
+    author block, file the WF issues/PRs, send the emails, then arXiv +
+    repo release + one-page site per ADR-002.
+  - **Next: FILIP.**
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 
