@@ -387,6 +387,55 @@ metric = metricGet_PolyWarpShell(gridSize, wc, Mshell_p, R1_p, ...
 ))
 
 # =============================================================================
+# Family (b4) — Pressure-ANISOTROPIC polytropic TOV warp shell (Task W).
+#
+# metricGet_PolyWarpShell + Bowers-Liang-style proportional anisotropy
+# P_t = P_r*(1 + lambda): the radial TOV equation gains the conservation-law
+# term +2*lambda*P_r/r (SI units, matching the poly shim). dM/dr and the lapse
+# equation depend only on M and the RADIAL pressure, so the downstream metric
+# assembly is byte-identical to the poly builder; the Einstein tensor of the
+# resulting metric carries the tangential stress self-consistently. Builder:
+# docker/warpfactory-octave/shims/metricGet_AnisoWarpShell.m (baked into the
+# image next to the poly shim).
+#
+# lambda = 0 is BIT-IDENTICAL to metricGet_PolyWarpShell (container-verified
+# at Gamma=1.7, R1=6, Rthick=5, M=2e27: max tensor dev 0.0 — the anisotropy
+# term is exactly zero, not approximately). lambda > 0 (P_t > P_r) lets the
+# tangential stress carry part of the hydrostatic support, LOWERING the
+# required radial pressure — the classic anisotropic-star compactness lever
+# (Bowers & Liang 1974).
+#
+# 6th parameter choice (documented per task): warp_shell_poly fixes
+# smoothFactor=500 and sigma=0.5 internally; smoothFactor is carried here as
+# the 6th CMA-ES knob (same bounds as warp_shell_tov's smoothF_t) since the
+# profile smoothing directly trades against the FD spike at the shell edges.
+# Source-fluid EC diagnostics (diag.max_Pt_over_rhoc2 > 1 = the FLUID itself
+# violates DEC) are reported by the builder; F3: metric-level NEC/WEC remain
+# violated everywhere at v=0.1 — anisotropy moves the floor, nothing more.
+# =============================================================================
+WARP_SHELL_ANISO = register(MetricFamily(
+    name="warp_shell_aniso",
+    bounds={
+        "Mshell_an": (1e26, 3.6e27),   # kg (rsf ~ 0.03..0.9 at R1=6)
+        "R1_an": (3.0, 8.0),           # inner radius, m
+        "Rthick_an": (3.0, 7.0),       # thickness, m
+        "Gamma_an": (1.5, 6.0),        # polytropic exponent (EOS knob)
+        "lambda_an": (0.0, 5.0),       # anisotropy: P_t = P_r*(1+lambda)
+        "smoothF_an": (50.0, 1500.0),  # profile smoothing span (poly fixes 500)
+    },
+    doc=("Pressure-anisotropic polytropic TOV warp shell (Bowers-Liang-style "
+         "P_t = P_r*(1+lambda)); lambda=0 recovers warp_shell_poly exactly. "
+         "Tangential stress shares the hydrostatic load, reducing the radial "
+         "pressure the TOV solve needs. Still violates NEC/WEC."),
+    anchor=("lambda_an=0, smoothF_an=500 -> metricGet_PolyWarpShell "
+            "BIT-IDENTICAL (max tensor dev 0.0, container-verified)"),
+    code=r"""
+metric = metricGet_AnisoWarpShell(gridSize, wc, Mshell_an, R1_an, ...
+    R1_an + Rthick_an, 0.2, 0.5, smoothF_an, v, gsc, Gamma_an, lambda_an, 400);
+""",
+))
+
+# =============================================================================
 # Family (c) — Parameterized Lentz with template smoothing.
 #
 # Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)

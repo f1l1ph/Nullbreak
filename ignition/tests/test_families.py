@@ -19,8 +19,8 @@ from ignition.driver import OCTAVE_IMAGE
 from ignition.metrics.families import FAMILIES, evaluate_family
 
 EXPECTED_FAMILIES = {"gen_alcubierre", "warp_shell", "warp_shell_tov",
-                     "warp_shell_poly", "lentz_smoothed", "modified_time",
-                     "natario"}
+                     "warp_shell_poly", "warp_shell_aniso", "lentz_smoothed",
+                     "modified_time", "natario"}
 
 ALL_FAMILIES = sorted(FAMILIES.values(), key=lambda f: f.name)
 
@@ -39,7 +39,9 @@ def test_registry_has_expected_families():
 
 @pytest.mark.parametrize("family", ALL_FAMILIES, ids=lambda f: f.name)
 def test_bounds_well_formed(family):
-    assert 1 <= len(family.param_names) <= 4, "CMA-ES budget: <=4 params"
+    # CMA-ES budget: <=4 params for the Phase-3 families; warp_shell_aniso
+    # (Task W) is specified at 6 (EOS + anisotropy + smoothing knobs).
+    assert 1 <= len(family.param_names) <= 6, "CMA-ES budget: <=6 params"
     for name, (lo, hi) in family.bounds.items():
         assert lo < hi, f"{family.name}.{name}: empty range"
     assert family.reference["v"] <= 1.0, "transport spec must stay subluminal"
@@ -131,6 +133,26 @@ def test_nt_is_grid_key_not_param_def():
     assert "Nt = 5;" in captured["script"]          # grid config line
     assert "Nt = 5.0;" not in captured["script"]    # not a float param def
     assert "R_a = 6.0;" in captured["script"]       # real params still emitted
+
+
+# --- fast: warp_shell_aniso registration contract (Task W) ------------------------
+
+def test_warp_shell_aniso_registered_with_six_params():
+    """The anisotropic shell must expose exactly the 6 specified CMA-ES knobs,
+    with the isotropic anchor (lambda=0) reachable inside the bounds and the
+    shared knobs matching warp_shell_poly (additive family, same trade space)."""
+    fam = FAMILIES["warp_shell_aniso"]
+    assert fam.param_names == ("Mshell_an", "R1_an", "Rthick_an",
+                               "Gamma_an", "lambda_an", "smoothF_an")
+    assert len(fam.param_names) == 6
+    lo, hi = fam.bounds["lambda_an"]
+    assert lo <= 0.0 < hi, "isotropic anchor lambda=0 must be reachable"
+    poly = FAMILIES["warp_shell_poly"]
+    for shared, poly_name in [("Mshell_an", "Mshell_p"), ("R1_an", "R1_p"),
+                              ("Rthick_an", "Rthick_p"), ("Gamma_an", "Gamma_p")]:
+        assert fam.bounds[shared] == poly.bounds[poly_name]
+    assert "metricGet_AnisoWarpShell" in fam.code
+    assert not fam.time_dependent
 
 
 # --- slow: one real container run per family -------------------------------------
@@ -238,3 +260,41 @@ def test_time_dependent_constraint_invariance():
     assert live["energy_conditions"]["nec_min"] < 0
     assert live["energy_conditions"]["nec_min"] == pytest.approx(
         static["energy_conditions"]["nec_min"], rel=0.05)
+
+
+@pytest.mark.slow
+def test_warp_shell_aniso_lambda0_reduction():
+    """lambda=0 must reproduce metricGet_PolyWarpShell at the Task-W anchor
+    (Gamma=1.7, R1=6, Rthick=5, M=2e27) to MACHINE PRECISION: the anisotropy
+    term +2*lambda*P/r is exactly zero, so every metric tensor component and
+    radial profile must match bit-for-bit (max abs deviation == 0.0).
+    (~60 s: two full TOV shell builds at Ns=17.)"""
+    if not _octave_available():
+        pytest.skip(f"docker or {OCTAVE_IMAGE} not available")
+
+    import ignition.driver as drv
+    ns = 17
+    gs = 30.0 / (ns - 1)
+    script = f"""
+addpath('/opt/warpfactory-octave-shims');
+addpath(genpath('/opt/warp-factory'));
+Ns={ns}; gs={gs!r}; v=0.1;
+gridSize=[1,Ns,Ns,Ns];
+wc=[1,(Ns+1)/2*gs,(Ns+1)/2*gs,(Ns+1)/2*gs]; gsc=[1,gs,gs,gs];
+[mp,~] = metricGet_PolyWarpShell (gridSize,wc,2e27,6,11,0.2,0.5,500,v,gsc,1.7,400);
+[ma,~] = metricGet_AnisoWarpShell(gridSize,wc,2e27,6,11,0.2,0.5,500,v,gsc,1.7,0.0,400);
+maxd=0;
+for mu=1:4, for nu=1:4
+  maxd=max(maxd, max(abs(mp.tensor{{mu,nu}}(:)-ma.tensor{{mu,nu}}(:))));
+end, end
+out.max_tensor_dev = maxd;
+out.max_A_dev = max(abs(mp.params.A - ma.params.A));
+out.max_B_dev = max(abs(mp.params.B - ma.params.B));
+out.max_P_dev = max(abs(mp.params.P - ma.params.P));
+printf('@@@JSON_START@@@\\n%s\\n@@@JSON_END@@@\\n', jsonencode(out));
+"""
+    raw = drv._run_octave(script, OCTAVE_IMAGE, 900)
+    assert raw["max_tensor_dev"] == 0.0
+    assert raw["max_A_dev"] == 0.0
+    assert raw["max_B_dev"] == 0.0
+    assert raw["max_P_dev"] == 0.0
