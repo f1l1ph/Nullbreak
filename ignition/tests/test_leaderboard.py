@@ -5,7 +5,7 @@ import statistics
 
 import pytest
 
-from ignition.leaderboard import collect_utility, render
+from ignition.leaderboard import collect_intensity, collect_utility, render
 
 
 def _write_summary(root, family, tag, seed, score, max_evals, objective="utility"):
@@ -47,6 +47,30 @@ def test_collect_utility_single_seed_has_no_cv(tmp_path):
     _write_summary(tmp_path, "x", "util", 7, 0.05, 40)
     rows = collect_utility(tmp_path)
     assert rows[0]["cv"] is None and rows[0]["seeds"] == [7]
+
+
+def test_collect_and_render_intensity_section(tmp_path):
+    _write_summary(tmp_path, "warp_shell_poly", "intens", 1, 71.5, 40,
+                   objective="intensity")
+    _write_summary(tmp_path, "warp_shell_tov", "intens", 1, 74.7, 40,
+                   objective="intensity")
+    # a utility run must not leak into the intensity table (and vice versa)
+    _write_summary(tmp_path, "lentz_smoothed", "util", 1, 0.026, 40)
+
+    rows = collect_intensity(tmp_path)
+    assert [r["family"] for r in rows] == ["warp_shell_poly", "warp_shell_tov"]
+    assert rows[0]["best_nec"] == -1e40
+    assert all(r["family"] != "lentz_smoothed" for r in rows)
+
+    baseline = {"score": 126.69, "nec_min": -6.346e41, "wec_min": -6.346e41,
+                "utility_score": 0.04118, "transport_volume": 3076.0}
+    out = render([], baseline, "2026-07-11", 1, intens_rows=rows)
+    assert "## Intensity objective — aggregated across seeds" in out
+    assert "71.50000" in out and "`warp_shell_poly`" in out
+    # stock-Lentz reference row computed from the cached baseline fields
+    assert out.count("| `lentz` (stock, baseline) |") >= 1
+    # without intens_rows the section is absent
+    assert "Intensity objective" not in render([], baseline, "2026-07-11", 1)
 
 
 def test_render_includes_utility_section(tmp_path):

@@ -24,26 +24,29 @@ from ignition.metrics.families import FAMILIES
 DATA_ROOT = Path("data/t2_search")
 
 _UTIL_DIR_RE = re.compile(r"^family-(?P<family>.+?)-util\d*-seed(?P<seed>\d+)$")
+_INTENS_DIR_RE = re.compile(r"^family-(?P<family>.+?)-intens\d*-seed(?P<seed>\d+)$")
 
 
 def _load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def collect_utility(data_root: Path = DATA_ROOT) -> list:
-    """Aggregate utility-objective runs per (family, evals-per-seed) group.
+def collect_utility(data_root: Path = DATA_ROOT, objective: str = "utility",
+                    dir_token: str = "util", dir_re=_UTIL_DIR_RE) -> list:
+    """Aggregate one objective's runs per (family, evals-per-seed) group.
 
-    Scans ``family-<name>-util*-seed<S>/summary.json`` dirs whose meta records
-    the utility objective; per group reports seeds, best, median and CV
-    (sample stdev / mean of the per-seed best scores; None below 2 seeds).
+    Scans ``family-<name>-<token>*-seed<S>/summary.json`` dirs whose meta
+    records the requested objective; per group reports seeds, best, median and
+    CV (sample stdev / mean of the per-seed best scores; None below 2 seeds).
     """
     groups = {}
-    for summary_path in sorted(data_root.glob("family-*-util*-seed*/summary.json")):
-        m = _UTIL_DIR_RE.match(summary_path.parent.name)
+    for summary_path in sorted(
+            data_root.glob(f"family-*-{dir_token}*-seed*/summary.json")):
+        m = dir_re.match(summary_path.parent.name)
         s = _load(summary_path)
         if not m or not s or not s.get("best"):
             continue
-        if s["meta"].get("objective") != "utility":
+        if s["meta"].get("objective") != objective:
             continue
         key = (m["family"], s["meta"]["max_evals"])
         groups.setdefault(key, []).append((int(m["seed"]), s["best"]))
@@ -61,11 +64,18 @@ def collect_utility(data_root: Path = DATA_ROOT) -> list:
             "best": best["score"],
             "best_seed": best_seed,
             "best_params": best["params"],
+            "best_nec": best.get("nec_min"),
             "median": statistics.median(scores),
             "cv": (statistics.stdev(scores) / mean if len(scores) >= 2 and mean
                    else None),
         })
     return rows
+
+
+def collect_intensity(data_root: Path = DATA_ROOT) -> list:
+    """Aggregate intensity-objective runs (family-<name>-intens*-seed<S>)."""
+    return collect_utility(data_root, objective="intensity",
+                           dir_token="intens", dir_re=_INTENS_DIR_RE)
 
 
 def collect(seed: int = 1, data_root: Path = DATA_ROOT) -> list:
@@ -86,7 +96,8 @@ def _fmt_params(params: dict) -> str:
 
 
 def render(rows: list, baseline: dict, run_date: str, seed: int,
-           util_rows: list | None = None) -> str:
+           util_rows: list | None = None,
+           intens_rows: list | None = None) -> str:
     ranked = sorted(
         (r for r in rows if r["summary"] and r["summary"].get("best")),
         key=lambda r: r["summary"]["best"]["score"],
@@ -157,6 +168,40 @@ def render(rows: list, baseline: dict, run_date: str, seed: int,
             "",
         ]
 
+    if intens_rows:
+        lines += [
+            "## Intensity objective — aggregated across seeds",
+            "",
+            "Objective: `log10(1+|NEC_min|) + log10(1+|WEC_min|) -"
+            " 2*log10(transported volume)`; lower = better. Rebalances the"
+            " violation term to ~7:1 over volume jitter so violation-magnitude"
+            " mechanisms (TOV mass, EOS) are searchable.",
+            "",
+            "| Family | Evals/seed | Seeds | Best | NEC min (J/m³) | Median |"
+            " CV | Best params (seed) |",
+            "|--------|-----------:|-------|------|----------------|--------|"
+            "----|--------------------|",
+        ]
+        for r in sorted(intens_rows, key=lambda r: r["best"]):
+            cv = f"{r['cv']:.1%}" if r["cv"] is not None else "—"
+            nec = (f"{r['best_nec']:.3e}" if r["best_nec"] is not None
+                   else "—")
+            lines.append(
+                f"| `{r['family']}` | {r['max_evals']} | {len(r['seeds'])} "
+                f"| {r['best']:.5f} | {nec} | {r['median']:.5f} | {cv} "
+                f"| {_fmt_params(r['best_params'])} (s{r['best_seed']}) |"
+            )
+        if {"nec_min", "wec_min", "transport_volume"} <= baseline.keys() \
+                and baseline["transport_volume"] > 0:
+            import math
+            b_int = (math.log10(1 + abs(min(0.0, baseline["nec_min"])))
+                     + math.log10(1 + abs(min(0.0, baseline["wec_min"])))
+                     - 2 * math.log10(baseline["transport_volume"]))
+            lines.append(
+                f"| `lentz` (stock, baseline) | — | — | {b_int:.5f} "
+                f"| {baseline['nec_min']:.3e} | — | — | scale=5 |")
+        lines.append("")
+
     lines += [
         "## Reading guard-rails (F3)",
         "",
@@ -187,8 +232,10 @@ def main(argv=None) -> int:
         parser.error("missing Lentz baseline (run ignition.search first)")
     rows = collect(args.seed, args.data_root)
     util_rows = collect_utility(args.data_root)
+    intens_rows = collect_intensity(args.data_root)
     args.out.write_text(render(rows, baseline, date.today().isoformat(),
-                               args.seed, util_rows=util_rows))
+                               args.seed, util_rows=util_rows,
+                               intens_rows=intens_rows))
     print(f"wrote {args.out}")
     return 0
 
