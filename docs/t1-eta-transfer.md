@@ -42,16 +42,45 @@ Three findings:
    Saved as `data/surrogate/eta_ridge.json`; usage:
    `E/A = 10**predict_log10_eta(coef, h/d, λ/d) × exact_flat_ref(material, gap)`.
 
-**Production guidance (until more data):** use ridge-η × exact reference.
-Error band: ~2% median for Au/Si everywhere and SiO₂ at λ/d ≥ 2; up to
-~47% for SiO₂ at λ/d ≤ 1. That regime is the ONLY place the surrogate is
-not optimization-grade.
+**Production guidance (superseded same day — see below):** use ridge-η ×
+exact reference. Error band: ~2% median for Au/Si everywhere and SiO₂ at
+λ/d ≥ 2; up to ~47% for SiO₂ at λ/d ≤ 1. That regime is the ONLY place
+the surrogate is not optimization-grade.
 
 **Binding lever (data, not models):** ~4–6 targeted SCUFF-EM rows — SiO₂
 (and 1–2 Si controls) at λ/d ∈ {0.5, 1} × h/d ∈ {0.5, 1.0} — to
 characterize the material-coupled diffraction regime. ~10–25 min/row,
 background-schedulable. Model/target tweaks cannot beat the universal-η
 floor without them.
+
+## Update (2026-07-11, same day): sweep-003 closes the gap
+
+The 9 targeted rows landed (`data/t1_surrogate/sweep-003.jsonl`, 9/9 ok,
+`scripts/run_t1_sweep3.py`), Filip's directive. Findings:
+
+1. **Si is conductor-like everywhere tested** — deep-diffraction control
+   at λ/d=0.5 deviates from Au's η by only 1.9%/5.3% (h/d 0.5/1.0). The
+   universal-η picture holds for strong dielectrics.
+2. **SiO₂'s coupling is WORSE than sweep-002 showed:** deviation from Au
+   reaches **69.3%** at (λ/d=0.5, h/d=1.0) and is still 19.3% at
+   (λ/d=2, h/d=1.0). Universality "turns on" gradually with λ/d, and the
+   deviation grows with corrugation height — consistent with the weak
+   dielectric's diffractive response coupling to material reflectivity.
+   Updated model-free floor over 14 matched points: median 6.3%, max 69.3%.
+3. **v2 material-coupled ridge (production model):** pooled fit on all
+   31 corrugated rows, 12 features = the 8 geometric terms + 4
+   interactions with p = 1 − (ε₀−1)/(ε₀+1) (static reflectivity deficit;
+   p=0 for a conductor). **Leave-one-out CV: median 2.2%, max 15.6%**
+   (Au 1.1%/15.6%, Si 6.3%/13.0%, SiO₂ 2.8%/13.5%).
+   `data/surrogate/eta_ridge.json` now ships v2 (v1 kept inside for
+   comparison; under v1 the same LOO puts SiO₂ at median 15.9%, max 65%).
+
+**Surrogate status: optimization-grade across Au/Si/SiO₂ over the full
+measured domain** (λ/d ∈ [0.5, 4], h/d ∈ [0.2, 1.0], gaps 50–100 nm),
+with a ≤16% worst-case band. Honesty limits: n=31 rows, LOO CV (not an
+untouched holdout); extrapolation outside the measured (λ/d, h/d) box is
+unvalidated; the material proxy is a static-limit heuristic — a third
+material family (e.g. a second weak dielectric) would test it properly.
 
 F3/QC note: nothing anomalous — all energies remain in the
 Lifshitz-anchored band; no negative-energy or QI claims are involved here.

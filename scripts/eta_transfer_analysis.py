@@ -40,10 +40,24 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data/t1_surrogate/sweep-002.jsonl"
+DATA3 = REPO / "data/t1_surrogate/sweep-003.jsonl"
 OUT_JSON = REPO / "data/surrogate/eta-transfer-analysis.json"
 RIDGE_JSON = REPO / "data/surrogate/eta_ridge.json"
 
 FEATURE_NAMES = ["1", "h", "h^2", "l", "l^2", "h*l", "h^2*l", "h*l^2"]
+# v2 material-coupled terms: p = 1 - (eps0-1)/(eps0+1), the static-limit
+# reflectivity DEFICIT (p=0 for a conductor). Sweep-003 showed the
+# corrugation response is material-coupled exactly where p is large
+# (SiO2, short lam/d, tall corrugation) — these interactions carry it.
+FEATURE_NAMES_V2 = FEATURE_NAMES + ["p*h", "p*h^2", "p*h*l", "p*l"]
+EPS0 = {"Au": None, "Si": 11.87, "SiO2": 3.801}  # None -> conductor, p = 0
+
+
+def _p_material(material: str) -> float:
+    eps0 = EPS0[material]
+    if eps0 is None:
+        return 0.0
+    return 1.0 - (eps0 - 1.0) / (eps0 + 1.0)
 
 
 def eta_features(h_over_d: float, lam_over_d: float) -> list:
@@ -52,12 +66,25 @@ def eta_features(h_over_d: float, lam_over_d: float) -> list:
     return [1.0, h, h * h, l, l * l, h * l, h * h * l, h * l * l]
 
 
+def eta_features_v2(h_over_d: float, lam_over_d: float, material: str) -> list:
+    h, l = float(h_over_d), float(np.log10(lam_over_d))
+    p = _p_material(material)
+    return eta_features(h_over_d, lam_over_d) + [p * h, p * h * h, p * h * l, p * l]
+
+
 def predict_log10_eta(coef, h_over_d, lam_over_d) -> float:
     return float(np.dot(coef, eta_features(h_over_d, lam_over_d)))
 
 
-def load_corrugated():
-    rows = [json.loads(ln) for ln in DATA.read_text().splitlines() if ln]
+def predict_log10_eta_v2(coef, h_over_d, lam_over_d, material) -> float:
+    return float(np.dot(coef, eta_features_v2(h_over_d, lam_over_d, material)))
+
+
+def load_corrugated(include_sweep3: bool = True):
+    paths = [DATA] + ([DATA3] if include_sweep3 and DATA3.exists() else [])
+    rows = []
+    for p in paths:
+        rows += [json.loads(ln) for ln in p.read_text().splitlines() if ln]
     return [r for r in rows
             if r.get("status") == "ok" and r.get("h_over_d", 0) > 0]
 
@@ -113,14 +140,50 @@ def main() -> int:
         "holdout_median": float(np.median(rel_ho)),
         "holdout_max": float(np.max(rel_ho)),
     }
+    # -- 3b. v2 material-coupled ridge (production; pooled fit, LOO CV) ----
+    X2 = np.array([eta_features_v2(r["h_over_d"], r["lam_over_d"], r["material"])
+                   for r in corr])
+    y2 = np.log10([r["eta"] for r in corr])
+    def _fit(X, y):
+        return np.linalg.solve(X.T @ X + lam * np.eye(X.shape[1]), X.T @ y)
+    loo = []
+    for i in range(len(corr)):
+        m = np.ones(len(corr), bool)
+        m[i] = False
+        w = _fit(X2[m], y2[m])
+        loo.append(abs(10 ** (X2[i] @ w) - 10 ** y2[i]) / 10 ** y2[i])
+    loo = np.array(loo)
+    coef2 = _fit(X2, y2)
+    per_mat = {m: {"median": float(np.median(loo[[r["material"] == m for r in corr]])),
+                   "max": float(np.max(loo[[r["material"] == m for r in corr]]))}
+               for m in ("Au", "Si", "SiO2")}
+    report["ridge_material_coupled_v2"] = {
+        "lambda": lam, "features": FEATURE_NAMES_V2,
+        "coef": [float(c) for c in coef2],
+        "loo_cv_median": float(np.median(loo)),
+        "loo_cv_max": float(np.max(loo)),
+        "loo_cv_per_material": per_mat,
+        "n_rows": len(corr),
+    }
+
     RIDGE_JSON.parent.mkdir(parents=True, exist_ok=True)
     RIDGE_JSON.write_text(json.dumps({
-        "model": "log10_eta ~ ridge(poly(h/d, log10 lam/d)), Au-corrugated fit",
-        "usage": "E/A = 10**predict * exact_flat_reference(material, gap); "
-                 "error band: ~2% median, up to ~47% for SiO2 at lam/d<=1",
-        "features": FEATURE_NAMES, "lambda": lam,
-        "coef": [float(c) for c in coef],
-        "fitted_on": [r["run_id"] for r in tr],
+        "model": "v2: log10_eta ~ ridge(poly(h/d, log10 lam/d) + p*interactions), "
+                 "pooled Au+Si+SiO2 corrugated fit (sweep-002 + sweep-003)",
+        "usage": "E/A = 10**predict_log10_eta_v2(coef, h/d, lam/d, material) * "
+                 "exact_flat_reference(material, gap); p = 1-(eps0-1)/(eps0+1)",
+        "error_band": "LOO CV: median ~2%, max ~16% (all materials, "
+                      "lam/d in [0.5,4], h/d in [0.2,1])",
+        "features": FEATURE_NAMES_V2, "lambda": lam, "eps0": EPS0,
+        "coef": [float(c) for c in coef2],
+        "loo_cv": {"median": float(np.median(loo)), "max": float(np.max(loo)),
+                   "per_material": per_mat},
+        "fitted_on": [r["run_id"] for r in corr],
+        "v1_universal": {
+            "model": "log10_eta ~ ridge(poly(h/d, log10 lam/d)), Au-only fit",
+            "features": FEATURE_NAMES, "coef": [float(c) for c in coef],
+            "note": "kept for comparison; SiO2 at lam/d<=2 unusable (to 69%)",
+        },
     }, indent=1))
 
     # -- 1. MLP seed variance (optional, slow) ------------------------------
@@ -159,9 +222,14 @@ def main() -> int:
 
     OUT_JSON.write_text(json.dumps(report, indent=1))
     f, g = report["universal_eta_floor"], report["ridge_universal_eta"]
+    v2 = report["ridge_material_coupled_v2"]
     print(f"universal-eta floor: median {f['median']:.1%}, max {f['max']:.1%} (n={f['n']})")
     print(f"ridge universal-eta: train(Au) {g['train_au_median']:.1%}, "
           f"holdout median {g['holdout_median']:.1%}, max {g['holdout_max']:.1%}")
+    print(f"ridge v2 material-coupled ({v2['n_rows']} rows, LOO CV): "
+          f"median {v2['loo_cv_median']:.1%}, max {v2['loo_cv_max']:.1%}")
+    for m, e in v2["loo_cv_per_material"].items():
+        print(f"  {m:5}: median {e['median']:.1%}, max {e['max']:.1%}")
     if args.mlp:
         for k, v in report["mlp_seed_variance"].items():
             print(f"MLP[{k}] holdout median by seed: "

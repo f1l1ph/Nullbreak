@@ -1,0 +1,10 @@
+SiO2-50nm-lod0.5-hod0.0-w2: E=-1.12663e-01 [ok] (366.2s)
+SiO2-50nm-lod0.5-hod0.5-w2: E=-1.20607e-01 eta=1.0705 [ok] (754.4s)
+SiO2-50nm-lod0.5-hod1.0-w2: E=-1.64988e-01 eta=1.4644 [ok] (786.8s)
+SiO2-50nm-lod2-hod0.0-w2: E=-1.96535e-01 [ok] (172.1s)
+SiO2-50nm-lod2-hod0.5-w2: E=-2.14976e-01 eta=1.0938 [ok] (371.6s)
+SiO2-50nm-lod2-hod1.0-w2: E=-3.15969e-01 eta=1.6077 [ok] (515.6s)
+Si-50nm-lod0.5-hod0.0-w2: E=-1.66041e-01 [ok] (183.8s)
+Si-50nm-lod0.5-hod0.5-w2: E=-2.12865e-01 eta=1.2820 [ok] (566.3s)
+Si-50nm-lod0.5-hod1.0-w2: E=-3.90797e-01 eta=2.3536 [ok] (891.1s)
+SWEEP-003 COMPLETE

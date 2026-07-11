@@ -340,13 +340,16 @@ date: 2026-07-09
       points), deterministic.** data/surrogate/eta_ridge.json;
       docs/t1-eta-transfer.md. Binding lever: 4–6 targeted SiO₂/Si rows at
       λ/d ≤ 1. Diary: 2026-07-11-eta-transfer.md.
-    - **sweep-003 RUNNING (2026-07-11, Filip directive):** 9 targeted
-      SCUFF rows (6 corrugated + 3 flat baselines) closing the SiO₂
-      diffraction-regime gap from docs/t1-eta-transfer.md — SiO₂ λ/d∈{0.5,2}
-      + Si λ/d=0.5 control, all at Au-matched grid points.
-      scripts/run_t1_sweep3.py → data/t1_surrogate/sweep-003.jsonl
-      (resumable; G1/G2/G3 + cost gates inherited from sweep-002).
-      On completion: extend the universal-η floor table + refit eta_ridge.
+    - **sweep-003 ✅ + v2 η-model (2026-07-11, Filip directive): T1
+      surrogate is now OPTIMIZATION-GRADE across Au/Si/SiO₂.** 9/9 rows ok
+      (SiO₂ λ/d∈{0.5,2} + Si λ/d=0.5 control). Si stays conductor-like in
+      deep diffraction (1.9–5.3% vs Au); SiO₂ coupling worse than known —
+      **69.3%** at (0.5, 1.0), 19.3% at (2, 1.0). v2 material-coupled ridge
+      (12 feats, p = static reflectivity deficit; pooled 31 rows):
+      **LOO CV median 2.2%, max 15.6%** (SiO₂ 2.8%/13.5% — was 15.9%/65%
+      under v1). eta_ridge.json ships v2. Limits: n=31, LOO not untouched
+      holdout, no extrapolation outside λ/d∈[0.5,4]×h/d∈[0.2,1].
+      docs/t1-eta-transfer.md (updated) + diary/2026-07-11-sweep003-eta-v2.md.
     - **Task AC ✅ (2026-07-11): joint (Γ,λ) intensity search — NOT
       extraordinary; anisotropy is a passenger.** 80 evals seed 1: best
       73.62447 (new intensity best; NEC −2.664e40) at Rthick=7.0 (bound),
@@ -365,8 +368,8 @@ date: 2026-07-09
       `/home/filip/nullbreak-docs/nullbreak_scientific_summary.{md,pdf}`
       (own git repo, commit adc8d0e). Headless build: markdown → HTML →
       Electron printToPDF under xvfb. Diary: 2026-07-11-expert-summary-pdf.md.
-  - ADR-002 outreach package remains staged, on Filip.
-  - **Next: FILIP** (outreach) **+ D2 results** (physics).
+  - ADR-002 outreach package STAGED — parked per Filip directive (2026-07-11). No emails, no bug reports, no arXiv until extraordinary result.
+  - **Next: physics only**
     violation-weighted objective for the TOV mass mechanism; T1 surrogate
     data (Task D, preempted mid-setup — not started).
 

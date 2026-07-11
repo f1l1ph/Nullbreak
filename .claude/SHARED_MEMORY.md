@@ -349,12 +349,15 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   MIKE: relay as "anisotropy dead on the NEC floor under intensity; λ's
   T00-peak benefit needs a different objective" — do NOT relay the 10%
   peak number as an anisotropy win. Diary: 2026-07-11-joint-aniso-search.md.
-- sweep-003 RUNNING alongside (Filip directive): 9 targeted SCUFF rows
-  (SiO₂ λ/d∈{0.5,2}, Si λ/d=0.5 control; 6 corr + 3 flat) to close the
-  diffraction-regime η gap. scripts/run_t1_sweep3.py →
-  data/t1_surrogate/sweep-003.jsonl. 2 concurrent containers, RAM 2.3 GB
-  free — within the parallelism policy. On completion: extend floor table,
-  refit eta_ridge, THEN quote SiO₂ error bands.
+- sweep-003 ✅ DONE (2026-07-11): 9/9 rows QC-ok. Si conductor-like even at
+  λ/d=0.5 (1.9–5.3% vs Au); SiO₂ coupling up to 69.3% at (0.5, 1.0) — worse
+  than sweep-002 showed. v2 material-coupled ridge (pooled 31 rows, static
+  reflectivity-deficit interactions): LOO CV median 2.2%, max 15.6% across
+  ALL materials → **T1 surrogate now optimization-grade on the measured
+  domain** (λ/d 0.5–4, h/d 0.2–1, 50–100 nm). eta_ridge.json = v2.
+  MIKE: honest relay = "surrogate fixed by one afternoon of targeted data
+  (9 rows), not model tuning; ≤16% worst case, LOO-validated, n=31 —
+  don't oversell beyond the measured box." Docs/diary updated.
 
 ---
-Last updated: 2026-07-11 by Claude Code (5a eta-transfer DONE; AC running)
+Last updated: 2026-07-11 by Claude Code (AC verdict + sweep-003/v2 DONE)
