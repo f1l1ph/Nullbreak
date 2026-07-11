@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete)
+**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete; sweep-002 complete)
 
 ## Current Phase
 
@@ -262,9 +262,11 @@ date: 2026-07-09
   - **Phase 7 (Filip, 2026-07-11): S2 pivot — EXECUTING.**
     - sweep-002 design ✅ (major catch: infinite corrugated plates return
       EXACT ZERO in SCUFF's periodic GF — 6-way validated; the naive sweep
-      would have been 12 h of fake data). Validated ribbon-η protocol
-      RUNNING (~35 runs, 7 QC gates, cost-gated). Diary:
-      2026-07-11-sweep002-design.md.
+      would have been 12 h of fake data). Validated ribbon-η protocol: 35/35
+      runs complete, ALL 7 QC GATES PASS. 25 corrugated + 10 flat baselines
+      across Au/Si/SiO2 at 50/100 nm, λ/d∈{0.5,1,2,4}, h/d∈{0,0.2,0.5,1.0}.
+      Eta range [1.020, 2.480], mean 1.477; width convergence 0.04% (<5%).
+      Zero BUG/QC_FLAG rows. Diary: 2026-07-11-sweep002-design.md.
     - Compat layer hardened ✅ (test_shims.m all-PASS + PR-split notes).
     - **EOS RESULT ✅ (headline): THE FLOOR MOVES** — causal polytrope
       Γ≈1.7 lowers the TOV peak-NEC floor 38–42% below constant density,
