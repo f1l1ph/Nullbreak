@@ -266,7 +266,14 @@ date: 2026-07-09
       RUNNING (~35 runs, 7 QC gates, cost-gated). Diary:
       2026-07-11-sweep002-design.md.
     - Compat layer hardened ✅ (test_shims.m all-PASS + PR-split notes).
-    - Queued: polytropic EOS design (physicist, after sweep launch);
+    - **EOS RESULT ✅ (headline): THE FLOOR MOVES** — causal polytrope
+      Γ≈1.7 lowers the TOV peak-NEC floor 38–42% below constant density,
+      total negative energy −43% simultaneously (no trade); resolution-
+      stable; anchored; boundary-clean by construction. D3 reframed:
+      const-density = worst causal polytrope. Family warp_shell_poly
+      integrated + smoked. Next: anisotropy; poly search post-sweep.
+      Diary: 2026-07-11-eos-floor.md.
+    - Queued: (superseded EOS-design line);
       surrogate retrain w/ (h/d, log λ/d) features when sweep-002 lands;
       qi-winner proxy re-derivation → paper addendum.
   - ADR-002 outreach package remains staged, on Filip.

@@ -45,3 +45,12 @@ These are baked into `docker/octave-warpfactory.Dockerfile`.
   three are Octave-syntax-compatibility only and one
   (`generateUniformField` tryGPU passthrough) is an upstream bug in its own
   right on MATLAB too.
+
+## `shims/metricGet_PolyWarpShell.m` — NOT a shim: our polytropic-EOS builder
+
+Self-consistent polytropic TOV source (P = K rho^Gamma on [R1,R2], P(R2)=0,
+mass-matched) replacing WF's constant-density + TOVconstDensity construction;
+downstream metric assembly byte-identical to metricGet_WarpShellComoving.
+Lives here because this directory is already on every container script's
+Octave path. Anchor: Gamma=8 reproduces the native constant-density family
+to 4.1%. See diary/2026-07-11-eos-floor.md for the physics result.

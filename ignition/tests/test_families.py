@@ -19,7 +19,8 @@ from ignition.driver import OCTAVE_IMAGE
 from ignition.metrics.families import FAMILIES, evaluate_family
 
 EXPECTED_FAMILIES = {"gen_alcubierre", "warp_shell", "warp_shell_tov",
-                     "lentz_smoothed", "modified_time", "natario"}
+                     "warp_shell_poly", "lentz_smoothed", "modified_time",
+                     "natario"}
 
 ALL_FAMILIES = sorted(FAMILIES.values(), key=lambda f: f.name)
 

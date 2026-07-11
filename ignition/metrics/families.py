@@ -347,6 +347,46 @@ metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
 ))
 
 # =============================================================================
+# Family (b3) — Polytropic-EOS TOV warp shell (Phase 7; the D3 follow-up).
+#
+# P = K rho^Gamma solved self-consistently on [R1, R2] (relativistic TOV,
+# P(R2)=0, enclosed mass matched to 6 digits), replacing WF's constant-density
+# + TOVconstDensity source; downstream metric assembly byte-identical to
+# metricGet_WarpShellComoving (builder: docker/warpfactory-octave/shims/
+# metricGet_PolyWarpShell.m, baked into the image).
+#
+# THE RESULT (physicist, container-validated, 2 compactness points, 2 res):
+# **the D3 floor is EOS-MOBILE** — a causal polytrope at Gamma~1.7 lowers the
+# peak-NEC floor 38-42% below constant density AND lowers total negative
+# energy 43% simultaneously (no peak-vs-total trade). The optimum is
+# resolution-stable (+0.1% Ns 21->25) while the const-density baseline drifts
+# +6.5%. D3's "saturation" was a property of the acausal Gamma->inf
+# idealization. Gamma < 1.5 at high compactness is FD-limited (cliff, +11%
+# res drift) -> lower bound 1.5. Causality caps stiffness (~Gamma 8 at
+# rsf 0.8) -> upper bound 6. Boundary-clean by construction (shift == 0 at
+# faces; the domain-clipping falsifier cannot fire). F3: still violates
+# NEC/WEC everywhere; this LOWERS the exotic requirement, not eliminates it.
+# Next levers (documented): pressure anisotropy; joint EOS+shift search.
+# =============================================================================
+WARP_SHELL_POLY = register(MetricFamily(
+    name="warp_shell_poly",
+    bounds={
+        "Mshell_p": (1e26, 3.6e27),   # kg (rsf ~ 0.03..0.9 at R1=6)
+        "R1_p": (3.0, 8.0),           # inner radius, m
+        "Rthick_p": (3.0, 7.0),       # thickness, m
+        "Gamma_p": (1.5, 6.0),        # polytropic exponent (EOS knob)
+    },
+    doc=("Polytropic-EOS TOV warp shell; Gamma->inf recovers the D3 "
+         "constant-density family. Measured: EOS softening moves the "
+         "peak-NEC floor down 38-42% at Gamma~1.7. Still violates NEC/WEC."),
+    anchor="Gamma=8 (stiffest causal) -> native const-density D3 point to 4.1%",
+    code=r"""
+metric = metricGet_PolyWarpShell(gridSize, wc, Mshell_p, R1_p, ...
+    R1_p + Rthick_p, 0.2, 0.5, 500, v, gsc, Gamma_p, 400);
+""",
+))
+
+# =============================================================================
 # Family (c) — Parameterized Lentz with template smoothing.
 #
 # Lentz's piecewise-constant shift template (getWarpFactorByRegion regions)

@@ -35,14 +35,20 @@ geometry-checked. The floor is the result; the peak-vs-total trade is the
 paper's measure-dependence lesson reappearing inside one family's mass
 axis. Data: data/t2_search/compactness_sweep.json.
 
-## EOS extension (Phase 7): IN FLIGHT
-The polytropic-TOV design (physicist) asks the question D3 sharpened: does
-pressure-profile freedom move the floor? [Slot: Γ-sweep numbers.]
+## EOS extension (Phase 7): COMPLETE — THE FLOOR MOVES
+A causal polytrope at Γ≈1.7 lowers the peak-NEC floor **38–42%** below
+constant density AND total negative energy 43% — both metrics together, no
+trade. Resolution-stable at the optimum (+0.1%) vs +6.5% baseline drift;
+generalizes across compactness (−27% at rsf=0.5); anchored (Γ=8 → native to
+4.1%); boundary-clean by construction. D3 reframed: constant density is the
+worst causal polytrope — its "saturation" was the acausal idealization's
+property. Family `warp_shell_poly` integrated. Next levers: pressure
+anisotropy; joint EOS+shift search. Diary: 2026-07-11-eos-floor.md.
 
 ## Program scoreboard
 | line | status | citable output |
 |---|---|---|
-| (i) matter-structure route | productive | bounded-TOV theorem-shaped result; EOS axis open |
+| (i) matter-structure route | **productive — headline result** | bounded const-density TOV + EOS-mobile floor (−38–42% at Γ≈1.7); anisotropy axis open |
 | (ii) duration route | closed on this hardware | objective design + exploit taxonomy entry #4 |
 
 The honest pattern of Phase 6: one route produced a bound, the other
