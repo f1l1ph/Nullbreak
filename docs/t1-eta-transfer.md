@@ -84,3 +84,60 @@ material family (e.g. a second weak dielectric) would test it properly.
 
 F3/QC note: nothing anomalous — all energies remain in the
 Lifshitz-anchored band; no negative-energy or QI claims are involved here.
+
+## Update (2026-07-12): v3 retrain attempt — gate FAILED, v2 kept
+
+Task T1-03 (`scripts/retrain_eta_v3.py`): retrain on pooled
+sweep-002+003+004 corrugated rows, ship v3 only if LOO median ≤ v2's
+2.22% AND max ≤ 16% on the expanded domain. **Verdict: no ship.** All
+numbers are LOO CV — not an untouched holdout; the only true holdout
+evidence remains the pre-registered sweep-004 prediction scores.
+
+**Mesh caveat drives the design.** T1-02's G8 gate failed at h/d=1.6
+(η ny16/ny8 = +23.7%; ny16 itself has no ladder point above), so the four
+h/d=1.6 rows are mesh-soft targets biased low by an unknown ≳24%. They
+are excluded from training — fitting them would bake mesh error into the
+model, and no CV number over them means anything. Training pool:
+35 rows = 31 (sweeps 2+3) + 4 clean sweep-004 rows (λ/d=0.25 ×
+h/d∈{0.5,1.0}; h/d=1.3 × λ/d∈{0.5,1}).
+
+| pool | best form | LOO median | LOO max | gate |
+|---|---|---|---|---|
+| 35 rows, h/d ≤ 1.3 (canonical) | v2 form (refit) | **2.70%** | **13.68%** | FAIL (median) |
+| 40 rows incl. mesh-soft 1.6 (diagnostic) | v2+h³+p·h³ | 3.78% | 36.3% | FAIL |
+| 36 rows, ny16-for-ny8 at 1.6 (diagnostic) | v2+h³ | 3.16% | 29.1% | FAIL |
+
+**Cubic features are not justified.** On the trustworthy domain
+(h/d ≤ 1.3) every cubic candidate LOSES to the plain v2 form (median
+3.1–3.2% vs 2.70%); the h/d=1.3 rows fit the quadratic form at 0.9–4%
+LOO. The h/d>1 misfit lives entirely at h/d=1.6, where model error
+cannot be separated from the ≳24% mesh error — extending the feature set
+against soft targets would be fitting the mesh, not the physics.
+
+**Why the clean pool still fails the median gate:** the new λ/d=0.25
+column is genuinely harder — worst LOO row is Au (λ/d=0.25, h/d=1.0) at
+13.7%, and shipped-v2's blind extrapolation there scored 17.4%. The
+2.70% vs 2.22% miss is a harder-domain effect, not a regression; per the
+pre-registered rule, a miss is a miss.
+
+**Shipped state:** `data/surrogate/eta_ridge.json` keeps the v2 model
+byte-identical (coefficients, LOO band), now with machine-readable
+`no_trust` zones + a `v3_attempt_2026-07-12` record for the T1-05
+propose step.
+
+**No-trust zones (binding for proposals):**
+- **h/d ≥ 1.6** — SCUFF truth mesh-soft (G8 fail) AND v2 underpredicts
+  18–60% with material ranking inverted. No model claim of either sign;
+  needs the sweep-005 ny=32 ladder before this corner can train anything.
+- **λ/d = 0.25 at h/d ≥ 1.0** — v2 extrapolation error 17%; pooled refit
+  LOO still ~14%. Usable directionally, not optimization-grade.
+
+**Validated-extension note (true holdout, from T1-02 scoring):** v2 at
+h/d=1.3, λ/d∈{0.5,1} scored 0.25%/2.4% on pre-registered predictions —
+v2's trust region extends empirically one h/d step beyond its training
+box, without retraining.
+
+**Binding lever (unchanged in kind):** data, not features — a ny=32
+mesh ladder at the h/d=1.6 corner (+ Si ny16 probe) to convert mesh-soft
+rows into trainable truth, and 1–2 more λ/d=0.25 rows if that column is
+to enter the trust region.

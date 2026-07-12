@@ -44,7 +44,20 @@ was killed mid-row-8 by the dispatcher's session recycle — background
 sweeps now launch under `setsid` (see incident ledger).
 Prompt: "Audit data/t1_surrogate/sweep-004.jsonl: every row status ok (investigate any BUG/QC_FLAG); G8 mesh probe dev < 10%; η within (0.5, 25) and sanity vs eta_pfa(h/2d) ceiling; xi_top_frac < 1e-3. Then score the 8 pre-registered predictions in sweep-004-predictions.json against SCUFF truth: per-row |η_pred−η_true|/η_true, median + max, split in-domain-adjacent (h/d=0.5–1.0) vs deep extrapolation (h/d≥1.3). Run the QI gate on the best measured row (static Casimir: standing foundry QI CI test + explicit statement that a static configuration has no Ford–Roman sampling-time violation; any |E|×τ anomaly = BUG per F3). Report the new best measured (η, E/A J/m², u J/m³) vs the sweep-002/003 best (η=2.48). Write docs/t1-sweep-004.md in the sweep-001 style incl. honest incident ledger. Update STATE.md + diary. Commit."
 
-### Task T1-03 — v3 η-model retrain on sweeps 001–004 [STATUS: PENDING]
+### Task T1-03 — v3 η-model retrain on sweeps 001–004 [STATUS: DONE]
+Done 2026-07-12. **Gate FAILED — v2 kept.** Canonical pool 35 rows
+(mesh-soft h/d=1.6 excluded per G8): best form = v2 itself, LOO
+2.70%/13.68% vs gate ≤2.22%/≤16% (miss is the harder λ/d=0.25 column,
+worst row Au(0.25,1.0) 13.7%). Cubic h/d candidates LOSE on the
+trustworthy domain (3.1–3.2% median) — misfit lives only at mesh-soft
+h/d=1.6, where model error can't be separated from ≳24% mesh error.
+eta_ridge.json: v2 byte-identical + machine-readable no_trust zones
+(h/d≥1.6; λ/d=0.25 at h/d≥1.0) + v3_attempt record for T1-05.
+All numbers LOO CV, not untouched holdout. scripts/retrain_eta_v3.py
+(--dry reproduces v2 2.22%/15.65%). docs/t1-eta-transfer.md +
+blueprints/40_surrogate.md updated. T1-05 implication: propose with v2 +
+measured sweep-004 truth; sweep-005 MUST carry ny=32 ladder at the 1.6
+corner to unlock that region for v3.
 CAVEAT from T1-02: the three h/d=1.6 ny8 rows are NOT mesh-converged
 (G8 +23.7% at the probe; true η likely ≳24% higher). Either downweight/
 exclude them or fit with an explicit mesh-uncertainty note; do NOT let

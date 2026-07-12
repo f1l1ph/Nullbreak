@@ -30,7 +30,24 @@ surrogate/
     └── test_model_accuracy.py       ← surrogate MAE vs solver-truth
 ```
 
-## Status (2026-07-11) — what exists vs what's planned
+## Status (2026-07-12) — what exists vs what's planned
+
+**Production model = η-ridge v2** (`data/surrogate/eta_ridge.json`):
+log₁₀η ridge, 12 features (poly(h/d, log λ/d) + p-coupled terms,
+p = static reflectivity deficit), × exact Lifshitz flat reference at
+inference. LOO CV median 2.2% / max 15.6% over λ/d∈[0.5,4] ×
+h/d∈[0.2,1.0] (LOO, not an untouched holdout). True-holdout evidence:
+pre-registered sweep-004 predictions — h/d=1.3 excellent (0.25%/2.4%),
+h/d=1.6 corner broken (18–60% under, ranking inverted). The MLP path
+is retired for production (material transfer init-noise; see Task 5a).
+
+**v3 retrain attempt (2026-07-12, T1-03): gate FAILED — v2 kept.**
+Pooled 35-row refit (mesh-soft h/d=1.6 rows excluded per G8) best form
+= v2 itself at LOO 2.70%/13.68% vs gate ≤2.22%/≤16%; cubic h/d features
+lose on the trustworthy domain. No-trust zones recorded in the model
+JSON: h/d ≥ 1.6 (mesh + model), λ/d=0.25 at h/d ≥ 1.0 (~14–17%).
+Next lever is DATA: ny=32 mesh ladder at the 1.6 corner (sweep-005).
+Details: `docs/t1-eta-transfer.md`.
 
 **Retrain on sweep-001 + sweep-002 (2026-07-11, Task Z) — first honest
 generalization number:**

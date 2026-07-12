@@ -416,5 +416,24 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - Next: T1-03 v3 retrain — h/d=1.6 rows flagged mesh-soft (see queue
   caveat); sweep-005 wants ny=32 ladder + Si ny16 probe (is Si>Au real?).
 
+## T1-03 ✅ DONE (2026-07-12): v3 retrain — GATE FAILED, v2 KEPT
+- Pre-registered gate (LOO median ≤ 2.22% AND max ≤ 16%): best pooled
+  form = v2 itself refit on 35 clean rows → **2.70% / 13.68% → NO SHIP**.
+  The four mesh-soft h/d=1.6 rows were excluded from training (G8:
+  targets biased ≳24% low; fitting them = fitting the mesh).
+- Cubic h/d features REJECTED on evidence: h/d=1.3 rows fit the
+  quadratic v2 form at 0.9–4% LOO; every cubic candidate loses on the
+  clean pool. The h/d>1 "misfit" is entirely the mesh-broken 1.6 corner.
+- eta_ridge.json: v2 coefficients byte-identical + machine-readable
+  no_trust zones (h/d≥1.6 mesh+model; λ/d=0.25 at h/d≥1.0 ~14–17%) +
+  v3_attempt record; NOW FORCE-ADDED TO GIT (was ignored by data/*).
+- MIKE relay: "v3 gate failed honestly (2.70% vs 2.22% on a harder
+  domain) — v2 stays production; the fix is data (sweep-005 ny=32 mesh
+  ladder), not model. h/d=1.3 remains true-holdout-validated at
+  0.25%/2.4%." All retrain numbers are LOO CV, not untouched holdout —
+  keep that caveat in any relay.
+- Next: T1-05 propose (v2 + measured truth, respect no_trust), then
+  sweep-005 with ny=32 ladder + Si ny16 probe.
+
 ---
-Last updated: 2026-07-12 by Claude Code (T1-02 done: sweep-004 audited, best η=11.50 floor, G8 fail at h/d=1.6)
+Last updated: 2026-07-12 by Claude Code (T1-03 done: v3 gate failed, v2 kept + no-trust zones)

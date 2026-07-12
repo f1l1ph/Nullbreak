@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-12 (T1 loop iter-1: sweep-004 complete + audited; best measured η=11.50; G8 mesh gate failed at h/d=1.6 — no-trust zone; v2 extrapolation median 17.8%)
+**Last updated:** 2026-07-12 (T1-03: v3 retrain gate FAILED 2.70%>2.22% — v2 kept, no_trust zones recorded; next T1-05 propose + sweep-005 ny32 ladder)
 
 ## Current Phase
 
@@ -412,9 +412,25 @@ date: 2026-07-09
   - **T1-04 dispatched in parallel** (zero Docker contention, per Filip's
     parallelism policy): researcher agent compiling `docs/s2-benchmark.md`
     — published negative-energy figures to pin the S2 target number.
-  - Next gate: T1-03 v3 retrain (ship only if LOO ≤ 2.2% median) — MUST
-    treat h/d=1.6 ny8 rows as mesh-soft (≳24% low) per the G8 failure;
-    sweep-005 should carry a ny=32 ladder point + Si ny16 probe.
+  - **T1-03 ✅ (2026-07-12): v3 retrain — GATE FAILED, v2 KEPT.**
+    Canonical pool 35 corrugated rows (sweeps 2+3+4; the four mesh-soft
+    h/d=1.6 rows EXCLUDED per G8 — training on them would bake in the
+    ≳24% mesh bias). Best form by LOO = the v2 form itself refit:
+    **2.70% median / 13.68% max vs gate ≤2.22%/≤16% → no ship** (miss is
+    the new, harder λ/d=0.25 column; worst row Au(0.25, 1.0) at 13.7%,
+    where shipped-v2 blind extrapolation scored 17.4%). Cubic h/d
+    candidates (h³, h³·l, p·h³) LOSE on the trustworthy domain — the
+    h/d>1 misfit lives only at mesh-soft h/d=1.6, indistinguishable from
+    mesh error, so feature extension is unjustified. eta_ridge.json keeps
+    v2 byte-identical + machine-readable no_trust zones (h/d≥1.6:
+    mesh+model; λ/d=0.25 at h/d≥1.0: ~14–17%) + v3_attempt record.
+    True-holdout note: v2 at h/d=1.3 remains validated (0.25%/2.4%
+    pre-registered); all retrain numbers are LOO CV, not untouched
+    holdout. Unlock path = data: sweep-005 ny=32 ladder at the 1.6
+    corner + Si ny16 probe. scripts/retrain_eta_v3.py (--dry reproduces
+    v2's 2.22%/15.65%); docs/t1-eta-transfer.md + blueprint 40 updated.
+  - Next: T1-05 iter-2 propose (v2 + measured sweep-004 truth; respect
+    no_trust zones), then sweep-005 with the ny=32 mesh ladder.
 
 ## Environment
 

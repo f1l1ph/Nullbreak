@@ -1,0 +1,154 @@
+{
+ "model": "v2: log10_eta ~ ridge(poly(h/d, log10 lam/d) + p*interactions), pooled Au+Si+SiO2 corrugated fit (sweep-002 + sweep-003)",
+ "usage": "E/A = 10**predict_log10_eta_v2(coef, h/d, lam/d, material) * exact_flat_reference(material, gap); p = 1-(eps0-1)/(eps0+1)",
+ "error_band": "LOO CV: median ~2%, max ~16% (all materials, lam/d in [0.5,4], h/d in [0.2,1])",
+ "features": [
+  "1",
+  "h",
+  "h^2",
+  "l",
+  "l^2",
+  "h*l",
+  "h^2*l",
+  "h*l^2",
+  "p*h",
+  "p*h^2",
+  "p*h*l",
+  "p*l"
+ ],
+ "lambda": 0.001,
+ "eps0": {
+  "Au": null,
+  "Si": 11.87,
+  "SiO2": 3.801
+ },
+ "coef": [
+  -0.011220496787230262,
+  0.07976173214795386,
+  0.292062074360701,
+  0.014016208152626754,
+  0.015038930993080166,
+  -0.19033879067250062,
+  -0.025250097623355082,
+  0.007465788259034386,
+  -0.23941516451194522,
+  -0.15099778817772333,
+  0.7283006947107181,
+  -0.11625901705994669
+ ],
+ "loo_cv": {
+  "median": 0.022216338692630868,
+  "max": 0.15646006173958232,
+  "per_material": {
+   "Au": {
+    "median": 0.011005139533156414,
+    "max": 0.15646006173958232
+   },
+   "Si": {
+    "median": 0.062728217445048,
+    "max": 0.13002949913026526
+   },
+   "SiO2": {
+    "median": 0.02826325876597985,
+    "max": 0.13468695454783916
+   }
+  }
+ },
+ "fitted_on": [
+  "Au-50nm-lod0.5-hod0.2-w2",
+  "Au-50nm-lod1-hod0.2-w2",
+  "Au-50nm-lod1-hod0.5-w2",
+  "Au-50nm-lod1-hod1.0-w2",
+  "Au-50nm-lod2-hod0.2-w2",
+  "Au-50nm-lod2-hod0.5-w2",
+  "Au-50nm-lod2-hod1.0-w2",
+  "Au-50nm-lod4-hod0.2-w2",
+  "Au-50nm-lod4-hod0.5-w2",
+  "Au-50nm-lod4-hod1.0-w2",
+  "Au-100nm-lod1-hod0.5-w2",
+  "Au-100nm-lod1-hod1.0-w2",
+  "Au-100nm-lod4-hod0.5-w2",
+  "Au-100nm-lod4-hod1.0-w2",
+  "Si-50nm-lod1-hod0.5-w2",
+  "Si-50nm-lod1-hod1.0-w2",
+  "Si-50nm-lod4-hod0.5-w2",
+  "Si-50nm-lod4-hod1.0-w2",
+  "SiO2-50nm-lod1-hod0.5-w2",
+  "SiO2-50nm-lod1-hod1.0-w2",
+  "SiO2-50nm-lod4-hod0.5-w2",
+  "SiO2-50nm-lod4-hod1.0-w2",
+  "Au-50nm-lod0.5-hod0.5-w2",
+  "Au-50nm-lod0.5-hod1.0-w2",
+  "Au-50nm-lod4-hod0.5-w3",
+  "SiO2-50nm-lod0.5-hod0.5-w2",
+  "SiO2-50nm-lod0.5-hod1.0-w2",
+  "SiO2-50nm-lod2-hod0.5-w2",
+  "SiO2-50nm-lod2-hod1.0-w2",
+  "Si-50nm-lod0.5-hod0.5-w2",
+  "Si-50nm-lod0.5-hod1.0-w2"
+ ],
+ "v1_universal": {
+  "model": "log10_eta ~ ridge(poly(h/d, log10 lam/d)), Au-only fit",
+  "features": [
+   "1",
+   "h",
+   "h^2",
+   "l",
+   "l^2",
+   "h*l",
+   "h^2*l",
+   "h*l^2"
+  ],
+  "coef": [
+   -0.007767431355665961,
+   0.059648888726662574,
+   0.29790469790105073,
+   0.0004647635491685067,
+   0.027781973476582834,
+   -0.10768891616563284,
+   -0.06394425329552454,
+   -0.05326491567685512
+  ],
+  "note": "kept for comparison; SiO2 at lam/d<=2 unusable (to 69%)"
+ },
+ "no_trust": [
+  "h/d >= 1.6: SCUFF truth mesh-soft (G8 ny16/ny8 +23.7%) AND v2 underpredicts 18-60% with material ranking inverted",
+  "lam/d = 0.25 at h/d >= 1.0: v2 extrapolation err 17%; pooled refit LOO still ~14% there"
+ ],
+ "v3_attempt_2026-07-12": {
+  "verdict": "gate FAILED - v2 kept",
+  "pool": "35 corrugated rows (sweeps 2+3+4, h/d>=1.6 excluded as mesh-soft)",
+  "gate": {
+   "median": 0.022216338692630868,
+   "max": 0.16
+  },
+  "best": {
+   "form": "v2-form (baseline)",
+   "median": 0.027038235710342855,
+   "max": 0.13681314566567296
+  },
+  "selection": {
+   "v2-form (baseline)": {
+    "median": 0.027038235710342855,
+    "max": 0.13681314566567296
+   },
+   "v2+h3": {
+    "median": 0.03161848233491591,
+    "max": 0.1336324294812724
+   },
+   "v2+h3+ph3": {
+    "median": 0.03172853345290401,
+    "max": 0.13383361665868912
+   },
+   "v2+h3+h3l": {
+    "median": 0.0309493061108782,
+    "max": 0.14215408051042888
+   },
+   "v2+h3+h3l+ph3": {
+    "median": 0.03105971233170265,
+    "max": 0.1423956267671419
+   }
+  },
+  "note": "LOO CV, not an untouched holdout"
+ }
+}
