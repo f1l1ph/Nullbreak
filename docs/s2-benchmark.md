@@ -145,6 +145,17 @@ enhancement claim, but it needs a full-text read (not available via
 WebFetch in this session — Nature/arXiv PDF renders as undecodable
 binary here) before it can be pinned as an S2 target number.
 
+> **RESOLVED 2026-07-12 (T1-08): the caveat above was exactly right.**
+> Full text read (arXiv:2009.02187). Correct citation is **Wang et
+> al.**, Nat. Commun. 12, 600 (2021) — no "Xu" among the authors. The
+> ρ≈473 peak (at d=426 nm) is measured-force / PFA-force where PFA≈0
+> before interpenetration; after interpenetration the exact force
+> AGREES with PFA at the ~92 nm sidewall gap (F ∝ 1/g³·⁰⁸). Absolute
+> E/A never exceeds flat-plate physics at the smallest local gap
+> (PEC ceiling at g=90 nm: −5.9e−7 J/m² < our target row −1.233e−6).
+> NOT an S2 lever; claim-blocking flag cleared. Full analysis:
+> `docs/s2-xu-chan-2021.md`.
+
 ## 6. Sphere–plate PFA conversion, as actually used by experiments
 
 All Table C experiments compute the flat-plate-equivalent E/A(d) from

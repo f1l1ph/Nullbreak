@@ -76,9 +76,10 @@ spot-checked by orchestrator). docs/s2-benchmark.md. Headlines:
 - CLAUDE.md's −4.3e4 J/m³ @10 nm ground-truth figure is the ideal-PEC
   ceiling; real Au is ~11% of it at 10 nm.
 - ALL deep-groove literature (Chan 2008, Intravaia 2013, Tang 2017) is
-  REDUCTION-direction (MEMS anti-stiction). One enhancement-direction
-  lead: Xu/Chan 2021 interpenetrated gratings (~500× vs PFA) — full text
-  unreachable this session; UNCONFIRMED, follow-up before external claims.
+  REDUCTION-direction (MEMS anti-stiction). The one enhancement-direction
+  lead (Wang/"Xu"/Chan 2021 interpenetrated gratings, ~500× vs PFA) was
+  RESOLVED by T1-08: PFA-denominator artifact, not absolute enhancement —
+  no published absolute same-gap enhancement beats flat plates.
 - Two F1-adjacent non-peer-reviewed items flagged as unusable.
 
 ### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: DONE] [FABLE]
@@ -101,10 +102,32 @@ Next after completion: audit task (QC gates + pre-registered prediction
 scoring vs data/t1_surrogate/sweep-005-predictions.json + QI gate).
 Prompt: "Run scripts/run_t1_sweep5.py in background (log: data/t1_surrogate/sweep-005.log), one container at a time, resumable. Same rules as T1-01."
 
-### Task T1-07 — Sphere–plate family bring-up [STATUS: PENDING] [FABLE]
+### Task T1-07 — Sphere–plate family bring-up [STATUS: DONE] [FABLE]
 Second geometry family per Blueprint 20 (the classic experimental geometry;
 first honest cross-FAMILY holdout axis for the surrogate).
-Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit."
+Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit. NOTE: T1-06 (sweep-005) is still running under setsid PID 529930 — do NOT launch any Docker work until 'SWEEP-005 COMPLETE' appears in data/t1_surrogate/sweep-005.log. This task is DESIGN-ONLY (mesh + script + PFA validation, no SCUFF runs)."
+
+### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
+RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)
+(H.B. Chan group; no Xu). ~500× is deviation-from-PFA where PFA≈0
+pre-interpenetration — NOT absolute enhancement; post-interpenetration
+force = plain PFA at the ~92 nm sidewall gap (F∝1/g³). PEC ceiling
+there −5.9e-7 J/m² < our S2 target row. Claim-blocking flag in
+s2-benchmark.md cleared; NOT an S2 lever. Bonus: strongest published
+experiment-vs-SCUFF-EM validation anchor for T1 methodology.
+See docs/s2-xu-chan-2021.md.
+Literature lead from S2 benchmark: interpenetrated gratings claim ~500× vs PFA
+enhancement (Xu/Chan 2021, interpenetrated silicon gratings). Full text
+unreachable in prior pass; needs follow-up before any external S2 claim. If
+real, this is a bigger lever than η-ridge corrugation.
+Prompt: "Read Xu/Chan 2021 — find the full paper (arXiv, DOI, or PDF). If the
+~500× vs PFA enhancement claim is real and reproducible (not a units error or
+infinite-plate artifact), extract: (1) the geometry (gap, period, depth,
+material), (2) the measured energy density / E/A, (3) whether SCUFF-EM can
+reproduce it in our periodic-box framework. If the paper is behind a paywall,
+find the preprint or your best summary. Write docs/s2-xu-chan-2021.md with
+your findings. If the claim is busted (units error, misunderstood PFA baseline,
+etc.), say so clearly and close the thread. Commit. No Docker work needed."
 
 ---
 

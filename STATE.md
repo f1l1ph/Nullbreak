@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-12 (T1-06: sweep-005 LAUNCHED 10:21 UTC — setsid PID 529930, ~9.6 h; duplicate-launch incident handled, no data loss)
+**Last updated:** 2026-07-12 (T1-08: Wang/"Xu"/Chan 2021 lead resolved — PFA-denominator artifact, not an S2 lever; S2 claim-blocking flag cleared. Sweep-005 still RUNNING, PID 529930)
 
 ## Current Phase
 
@@ -465,6 +465,22 @@ date: 2026-07-09
     zero data loss; rules added to TASK_QUEUE.md/SHARED_MEMORY.md.
     Next: sweep-005 audit (QC gates + pre-registered prediction scoring
     + QI gate).
+  - **T1-08 ✅ (2026-07-12): "Xu/Chan 2021 ~500× vs PFA" lead RESOLVED —
+    busted as an S2 lever; claim-blocking flag cleared.** Paper is
+    actually Wang et al., Nat. Commun. 12, 600 (2021), arXiv:2009.02187
+    (H.B. Chan group; no Xu). Full text read: ρ=473 peak (d=426 nm) is
+    force/PFA where PFA≈0 pre-interpenetration (denominator artifact);
+    post-interpenetration the exact force EQUALS PFA at the ~92 nm
+    sidewall gap (F∝1/g³·⁰⁸). Absolute PEC ceiling there −5.9e-7 J/m² —
+    below our S2 target row (−1.233e-6) and ~5× below sweep-002. No
+    published absolute same-gap enhancement beats flat plates; sweep-002
+    η=2.48 stands (still internal-only). Bonus: the paper is the
+    strongest experiment-vs-SCUFF-EM anchor in the literature (digitized
+    2D unit cell, matches experiment + scattering theory) — citable
+    validation precedent for our T1 framework; their doped-Si ε(iξ) is
+    in docs/s2-xu-chan-2021.md if we ever want a regression row.
+    Lesson recorded: treat any "N× vs PFA" literature claim as a
+    denominator artifact until the absolute number is checked.
 
 ## Environment
 

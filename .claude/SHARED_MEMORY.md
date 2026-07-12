@@ -377,12 +377,24 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   E/A = −1.233e-6 J/m² (η ≥ 1.01 beats it). Our measured η=2.48 ⇒
   −3.06e-6 J/m² ≈ 88% of the ideal-PEC ceiling — S2 is likely already
   met ON PAPER.** MIKE: relay with the caveat verbatim: internal
-  SCUFF-EM result, no independent validation yet, and one literature
-  lead (Xu/Chan 2021 interpenetrated gratings, ~500× vs PFA claim)
-  is unconfirmed — full text unreachable; needs a follow-up pass
-  before any external S2 claim. Also: no published enhancement-
-  direction figure found — the deep-groove literature all REDUCES
-  Casimir (anti-stiction), so the field is open.
+  SCUFF-EM result, no independent validation yet. The "Xu/Chan 2021"
+  literature caveat is now CLEARED — see T1-08 below. Also: no
+  published enhancement-direction figure found — the deep-groove
+  literature all REDUCES Casimir (anti-stiction), so the field is open.
+- T1-08 ✅ DONE (2026-07-12, Fable): the "Xu/Chan 2021 ~500× vs PFA"
+  lead is RESOLVED and BUSTED as an S2 lever. Real citation: **Wang et
+  al., Nat. Commun. 12, 600 (2021)**, arXiv:2009.02187 (H.B. Chan
+  group; there is no Xu). Full text read: ρ=473 (d=426 nm) is
+  force/PFA where PFA≈0 pre-interpenetration — denominator artifact;
+  post-interpenetration force = plain PFA at the ~92 nm sidewall gap.
+  Absolute PEC ceiling −5.9e-7 J/m² < our S2 target row. MIKE: relay
+  to Filip as GOOD news — the last literature threat to our sweep-002
+  η=2.48 on-paper S2 claim is gone (claim still needs independent
+  validation before going external). Bonus: paper is the strongest
+  experiment-vs-SCUFF-EM validation anchor published; details in
+  docs/s2-xu-chan-2021.md. Lesson: treat "N× vs PFA" claims as
+  denominator artifacts until absolute numbers are checked. Tooling
+  note: Nature blocks WebFetch, but arXiv PDF + pypdf extraction works.
 - Commits: d6c029f (ADR-003 docs), f0d60e0 (propose+runner), 6bef3e1
   (queue/state/diary). T1_TASKS.md executed and deleted per its own spec.
 
