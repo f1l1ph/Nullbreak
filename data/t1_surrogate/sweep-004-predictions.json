@@ -1,0 +1,170 @@
+{
+ "purpose": "T1 loop iter 1: pre-registered v2-ridge predictions for sweep-004 (extrapolation OUTSIDE the LOO-validated box; scoring these vs SCUFF truth is the loop's key metric)",
+ "model": "eta_ridge.json v2 (LOO CV median 2.2%, max 15.6% IN-domain)",
+ "in_domain_optimum": {
+  "material": "Au",
+  "gap_nm": 50,
+  "lam_over_d": 0.5,
+  "h_over_d": 1.0,
+  "eta_pred": 2.6505,
+  "E_per_A_J_m2": -3.2665723161613523e-06,
+  "u_mean_J_m3": -65.33144632322704,
+  "min_local_gap_nm": 25.0,
+  "min_lateral_feature_nm": 12.5
+ },
+ "in_domain_optimum_on_boundary": true,
+ "in_domain_top5": [
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.0,
+   "eta_pred": 2.6505,
+   "E_per_A_J_m2": -3.2665723161613523e-06,
+   "u_mean_J_m3": -65.33144632322704,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 12.5
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5452538663326288,
+   "h_over_d": 1.0,
+   "eta_pred": 2.6017,
+   "E_per_A_J_m2": -3.2064861996044894e-06,
+   "u_mean_J_m3": -64.12972399208978,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 13.63134665831572
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5946035575013605,
+   "h_over_d": 1.0,
+   "eta_pred": 2.5542,
+   "E_per_A_J_m2": -3.1479672313394243e-06,
+   "u_mean_J_m3": -62.95934462678848,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 14.865088937534013
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.6484197773255048,
+   "h_over_d": 1.0,
+   "eta_pred": 2.508,
+   "E_per_A_J_m2": -3.0909697915339966e-06,
+   "u_mean_J_m3": -61.81939583067992,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 16.21049443313762
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.7071067811865476,
+   "h_over_d": 1.0,
+   "eta_pred": 2.4629,
+   "E_per_A_J_m2": -3.035449753443469e-06,
+   "u_mean_J_m3": -60.70899506886937,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 17.67766952966369
+  }
+ ],
+ "sweep_004_predictions": [
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 0.5,
+   "eta_pred": 1.4492,
+   "E_per_A_J_m2": -1.7861174844164353e-06,
+   "u_mean_J_m3": -35.722349688328705,
+   "min_local_gap_nm": 37.5,
+   "min_lateral_feature_nm": 6.25
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 1.0,
+   "eta_pred": 3.0911,
+   "E_per_A_J_m2": -3.8096911546999114e-06,
+   "u_mean_J_m3": -76.19382309399822,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 6.25
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.3,
+   "eta_pred": 4.6926,
+   "E_per_A_J_m2": -5.783365126580964e-06,
+   "u_mean_J_m3": -115.66730253161927,
+   "min_local_gap_nm": 17.5,
+   "min_lateral_feature_nm": 12.5
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta_pred": 9.4067,
+   "E_per_A_J_m2": -1.1593332897816618e-05,
+   "u_mean_J_m3": -231.86665795633235,
+   "min_local_gap_nm": 9.999999999999998,
+   "min_lateral_feature_nm": 12.5
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 1.0,
+   "h_over_d": 1.3,
+   "eta_pred": 3.8553,
+   "E_per_A_J_m2": -4.7514356142770354e-06,
+   "u_mean_J_m3": -95.0287122855407,
+   "min_local_gap_nm": 17.5,
+   "min_lateral_feature_nm": 25.0
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 1.0,
+   "h_over_d": 1.6,
+   "eta_pred": 7.3127,
+   "E_per_A_J_m2": -9.01254348013745e-06,
+   "u_mean_J_m3": -180.25086960274896,
+   "min_local_gap_nm": 9.999999999999998,
+   "min_lateral_feature_nm": 25.0
+  },
+  {
+   "material": "Si",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta_pred": 6.3792,
+   "E_per_A_J_m2": -5.4470956638174604e-06,
+   "u_mean_J_m3": -108.9419132763492,
+   "min_local_gap_nm": 9.999999999999998,
+   "min_lateral_feature_nm": 12.5
+  },
+  {
+   "material": "SiO2",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta_pred": 3.3211,
+   "E_per_A_J_m2": -5.317915451962127e-07,
+   "u_mean_J_m3": -10.635830903924253,
+   "min_local_gap_nm": 9.999999999999998,
+   "min_lateral_feature_nm": 12.5
+  }
+ ],
+ "constraints": {
+  "min_feature_m": 5e-09,
+  "rules": [
+   "d-h/2 >= 5nm",
+   "lam/2 >= 5nm"
+  ]
+ }
+}
