@@ -471,5 +471,30 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - QI/F3: all rows static; PEC-at-min-gap structural ratios ≪ 1. No
   anomalies. TASK_QUEUE.md untouched (pre-existing edits not mine).
 
+## T1-06 LAUNCHED (2026-07-12 10:21 UTC): sweep-005 RUNNING
+- `setsid` PID 529930, log data/t1_surrogate/sweep-005.log, out
+  sweep-005.jsonl. 10 rows, est ~9.6 h. Dry-run re-validated pre-launch
+  (grid feasible, seeds + G8 ladder priors loaded, rids unique).
+- ONE CONTAINER AT A TIME — no other Docker work until the log says
+  "SWEEP-005 COMPLETE". The ny32 corner row alone runs 3.8–7.5 h:
+  a silent log for hours is NORMAL (script prints one line per row).
+- ⚠️ INCIDENT (T1-02 pattern repeated): the Hermes gateway executed the
+  task command itself TWICE (~10:21:45 and ~10:22:20) while my setsid
+  instance was already on row 1 — three copies of the sweep, three SCUFF
+  containers, all racing on one JSONL. I killed both duplicates + their
+  containers before any row was written (jsonl absent, log 0 bytes —
+  NO data corruption). MIKE: when a queue task says "run X in
+  background", dispatch it to Claude Code OR run it yourself — never
+  both; and never re-run while `pgrep -f "[r]un_t1_sweep5"` is non-empty.
+- Resumable: if the box reboots or the process dies, re-running the same
+  command skips completed run_ids. Relaunch condition: pgrep empty AND
+  no COMPLETE marker.
+- Do NOT mark T1-06 DONE on idle+commits — gate on "SWEEP-005 COMPLETE"
+  in the log. Next task after that: sweep-005 audit (QC + prediction
+  scoring + QI gate).
+- MIKE relay guardrails unchanged from T1-05: v2's η=12.24 corner
+  prediction and η(ny32)≈15.14 Richardson prereg are PREDICTIONS under
+  test, not findings. Current measured best remains η=11.50 (mesh-soft).
+
 ---
-Last updated: 2026-07-12 by Claude Code (T1-05 done: sweep-005 pre-registered, not launched)
+Last updated: 2026-07-12 by Claude Code (T1-06: sweep-005 launched, duplicate-instance incident handled)

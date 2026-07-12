@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-12 (T1-05: iter-2 propose DONE — sweep-005 pre-registered, NOT launched; next T1-06 run sweep-005)
+**Last updated:** 2026-07-12 (T1-06: sweep-005 LAUNCHED 10:21 UTC — setsid PID 529930, ~9.6 h; duplicate-launch incident handled, no data loss)
 
 ## Current Phase
 
@@ -453,6 +453,18 @@ date: 2026-07-09
     scripts/run_t1_sweep5.py (sweep-004 machinery + per-tier timeouts +
     generalized G8 ladder + cost gate; --dry-run smoke PASSED, no Docker).
     QI/F3: static rows, PEC-at-min-gap ratios all ≪1. Next: T1-06 run.
+  - **T1-06 IN PROGRESS (2026-07-12): sweep-005 RUNNING.** Launched
+    10:21 UTC under `setsid` (PID 529930; log
+    data/t1_surrogate/sweep-005.log; out sweep-005.jsonl); dry-run
+    re-validated pre-launch. 10 rows, est ~9.6 h; the Au ny32 corner row
+    is 3.8–7.5 h alone — hours of log silence are expected. ONE container
+    at a time; no other Docker work until "SWEEP-005 COMPLETE" appears in
+    the log (also the dispatcher's DONE gate). INCIDENT: the gateway
+    executed the task command itself twice at launch (T1-02 pattern) —
+    both duplicates + containers killed before any JSONL row was written;
+    zero data loss; rules added to TASK_QUEUE.md/SHARED_MEMORY.md.
+    Next: sweep-005 audit (QC gates + pre-registered prediction scoring
+    + QI gate).
 
 ## Environment
 

@@ -81,10 +81,24 @@ spot-checked by orchestrator). docs/s2-benchmark.md. Headlines:
   unreachable this session; UNCONFIRMED, follow-up before external claims.
 - Two F1-adjacent non-peer-reviewed items flagged as unusable.
 
-### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: PENDING] [FABLE]
+### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: DONE] [FABLE]
 Prompt: "With v3 (or v2 + measured sweep-004 truth) propose iteration 2: extend scripts/t1_propose.py to the enlarged validated domain, optimize η AND absolute E/A over (material, gap 25–100 nm, λ/d, h/d) under min-feature constraints (d−h/2 ≥ 5 nm, λ/2 ≥ 5 nm — note gap < 25 nm forbids h/d ≥ 1.6; treat gap-dependence of η as UNMEASURED beyond {50,100} nm and flag any gap-extrapolation as such). Decide the next axis by expected-information: deeper h/d (2.0+?), λ/d=0.25 × h/d=1.6 corner, a 25 nm-gap feasibility row, or first sphere–plate rows. Pre-register predictions to data/t1_surrogate/sweep-005-predictions.json and write scripts/run_t1_sweep5.py reusing the validated sweep-004 machinery (incl. G-gates + cost gate). Commit. Do NOT launch the sweep in this task."
 
-### Task T1-06 — Run sweep-005 [STATUS: PENDING]
+### Task T1-06 — Run sweep-005 [STATUS: RUNNING]
+Launched 2026-07-12 10:21 UTC by Claude Code under `setsid` (PID 529930,
+log data/t1_surrogate/sweep-005.log, output sweep-005.jsonl). 10 rows,
+est ~9.6 h; the Au ny32 corner row alone is 3.8–7.5 h — a long silent
+stretch in the log is EXPECTED, not a hang (per-row timeouts 7200/10800/
+28800 s are enforced inside the script).
+DISPATCHER RULES: (1) do NOT re-run the command — a duplicate instance
+was launched twice by the gateway at 10:21/10:22 and had to be killed
+(one-container rule; both raced on the same JSONL). The script is
+resumable by run_id: relaunch ONLY if `pgrep -f "[r]un_t1_sweep5"` is
+empty AND the log lacks "SWEEP-005 COMPLETE". (2) Do NOT mark this task
+DONE on idle+commits — gate on the literal "SWEEP-005 COMPLETE" marker
+in the log (T1-02 incident rule). (3) No other Docker work until then.
+Next after completion: audit task (QC gates + pre-registered prediction
+scoring vs data/t1_surrogate/sweep-005-predictions.json + QI gate).
 Prompt: "Run scripts/run_t1_sweep5.py in background (log: data/t1_surrogate/sweep-005.log), one container at a time, resumable. Same rules as T1-01."
 
 ### Task T1-07 — Sphere–plate family bring-up [STATUS: PENDING] [FABLE]
