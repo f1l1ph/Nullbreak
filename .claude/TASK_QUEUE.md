@@ -40,10 +40,22 @@ Prompt: "Audit data/t1_surrogate/sweep-004.jsonl: every row status ok (investiga
 ### Task T1-03 — v3 η-model retrain on sweeps 001–004 [STATUS: PENDING]
 Prompt: "Retrain the η-ridge on pooled sweep-002+003+004 corrugated rows (~31+8). Extend features only if the h/d>1 rows misfit the v2 form (candidate: cubic h/d terms, p·h³ coupling). Selection by LOO CV; ship v3 to data/surrogate/eta_ridge.json ONLY if LOO median ≤ v2's 2.2% AND max ≤ 16% on the expanded domain — otherwise keep v2 and document the misfit region as a no-trust zone. Update docs/t1-eta-transfer.md + blueprints/40_surrogate.md status. Commit. Honest reporting: LOO is not an untouched holdout; say so."
 
-### Task T1-04 — S2 benchmark ledger (published figures to beat) [STATUS: PENDING] [parallel-safe: zero Docker contention]
-S2 = "beat any published negative-energy figure for a manufacturable
-geometry by ≥ 1%" — currently we have no concrete number to beat.
-Prompt: "Literature task (@nullbreak-researcher): compile docs/s2-benchmark.md — published negative Casimir energy figures for manufacturable geometries: parallel plates (Lifshitz, measured: Lamoreaux/Mohideen/Decca), corrugated/nanostructured plates (Intravaia 2013 nanograting, Chan 2008/2010 Si gratings, Tang 2017), sphere-plate. For each: geometry, materials, gap, E/A or u, measurement vs theory, DOI. Define the S2 target row explicitly (best |E/A| at a ≥5 nm-feature geometry) and compare our current best (sweep-004). No outreach, no emails — literature only. Commit."
+### Task T1-04 — S2 benchmark ledger (published figures to beat) [STATUS: DONE]
+Done 2026-07-12 (researcher agent, in parallel with T1-01; reviewed +
+spot-checked by orchestrator). docs/s2-benchmark.md. Headlines:
+- S2 TARGET ROW: real Au flat plates, d=50 nm, E/A = −1.233e-6 J/m²
+  (our Lifshitz ref, SCUFF-cross-checked; no larger same-gap published
+  manufacturable figure found). Beat by ≥1% ⇒ η ≥ 1.01.
+- Our measured η=2.48 (sweep-002) ⇒ −3.06e-6 J/m² ≈ 88% of the PEC
+  ceiling via geometry alone — S2 likely already met ON PAPER, but
+  internal-simulation-only: needs independent validation before a claim.
+- CLAUDE.md's −4.3e4 J/m³ @10 nm ground-truth figure is the ideal-PEC
+  ceiling; real Au is ~11% of it at 10 nm.
+- ALL deep-groove literature (Chan 2008, Intravaia 2013, Tang 2017) is
+  REDUCTION-direction (MEMS anti-stiction). One enhancement-direction
+  lead: Xu/Chan 2021 interpenetrated gratings (~500× vs PFA) — full text
+  unreachable this session; UNCONFIRMED, follow-up before external claims.
+- Two F1-adjacent non-peer-reviewed items flagged as unusable.
 
 ### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: PENDING] [FABLE]
 Prompt: "With v3 (or v2 + measured sweep-004 truth) propose iteration 2: extend scripts/t1_propose.py to the enlarged validated domain, optimize η AND absolute E/A over (material, gap 25–100 nm, λ/d, h/d) under min-feature constraints (d−h/2 ≥ 5 nm, λ/2 ≥ 5 nm — note gap < 25 nm forbids h/d ≥ 1.6; treat gap-dependence of η as UNMEASURED beyond {50,100} nm and flag any gap-extrapolation as such). Decide the next axis by expected-information: deeper h/d (2.0+?), λ/d=0.25 × h/d=1.6 corner, a 25 nm-gap feasibility row, or first sphere–plate rows. Pre-register predictions to data/t1_surrogate/sweep-005-predictions.json and write scripts/run_t1_sweep5.py reusing the validated sweep-004 machinery (incl. G-gates + cost gate). Commit. Do NOT launch the sweep in this task."
