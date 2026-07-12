@@ -435,5 +435,41 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - Next: T1-05 propose (v2 + measured truth, respect no_trust), then
   sweep-005 with ny=32 ladder + Si ny16 probe.
 
+## T1-05 ✅ DONE (2026-07-12): iteration-2 propose — sweep-005 pre-registered
+- DESIGN ONLY — sweep NOT launched (that is T1-06). Commit 3161c98.
+- t1_propose.py rewritten: enlarged domain (Au/Si/SiO2 × gap 25–100 nm ×
+  λ/d × h/d), dual objective (η and absolute E/A), constraints ENCODED:
+  hod_max(gap)=2(1−5nm/gap), lod_min(gap)=10nm/gap. Consequences:
+  **h/d≥2.0 infeasible at EVERY gap** (candidate axis a dead by algebra);
+  gap<25nm forbids h/d≥1.6; λ/d=0.25 infeasible below gap 40 nm.
+- Gap policy: η measured ONLY at {50,100} nm — every proposal at any other
+  gap carries an explicit gap_extrapolation flag in the JSON.
+- Axis decision (EIG, full reasoning + numbers in
+  data/t1_surrogate/sweep-005-predictions.json → axis_decision block):
+  PRIMARY mesh ladder (Au 50nm λ/d=0.5 h/d=1.6 at ny32 + Si ny16 probe);
+  SECONDARY 25 nm-gap feasibility (3 rows); TERTIARY λ/d=0.25×h/d=1.6
+  corner pair (own G8). Sphere–plate EXCLUDED — stays T1-07.
+- Headline pre-registrations: η(ny32)≈15.14 (Richardson p=2) ∈ (14.23,17.0];
+  Si ny16 → 15.40 under material-independent mesh shift (ranking test);
+  25nm h/d=1.0 → η=2.480 gap-transfer hypothesis ⇒ E/A −1.54e-5 J/m²
+  WOULD BEAT the absolute record −1.418e-5; 25nm h/d=1.6 boundary row
+  (min gap exactly 5 nm) projects −5.8e-5 J/m², u −2334 J/m³ (v2) —
+  double-flagged (gap-extrap + mesh-soft), exploratory.
+- PFA self-correction (worth remembering): measured η EXCEEDS η_PFA by
+  7–14% at λ/d≤0.5, h/d=1.0 (2.480/2.634 vs 2.309). PFA is a strict
+  reference ONLY at λ/d≥4 (G5 regime). Earlier drafts treating PFA as a
+  universal ceiling were wrong; flags now fire only in the valid regime.
+- scripts/run_t1_sweep5.py: sweep-004 machinery reused; deltas = per-tier
+  container timeouts (ny32 corr 28800 s — s2's 7200 s literal would kill
+  the mandated row), generalized consecutive-ny G8 ladder with seeded
+  cross-sweep priors, cost gate unchanged (first-3 ny8 corr, 25 min),
+  --dry-run mode (grid/seeds/rid validation, zero Docker) PASSED.
+- Est cost: ~9.6 h total; ny32 corrugated row alone 3.8–7.5 h. MIKE: when
+  T1-06 dispatches, launch under setsid (T1-02 incident) and expect the
+  long tail; do NOT relay v2's η=12.24 corner prediction as a finding —
+  it's inside BOTH no-trust zones (that's why we're measuring it).
+- QI/F3: all rows static; PEC-at-min-gap structural ratios ≪ 1. No
+  anomalies. TASK_QUEUE.md untouched (pre-existing edits not mine).
+
 ---
-Last updated: 2026-07-12 by Claude Code (T1-03 done: v3 gate failed, v2 kept + no-trust zones)
+Last updated: 2026-07-12 by Claude Code (T1-05 done: sweep-005 pre-registered, not launched)

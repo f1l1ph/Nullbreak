@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-12 (T1-03: v3 retrain gate FAILED 2.70%>2.22% — v2 kept, no_trust zones recorded; next T1-05 propose + sweep-005 ny32 ladder)
+**Last updated:** 2026-07-12 (T1-05: iter-2 propose DONE — sweep-005 pre-registered, NOT launched; next T1-06 run sweep-005)
 
 ## Current Phase
 
@@ -429,8 +429,30 @@ date: 2026-07-09
     holdout. Unlock path = data: sweep-005 ny=32 ladder at the 1.6
     corner + Si ny16 probe. scripts/retrain_eta_v3.py (--dry reproduces
     v2's 2.22%/15.65%); docs/t1-eta-transfer.md + blueprint 40 updated.
-  - Next: T1-05 iter-2 propose (v2 + measured sweep-004 truth; respect
-    no_trust zones), then sweep-005 with the ny=32 mesh ladder.
+  - **T1-05 ✅ (2026-07-12): iteration-2 propose — sweep-005 PRE-REGISTERED
+    (design only, NOT launched).** t1_propose.py rewritten for the enlarged
+    domain (gap 25–100 nm, dual objective η AND absolute E/A), constraints
+    ENCODED: hod_max(gap)=2(1−5nm/gap) ⇒ **h/d≥2.0 infeasible at every gap**
+    (axis a rejected analytically; 1.6@25nm, 1.8@50nm, 1.9@100nm);
+    lod_min(gap)=10nm/gap ⇒ λ/d=0.25 infeasible below 40 nm. η
+    gap-dependence UNMEASURED beyond {50,100} nm — every other-gap proposal
+    carries an explicit gap_extrapolation flag. Axis decision (EIG, recorded
+    in the predictions JSON): PRIMARY = ny mesh ladder (ny32 pair at the
+    Au 1.6 corner + Si ny16 probe — unlocks the no-trust zone holding the
+    measured optimum; Richardson prereg η(ny32)≈15.14 ∈ (14.23,17.0], gate
+    dev<10%); SECONDARY = 25 nm-gap rows (ref(Au,25nm)=5.03× ref@50 ⇒ even
+    trusted h/d=1.0 with measured η=2.480 transfer beats the absolute record:
+    −1.54e-5 vs −1.418e-5 J/m²; boundary row projects −5.8e-5 J/m²,
+    u≈−2334 J/m³); TERTIARY = λ/d=0.25×h/d=1.6 corner pair
+    (gradient-amplification test: measured +6.2% at h/d=1.0 vs v2's +30%
+    claim at 1.6). Sphere–plate excluded (queued as T1-07). PFA sanity
+    CORRECTED my own prior: measured η EXCEEDS η_PFA by 7–14% at λ/d≤0.5,
+    h/d=1.0 — PFA is a bound only at λ/d≥4 (G5 regime); flags adjusted.
+    10 rows, est 9.6 h (ny32 row 3.8–7.5 h, timeout 28800 s).
+    data/t1_surrogate/sweep-005-predictions.json;
+    scripts/run_t1_sweep5.py (sweep-004 machinery + per-tier timeouts +
+    generalized G8 ladder + cost gate; --dry-run smoke PASSED, no Docker).
+    QI/F3: static rows, PEC-at-min-gap ratios all ≪1. Next: T1-06 run.
 
 ## Environment
 
