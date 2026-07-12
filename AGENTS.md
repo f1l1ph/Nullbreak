@@ -36,16 +36,22 @@ This repo follows AgenticOS conventions:
 - Exotic matter is NOT antimatter and NOT dark matter.
 
 ## TRACKS
+**PRIORITY TRACK (per ADR-003):**
 T1 foundry — Casimir inverse design. Solver: SCUFF-EM (scuff-cas3d).
    Objective: minimize E(geometry) over manufacturable geometries.
    Search: CMA-ES / BayesOpt -> differentiable JAX surrogate on
    solver outputs -> adjoint if feasible. Constraints: min feature
    >= 5 nm; materials {Au, Si, SiO2}; report E-density AND total E
    per unit area. Every optimum re-verified in SCUFF-EM.
+
+**PARKED (ADR-003):**
 T2 ignition — metric search. Toolkit: Warp Factory (CQG 2024,
    MATLAB). Task 0: Octave compat or containerize. Objective:
    metric families below Lentz / Bobrick–Martire baselines on
    energy-condition violations and total energy.
+   Result: all configs violate NEC/WEC; QI forbids human-scale
+   Alcubierre-class metrics by ~1e70. F3 intact. Infrastructure
+   stays in repo; no active development.
 
 ## HARNESS
 Python + Docker on Hetzner. Queue: redis/rq. Every run logs config
