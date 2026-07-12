@@ -368,10 +368,36 @@ date: 2026-07-09
       `/home/filip/nullbreak-docs/nullbreak_scientific_summary.{md,pdf}`
       (own git repo, commit adc8d0e). Headless build: markdown → HTML →
       Electron printToPDF under xvfb. Diary: 2026-07-11-expert-summary-pdf.md.
-  - ADR-002 outreach package STAGED — parked per Filip directive (2026-07-11). No emails, no bug reports, no arXiv until extraordinary result.
-  - **Next: physics only**
-    violation-weighted objective for the TOV mass mechanism; T1 surrogate
-    data (Task D, preempted mid-setup — not started).
+  - **ADR-003: T1 PRIMARY (2026-07-11, Filip directive).** T2 is parked.
+    ADR-001 superseded. `decisions/2026-07-11-adr-003-track-pivot.md`.
+    All compute, experiment, and agent effort goes to T1 Casimir inverse
+    design per Blueprint 20 + 40. T2 infrastructure stays in repo but no
+    active development. F3: T2 results confirm QI kill criterion at ~1e70.
+    S2 target unchanged: "beat any published negative-energy figure for a
+    manufacturable geometry by ≥ 1%."
+- **Phase 8 (ADR-003): T1 search loop — ITERATION 1 RUNNING (2026-07-12)**
+  - Queue rewritten for T1: `.claude/TASK_QUEUE.md` tasks T1-01…T1-07
+    (sweep-004 run → QC+prediction scoring+QI gate → v3 retrain →
+    S2 benchmark ledger → iter-2 propose → sweep-005 → sphere–plate).
+  - **Propose step ✅ (pre-registered):** v2 η-ridge evaluated over the
+    LOO-validated box — in-domain optimum ON the boundary (Au, 50 nm,
+    λ/d=0.5, h/d=1.0, η=2.65), gradient pushes to small λ/d + large h/d.
+    8 extrapolation predictions pre-registered in
+    `data/t1_surrogate/sweep-004-predictions.json` (η up to 9.41 at
+    Au λ/d=0.5 h/d=1.6; all manufacturable: min local gap 10 nm,
+    min lateral feature 6.25 nm; E/A and u both recorded).
+    Scoring these vs SCUFF truth = the loop's key metric
+    (v2's 2.2% LOO is in-domain only; extrapolation error UNKNOWN).
+  - **T1-01 DISPATCHED (2026-07-12):** `scripts/run_t1_sweep4.py` running
+    in background (log `data/t1_surrogate/sweep-004.log`, resumable,
+    ~4–5 h; 11 rows: 1 new flat baseline, 8 corrugated incl. h/d 1.3/1.6
+    + λ/d 0.25, 2 ny=16 G8 mesh probes; G1 band widened to (0.5,25) for
+    the predicted η≈9 regime; cost gate 25 min). One container at a time.
+  - **T1-04 dispatched in parallel** (zero Docker contention, per Filip's
+    parallelism policy): researcher agent compiling `docs/s2-benchmark.md`
+    — published negative-energy figures to pin the S2 target number.
+  - Next gate: sweep-004 completes → T1-02 QC + prediction scoring + QI
+    check → T1-03 v3 retrain (ship only if LOO ≤ 2.2% median).
 
 ## Environment
 

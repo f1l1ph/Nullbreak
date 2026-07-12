@@ -7,99 +7,90 @@ the next check marks it DONE and dispatches the next task.
 
 ## Rules
 - One task DISPATCHED at a time. No parallel tasks (2 CPU / 3.7 GB RAM).
+  Exception per Filip's parallelism policy: zero-contention work (docs,
+  literature, analysis) MAY run alongside a Docker-bound sweep.
 - Each task is self-contained — Claude Code reads STATE.md + SHARED_MEMORY.md
   on startup, so the task prompt only needs the specifics.
-- Tasks should take 10-30 min each. If longer, split.
+- Tasks should take 10-30 min each. If longer, split (sweeps are the
+  exception: they run in background and the NEXT task gates on completion).
 - Model: default (Sonnet) unless the task tag says [FABLE] — then dispatch
   with `@nullbreak-physicist` or switch model first.
 - After each task: Claude Code commits, updates STATE.md + diary. Mike verifies.
+- T1 standing gates (every task): min feature >= 5 nm; materials {Au,Si,SiO2};
+  report BOTH J/m² and J/m³; every optimum re-verified in SCUFF-EM; QI check
+  on every result (F3: violation = bug). No T2 work, no outreach.
 
-## Queue
+## Queue (T1 search loop, per ADR-003 + Blueprint 20/40)
 
-### Task Y — sweep-002 completion QC audit [STATUS: DONE]
-When sweep-002 finishes (~35 rows): full gate audit before the data is used.
-Prompt: "Audit data/t1_surrogate/sweep-002.jsonl: all 7 QC gates per row (any BUG/QC_FLAG rows -> investigate + document); eta-vs-PFA physics review across the grid (eta must be sub-PFA, >1, PFA-approaching at lambda/d=4); width-probe (G6) convergence check; commit data + docs/t1-sweep-002.md summary in the sweep-001 style (incl. honest incident ledger if any gates fired)."
+### Task T1-01 — Run sweep-004 (expansion-grid SCUFF-EM verification) [STATUS: DISPATCHED]
+Iteration 1 of the surrogate-propose → SCUFF-verify loop. The v2 η-ridge
+in-domain optimum sits ON the measured-box boundary (Au, 50 nm, λ/d=0.5,
+h/d=1.0, η=2.65) pushing toward small λ/d and large h/d. Pre-registered
+extrapolation predictions: data/t1_surrogate/sweep-004-predictions.json
+(8 rows, η up to 9.4 at h/d=1.6 — all manufacturable, min local gap 10 nm).
+Dispatched 2026-07-12 by Claude Code (background, log:
+data/t1_surrogate/sweep-004.log; ~4-5 h wall, one container at a time).
+Prompt: "Run `source .venv/bin/activate && python scripts/run_t1_sweep4.py` in background, logging to data/t1_surrogate/sweep-004.log. Resumable by run_id — safe to re-run after interruption. 11 rows: 1 new flat baseline (λ/d=0.25), 8 corrugated (h/d∈{0.5,1.0,1.3,1.6}, λ/d∈{0.25,0.5,1.0}, Au/Si/SiO₂), 2 ny=16 G8 mesh-convergence probes. Cost gate aborts if first-3 corrugated mean > 25 min. Do NOT start other Docker work while it runs."
 
-### Task Z — T1 surrogate retrain on real geometry data [STATUS: DONE]
-Gated script exists (scripts/retrain_surrogate.py, refuses <20 clean corrugated
-rows). The deliverable is the HOLDOUT number — the project's first honest
-generalization measurement (material-transfer split per blueprint 40).
-Prompt: "After Task Y: run scripts/retrain_surrogate.py. Report train vs HOLDOUT (Si+SiO2 corrugated) median relative error separately — the holdout number is the one that matters and gets recorded even if it is bad. Update blueprints/40_surrogate.md status + STATE. Commit."
+### Task T1-02 — sweep-004 QC audit + prediction scoring + QI gate [STATUS: PENDING]
+Gated on T1-01 completion. This produces the loop's key metric: v2's
+EXTRAPOLATION error (LOO 2.2% was in-domain only).
+Prompt: "Audit data/t1_surrogate/sweep-004.jsonl: every row status ok (investigate any BUG/QC_FLAG); G8 mesh probe dev < 10%; η within (0.5, 25) and sanity vs eta_pfa(h/2d) ceiling; xi_top_frac < 1e-3. Then score the 8 pre-registered predictions in sweep-004-predictions.json against SCUFF truth: per-row |η_pred−η_true|/η_true, median + max, split in-domain-adjacent (h/d=0.5–1.0) vs deep extrapolation (h/d≥1.3). Run the QI gate on the best measured row (static Casimir: standing foundry QI CI test + explicit statement that a static configuration has no Ford–Roman sampling-time violation; any |E|×τ anomaly = BUG per F3). Report the new best measured (η, E/A J/m², u J/m³) vs the sweep-002/003 best (η=2.48). Write docs/t1-sweep-004.md in the sweep-001 style incl. honest incident ledger. Update STATE.md + diary. Commit."
 
-### Task W — Anisotropic pressure warp shell [STATUS: DONE] [FABLE]
-**WARNING: previous "DONE" was a false-positive (autopilot saw idle+other commits). This task was NEVER actually implemented.** EOS polytrope moves the TOV floor 38-42% at Gamma~1.7. The physicist identified pressure anisotropy as the next lever: polytropes are isotropic (P_r = P_t), and the BM program's remaining headroom plausibly lives in anisotropic stress. If anisotropy moves the floor further (e.g. another 30-50%+), that IS extraordinary.
+### Task T1-03 — v3 η-model retrain on sweeps 001–004 [STATUS: PENDING]
+Prompt: "Retrain the η-ridge on pooled sweep-002+003+004 corrugated rows (~31+8). Extend features only if the h/d>1 rows misfit the v2 form (candidate: cubic h/d terms, p·h³ coupling). Selection by LOO CV; ship v3 to data/surrogate/eta_ridge.json ONLY if LOO median ≤ v2's 2.2% AND max ≤ 16% on the expanded domain — otherwise keep v2 and document the misfit region as a no-trust zone. Update docs/t1-eta-transfer.md + blueprints/40_surrogate.md status. Commit. Honest reporting: LOO is not an untouched holdout; say so."
 
-CRITICAL: the source fluid itself must remain physical — check NEC/WEC/DEC on the shell matter, not just the total spacetime. Otherwise anisotropy just smuggles exotic matter into the shell and the result is circular.
+### Task T1-04 — S2 benchmark ledger (published figures to beat) [STATUS: PENDING] [parallel-safe: zero Docker contention]
+S2 = "beat any published negative-energy figure for a manufacturable
+geometry by ≥ 1%" — currently we have no concrete number to beat.
+Prompt: "Literature task (@nullbreak-researcher): compile docs/s2-benchmark.md — published negative Casimir energy figures for manufacturable geometries: parallel plates (Lifshitz, measured: Lamoreaux/Mohideen/Decca), corrugated/nanostructured plates (Intravaia 2013 nanograting, Chan 2008/2010 Si gratings, Tang 2017), sphere-plate. For each: geometry, materials, gap, E/A or u, measurement vs theory, DOI. Define the S2 target row explicitly (best |E/A| at a ≥5 nm-feature geometry) and compare our current best (sweep-004). No outreach, no emails — literature only. Commit."
 
-Implementation approach: add a new `warp_shell_aniso` family to ignition/metrics/families.py that wraps a pressure-anisotropic TOV solve in Octave. The metricGet_PolyWarpShell shim at /opt/warpfactory-octave-shims/metricGet_PolyWarpShell.m is the reference — start from its code. Bowers-Liang-style anisotropy parameter lambda where P_t = P_r * (1 + lambda * f(r)) is a standard ansatz; verify literature for the correct anisotropic-TOV equations (they differ from isotropic TOV). The Octave shim layer already has smooth.m, besselj0.m, and bessik.m — check if additional deps are needed.
+### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: PENDING] [FABLE]
+Prompt: "With v3 (or v2 + measured sweep-004 truth) propose iteration 2: extend scripts/t1_propose.py to the enlarged validated domain, optimize η AND absolute E/A over (material, gap 25–100 nm, λ/d, h/d) under min-feature constraints (d−h/2 ≥ 5 nm, λ/2 ≥ 5 nm — note gap < 25 nm forbids h/d ≥ 1.6; treat gap-dependence of η as UNMEASURED beyond {50,100} nm and flag any gap-extrapolation as such). Decide the next axis by expected-information: deeper h/d (2.0+?), λ/d=0.25 × h/d=1.6 corner, a 25 nm-gap feasibility row, or first sphere–plate rows. Pre-register predictions to data/t1_surrogate/sweep-005-predictions.json and write scripts/run_t1_sweep5.py reusing the validated sweep-004 machinery (incl. G-gates + cost gate). Commit. Do NOT launch the sweep in this task."
 
-Requirements:
-(1) Anisotropic TOV solved self-consistently in the Octave shim
-(2) Source-fluid energy conditions checked at every design point (shell matter must itself be physical)
-(3) Anchor: lambda=0 reproduces warp_shell_poly at the Gamma=1.7/rsf=0.8 headline point (NEC ~ -4.0e40)
-(4) Headline experiment: anisotropy sweep at fixed (M, R1, R2, Gamma=1.7)
-(5) Boundary + causality + horizon checks as standing protocol
-(6) <= 4 CMA-ES params (mass, R1, thickness, lambda)
-Container-validate in the Octave container; NO raw repo edits.
+### Task T1-06 — Run sweep-005 [STATUS: PENDING]
+Prompt: "Run scripts/run_t1_sweep5.py in background (log: data/t1_surrogate/sweep-005.log), one container at a time, resumable. Same rules as T1-01."
 
-Prompt: "Implement a pressure-anisotropic TOV warp shell family in the Octave shims (/opt/warpfactory-octave-shims/) as metricGet_AnisoWarpShell.m, wire it into ignition/metrics/families.py as warp_shell_aniso. Bowers-Liang-style anisotropy: P_t = P_r*(1+lambda). Solve the anisotropic TOV equations (which differ from isotropic TOV when P_r != P_t — the TOV equation gains a term from the pressure anisotropy). Start from the metricGet_PolyWarpShell.m code at /opt/warpfactory-octave-shims/. Lambda=0 must reproduce warp_shell_poly at Gamma=1.7, R1=6, Rthick=5, M=2e27 to within machine precision. After implementation, run a single-point container validation at the anchor point and a lambda sweep [0, 0.5, 1, 2, 5] at fixed geometry to see directional effect. 6 CMA-ES params: Mshell, R1, Rthick, Gamma, lambda. Do NOT modify existing families. Commit Octave shim + Python family + test + diary."
-
-### Task AB — Gamma x compactness ridge map [STATUS: DONE]
-The optimum Gamma tracks compactness (physicist observation, 2 points). Map
-the ridge properly — it characterizes the EOS-optimal shell and feeds both
-the preprint and the anisotropy design.
-Prompt: "Sweep warp_shell_poly on a Gamma x rsf grid (Gamma in {1.6,1.7,1.9,2.2,3}, rsf in {0.35,0.5,0.65,0.8,0.88} at fixed R1=6, Rthick=5): ~25 evals at Ns=21 (~30 min). Record NEC_min + neg_E per point; identify the optimal-Gamma ridge vs compactness; check 2-3 ridge points at Ns=25 for stability. Write data + a short analysis to docs/. Commit."
-
-### Task AC — Joint EOS+anisotropy search [STATUS: DONE] [FABLE]
-After both warp_shell_poly and warp_shell_aniso are validated: search the combined 6-param space (M, R1, Rthick, Gamma, lambda, shift?) under the intensity objective. The EOS result (38-42%) + anisotropy (unknown) together could be where the extraordinary result lives.
-Prompt: "After Task W is merged: run a joint search on warp_shell_aniso (6 params: Mshell, R1, Rthick, Gamma, lambda) under intensity objective, 80 evals, seed 1. Compare the best result to the warp_shell_poly intensity champion (73.72 @ M=3.52e27, R1=8.0, Rthick=6.57, Gamma=1.84). Report whether anisotropy moves the floor below the polytrope-only bound. If margin > 10% further reduction: this IS the extraordinary result — write a strong diary entry. Commit."
-Result (2026-07-11, Claude Code): NOT extraordinary. Best 73.62447
-(NEC −2.664e40, new intensity best) but attribution shows λ contributes
-~nothing (λ=0 at same geometry: −0.005 score / −0.54% NEC — noise); the
-gain over poly is geometry refinement (Rthick→bound, 80 vs 40 evals).
-λ*≈0.11; large λ harmful (score-λ corr +0.76). Box-45 matched-dx: peak
-NOT boundary-inflated (−2.4%, conservative direction). F3: all 80 evals
-violate NEC/WEC. Diary: 2026-07-11-joint-aniso-search.md.
-
-### Dead tasks (removed)
-- ~~Task AA — Preprint v9~~ (removed per Filip: no paper noise until extraordinary result)
-- ~~Task O — Full preprint under option (b)~~ (done, staged, on Filip)
-- ~~Task Q — Paper figures~~ (done, staged)
-- ~~Task R — Co-author outreach~~ (done, staged, on Filip)
+### Task T1-07 — Sphere–plate family bring-up [STATUS: PENDING] [FABLE]
+Second geometry family per Blueprint 20 (the classic experimental geometry;
+first honest cross-FAMILY holdout axis for the surrogate).
+Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit."
 
 ---
 
 ## Completed (previous tasks)
 
-### Task W (old) — Pressure-anisotropy shell design [STATUS: DONE]
-(False-positive from autopilot. Replaced by new Task W above with actual implementation.)
-
-### Task X — warp_shell_poly first search + headline robustness [STATUS: DONE]
-Result: intensity best 73.72 (NEC -2.96e40, Gamma=1.84 interior optimum,
-box-45-clean peak); Ns=41 verdict: 38-42% claim HOLDS (38.2/42.0/38.3%).
-Diary: 2026-07-11-task-x-poly-search-ns41.md.
-
+### Task Y — sweep-002 completion QC audit [STATUS: DONE]
+### Task Z — T1 surrogate retrain on real geometry data [STATUS: DONE]
+Train 0.89% / holdout 42.79% (material transfer poor → superseded by η-ridge).
+### Task W — Anisotropic pressure warp shell [STATUS: DONE] [FABLE]
+### Task AB — Gamma x compactness ridge map [STATUS: DONE]
+### Task AC — Joint EOS+anisotropy search [STATUS: DONE] [FABLE]
+NOT extraordinary; λ a passenger. Diary: 2026-07-11-joint-aniso-search.md.
+### Task X — warp_shell_poly search + Ns=41 headline insurance [STATUS: DONE]
 ### Task S — T1 corrugated sweep-002 [STATUS: DONE]
-35-row SCUFF-EM sweep over (lambda/d in [0.25,4], h/d in [0.1,1.0]).
-
 ### Task T — EOS polytrope design [STATUS: DONE] [FABLE]
-D3: constant-density TOV saturates at -6.2e40. Does polytropic EOS
-(P = K rho^Gamma) move that floor? YES: 38-42% below constant density at Gamma=1.7.
-
-### Task U — qi-winner re-derivation -> paper addendum [STATUS: DONE]
-Withdrawn: the "~4 orders" was a grid-floor artifact. Documented as exploit #4.
-
+### Task U — qi-winner re-derivation → paper addendum [STATUS: DONE]
 ### Task V — D4 synthesis [STATUS: DONE]
-ADR-003 three-gap attack synthesis (D1, D2, D3, EOS, QI).
+
+### Dead tasks (removed)
+- ~~Task AA — Preprint v9~~ (removed per Filip: no paper noise until extraordinary result)
+- ~~Task O/Q/R — preprint, figures, outreach~~ (done, staged, parked per ADR-003)
 
 ---
 
 ## Strategic Direction
 
-**Next: T1 pipeline (Y->Z) then the big physics (W->AB->AC)**
+**ADR-003: T1 is the only active track.** T2 parked (all configs violate
+NEC/WEC; QI kills Alcubierre-class at ~1e70). The T1 loop:
 
-The extraordinary result chain:
-1. ✅ EOS polytrope: floor moves 38-42% at Gamma~1.7 (done, verified at Ns=41)
-2. ❌ Anisotropy: unknown — if this adds another 30-50%+, that's genuinely surprising physics
-3. ❌ Joint EOS+anisotropy: the combined headroom could be substantial
-4. ❌ Then joint EOS+anisotropy+shift search for the truly optimized shell
+1. ✅ Seed data: sweep-001/002/003 (40 rows, Lifshitz-anchored)
+2. ✅ v2 η-model: LOO 2.2% median in-domain, optimization-grade
+3. → **Iteration 1 (T1-01/02/03): does the model extrapolate? Best η so far
+   2.48 measured; v2 predicts 9.4 at the manufacturable h/d=1.6 corner.**
+4. → Iteration 2+ (T1-05/06): climb the η gradient while it validates
+5. → New families: sphere–plate (T1-07) → free-form (Phase 2, blueprint 40)
+
+S2 target: beat any published negative-energy figure for a manufacturable
+geometry by ≥ 1% (T1-04 pins the number). Kill criterion: 6 months, no
+S1→S2 progress.
