@@ -372,8 +372,17 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   an EXTRAPOLATION PREDICTION, not a result — do not relay η=9.4 to
   Filip as a finding; the sweep measures whether the model extrapolates.
   Current measured best is still η=2.48 (sweep-002).
-- T1-04 dispatched in parallel (researcher agent): docs/s2-benchmark.md
-  — published figures ledger to pin the S2 target number.
+- T1-04 ✅ DONE (2026-07-12, researcher agent, reviewed + spot-checked):
+  docs/s2-benchmark.md. **S2 target pinned: real-Au flat @ 50 nm,
+  E/A = −1.233e-6 J/m² (η ≥ 1.01 beats it). Our measured η=2.48 ⇒
+  −3.06e-6 J/m² ≈ 88% of the ideal-PEC ceiling — S2 is likely already
+  met ON PAPER.** MIKE: relay with the caveat verbatim: internal
+  SCUFF-EM result, no independent validation yet, and one literature
+  lead (Xu/Chan 2021 interpenetrated gratings, ~500× vs PFA claim)
+  is unconfirmed — full text unreachable; needs a follow-up pass
+  before any external S2 claim. Also: no published enhancement-
+  direction figure found — the deep-groove literature all REDUCES
+  Casimir (anti-stiction), so the field is open.
 - Commits: d6c029f (ADR-003 docs), f0d60e0 (propose+runner), 6bef3e1
   (queue/state/diary). T1_TASKS.md executed and deleted per its own spec.
 
