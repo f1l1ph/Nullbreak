@@ -1,0 +1,110 @@
+{
+ "n_rows": 11,
+ "gates": {
+  "A1_non_ok_rows": [],
+  "A2_xi_decay_fail": [],
+  "A3_g8_mesh_dev": 0.2372737189590993,
+  "A3_pass": false,
+  "A4_eta_band_fail": [],
+  "A5_pec_bound_fail": [],
+  "QI_F3": "static configuration: no Ford-Roman sampling-time bound applies; A5 PEC-at-min-gap bound + negative binding energy checked per row"
+ },
+ "scoring": {
+  "per_row": [
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 0.5,
+    "eta_pred": 1.4492,
+    "eta_true": 1.3505872044188751,
+    "rel_err": 0.07301475629154623
+   },
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 1.0,
+    "eta_pred": 3.0911,
+    "eta_true": 2.6340221863614453,
+    "rel_err": 0.17352846001268787
+   },
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.3,
+    "eta_pred": 4.6926,
+    "eta_true": 4.680724047974907,
+    "rel_err": 0.002537204052913666
+   },
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "eta_pred": 9.4067,
+    "eta_true": 11.50169291622483,
+    "rel_err": 0.18214648325982805
+   },
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 1.0,
+    "h_over_d": 1.3,
+    "eta_pred": 3.8553,
+    "eta_true": 3.9516459002744027,
+    "rel_err": 0.024381207908257218
+   },
+   {
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 1.0,
+    "h_over_d": 1.6,
+    "eta_pred": 7.3127,
+    "eta_true": 8.963789994953046,
+    "rel_err": 0.18419552397843683
+   },
+   {
+    "material": "Si",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "eta_pred": 6.3792,
+    "eta_true": 12.445246382058604,
+    "rel_err": 0.4874187457472579
+   },
+   {
+    "material": "SiO2",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "eta_pred": 3.3211,
+    "eta_true": 8.293424329475275,
+    "rel_err": 0.5995502137522818
+   }
+  ],
+  "n_scored": 8,
+  "median_rel_err": 0.17783747163625796,
+  "max_rel_err": 0.5995502137522818,
+  "near_extrapolation_median (h/d<=1)": 0.12327160815211705,
+  "deep_extrapolation_median (h/d>=1.3)": 0.18317100361913244
+ },
+ "best": {
+  "run_id": "Au-50nm-lod0.5-hod1.6-w2",
+  "material": "Au",
+  "gap_nm": 50,
+  "lam_over_d": 0.5,
+  "h_over_d": 1.6,
+  "eta_true": 11.50169291622483,
+  "E_per_A_J_m2": -1.4175290117673543e-05,
+  "u_mean_J_m3": -283.5058023534708,
+  "min_local_gap_nm": 9.999999999999998,
+  "eta_over_pfa": 0.6775542736103348,
+  "pec_ceiling_ratio_nominal": 4.088418310470447,
+  "pec_bound_ratio_min_gap": 0.03270734648376355,
+  "s2_target_E_per_A": -1.2324524938130815e-06,
+  "s2_margin_factor": 11.501692916224828,
+  "prev_best_eta": 2.48
+ }
+}

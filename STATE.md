@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-11 (Sprint 0 complete; ADR-001 active; Box-45 program complete; sweep-002 complete; surrogate retrained — holdout 42.79%)
+**Last updated:** 2026-07-12 (T1 loop iter-1: sweep-004 complete + audited; best measured η=11.50; G8 mesh gate failed at h/d=1.6 — no-trust zone; v2 extrapolation median 17.8%)
 
 ## Current Phase
 
@@ -388,16 +388,33 @@ date: 2026-07-09
     min lateral feature 6.25 nm; E/A and u both recorded).
     Scoring these vs SCUFF truth = the loop's key metric
     (v2's 2.2% LOO is in-domain only; extrapolation error UNKNOWN).
-  - **T1-01 DISPATCHED (2026-07-12):** `scripts/run_t1_sweep4.py` running
-    in background (log `data/t1_surrogate/sweep-004.log`, resumable,
-    ~4–5 h; 11 rows: 1 new flat baseline, 8 corrugated incl. h/d 1.3/1.6
-    + λ/d 0.25, 2 ny=16 G8 mesh probes; G1 band widened to (0.5,25) for
-    the predicted η≈9 regime; cost gate 25 min). One container at a time.
+  - **T1-01 ✅ + T1-02 ✅ (2026-07-12): sweep-004 complete + audited.**
+    11/11 rows ok (A1/A2/A4/A5 pass; ξ decay ≤6.5e-6; cost gate 12<25 min).
+    **A3/G8 mesh gate FAILED at the steep corner: η(ny16)=14.23 vs
+    η(ny8)=11.50 (+23.7%)** — flat baseline converged (0.5%), so ny8
+    under-resolves h/d=1.6 grooves; those magnitudes are ≳24% soft, biased
+    LOW. Pre-registered v2 extrapolation score (n=8): **median 17.8%, max
+    60.0%** — one h/d step out is excellent (0.25%/2.4% at h/d=1.3), the
+    h/d=1.6 corner fails (Au 18%, Si 49%, SiO₂ 60%, all underpredictions;
+    material ranking inverted: measured Si 12.45 > Au 11.50 > SiO₂ 8.29).
+    h/d≥1.6 = no-trust zone (model AND mesh). **New best measured:
+    η=11.50 floor (Au, 50 nm, λ/d=0.5, h/d=1.6): E/A=−1.418e-5 J/m²,
+    u=−283.5 J/m³ — 4.6× prior best 2.48, 11.5× the S2 target row**
+    (internal-only, no independent validation). QI gate PASS (static
+    config, no Ford–Roman sampling-time bound; |E|·V·τ=0.056 ħ at τ=d/c;
+    A5 ⇒ scale-invariant π²/720 ħ cap). No F3 anomalies. Incidents (5,
+    honest ledger in docs/t1-sweep-004.md): dispatcher killed the runner
+    mid-row-8 (relaunched setsid, ~40 min lost); a parallel session ran
+    T1-07 Docker work against the one-container rule; premature DONE by
+    the dispatcher; my monitor's pgrep self-match; scoring exit-code gap
+    (fixed). Scoring: data/t1_surrogate/sweep-004-scoring.json; report
+    docs/t1-sweep-004.md; diary 2026-07-12-sweep004-audit.md.
   - **T1-04 dispatched in parallel** (zero Docker contention, per Filip's
     parallelism policy): researcher agent compiling `docs/s2-benchmark.md`
     — published negative-energy figures to pin the S2 target number.
-  - Next gate: sweep-004 completes → T1-02 QC + prediction scoring + QI
-    check → T1-03 v3 retrain (ship only if LOO ≤ 2.2% median).
+  - Next gate: T1-03 v3 retrain (ship only if LOO ≤ 2.2% median) — MUST
+    treat h/d=1.6 ny8 rows as mesh-soft (≳24% low) per the G8 failure;
+    sweep-005 should carry a ny=32 ladder point + Si ny16 probe.
 
 ## Environment
 

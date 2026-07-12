@@ -386,5 +386,35 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - Commits: d6c029f (ADR-003 docs), f0d60e0 (propose+runner), 6bef3e1
   (queue/state/diary). T1_TASKS.md executed and deleted per its own spec.
 
+## T1-02 ✅ DONE (2026-07-12): sweep-004 complete + audited
+- 11/11 rows ok. **G8 MESH GATE FAILED at the steep corner**: η(ny16)=14.23
+  vs η(ny8)=11.50 (+23.7%, tol 10%); flat baseline converged 0.5% → ny8
+  under-resolves h/d=1.6 grooves; those magnitudes are ≳24% SOFT, biased
+  low. h/d≥1.6 = no-trust zone (model AND mesh) until a ny32 ladder.
+- Pre-registered v2 extrapolation score (the loop's key metric, n=8):
+  **median 17.8%, max 60.0%**. One h/d step out is excellent (0.25%/2.4%
+  at h/d=1.3); the h/d=1.6 corner is broken: Au 18%, Si 49%, SiO₂ 60%
+  underprediction, and the predicted material ranking INVERTED (measured
+  Si 12.45 > Au 11.50 > SiO₂ 8.29).
+- **New best measured: η=11.50 floor** (Au, 50 nm, λ/d=0.5, h/d=1.6);
+  E/A −1.418e-5 J/m², u −283.5 J/m³ — 4.6× old best 2.48; 11.5× the S2
+  target row. MIKE relay verbatim caveats: internal SCUFF-only, no
+  independent validation; true value plausibly HIGHER (ny16 says 14.23)
+  but NOT converged — relay "η ≥ 11.5, mesh-soft above" not "η=14".
+- QI gate PASS: static Casimir, no Ford–Roman sampling-time bound applies;
+  |E|·V·τ = 0.056 ħ at τ=d/c; A5 (PEC@min-gap) structurally caps at
+  π²/720 ħ. No F3 anomalies.
+- INCIDENTS (full ledger in docs/t1-sweep-004.md): (1) the DISPATCHER
+  killed the sweep mid-row-8 by recycling the T1-01 session — background
+  sweeps must be launched under `setsid`, and idle-detection must not
+  mark a task DONE while its background job runs (gate on the log's
+  COMPLETE marker); (2) a SECOND Claude session ran T1-07 sphere-plate
+  Docker work in parallel at ~07:31 against T1-01's one-container rule —
+  T1-07 is queue-PENDING, whoever ran it early: coordinate via the queue;
+  `agitated_banzai` is gone, stop polling it; (3) my monitor watchdog had
+  a pgrep self-match bug (fixed, `[r]`-bracket pattern).
+- Next: T1-03 v3 retrain — h/d=1.6 rows flagged mesh-soft (see queue
+  caveat); sweep-005 wants ny=32 ladder + Si ny16 probe (is Si>Au real?).
+
 ---
-Last updated: 2026-07-12 by Claude Code (T1 loop iter-1 dispatched)
+Last updated: 2026-07-12 by Claude Code (T1-02 done: sweep-004 audited, best η=11.50 floor, G8 fail at h/d=1.6)

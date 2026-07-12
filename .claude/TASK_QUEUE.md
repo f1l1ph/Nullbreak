@@ -22,7 +22,7 @@ the next check marks it DONE and dispatches the next task.
 
 ## Queue (T1 search loop, per ADR-003 + Blueprint 20/40)
 
-### Task T1-01 — Run sweep-004 (expansion-grid SCUFF-EM verification) [STATUS: DISPATCHED]
+### Task T1-01 — Run sweep-004 (expansion-grid SCUFF-EM verification) [STATUS: DONE]
 Iteration 1 of the surrogate-propose → SCUFF-verify loop. The v2 η-ridge
 in-domain optimum sits ON the measured-box boundary (Au, 50 nm, λ/d=0.5,
 h/d=1.0, η=2.65) pushing toward small λ/d and large h/d. Pre-registered
@@ -32,12 +32,23 @@ Dispatched 2026-07-12 by Claude Code (background, log:
 data/t1_surrogate/sweep-004.log; ~4-5 h wall, one container at a time).
 Prompt: "Run `source .venv/bin/activate && python scripts/run_t1_sweep4.py` in background, logging to data/t1_surrogate/sweep-004.log. Resumable by run_id — safe to re-run after interruption. 11 rows: 1 new flat baseline (λ/d=0.25), 8 corrugated (h/d∈{0.5,1.0,1.3,1.6}, λ/d∈{0.25,0.5,1.0}, Au/Si/SiO₂), 2 ny=16 G8 mesh-convergence probes. Cost gate aborts if first-3 corrugated mean > 25 min. Do NOT start other Docker work while it runs."
 
-### Task T1-02 — sweep-004 QC audit + prediction scoring + QI gate [STATUS: PENDING]
-Gated on T1-01 completion. This produces the loop's key metric: v2's
-EXTRAPOLATION error (LOO 2.2% was in-domain only).
+### Task T1-02 — sweep-004 QC audit + prediction scoring + QI gate [STATUS: DONE]
+Done 2026-07-12. 11/11 rows ok; **G8 mesh gate FAILED at h/d=1.6
+(η ny16 vs ny8 +23.7%)** → h/d≥1.6 magnitudes mesh-soft (biased low).
+v2 extrapolation: median 17.8% / max 60.0% (n=8); h/d=1.3 excellent
+(0.25%/2.4%), h/d=1.6 corner broken (Si 49%/SiO₂ 60%, ranking inverted).
+New best measured η=11.50 floor (E/A −1.418e-5 J/m², u −283.5 J/m³),
+4.6× prior; QI gate PASS (static, 0.056 ħ). docs/t1-sweep-004.md
+(incl. 5-entry incident ledger); scoring json committed. NOTE: sweep-004
+was killed mid-row-8 by the dispatcher's session recycle — background
+sweeps now launch under `setsid` (see incident ledger).
 Prompt: "Audit data/t1_surrogate/sweep-004.jsonl: every row status ok (investigate any BUG/QC_FLAG); G8 mesh probe dev < 10%; η within (0.5, 25) and sanity vs eta_pfa(h/2d) ceiling; xi_top_frac < 1e-3. Then score the 8 pre-registered predictions in sweep-004-predictions.json against SCUFF truth: per-row |η_pred−η_true|/η_true, median + max, split in-domain-adjacent (h/d=0.5–1.0) vs deep extrapolation (h/d≥1.3). Run the QI gate on the best measured row (static Casimir: standing foundry QI CI test + explicit statement that a static configuration has no Ford–Roman sampling-time violation; any |E|×τ anomaly = BUG per F3). Report the new best measured (η, E/A J/m², u J/m³) vs the sweep-002/003 best (η=2.48). Write docs/t1-sweep-004.md in the sweep-001 style incl. honest incident ledger. Update STATE.md + diary. Commit."
 
 ### Task T1-03 — v3 η-model retrain on sweeps 001–004 [STATUS: PENDING]
+CAVEAT from T1-02: the three h/d=1.6 ny8 rows are NOT mesh-converged
+(G8 +23.7% at the probe; true η likely ≳24% higher). Either downweight/
+exclude them or fit with an explicit mesh-uncertainty note; do NOT let
+v3 claim h/d≥1.6 accuracy from mesh-soft targets.
 Prompt: "Retrain the η-ridge on pooled sweep-002+003+004 corrugated rows (~31+8). Extend features only if the h/d>1 rows misfit the v2 form (candidate: cubic h/d terms, p·h³ coupling). Selection by LOO CV; ship v3 to data/surrogate/eta_ridge.json ONLY if LOO median ≤ v2's 2.2% AND max ≤ 16% on the expanded domain — otherwise keep v2 and document the misfit region as a no-trust zone. Update docs/t1-eta-transfer.md + blueprints/40_surrogate.md status. Commit. Honest reporting: LOO is not an untouched holdout; say so."
 
 ### Task T1-04 — S2 benchmark ledger (published figures to beat) [STATUS: DONE]
