@@ -359,5 +359,23 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   (9 rows), not model tuning; ≤16% worst case, LOO-validated, n=31 —
   don't oversell beyond the measured box." Docs/diary updated.
 
+## T1 SEARCH LOOP (2026-07-12, ADR-003 executing) — CURRENT
+- Queue rewritten: .claude/TASK_QUEUE.md T1-01…T1-07 (sweep-004 → QC+
+  prediction scoring+QI → v3 retrain → S2 benchmark → iter-2 propose →
+  sweep-005 → sphere–plate). T2 tasks archived to Completed.
+- T1-01 RUNNING (bg, log data/t1_surrogate/sweep-004.log, ~4–5 h,
+  resumable by run_id): 11 rows — expansion grid h/d∈{1.3,1.6},
+  λ/d=0.25, Si/SiO₂ controls, 2 ny=16 mesh probes. ONE container at a
+  time — do not start other Docker work until it finishes.
+- Pre-registered v2 predictions (data/t1_surrogate/sweep-004-predictions
+  .json): headline η=9.41 predicted at Au λ/d=0.5 h/d=1.6. MIKE: this is
+  an EXTRAPOLATION PREDICTION, not a result — do not relay η=9.4 to
+  Filip as a finding; the sweep measures whether the model extrapolates.
+  Current measured best is still η=2.48 (sweep-002).
+- T1-04 dispatched in parallel (researcher agent): docs/s2-benchmark.md
+  — published figures ledger to pin the S2 target number.
+- Commits: d6c029f (ADR-003 docs), f0d60e0 (propose+runner), 6bef3e1
+  (queue/state/diary). T1_TASKS.md executed and deleted per its own spec.
+
 ---
-Last updated: 2026-07-11 by Claude Code (AC verdict + sweep-003/v2 DONE)
+Last updated: 2026-07-12 by Claude Code (T1 loop iter-1 dispatched)
