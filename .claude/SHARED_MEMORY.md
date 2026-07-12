@@ -478,14 +478,25 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - ONE CONTAINER AT A TIME — no other Docker work until the log says
   "SWEEP-005 COMPLETE". The ny32 corner row alone runs 3.8–7.5 h:
   a silent log for hours is NORMAL (script prints one line per row).
-- ⚠️ INCIDENT (T1-02 pattern repeated): the Hermes gateway executed the
-  task command itself TWICE (~10:21:45 and ~10:22:20) while my setsid
-  instance was already on row 1 — three copies of the sweep, three SCUFF
-  containers, all racing on one JSONL. I killed both duplicates + their
-  containers before any row was written (jsonl absent, log 0 bytes —
-  NO data corruption). MIKE: when a queue task says "run X in
-  background", dispatch it to Claude Code OR run it yourself — never
-  both; and never re-run while `pgrep -f "[r]un_t1_sweep5"` is non-empty.
+- ⚠️ INCIDENT (T1-02 pattern, worse): the Hermes gateway executed the
+  task command itself FOUR times in ~5 min (10:21:45 `|head -30`,
+  10:22:20 `>>log`, ~10:23 `|head -5`, ~10:26 `timeout 20 …|head -5`)
+  while my setsid instance was already on row 1 — up to 3 concurrent
+  SCUFF containers racing on one JSONL. All duplicates + orphan
+  containers killed before ANY row was written (no data corruption).
+  `timeout`/`head` variants leak containers: killing the docker CLIENT
+  does not kill the container — always `docker kill <name>` too.
+  STRUCTURAL FIX shipped: run_t1_sweep5.py now has a pidfile
+  single-instance guard (data/t1_surrogate/sweep-005.pid, /proc-verified
+  stale detection) — any duplicate invocation prints "already running
+  (pid N)" and exits rc 0 with ZERO Docker; verified live. Crash
+  recovery unchanged: dead pid ⇒ stale pidfile ⇒ relaunch proceeds and
+  resumes by run_id. MIKE: dispatch a "run X in background" task to
+  Claude Code OR run it yourself — never both, and never in a retry
+  loop; the guard makes retries harmless but they still burn 20 s of
+  gateway time each. (Also: my own cleanup pkill with a broad
+  "docker run" pattern self-matched and nearly killed my sweep's client
+  — kill by exact PID, lesson logged.)
 - Resumable: if the box reboots or the process dies, re-running the same
   command skips completed run_ids. Relaunch condition: pgrep empty AND
   no COMPLETE marker.

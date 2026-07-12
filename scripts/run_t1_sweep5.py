@@ -35,6 +35,7 @@ Output: data/t1_surrogate/sweep-005.jsonl
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -51,6 +52,7 @@ from run_t1_sweep2 import eta_pfa, flat_ref_per_area        # noqa: E402
 from t1_propose import SWEEP5_GRID, feasible                # noqa: E402
 
 OUT = REPO / "data" / "t1_surrogate" / "sweep-005.jsonl"
+PIDFILE = REPO / "data" / "t1_surrogate" / "sweep-005.pid"
 SEEDS = [REPO / "data" / "t1_surrogate" / f for f in
          ("sweep-002.jsonl", "sweep-003.jsonl", "sweep-004.jsonl")]
 G1_LO, G1_HI = 0.5, 25.0
@@ -167,10 +169,32 @@ def dry_run(flat_cache, eta_by_ny) -> int:
     return 0
 
 
+def live_instance() -> int | None:
+    """Single-instance guard: sequential sweep, one JSONL, one container
+    at a time — a concurrent copy races on all three (2026-07-12: the
+    dispatcher launched 3 duplicates at T1-06 dispatch)."""
+    try:
+        pid = int(PIDFILE.read_text().strip())
+        cmd = Path(f"/proc/{pid}/cmdline").read_bytes().decode()
+        if "run_t1_sweep5" in cmd and pid != os.getpid():
+            return pid
+    except (FileNotFoundError, ValueError, ProcessLookupError):
+        pass
+    return None
+
+
 def main() -> int:
     flat_cache, eta_by_ny = load_seeds()
     if "--dry-run" in sys.argv:
         return dry_run(flat_cache, eta_by_ny)
+
+    other = live_instance()
+    if other is not None:
+        print(f"sweep-005 already running (pid {other}) — exiting; "
+              "the sweep is resumable once that instance is gone", flush=True)
+        return 0
+    PIDFILE.parent.mkdir(parents=True, exist_ok=True)
+    PIDFILE.write_text(str(os.getpid()))
 
     git_sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO,
                              capture_output=True, text=True).stdout.strip()
@@ -262,6 +286,7 @@ def main() -> int:
                       f"> {s2.COST_GATE_MIN} min — re-plan", flush=True)
                 return 2
     print("SWEEP-005 COMPLETE", flush=True)
+    PIDFILE.unlink(missing_ok=True)
     return 0
 
 
