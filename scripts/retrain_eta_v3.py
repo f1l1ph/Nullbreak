@@ -1,17 +1,28 @@
 #!/usr/bin/env python3
-"""T1-03: v3 eta-ridge retrain on pooled sweep-002+003+004 corrugated rows.
+"""T1-03/iter-3: v3 eta-ridge retrain on pooled sweep-002..005 corrugated rows.
 
 Same conventions as v2 (eta_transfer_analysis.py): target log10(eta),
 ridge lambda 1e-3, material coupling via p = 1 - (eps0-1)/(eps0+1)
-(p=0 for Au/conductor limit). The h/d>1 rows of sweep-004 probe curvature
-the quadratic-in-h v2 form cannot express; candidates add cubic terms.
+(p=0 for Au/conductor limit).
 
-Mesh caveat (T1-02 / G8): the sweep-004 h/d=1.6 rows are NOT
-mesh-converged (eta ny16 vs ny8 +23.7% at the probe; ny16 itself has no
-ladder point above it). Their targets are biased low by an unknown >~24%,
-so they are EXCLUDED from training by default — fitting them would bake
-mesh error into the model and no LOO number over them is meaningful.
---with-16 includes them for diagnostics only (never ships).
+Sweep-005 changes vs the first (failed) v3 attempt:
+- The G8 ny ladder CONVERGED at the h/d=1.6 corner (ny16->ny32 7.6% < 10%),
+  so h/d=1.6 geometries with a mesh-converged row (finest ny >= 16 backed
+  by a ladder) are now trainable. Per geometry (material,gap,lod,hod,w)
+  only the FINEST-ny row trains; geometries whose finest row is ny8 at
+  h/d >= 1.6 stay excluded (mesh-soft, biased ~19-25% low). QC_FLAG rows
+  whose flag is the G8 pair deviation are accepted: the flag indicts the
+  ny8 partner, not the finer row carrying it.
+- Residual mesh softness on ny16-finest rows is ~6-9% LOW (ladder ratio
+  r ~= 0.4); targets are measured values, NOT Richardson-corrected.
+- eta(25nm) != eta(50nm) measured (2.229 vs 2.480 at Au lod0.5 hod1.0):
+  gap-feature candidates g*h, g*h^2 with g = log10(gap/50nm), plus the
+  hinge gm = min(g, 0) (100 nm rows showed no gap effect under v2; the
+  deviation appears only BELOW 50 nm). Bare "g" is excluded: eta(h=0)=1
+  at every gap, so gap terms must vanish with h. With only ONE trusted
+  25 nm row, any gap coefficient is single-row-determined and its LOO
+  error is a pure extrapolation test — expected to gate-fail until
+  sweep-006 supplies more 25 nm rows.
 
 Model selection: leave-one-out CV over the pooled set; best candidate by
 LOO median (tie -> fewer features). Ship gate (task T1-03, absolute):
@@ -35,22 +46,27 @@ DATA = REPO / "data" / "t1_surrogate"
 MODEL_PATH = REPO / "data" / "surrogate" / "eta_ridge.json"
 RIDGE_LAMBDA = 1e-3
 
-FEATURES = {                      # name -> f(h, l, p); l = log10(lam/d)
-    "1": lambda h, l, p: 1.0,
-    "h": lambda h, l, p: h,
-    "h^2": lambda h, l, p: h * h,
-    "l": lambda h, l, p: l,
-    "l^2": lambda h, l, p: l * l,
-    "h*l": lambda h, l, p: h * l,
-    "h^2*l": lambda h, l, p: h * h * l,
-    "h*l^2": lambda h, l, p: h * l * l,
-    "p*h": lambda h, l, p: p * h,
-    "p*h^2": lambda h, l, p: p * h * h,
-    "p*h*l": lambda h, l, p: p * h * l,
-    "p*l": lambda h, l, p: p * l,
-    "h^3": lambda h, l, p: h ** 3,
-    "h^3*l": lambda h, l, p: h ** 3 * l,
-    "p*h^3": lambda h, l, p: p * h ** 3,
+FEATURES = {          # name -> f(h, l, p, g); l = log10(lam/d), g = log10(gap/50nm)
+    "1": lambda h, l, p, g: 1.0,
+    "h": lambda h, l, p, g: h,
+    "h^2": lambda h, l, p, g: h * h,
+    "l": lambda h, l, p, g: l,
+    "l^2": lambda h, l, p, g: l * l,
+    "h*l": lambda h, l, p, g: h * l,
+    "h^2*l": lambda h, l, p, g: h * h * l,
+    "h*l^2": lambda h, l, p, g: h * l * l,
+    "p*h": lambda h, l, p, g: p * h,
+    "p*h^2": lambda h, l, p, g: p * h * h,
+    "p*h*l": lambda h, l, p, g: p * h * l,
+    "p*l": lambda h, l, p, g: p * l,
+    "h^3": lambda h, l, p, g: h ** 3,
+    "h^3*l": lambda h, l, p, g: h ** 3 * l,
+    "p*h^3": lambda h, l, p, g: p * h ** 3,
+    # gap features vanish as h -> 0 (eta(h=0) = 1 at every gap)
+    "g*h": lambda h, l, p, g: g * h,
+    "g*h^2": lambda h, l, p, g: g * h * h,
+    "gm*h": lambda h, l, p, g: min(g, 0.0) * h,
+    "gm*h^2": lambda h, l, p, g: min(g, 0.0) * h * h,
 }
 V2_NAMES = ["1", "h", "h^2", "l", "l^2", "h*l", "h^2*l", "h*l^2",
             "p*h", "p*h^2", "p*h*l", "p*l"]
@@ -60,6 +76,12 @@ CANDIDATES = {
     "v2+h3+ph3": V2_NAMES + ["h^3", "p*h^3"],
     "v2+h3+h3l": V2_NAMES + ["h^3", "h^3*l"],
     "v2+h3+h3l+ph3": V2_NAMES + ["h^3", "h^3*l", "p*h^3"],
+    "v2+gh": V2_NAMES + ["g*h"],
+    "v2+gmh": V2_NAMES + ["gm*h"],
+    "v2+gmh2": V2_NAMES + ["gm*h^2"],
+    "v2+h3+gmh": V2_NAMES + ["h^3", "gm*h"],
+    "v2+h3+h3l+gmh": V2_NAMES + ["h^3", "h^3*l", "gm*h"],
+    "v2+h3+h3l+gmh2": V2_NAMES + ["h^3", "h^3*l", "gm*h^2"],
 }
 EPS0 = {"Au": None, "Si": 11.87, "SiO2": 3.801}
 
@@ -71,25 +93,42 @@ def p_of(material):
 
 def build_X(names, rows):
     return np.array([[FEATURES[n](r["h_over_d"], np.log10(r["lam_over_d"]),
-                                  p_of(r["material"])) for n in names]
+                                  p_of(r["material"]),
+                                  np.log10(r["gap_nm"] / 50.0)) for n in names]
                      for r in rows])
 
 
 def load_rows(sweeps, with_16=False):
-    rows = []
+    """Pool corrugated rows, one per geometry at the FINEST available ny.
+
+    v2 convention (eta_transfer_analysis.load_corrugated): every ok
+    corrugated row counts, incl. width probes — they are valid
+    differential measurements vs their own matched flats. New for
+    sweeps >= 5: QC_FLAG rows whose flag is the G8 pair deviation are
+    accepted (the flag indicts the ny8 partner, not the finer row);
+    per (material, gap, lod, hod, w) only the finest-ny row trains;
+    h/d >= 1.6 geometries whose finest row is still ny8 are mesh-soft
+    (biased ~19-25% low) and stay excluded unless --with-16.
+    """
+    by_geom = {}
     for s in sweeps:
         f = DATA / f"sweep-{s:03d}.jsonl"
         for ln in f.read_text().splitlines():
             r = json.loads(ln)
-            # v2 convention (eta_transfer_analysis.load_corrugated): every
-            # ok corrugated row counts, incl. width/mesh probes — they are
-            # valid differential measurements vs their own matched flats.
-            if r["status"] == "ok" and r.get("eta") and r["h_over_d"] > 0:
-                # G8 mesh gate FAILED at h/d=1.6 (ny8 biased >~24% low,
-                # ny16 unladdered) — mesh-soft targets never train.
-                if r["h_over_d"] >= 1.6 and not with_16:
-                    continue
-                rows.append(r)
+            g8_flag = r["status"] == "QC_FLAG" and str(
+                r.get("bug", "")).startswith("G8:")
+            if (r["status"] == "ok" or g8_flag) and r.get("eta") \
+                    and r["h_over_d"] > 0:
+                key = (r["material"], r["gap_nm"], r["lam_over_d"],
+                       r["h_over_d"], r.get("nwave", 2))
+                ny = r.get("protocol", {}).get("ny_per_lam", 8)
+                if key not in by_geom or ny > by_geom[key][0]:
+                    by_geom[key] = (ny, r)
+    rows = []
+    for (mat, gap, lod, hod, w), (ny, r) in sorted(by_geom.items()):
+        if hod >= 1.6 and ny < 16 and not with_16:
+            continue        # mesh-soft: no converged ladder point
+        rows.append(r)
     return rows
 
 
@@ -117,16 +156,23 @@ GATE_MAX = 0.16                      # task T1-03 gate
 def main() -> int:
     dry = "--dry" in sys.argv
     with_16 = "--with-16" in sys.argv
-    rows = load_rows((2, 3) if dry else (2, 3, 4), with_16=with_16)
+    rows = load_rows((2, 3) if dry else (2, 3, 4, 5), with_16=with_16)
     if not dry:
         n4 = sum(r.get("sweep") == 4 for r in rows)
         if n4 < 4:
             print(f"REFUSING: only {n4} clean sweep-004 corrugated rows (<4) "
                   "— sweep incomplete?")
             return 2
+        n5 = sum(r.get("sweep") == 5 for r in rows)
+        if n5 < 3:
+            print(f"REFUSING: only {n5} sweep-005 rows survived pooling (<3)")
+            return 2
+    n16 = sum(r["h_over_d"] >= 1.6 for r in rows)
+    n25 = sum(r["gap_nm"] == 25 for r in rows)
     print(f"pooled rows: {len(rows)} "
-          f"({'sweeps 2+3 [DRY]' if dry else 'sweeps 2+3+4'}"
-        f"{', INCL mesh-soft h/d=1.6 [diagnostic only]' if with_16 else ''})")
+          f"({'sweeps 2+3 [DRY]' if dry else 'sweeps 2+3+4+5, finest-ny'}"
+          f"{', INCL mesh-soft h/d=1.6 [diagnostic only]' if with_16 else ''}"
+          f"; h/d>=1.6: {n16}, 25nm-gap: {n25})")
 
     results = {}
     for label, names in CANDIDATES.items():
@@ -158,17 +204,19 @@ def main() -> int:
                  for k, v in results.items()}
     if not passes:
         # v2 stays byte-identical in model/coef; record the attempt +
-        # machine-readable no-trust zones for the propose step (T1-05).
+        # machine-readable no-trust zones for the propose step.
         model["no_trust"] = [
-            "h/d >= 1.6: SCUFF truth mesh-soft (G8 ny16/ny8 +23.7%) AND "
-            "v2 underpredicts 18-60% with material ranking inverted",
-            "lam/d = 0.25 at h/d >= 1.0: v2 extrapolation err 17%; "
-            "pooled refit LOO still ~14% there",
+            "gap != 50-100 nm: v2 has NO gap feature; measured "
+            "eta(25nm)=2.229 vs eta(50nm)=2.480 at Au lod0.5 hod1.0 "
+            "(-10%) — only 1 trusted 25nm row, coefficient unfittable",
+            "h/d >= 1.6 at ny8: SCUFF truth mesh-soft (G8 +19-25%); "
+            "ny16/ny32 rows converged (ladder 7.6%) but residual ~6-9% low",
+            "lam/d = 0.25 at h/d >= 1.0: v2 underpredicts ~10-14%",
         ]
-        model["v3_attempt_2026-07-12"] = {
+        model["v3_attempt_2026-07-13"] = {
             "verdict": "gate FAILED - v2 kept",
-            "pool": f"{len(rows)} corrugated rows (sweeps 2+3+4, "
-                    "h/d>=1.6 excluded as mesh-soft)",
+            "pool": f"{len(rows)} corrugated rows (sweeps 2+3+4+5, "
+                    "finest-ny per geometry; ny8-only h/d>=1.6 excluded)",
             "gate": {"median": GATE_MEDIAN, "max": GATE_MAX},
             "best": {"form": chosen, "median": r["median"], "max": r["max"]},
             "selection": selection,
@@ -183,9 +231,10 @@ def main() -> int:
     coef = fit(names, rows)
     prev = {k: model[k] for k in ("model", "features", "coef", "loo_cv",
                                   "error_band") if k in model}
-    domain = "lam/d in [0.25,4], h/d in [0.2,1.3], gaps 50-100 nm"
+    domain = ("lam/d in [0.25,4], h/d in [0.2,1.6], gaps 50-100 nm "
+              "(25 nm: n=1, single-row support)")
     model.update({
-        "model": f"v3: log10_eta ~ ridge({chosen}), pooled sweep-002+003+004",
+        "model": f"v3: log10_eta ~ ridge({chosen}), pooled sweep-002..005",
         "error_band": (f"LOO CV: median {r['median']:.1%}, "
                        f"max {r['max']:.1%} ({domain}); "
                        "LOO is not an untouched holdout"),

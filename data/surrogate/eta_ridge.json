@@ -112,8 +112,9 @@
   "note": "kept for comparison; SiO2 at lam/d<=2 unusable (to 69%)"
  },
  "no_trust": [
-  "h/d >= 1.6: SCUFF truth mesh-soft (G8 ny16/ny8 +23.7%) AND v2 underpredicts 18-60% with material ranking inverted",
-  "lam/d = 0.25 at h/d >= 1.0: v2 extrapolation err 17%; pooled refit LOO still ~14% there"
+  "gap != 50-100 nm: v2 has NO gap feature; measured eta(25nm)=2.229 vs eta(50nm)=2.480 at Au lod0.5 hod1.0 (-10%) \u2014 only 1 trusted 25nm row, coefficient unfittable",
+  "h/d >= 1.6 at ny8: SCUFF truth mesh-soft (G8 +19-25%); ny16/ny32 rows converged (ladder 7.6%) but residual ~6-9% low",
+  "lam/d = 0.25 at h/d >= 1.0: v2 underpredicts ~10-14%"
  ],
  "v3_attempt_2026-07-12": {
   "verdict": "gate FAILED - v2 kept",
@@ -147,6 +148,66 @@
    "v2+h3+h3l+ph3": {
     "median": 0.03105971233170265,
     "max": 0.1423956267671419
+   }
+  },
+  "note": "LOO CV, not an untouched holdout"
+ },
+ "v3_attempt_2026-07-13": {
+  "verdict": "gate FAILED - v2 kept",
+  "pool": "39 corrugated rows (sweeps 2+3+4+5, finest-ny per geometry; ny8-only h/d>=1.6 excluded)",
+  "gate": {
+   "median": 0.022216338692630868,
+   "max": 0.16
+  },
+  "best": {
+   "form": "v2+h3+gmh",
+   "median": 0.04054640407519167,
+   "max": 0.32900577720389446
+  },
+  "selection": {
+   "v2-form (baseline)": {
+    "median": 0.0680840326980785,
+    "max": 0.5329509950658669
+   },
+   "v2+h3": {
+    "median": 0.047296279615396,
+    "max": 0.3126922482578537
+   },
+   "v2+h3+ph3": {
+    "median": 0.04067657447090526,
+    "max": 0.3077758807235351
+   },
+   "v2+h3+h3l": {
+    "median": 0.04693290431564578,
+    "max": 0.457454543361928
+   },
+   "v2+h3+h3l+ph3": {
+    "median": 0.041029346493569235,
+    "max": 0.35644541942399366
+   },
+   "v2+gh": {
+    "median": 0.06220364335018406,
+    "max": 0.550186318441478
+   },
+   "v2+gmh": {
+    "median": 0.07206652065294074,
+    "max": 0.5461732596123375
+   },
+   "v2+gmh2": {
+    "median": 0.07206652065294074,
+    "max": 0.5461732596123375
+   },
+   "v2+h3+gmh": {
+    "median": 0.04054640407519167,
+    "max": 0.32900577720389446
+   },
+   "v2+h3+h3l+gmh": {
+    "median": 0.041204098218267406,
+    "max": 0.48554615414463953
+   },
+   "v2+h3+h3l+gmh2": {
+    "median": 0.041204098218267406,
+    "max": 0.48554615414463953
    }
   },
   "note": "LOO CV, not an untouched holdout"
