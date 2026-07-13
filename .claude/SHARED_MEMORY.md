@@ -554,3 +554,11 @@ Last updated: 2026-07-13 by Claude Code (sweep-005 audit, v3 attempt 2, sweep-00
   see STATE.md for where it landed.
 - Docker note: sphere-plate anchor may hold the container for ~1-3 h;
   do NOT dispatch T1-09 (sweep-006) until it's done (one-container rule).
+- 2026-07-13 late: sphere-plate probe done (1673 s/ξ ⇒ anchor ~3.7 h;
+  NOT launched — queued as T1-07b, runner timeout raised to 21600 s).
+  INCIDENT (3rd premature-DONE): dispatcher marked T1-09 DISPATCHED→
+  DONE on idle+commits while sweep-006 had never run. Corrected;
+  sweep-006 LAUNCHED by Claude Code (setsid PID 618104, pidfile guard).
+  MIKE: DISPATCHED must mean "process verified running"
+  (pgrep -f "[r]un_t1_sweep6"); DONE gate = "SWEEP-006 COMPLETE" in
+  data/t1_surrogate/sweep-006.log. No other Docker work until then.

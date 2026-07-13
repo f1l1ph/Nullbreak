@@ -147,8 +147,12 @@ def run_pec(xi_list):
         (wd / "sp.scuffgeo").write_text(scuffgeo_pec())
         (wd / "xi.dat").write_text("\n".join(f"{x:.10e}" for x in xi_list) + "\n")
         t0 = time.monotonic()
+        # timing probe 2026-07-13: 1673 s per Xi at 4742 panels -> full
+        # GL-8 anchor ~13.4 ks; the 14.4 ks default left only 6% margin
+        # and a timeout loses all solves (no per-Xi resume)
         container(wd, "set -e; scuff-cas3D --geometry sp.scuffgeo --Energy "
-                      "--XiFile xi.dat --FileBase run >log 2>&1")
+                      "--XiFile xi.dat --FileBase run >log 2>&1",
+                  timeout=21600)
         wall = time.monotonic() - t0
         vals = {}
         # same .byXi convention as sweep-002: [transform-tag, Xi, E(Xi), ...]

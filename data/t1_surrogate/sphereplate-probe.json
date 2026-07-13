@@ -1,0 +1,20 @@
+{
+ "stage": "timing-probe (run_t1_sphereplate.py --timing-probe)",
+ "date": "2026-07-13",
+ "budget_stage": {
+  "panels": {"sphere": 4490, "plate": 252},
+  "total_panels": 4742,
+  "est_unknowns_pec": 7113,
+  "est_lu_ram_gb": 0.81,
+  "plate_half_um": 18.97,
+  "verdict": "OK"
+ },
+ "timing_stage": {
+  "wall_s_one_xi": 1673.0,
+  "est_full_anchor_min": 223.1,
+  "integrand_sample": {"xi_3.0": -0.00337740256},
+  "peak_container_mem_observed": "~1.0 GiB (docker stats, 2 cores ~167%)"
+ },
+ "decision": "PEC anchor NOT launched 2026-07-13: est 13.4 ks vs the then-14.4 ks container timeout (6% margin, no per-Xi resume) and sweep-006 (T1-09) staged for dispatch on the one shared container. Anchor timeout raised to 21600 s in the runner; anchor queued as T1-07b AFTER sweep-006.",
+ "note": "--row (dielectric) stage is docstring-only, NOT implemented; needed before any dielectric sphere-plate rows."
+}

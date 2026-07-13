@@ -124,6 +124,15 @@ first honest cross-FAMILY holdout axis for the surrogate).
 Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit. NOTE: T1-06 (sweep-005) is still running under setsid PID 529930 — do NOT launch any Docker work until 'SWEEP-005 COMPLETE' appears in data/t1_surrogate/sweep-005.log. This task is DESIGN-ONLY (mesh + script + PFA validation, no SCUFF runs)."
 
 ### Task T1-09 — Run sweep-006 (iteration 3) [STATUS: DISPATCHED]
+LAUNCHED 2026-07-13 ~18:0x UTC by Claude Code under setsid (PID 618104,
+pidfile data/t1_surrogate/sweep-006.pid, log sweep-006.log). INCIDENT
+(T1-02 pattern, 3rd occurrence): the dispatcher marked this task
+DISPATCHED→DONE on idle+commits while sweep-006 had NEVER RUN (no
+process, no log, no jsonl — the commits were the audit session's).
+Status corrected to DISPATCHED. THE DONE GATE IS THE LITERAL
+"SWEEP-006 COMPLETE" IN data/t1_surrogate/sweep-006.log — never
+idle+commits, and DISPATCHED means "verify the process exists"
+(pgrep -f "[r]un_t1_sweep6"), not "assume it does".
 Pre-registered 2026-07-13 by the iteration-3 proposer:
 data/t1_surrogate/sweep-006-predictions.json (11 rows: 5×25 nm gap
 coverage incl. the ny16 champion-convergence row, 4×h/d=1.6 zone
@@ -137,6 +146,16 @@ single instance (pidfile guard), gate DONE on literal
 "SWEEP-006 COMPLETE" in data/t1_surrogate/sweep-006.log, no other
 Docker work while running.
 Prompt: "Run scripts/run_t1_sweep6.py in background under setsid (log: data/t1_surrogate/sweep-006.log), one container at a time, resumable. Gate DONE on 'SWEEP-006 COMPLETE'. After completion: audit (adapt score_sweep005.py; score the 7 pre-registered point predictions; QI gate), then re-run scripts/retrain_eta_v3.py (v3 unblock criteria in the predictions JSON)."
+
+### Task T1-07b — Sphere–plate PEC anchor run [STATUS: DISPATCHED]
+Bring-up state (2026-07-13): --budget PASS (4742 panels, 0.81 GB LU,
+~1.0 GiB observed); --timing-probe PASS (1673 s per ξ; integrand sign
+sane; data/t1_surrogate/sphereplate-probe.json). Full GL-8 anchor est
+~3.7 h — NOT launched (sweep-006 was staged for dispatch; container
+timeout since raised to 21600 s). NOTE: --row (dielectric) is
+docstring-only, NOT implemented — implement only after the PEC anchor
+passes its 15% PFA gate.
+Prompt: "AFTER 'SWEEP-006 COMPLETE': run `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &` (single container, ~3.7 h; appends verdict row to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA with expected sign BELOW PFA magnitude by O(d/R)=5%). Gate DONE on the JSON row appearing with 'pass'. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)

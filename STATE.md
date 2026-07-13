@@ -523,7 +523,14 @@ date: 2026-07-09
     (--dry-run PASS; flats preloaded from sweep-005; pidfile guard;
     g8_expected_transition annotation). run_t1_sweep5.py fixed (frozen
     archived grid — it imported the rewritten proposer's SWEEP5_GRID).
-    Queued as T1-09. **T1-07 sphere–plate: bring-up STARTED** —
+    Queued as T1-09 → **LAUNCHED 2026-07-13 ~18:0x UTC (setsid PID
+    618104, log data/t1_surrogate/sweep-006.log, est ~5.5–5.9 h; DONE
+    gate = literal "SWEEP-006 COMPLETE")** after the dispatcher
+    prematurely marked T1-09 DONE with zero rows run (T1-02 pattern,
+    3rd occurrence — corrected in TASK_QUEUE.md). Sphere–plate PEC
+    anchor (est 3.7 h; probe: 1673 s/ξ, data/t1_surrogate/
+    sphereplate-probe.json) deliberately NOT run concurrently —
+    queued as T1-07b after sweep-006; runner timeout raised to 21600 s. **T1-07 sphere–plate: bring-up STARTED** —
     run_t1_sphereplate.py was untracked (now committed); --row stage
     docstring-only (NOT implemented); --budget PASS (4742 panels,
     0.81 GB LU); --timing-probe/--pec-anchor status at the end of this
