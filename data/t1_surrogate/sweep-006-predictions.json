@@ -1,0 +1,531 @@
+{
+ "purpose": "T1 loop iteration 3: pre-registered sweep-006 rows. Model = v2 ridge (2nd v3 gate FAIL 2026-07-13: 4.05%/32.9% vs 2.22%/16% \u2014 a DATA gap, not a form gap) + measured sweep-002..005 truth overrides.",
+ "v3_unblock_criteria": [
+  "gap feature: >= 4 trusted 25 nm corrugated rows spanning hod 0.5-1.6 (this sweep delivers 5 incl. 1 Si)",
+  "h/d=1.6 zone: >= 2 mesh-converged rows per material so LOO is interpolation (this sweep: Au 3, Si 2, SiO2 1 -> SiO2 still single; accepted, its ny8 anchor bounds the shift)",
+  "lod=0.25 column: >= 1 mesh-converged row outside the corner (this sweep delivers hod1.0 ny16)"
+ ],
+ "constraints": {
+  "min_feature_m": 5e-09,
+  "rules": [
+   "C1: d-h/2 >= 5nm  ->  hod <= 2*(1-5/gap_nm)",
+   "C2: lam/2 >= 5nm  ->  lod >= 10/gap_nm"
+  ],
+  "hod_max_by_gap": {
+   "25": 1.6,
+   "32": 1.6875,
+   "40": 1.75,
+   "50": 1.8,
+   "63": 1.8413,
+   "79": 1.8734,
+   "100": 1.9
+  },
+  "lod_min_by_gap": {
+   "25": 0.4,
+   "32": 0.3125,
+   "40": 0.25,
+   "50": 0.2,
+   "63": 0.1587,
+   "79": 0.1266,
+   "100": 0.1
+  },
+  "note": "h/d>=2.0 infeasible at every gap; gap<25nm forbids h/d>=1.6; lam/d=0.25 infeasible below gap 40 nm"
+ },
+ "gap_policy": "eta densely measured at {50,100} nm; 25 nm has ONE trusted row + one ny8-soft row (L1 forms are 2-point hypotheses); all other gaps blind extrapolation and flagged",
+ "domain_scan": {
+  "n_candidates": 2970,
+  "best_eta_any": {
+   "material": "Au",
+   "gap_nm": 100,
+   "lam_over_d": 0.25,
+   "h_over_d": 1.9,
+   "eta": 29.4738,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -6.614858887113189e-06,
+   "u_mean_J_m3": -66.14858887113188,
+   "min_local_gap_nm": 5.0,
+   "min_lateral_feature_nm": 12.5,
+   "feasible": true,
+   "eta_pfa_ceiling": 488.912,
+   "eta_over_pfa": 0.0603,
+   "pec_bound_ratio_min_gap": 0.0019078487967969947,
+   "flags": [
+    "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+    "no_trust:lam/d=0.25 at h/d>=1.0 (v2 underpredicts ~10-14%; measured gradient ~half of v2's claim)",
+    "min_feature_boundary:min local gap exactly 5 nm"
+   ]
+  },
+  "best_eta_trusted": {
+   "material": "Au",
+   "gap_nm": 100,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.3,
+   "eta": 4.6926,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -1.0531616928917176e-06,
+   "u_mean_J_m3": -10.531616928917176,
+   "min_local_gap_nm": 35.0,
+   "min_lateral_feature_nm": 25.0,
+   "feasible": true,
+   "eta_pfa_ceiling": 4.779,
+   "eta_over_pfa": 0.9819,
+   "pec_bound_ratio_min_gap": 0.10418676239306819,
+   "flags": [
+    "mesh_watch:slope 8.2 > 8 at ny8 \u2014 shift unmeasured below hod 1.6"
+   ]
+  },
+  "best_eta_measured": {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 1.6,
+   "eta": 16.1315,
+   "eta_source": "measured(ny16)",
+   "E_per_A_J_m2": -1.9881282186972267e-05,
+   "u_mean_J_m3": -397.6256437394453,
+   "min_local_gap_nm": 10.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.9503,
+   "pec_bound_ratio_min_gap": 0.04587306359395345,
+   "flags": [
+    "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+    "no_trust:lam/d=0.25 at h/d>=1.0 (v2 underpredicts ~10-14%; measured gradient ~half of v2's claim)"
+   ]
+  },
+  "absolute_champion_measured_floor": {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta": 8.2775,
+   "eta_source": "measured(ny8) FLOOR",
+   "E_per_A_J_m2": -5.134866908537493e-05,
+   "u_mean_J_m3": -2053.946763414997,
+   "min_local_gap_nm": 5.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.4876,
+   "pec_bound_ratio_min_gap": 0.014809914799922918,
+   "flags": [
+    "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+    "min_feature_boundary:min local gap exactly 5 nm"
+   ],
+   "measured_by_ny": {
+    "8": 8.277529920121676
+   },
+   "note": "mesh-soft, biased LOW (~24% at slope 10.1 per the 50 nm ladder); quote as eta >= 8.28, E/A <= -5.13e-5 J/m2, u <= -2054 J/m3 (41.7x S2 target row). Sweep-006 row 6 converges it at ny16."
+  },
+  "best_E_per_A_any": {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta": 8.2775,
+   "eta_source": "measured(ny8)",
+   "E_per_A_J_m2": -5.134866908537493e-05,
+   "u_mean_J_m3": -2053.946763414997,
+   "min_local_gap_nm": 5.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.4876,
+   "pec_bound_ratio_min_gap": 0.014809914799922918,
+   "flags": [
+    "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+    "min_feature_boundary:min local gap exactly 5 nm"
+   ]
+  },
+  "best_E_per_A_trusted": {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.3,
+   "eta": 4.6807,
+   "eta_source": "measured(ny8)",
+   "E_per_A_J_m2": -5.768770025777535e-06,
+   "u_mean_J_m3": -115.3754005155507,
+   "min_local_gap_nm": 17.5,
+   "min_lateral_feature_nm": 12.5,
+   "feasible": true,
+   "eta_pfa_ceiling": 4.779,
+   "eta_over_pfa": 0.9794,
+   "pec_bound_ratio_min_gap": 0.07133632423593735,
+   "flags": [
+    "mesh_watch:slope 8.2 > 8 at ny8 \u2014 shift unmeasured below hod 1.6"
+   ]
+  },
+  "top5_E_per_A": [
+   {
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "eta": 8.2775,
+    "eta_source": "measured(ny8)",
+    "E_per_A_J_m2": -5.134866908537493e-05,
+    "u_mean_J_m3": -2053.946763414997,
+    "min_local_gap_nm": 5.0,
+    "min_lateral_feature_nm": 6.25,
+    "feasible": true,
+    "eta_pfa_ceiling": 16.975,
+    "eta_over_pfa": 0.4876,
+    "pec_bound_ratio_min_gap": 0.014809914799922918,
+    "flags": [
+     "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+     "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+     "min_feature_boundary:min local gap exactly 5 nm"
+    ]
+   },
+   {
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.71,
+    "h_over_d": 1.6,
+    "eta": 8.2699,
+    "eta_source": "v2_ridge",
+    "E_per_A_J_m2": -5.130156465232365e-05,
+    "u_mean_J_m3": -2052.062586092946,
+    "min_local_gap_nm": 5.0,
+    "min_lateral_feature_nm": 8.875,
+    "feasible": true,
+    "eta_pfa_ceiling": 16.975,
+    "eta_over_pfa": 0.4872,
+    "pec_bound_ratio_min_gap": 0.014796329002031483,
+    "flags": [
+     "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+     "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+     "min_feature_boundary:min local gap exactly 5 nm"
+    ]
+   },
+   {
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.5,
+    "eta": 7.3582,
+    "eta_source": "v2_ridge",
+    "E_per_A_J_m2": -4.564543923271407e-05,
+    "u_mean_J_m3": -1825.8175693085627,
+    "min_local_gap_nm": 6.25,
+    "min_lateral_feature_nm": 6.25,
+    "feasible": true,
+    "eta_pfa_ceiling": 10.12,
+    "eta_over_pfa": 0.7271,
+    "pec_bound_ratio_min_gap": 0.02571288444530424,
+    "flags": [
+     "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+     "mesh_watch:slope 9.4 > 8 at ny8 \u2014 shift unmeasured below hod 1.6"
+    ]
+   },
+   {
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 1.0,
+    "h_over_d": 1.6,
+    "eta": 7.3127,
+    "eta_source": "v2_ridge",
+    "E_per_A_J_m2": -4.536340205806167e-05,
+    "u_mean_J_m3": -1814.5360823224667,
+    "min_local_gap_nm": 5.0,
+    "min_lateral_feature_nm": 12.5,
+    "feasible": true,
+    "eta_pfa_ceiling": 16.975,
+    "eta_over_pfa": 0.4308,
+    "pec_bound_ratio_min_gap": 0.013083652049433363,
+    "flags": [
+     "no_trust:h/d>=1.6 at ny8 (mesh-soft, biased 19-25% low; ny16/ny32 ladder-converged)",
+     "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+     "min_feature_boundary:min local gap exactly 5 nm"
+    ]
+   },
+   {
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.71,
+    "h_over_d": 1.5,
+    "eta": 6.5309,
+    "eta_source": "v2_ridge",
+    "E_per_A_J_m2": -4.051382677920521e-05,
+    "u_mean_J_m3": -1620.5530711682081,
+    "min_local_gap_nm": 6.25,
+    "min_lateral_feature_nm": 8.875,
+    "feasible": true,
+    "eta_pfa_ceiling": 10.12,
+    "eta_over_pfa": 0.6453,
+    "pec_bound_ratio_min_gap": 0.02282215625310864,
+    "flags": [
+     "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses"
+    ]
+   }
+  ]
+ },
+ "axis_decision_expected_information": {
+  "candidates": {
+   "a_25nm_gap_coverage": {
+    "verdict": "PRIMARY (5 rows: Au hod {0.5, 1.3} ny8 + Au hod1.6 ny16 pair-completion + Si hod1.0 ny8 + Si flat)",
+    "reason": "Highest EIG per row on BOTH open questions. (i) The gap feature is unfittable at n=1 trusted 25 nm row \u2014 the v3 gate cannot pass without these rows; hod 0.5 and 1.3 discriminate the L1 lin-vs-quad forms (predictions differ 4-7%); Si hod1.0 tests material universality of the gap ratio. (ii) The ABSOLUTE objective lives at 25 nm (L3): the champion row is ny8-soft \u2014 its ny16 upgrade (est +24%) puts the record near -6.4e-5 J/m2, u ~ -2540 J/m3, AND makes the champion trainable."
+   },
+   "b_lod025_gradient": {
+    "verdict": "SECONDARY (1 row: Au 50nm lod0.25 hod1.0 ny16)",
+    "reason": "L2: v2 underpredicts the lod0.25 column ~10-14%; the hod1.0 point (measured 2.634 @ny8) is mesh-unmeasured at slope 12.6 > the 10.1 that failed G8. One ny16 row both mesh-converges the gradient's low end and gives the v3 pool a lod0.25 row OUTSIDE the corner. Flat ny16 baseline reused from sweep-005 (zero cost)."
+   },
+   "c_hod16_zone_completion": {
+    "verdict": "PRIMARY-EQUAL (4 rows: SiO2 + Si-lod0.25 corners at ny16 with their flats)",
+    "reason": "The v3 retrain's worst LOO errors (30.8-32.9% Si, 14.6-23.8% Au-corner) are leave-out-the-only-example artifacts: 3 converged h/d=1.6 rows across 3 materials cannot cross-validate. SiO2 ny16 completes the material triplet (tests p-scaling of the mesh shift: Au +23.7%, Si +25.0%, SiO2 pre-reg +24.4%); Si lod0.25 ny16 is a SEPARABILITY test \u2014 material ratio x lod ratio predict 17.63 two independent ways; agreement within ~5% would validate multiplicative structure the ridge can exploit."
+   },
+   "d_ny32_insurance": {
+    "verdict": "EXCLUDED \u2014 EIG per hour too low this iteration",
+    "reason": "A second ny32 row (e.g. the lod0.25 corner) costs 3.7-7.5 h alone for one residual-softness datum; the ladder already converged at slope 10.1 and every new ny16 row inherits that calibration (~6-9% residual, biased low \u2014 conservative for floors). Revisit if sweep-006 G8 pairs show slope-dependent surprises."
+   },
+   "e_sphere_plate": {
+    "verdict": "EXCLUDED from sweep-006 \u2014 queued as T1-07",
+    "reason": "Separate task/vehicle; one-container rule."
+   }
+  },
+  "decision": "sweep-006 = 25 nm gap coverage (5 rows) + h/d=1.6 zone completion (4 rows) + lod0.25 mesh row (1 row) + 1 shared Au-25 ny16 flat = 11 rows, est ~5.5 h wall (all rows <= 3800 s; no ny32)."
+ },
+ "sweep_006_rows": [
+  {
+   "material": "Si",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 0.0,
+   "ny_per_lam": 8,
+   "role": "flat baseline (G2 sign/Lifshitz anchor)",
+   "flags": []
+  },
+  {
+   "material": "Si",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.0,
+   "eta": 2.1578,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -1.145018418506306e-05,
+   "u_mean_J_m3": -458.0073674025224,
+   "min_local_gap_nm": 12.5,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 2.309,
+   "eta_over_pfa": 0.9344,
+   "pec_bound_ratio_min_gap": 0.051600732564223914,
+   "flags": [
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses"
+   ],
+   "ny_per_lam": 8,
+   "pre_registered_hypothesis": "material-universality of the gap ratio: hypothesis eta = 2.354 * 0.8989 = 2.116 (Au-measured ratio transfers to Si). v2 (gap-blind) would say 2.354-ish; >10% deviation from 2.116 means the gap coupling is material-dependent (p-coupled g-feature needed).",
+   "eta_pred_at_this_ny": 2.116,
+   "E_per_A_pred_J_m2": -1.1228135789291874e-05,
+   "u_pred_J_m3": -449.12543157167494
+  },
+  {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 0.5,
+   "eta": 1.3481,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -8.36248223288153e-06,
+   "u_mean_J_m3": -334.4992893152612,
+   "min_local_gap_nm": 18.75,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 1.212,
+   "eta_over_pfa": 1.1124,
+   "pec_bound_ratio_min_gap": 0.1271898279324455,
+   "flags": [
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses"
+   ],
+   "ny_per_lam": 8,
+   "pre_registered_hypothesis": "L1 form discrimination, low-depth end: lin form predicts 1.3064*0.948 = 1.238; quad form 1.3064*0.988 = 1.291 (4.3% apart; both below the 50 nm value 1.306). ny8 trusted here (slope 3.1).",
+   "eta_pred_at_this_ny": 1.265,
+   "E_per_A_pred_J_m2": -7.847276545035364e-06,
+   "u_pred_J_m3": -313.89106180141454
+  },
+  {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.3,
+   "eta": 4.6926,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -2.9109775510527007e-05,
+   "u_mean_J_m3": -1164.3910204210802,
+   "min_local_gap_nm": 8.75,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 4.779,
+   "eta_over_pfa": 0.9819,
+   "pec_bound_ratio_min_gap": 0.044996255158707206,
+   "flags": [
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+    "mesh_watch:slope 8.2 > 8 at ny8 \u2014 shift unmeasured below hod 1.6"
+   ],
+   "ny_per_lam": 8,
+   "pre_registered_hypothesis": "L1 form discrimination, mid-depth: lin predicts 4.6807*0.871 = 4.077; quad 4.6807*0.816 = 3.821 (6.7% apart). slope 8.2 \u2014 mesh_watch flag; the 50 nm anchor is the sweep-004 h/d=1.3 row that validated v2 at 0.25%/2.4%, so a shift here is attributable to gap physics modulo the (unmeasured) ny shift at slope 8.",
+   "eta_pred_at_this_ny": 3.949,
+   "E_per_A_pred_J_m2": -2.4497150257979964e-05,
+   "u_pred_J_m3": -979.8860103191985
+  },
+  {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 0.0,
+   "ny_per_lam": 16,
+   "role": "flat baseline (G2 sign/Lifshitz anchor)",
+   "flags": []
+  },
+  {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta": 8.2775,
+   "eta_source": "measured(ny8)",
+   "E_per_A_J_m2": -5.134866908537493e-05,
+   "u_mean_J_m3": -2053.946763414997,
+   "min_local_gap_nm": 5.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.4876,
+   "pec_bound_ratio_min_gap": 0.014809914799922918,
+   "flags": [
+    "gap_single_point:eta(25nm) measured at ONE trusted row (0.899x of 50nm at hod1.0); depth-coupling from one ny8-soft pair \u2014 L1 forms are hypotheses",
+    "min_feature_boundary:min local gap exactly 5 nm",
+    "mesh_ladder:ny16 convergence row"
+   ],
+   "ny_per_lam": 16,
+   "pre_registered_hypothesis": "CHAMPION CONVERGENCE row: mesh-shift transfer hypothesis eta(ny16) = 8.2775 * 1.2373 = 10.241, pre-reg interval (8.28, 12.0]. If it lands: E/A = -6.35e-5 J/m2, u = -2540 J/m3 = 51x S2 target row (new absolute record, still internal-only). Own G8 pair vs the sweep-005 ny8 row; gate dev < 25% expected (soft->converged).",
+   "eta_pred_at_this_ny": 10.241,
+   "E_per_A_pred_J_m2": -6.352882142111238e-05,
+   "u_pred_J_m3": -2541.152856844495
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 1.0,
+   "eta": 2.634,
+   "eta_source": "measured(ny8)",
+   "E_per_A_J_m2": -3.246307212340148e-06,
+   "u_mean_J_m3": -64.92614424680296,
+   "min_local_gap_nm": 25.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 2.309,
+   "eta_over_pfa": 1.1406,
+   "pec_bound_ratio_min_gap": 0.11703695072699143,
+   "flags": [
+    "no_trust:lam/d=0.25 at h/d>=1.0 (v2 underpredicts ~10-14%; measured gradient ~half of v2's claim)",
+    "mesh_ladder:ny16 convergence row"
+   ],
+   "ny_per_lam": 16,
+   "pre_registered_hypothesis": "L2 mesh row: ny8 measured 2.634 at slope 12.6 (> the 10.1 that failed G8) \u2014 shift unmeasured below hod1.6. Pre-reg interval [2.634, 3.26] (0 to +23.7%), point estimate +12% -> 2.95. Also: first lod0.25 row outside the corner for the v3 pool.",
+   "eta_pred_at_this_ny": 2.95,
+   "E_per_A_pred_J_m2": -3.63573485674859e-06,
+   "u_pred_J_m3": -72.71469713497179
+  },
+  {
+   "material": "SiO2",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 0.0,
+   "ny_per_lam": 16,
+   "role": "flat baseline (G2 sign/Lifshitz anchor)",
+   "flags": []
+  },
+  {
+   "material": "SiO2",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "eta": 8.2934,
+   "eta_source": "measured(ny8)",
+   "E_per_A_J_m2": -1.3279917552056353e-06,
+   "u_mean_J_m3": -26.559835104112704,
+   "min_local_gap_nm": 10.0,
+   "min_lateral_feature_nm": 12.5,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.4886,
+   "pec_bound_ratio_min_gap": 0.0030641409173656205,
+   "flags": [
+    "mesh_ladder:ny16 convergence row"
+   ],
+   "ny_per_lam": 16,
+   "pre_registered_hypothesis": "material triplet completion at the corner: material-independent mesh-shift hypothesis eta = 8.2934 * 1.244 = 10.32 (Au +23.7%, Si +25.0% -> mean +24.4%). Tests p-scaling of the mesh shift; makes SiO2's only h/d=1.6 row trainable. Ranking pre-reg: SiO2 stays LAST (8.29 ny8 << Au/Si).",
+   "eta_pred_at_this_ny": 10.32,
+   "E_per_A_pred_J_m2": -1.6524989400354562e-06,
+   "u_pred_J_m3": -33.04997880070912
+  },
+  {
+   "material": "Si",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 0.0,
+   "ny_per_lam": 16,
+   "role": "flat baseline (G2 sign/Lifshitz anchor)",
+   "flags": []
+  },
+  {
+   "material": "Si",
+   "gap_nm": 50,
+   "lam_over_d": 0.25,
+   "h_over_d": 1.6,
+   "eta": 7.4121,
+   "eta_source": "v2_ridge",
+   "E_per_A_J_m2": -6.329117136062581e-06,
+   "u_mean_J_m3": -126.5823427212516,
+   "min_local_gap_nm": 10.0,
+   "min_lateral_feature_nm": 6.25,
+   "feasible": true,
+   "eta_pfa_ceiling": 16.975,
+   "eta_over_pfa": 0.4366,
+   "pec_bound_ratio_min_gap": 0.014603484329920612,
+   "flags": [
+    "no_trust:lam/d=0.25 at h/d>=1.0 (v2 underpredicts ~10-14%; measured gradient ~half of v2's claim)",
+    "mesh_ladder:ny16 convergence row"
+   ],
+   "ny_per_lam": 16,
+   "pre_registered_hypothesis": "SEPARABILITY test: material ratio (Si/Au @lod0.5 ny16 = 15.5562/14.2307 = 1.0931) x Au corner (16.1315) = 17.63; identically, lod ratio (16.1315/14.2307 = 1.1336) x Si (15.5562) = 17.63. Both hypotheses collapse to the same number by construction \u2014 measured deviation from 17.63 IS the non-separability measure. Within ~5% => multiplicative structure holds and the ridge's h*l / p*h cross-terms are the right basis.",
+   "eta_pred_at_this_ny": 17.63,
+   "E_per_A_pred_J_m2": -1.5053982725494967e-05,
+   "u_pred_J_m3": -301.07965450989934
+  }
+ ],
+ "flat_reuse": {
+  "policy": "runner preloads flat baselines from sweep-005 where (material, gap, lod, ny) matches \u2014 config hash must match (same protocol constants)",
+  "reused": [
+   "Au-25nm-lod0.5-hod0.0-w2 (ny8, sweep-005)",
+   "Au-50nm-lod0.25-hod0.0-w2-ny16 (sweep-005)"
+  ]
+ },
+ "qi_f3": "static Casimir configurations: no Ford-Roman sampling-time bound applies; structural cap = PEC at min local gap (pec_bound_ratio_min_gap per candidate, all << 1). Any QI-violating solver output is a BUG (F3).",
+ "cost_plan_s": {
+  "per_row_est": {
+   "ny8_flat": 360,
+   "ny8_corr": "600-1000",
+   "ny16_flat": "720-850",
+   "ny16_corr": "3400-3800"
+  },
+  "row_count": {
+   "total": 11,
+   "corrugated": 7,
+   "flats_new": 4,
+   "flats_reused": 2
+  },
+  "total_est_s": "~19000-21000",
+  "total_est_h": "~5.3-5.8",
+  "timeouts_s": {
+   "ny8": 7200,
+   "ny16": 10800
+  }
+ }
+}

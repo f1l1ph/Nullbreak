@@ -49,7 +49,23 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 import run_t1_sweep2 as s2                                  # noqa: E402
 from run_t1_sweep2 import eta_pfa, flat_ref_per_area        # noqa: E402
-from t1_propose import SWEEP5_GRID, feasible                # noqa: E402
+from t1_propose import feasible                             # noqa: E402
+
+# Archived iteration-2 grid (was t1_propose.SWEEP5_GRID; the proposer has
+# moved on to iteration 3 / SWEEP6_GRID — this sweep is complete and its
+# grid is frozen here for resume/reproduction).
+SWEEP5_GRID = [
+    ("Au", 25, 0.5, 0.0, 8),
+    ("Au", 25, 0.5, 1.0, 8),
+    ("Au", 25, 0.5, 1.6, 8),
+    ("Au", 50, 0.25, 1.6, 8),
+    ("Au", 50, 0.25, 0.0, 16),
+    ("Au", 50, 0.25, 1.6, 16),
+    ("Si", 50, 0.5, 0.0, 16),
+    ("Si", 50, 0.5, 1.6, 16),
+    ("Au", 50, 0.5, 0.0, 32),
+    ("Au", 50, 0.5, 1.6, 32),
+]
 
 OUT = REPO / "data" / "t1_surrogate" / "sweep-005.jsonl"
 PIDFILE = REPO / "data" / "t1_surrogate" / "sweep-005.pid"
