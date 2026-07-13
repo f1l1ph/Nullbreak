@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-12 (T1-08: Wang/"Xu"/Chan 2021 lead resolved — PFA-denominator artifact, not an S2 lever; S2 claim-blocking flag cleared. Sweep-005 still RUNNING, PID 529930)
+**Last updated:** 2026-07-13 (sweep-005 COMPLETE + audited: mesh ladder converged, h/d=1.6 unlocked, gap-dependence measured, record E/A −5.13e-5 J/m² = 41.7× S2 row; v3 attempt-2 gate FAIL → v2 kept; sweep-006 pre-registered as T1-09; T1-07 sphere–plate bring-up running)
 
 ## Current Phase
 
@@ -453,7 +453,8 @@ date: 2026-07-09
     scripts/run_t1_sweep5.py (sweep-004 machinery + per-tier timeouts +
     generalized G8 ladder + cost gate; --dry-run smoke PASSED, no Docker).
     QI/F3: static rows, PEC-at-min-gap ratios all ≪1. Next: T1-06 run.
-  - **T1-06 IN PROGRESS (2026-07-12): sweep-005 RUNNING.** Launched
+  - **T1-06 ✅ (2026-07-12/13): sweep-005 COMPLETE + AUDITED** (results
+    in the 2026-07-13 entry below). Launch record: launched
     10:21 UTC under `setsid` (PID 529930; log
     data/t1_surrogate/sweep-005.log; out sweep-005.jsonl); dry-run
     re-validated pre-launch. 10 rows, est ~9.6 h; the Au ny32 corner row
@@ -481,6 +482,54 @@ date: 2026-07-09
     in docs/s2-xu-chan-2021.md if we ever want a regression row.
     Lesson recorded: treat any "N× vs PFA" literature claim as a
     denominator artifact until the absolute number is checked.
+  - **Sweep-005 audit + v3 attempt 2 + iteration-3 propose ✅
+    (2026-07-13).** 10/10 rows, ~7 h wall; 8 ok + 2 BENIGN G8 QC_FLAGs
+    (investigated: the G8 flag lands on the finer row of a ≥10% ny pair
+    and indicts the mesh-soft ny8 PARTNER; both ny16 rows pass ξ decay/
+    PFA-ratio/sign — usable best-available truth, no re-run).
+    **Headlines: (1) mesh ladder CONVERGED** — ny8→ny16→ny32 = 11.502→
+    14.231→15.310 at the Au corner, +7.58% < 10% gate, Richardson prereg
+    1.1% off ⇒ **h/d=1.6 zone UNLOCKED** (ny16 residual ~6–9%, biased
+    low); **(2) gap-dependence is REAL** — η(25nm)=2.229 = 0.899×η(50nm)
+    at the trusted point, 0.720× at h/d=1.6 (depth-coupled; v2 is
+    gap-blind); **(3) new absolute record (internal-only, mesh-soft
+    FLOOR): η=8.278 at (Au, 25 nm, λ/d=0.5, h/d=1.6, min gap exactly
+    5 nm) ⇒ E/A=−5.13e-5 J/m², u=−2054 J/m³ = 41.7× the S2 target row**
+    (PEC-bound ratio 0.0148, QI/F3 clean, static); (4) Si>Au corner
+    ranking survives mesh convergence — real physics. Prediction scoring
+    (n=6 after scorer fixes): median 11.7% / max 24.1%; mechanistic
+    hypotheses ~1% (Si mesh-shift 1.02%, Richardson 1.11%); gap-blind v2
+    10–24%; λ/d=0.25 gradient real but ~HALF of v2's claim.
+    **score_sweep005.py bugs fixed** (QC_FLAG rows unscored; ny16
+    predictions matched ny8 truth via dup; empty run_ids) — old
+    9.7%/18.9% was flattered; honest is 11.7%/24.1%. **v3 attempt 2:
+    gate FAILED (best v2+h³+gm·h 4.05%/32.9% vs ≤2.22%/≤16%) → v2 kept
+    byte-identical** + updated no_trust zones + v3_attempt_2026-07-13.
+    Diagnosis: DATA counts, not form — worst LOO rows are the n=1/n=3
+    populations (one trusted 25 nm row; three converged h/d=1.6 rows);
+    LOO there is leave-out-the-only-example. Machinery: pool now
+    sweeps 2–5, finest-ny dedup, G8-benign acceptance, gap features
+    g·h/g·h²/hinge (bare g excluded: η(h=0)=1); --dry still reproduces
+    v2 2.22%/15.65%. **Iteration-3 propose ✅: sweep-006 PRE-REGISTERED
+    (NOT launched)** — t1_propose.py rewritten (L1–L4 learnings encoded;
+    measured overrides from sweeps 2–5); 11 rows est ~5.5–5.9 h, no
+    ny32: 25 nm coverage ×5 (L1 lin-vs-quad gap-form discrimination at
+    hod 0.5/1.3; Si universality row; champion ny16 convergence row —
+    mesh-shift-transfer prereg η≈10.24 ⇒ E/A≈−6.35e-5, u≈−2540 J/m³,
+    51× S2 row), h/d=1.6 completion ×4 (SiO₂ + Si-λ/d=0.25 ny16 corners
+    + flats; separability test predicts 17.63 two independent ways),
+    λ/d=0.25 h/d=1.0 ny16 mesh row. v3 unblock criteria machine-readable
+    in sweep-006-predictions.json. Runner scripts/run_t1_sweep6.py
+    (--dry-run PASS; flats preloaded from sweep-005; pidfile guard;
+    g8_expected_transition annotation). run_t1_sweep5.py fixed (frozen
+    archived grid — it imported the rewritten proposer's SWEEP5_GRID).
+    Queued as T1-09. **T1-07 sphere–plate: bring-up STARTED** —
+    run_t1_sphereplate.py was untracked (now committed); --row stage
+    docstring-only (NOT implemented); --budget PASS (4742 panels,
+    0.81 GB LU); --timing-probe/--pec-anchor status at the end of this
+    entry's session (see sphereplate.jsonl / diary).
+    docs/t1-sweep-005.md; docs/t1-eta-transfer.md updated;
+    diary/2026-07-13-sweep005-audit-iter3.md.
 
 ## Environment
 

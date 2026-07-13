@@ -85,7 +85,23 @@ spot-checked by orchestrator). docs/s2-benchmark.md. Headlines:
 ### Task T1-05 — Iteration-2 propose: sweep-005 pre-registration [STATUS: DONE] [FABLE]
 Prompt: "With v3 (or v2 + measured sweep-004 truth) propose iteration 2: extend scripts/t1_propose.py to the enlarged validated domain, optimize η AND absolute E/A over (material, gap 25–100 nm, λ/d, h/d) under min-feature constraints (d−h/2 ≥ 5 nm, λ/2 ≥ 5 nm — note gap < 25 nm forbids h/d ≥ 1.6; treat gap-dependence of η as UNMEASURED beyond {50,100} nm and flag any gap-extrapolation as such). Decide the next axis by expected-information: deeper h/d (2.0+?), λ/d=0.25 × h/d=1.6 corner, a 25 nm-gap feasibility row, or first sphere–plate rows. Pre-register predictions to data/t1_surrogate/sweep-005-predictions.json and write scripts/run_t1_sweep5.py reusing the validated sweep-004 machinery (incl. G-gates + cost gate). Commit. Do NOT launch the sweep in this task."
 
-### Task T1-06 — Run sweep-005 [STATUS: RUNNING]
+### Task T1-06 — Run sweep-005 [STATUS: DONE]
+Done 2026-07-12/13 ("SWEEP-005 COMPLETE" in log; audit 2026-07-13).
+10/10 rows (~7 h wall), 8 ok + 2 benign G8 QC_FLAGs (flag indicts the
+ny8 partner — investigated, data usable, no re-run). **Mesh ladder
+CONVERGED: ny16→ny32 +7.58% < 10% ⇒ h/d=1.6 zone UNLOCKED** (Richardson
+prereg 15.14 vs 15.31 = 1.1%). **Gap-transfer FAILED informatively:
+η(25nm)=2.229 = 0.899×η(50nm)** at the trusted point (depth-coupled:
+0.720× at h/d=1.6 ny8). **New absolute record (internal, mesh-soft
+floor): E/A=−5.13e-5 J/m², u=−2054 J/m³ = 41.7× S2 target row** at
+(Au, 25nm, λ/d=0.5, h/d=1.6, min gap exactly 5 nm). Si>Au corner
+ranking is real (mesh-converged). Prediction scoring n=6: median 11.7%,
+max 24.1% (mechanistic hypotheses ~1%; gap-blind v2 10–24%).
+v3 retrain attempt 2 FAILED the gate (4.05%/32.9% vs 2.22%/16%) — data
+gap, not form gap; v2 kept; unblock = sweep-006. Report:
+docs/t1-sweep-005.md; scoring JSON regenerated after scorer fixes
+(QC_FLAG rows now scored, ny-aware matching — old 9.7% median was
+flattered by a dup + a missing row).
 Launched 2026-07-12 10:21 UTC by Claude Code under `setsid` (PID 529930,
 log data/t1_surrogate/sweep-005.log, output sweep-005.jsonl). 10 rows,
 est ~9.6 h; the Au ny32 corner row alone is 3.8–7.5 h — a long silent
@@ -106,6 +122,21 @@ Prompt: "Run scripts/run_t1_sweep5.py in background (log: data/t1_surrogate/swee
 Second geometry family per Blueprint 20 (the classic experimental geometry;
 first honest cross-FAMILY holdout axis for the surrogate).
 Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit. NOTE: T1-06 (sweep-005) is still running under setsid PID 529930 — do NOT launch any Docker work until 'SWEEP-005 COMPLETE' appears in data/t1_surrogate/sweep-005.log. This task is DESIGN-ONLY (mesh + script + PFA validation, no SCUFF runs)."
+
+### Task T1-09 — Run sweep-006 (iteration 3) [STATUS: DISPATCHED]
+Pre-registered 2026-07-13 by the iteration-3 proposer:
+data/t1_surrogate/sweep-006-predictions.json (11 rows: 5×25 nm gap
+coverage incl. the ny16 champion-convergence row, 4×h/d=1.6 zone
+completion at ny16 for SiO₂ + Si-λ/d=0.25, 1×λ/d=0.25 h/d=1.0 ny16,
+1 shared flat; est ~5.5–5.9 h, no ny32; per-row point predictions +
+L1 gap-form discrimination + separability test pre-registered).
+Runner: scripts/run_t1_sweep6.py (--dry-run PASSED; flat baselines
+preloaded from sweep-005; expected G8 soft→converged transitions
+annotated at write time). Same dispatcher rules as T1-06: setsid,
+single instance (pidfile guard), gate DONE on literal
+"SWEEP-006 COMPLETE" in data/t1_surrogate/sweep-006.log, no other
+Docker work while running.
+Prompt: "Run scripts/run_t1_sweep6.py in background under setsid (log: data/t1_surrogate/sweep-006.log), one container at a time, resumable. Gate DONE on 'SWEEP-006 COMPLETE'. After completion: audit (adapt score_sweep005.py; score the 7 pre-registered point predictions; QI gate), then re-run scripts/retrain_eta_v3.py (v3 unblock criteria in the predictions JSON)."
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)

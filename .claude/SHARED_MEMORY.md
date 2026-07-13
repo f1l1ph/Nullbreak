@@ -520,4 +520,37 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   test, not findings. Current measured best remains η=11.50 (mesh-soft).
 
 ---
-Last updated: 2026-07-12 by Claude Code (T1-06: sweep-005 launched, duplicate-instance incident handled)
+Last updated: 2026-07-13 by Claude Code (sweep-005 audit, v3 attempt 2, sweep-006 prereg, sphere-plate bring-up)
+
+## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
+- Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
+  < 10%): h/d=1.6 zone UNLOCKED for training. Gap-transfer FAILED
+  informatively: η(25nm)=0.899×η(50nm) at the trusted point (0.720× at
+  h/d=1.6) — η is gap-dependent below 50 nm, v2 is gap-blind.
+- MIKE RELAY: new absolute record E/A=−5.13e-5 J/m², u=−2054 J/m³ =
+  **41.7× the S2 target row** at (Au, 25nm, λ/d=0.5, h/d=1.6). Quote it
+  as a mesh-soft FLOOR (true value est ~+24% deeper), INTERNAL-ONLY
+  (no independent validation). Not a published-figure claim.
+- The 2 QC_FLAG rows are BENIGN: G8 stamps the flag on the finer row of
+  a deviating ny pair — it indicts the mesh-soft ny8 partner. Standing
+  rule: G8-pair flags on ny≥16 rows = usable best-available truth
+  (~6–9% residual, biased low). sweep-006 runner annotates these
+  `g8_expected_transition` at write time; don't re-investigate.
+- score_sweep005.py had bugs (QC_FLAG rows unscored, ny-blind matching,
+  empty run_ids) — fixed, scoring regenerated: median 11.7% / max 24.1%
+  over n=6 (the old 9.7%/18.9% was flattered by the bugs). Mechanistic
+  pre-registrations scored ~1% (Si mesh-shift 1.0%, Richardson 1.1%).
+- v3 retrain attempt 2: gate FAIL (best 4.05%/32.9% vs 2.22%/16%), v2
+  kept byte-identical. Cause = data counts (1 trusted 25nm row, 3
+  converged corner rows), not model form. Unblock = sweep-006.
+- Sweep-006 PRE-REGISTERED (NOT launched): 11 rows ~5.5–5.9 h, runner
+  scripts/run_t1_sweep6.py (--dry-run green, pidfile guard, flats
+  preloaded from sweep-005). Queued as T1-09; same dispatch rules as
+  T1-06 (setsid, gate DONE on "SWEEP-006 COMPLETE" in the log).
+- T1-07 sphere-plate: run_t1_sphereplate.py was UNTRACKED despite
+  T1-07 "DONE" — now committed. --row (dielectric) is NOT implemented
+  (docstring only). Staged bring-up with Docker free: --budget PASS
+  (4742 panels, 0.81 GB LU), --timing-probe/--pec-anchor in progress —
+  see STATE.md for where it landed.
+- Docker note: sphere-plate anchor may hold the container for ~1-3 h;
+  do NOT dispatch T1-09 (sweep-006) until it's done (one-container rule).

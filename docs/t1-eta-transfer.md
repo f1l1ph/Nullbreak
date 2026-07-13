@@ -141,3 +141,51 @@ box, without retraining.
 mesh ladder at the h/d=1.6 corner (+ Si ny16 probe) to convert mesh-soft
 rows into trainable truth, and 1–2 more λ/d=0.25 rows if that column is
 to enter the trust region.
+
+---
+
+## v3 attempt 2 (2026-07-13, post-sweep-005): gate FAILED again — v2 kept
+
+Sweep-005 delivered what attempt 1 asked for: the ny ladder CONVERGED
+(ny16→ny32 7.58% < 10%; Richardson prereg 1.1% off) so the h/d=1.6
+zone is now backed by mesh-converged truth — and it also measured the
+first 25 nm row, which BROKE gap-invariance: η(25nm)=2.229 vs
+η(50nm)=2.480 at (Au, λ/d=0.5, h/d=1.0), −10.1%, with the ny8 h/d=1.6
+pair at −28% ⇒ the gap coupling grows with depth.
+
+Pool: **39 corrugated rows** (sweeps 2+3+4+5; finest-ny per geometry;
+G8-flagged ny16 rows accepted — the flag indicts their ny8 partner;
+3 ny8-only h/d=1.6 geometries still excluded as mesh-soft). New
+candidates: cubic h/d (now justified) and gap features g·h, g·h²,
+hinge min(g,0)·h with g=log10(gap/50nm); bare g excluded on physics
+(η(h=0)=1 at every gap). `--dry` still reproduces v2's 2.22%/15.65%.
+
+| pool | best form | LOO median | LOO max | gate |
+|---|---|---|---|---|
+| 39 rows, finest-ny, conv. h/d=1.6 in | v2+h³+gm·h | **4.05%** | **32.9%** | FAIL (both) |
+| same, runner-up | v2+h³+p·h³ | 4.07% | 30.8% | FAIL |
+
+**The failure is a data-count problem, not a form problem.** Worst LOO
+rows: Si corner ny16 (30.8–32.9%), SiO₂ diffraction point (17–25%), Au
+λ/d=0.25 corner ny16 (14.6–23.8%), the lone 25 nm row (~10–19%). With
+THREE converged h/d=1.6 rows across three materials and ONE trusted
+25 nm row, leaving any of them out forces a cross-material/cross-gap
+extrapolation — LOO is testing exactly the data we don't have, as it
+should. No feature set can fix a n=1 column.
+
+**Unblock criteria (encoded in sweep-006-predictions.json):**
+≥4 trusted 25 nm corrugated rows spanning h/d 0.5–1.6 (incl. 1 Si);
+≥2 mesh-converged h/d=1.6 rows per material; ≥1 converged λ/d=0.25 row
+outside the corner. Sweep-006 delivers all three axes in 11 rows,
+est ~5.5–5.9 h.
+
+**No-trust zones (updated, machine-readable in eta_ridge.json):**
+- **gap ∉ {50,100} nm** — v2 gap-blind; measured −10% at 25 nm (h/d=1.0),
+  depth-coupled. 25 nm predictions from v2 are systematically HIGH.
+- **h/d ≥ 1.6 at ny8** — mesh-soft (+19–25%); ny16/ny32 converged rows
+  ARE trustworthy (residual ~6–9%, biased low).
+- **λ/d = 0.25 at h/d ≥ 1.0** — v2 underpredicts ~10–14% (measured
+  gradient ≈ half of v2's +30% claim).
+
+**Shipped state:** v2 byte-identical; `no_trust` + `v3_attempt_2026-07-13`
+blocks updated. All numbers LOO CV, not an untouched holdout.
