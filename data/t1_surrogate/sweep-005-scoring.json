@@ -1,0 +1,147 @@
+{
+ "n_rows": 10,
+ "date": "2026-07-13",
+ "data_file": "sweep-005.jsonl",
+ "gates": {
+  "A1_non_ok_rows": [],
+  "A1_qc_flag_rows": [
+   "Au-50nm-lod0.25-hod1.6-w2-ny16",
+   "Si-50nm-lod0.5-hod1.6-w2-ny16"
+  ],
+  "A1_g8_flags_benign": "G8-pair flags land on the FINER row but indict the ny8 partner (mesh-soft, biased low); flagged ny16 rows are best-available truth with ~6-9% residual softness (ladder ratio ~0.4) and ARE scored/audited below",
+  "A2_xi_decay_fail": [],
+  "A3_g8_mesh_dev": 0.07584271735725083,
+  "A3_pass": true,
+  "A4_eta_band_fail": [],
+  "A5_pec_bound_fail": [],
+  "QI_F3": "static configuration: no Ford-Roman sampling-time bound applies; A5 PEC-at-min-gap bound + negative binding energy checked per row"
+ },
+ "scoring": {
+  "per_row": [
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.0-w2",
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.0,
+    "ny_per_lam": 8,
+    "eta_pred": 2.6505,
+    "eta_true": 2.228894835753186,
+    "rel_err": 0.18915435465323133,
+    "pre_reg_hypothesis": "gap-transfer test in the TRUSTED (lod,hod) box: hypothesis eta(25nm) = eta(50nm) = 2.480 MEASURED (sweep-002), within ~10%. If it holds, E/A = -1.54e-5 J/m2 beats the sweep-004 absolute record (-1.418e-5). v2 point prediction 2.651 (its known +6.9% high bias at this point)."
+   },
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.6-w2",
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "ny_per_lam": 8,
+    "eta_pred": 9.4067,
+    "eta_true": 8.277529920121676,
+    "rel_err": 0.13641389288529765,
+    "pre_reg_hypothesis": "feasibility-boundary row (min local gap exactly 5 nm). Floor hypothesis eta>=11.5 (50 nm ny8 floor) -> E/A ~ -7.1e-5 J/m2, u ~ -2854 J/m3. Mesh-soft AND gap-extrapolated: exploratory."
+   },
+   {
+    "run_id": "Au-50nm-lod0.25-hod1.6-w2",
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 1.6,
+    "ny_per_lam": 8,
+    "eta_pred": 12.2374,
+    "eta_true": 13.549463356984656,
+    "rel_err": 0.09683507917738288,
+    "pre_reg_hypothesis": "gradient-amplification test: v2 says 12.24 (+30% over 9.41 at lod=0.5); measured h/d=1.0 gradient is only +6.2% (2.634 vs 2.480). Test: eta8(0.25,1.6) vs eta8(0.5,1.6)=11.50."
+   },
+   {
+    "run_id": "Au-50nm-lod0.25-hod1.6-w2-ny16",
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 1.6,
+    "ny_per_lam": 16,
+    "eta_pred": 12.2374,
+    "eta_true": 16.131479539192316,
+    "rel_err": 0.2413963040235359,
+    "pre_reg_hypothesis": "own G8 pair (slope 20.1 \u2014 expect mesh shift >= the +23.7% seen at slope 10)."
+   },
+   {
+    "run_id": "Si-50nm-lod0.5-hod1.6-w2-ny16",
+    "material": "Si",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "ny_per_lam": 16,
+    "eta_pred": 15.398,
+    "eta_true": 15.556210822788994,
+    "rel_err": 0.010170267335103515,
+    "pre_reg_hypothesis": "material-independent-mesh-shift hypothesis: 12.445*1.2373=15.40. Ranking pre-registration: Si stays above Au(ny16)=14.23 iff the sweep-004 inversion is real physics."
+   },
+   {
+    "run_id": "Au-50nm-lod0.5-hod1.6-w2-ny32",
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "ny_per_lam": 32,
+    "eta_pred": 15.14,
+    "eta_true": 15.310040540042488,
+    "rel_err": 0.011106472226363908,
+    "pre_reg_hypothesis": "mesh ladder anchor: pre-register eta(ny32) in (14.23, 17.0], Richardson p=2 point estimate 15.14 (p=1 would give 16.96). eta_pfa(0.8)=16.98 is NOT a strict bound here \u2014 measured eta exceeds PFA by 7-14% at lam/d<=0.5, h/d=1.0; only eta > 1.3x PFA would be suspect. Gate: |ny32-ny16|/ny16 < 10% => h/d=1.6 zone unlocked for v3 training."
+   }
+  ],
+  "n_scored": 6,
+  "median_rel_err": 0.11662448603134026,
+  "max_rel_err": 0.2413963040235359,
+  "ny32_rows": {
+   "n": 1,
+   "median_rel_err": 0.011106472226363908
+  },
+  "ny16_rows": {
+   "n": 2,
+   "median_rel_err": 0.1257832856793197
+  },
+  "ny8_rows": {
+   "n": 3,
+   "median_rel_err": 0.13641389288529765
+  }
+ },
+ "best": {
+  "run_id": "Au-25nm-lod0.5-hod1.6-w2",
+  "material": "Au",
+  "gap_nm": 25,
+  "lam_over_d": 0.5,
+  "h_over_d": 1.6,
+  "nwave": 2,
+  "ny_per_lam": 8,
+  "eta_true": 8.277529920121676,
+  "eta_over_pfa": 0.4876217625671674,
+  "E_per_A_J_m2": -5.134866908537493e-05,
+  "u_mean_J_m3": -2053.946763414997,
+  "min_local_gap_nm": 4.999999999999999,
+  "pec_bound_ratio_min_gap": 0.014809914799922918,
+  "status": "ok",
+  "s2_target_E_per_A": -1.2324524938130815e-06,
+  "s2_margin_factor": 41.66381206833167
+ },
+ "mesh_ladder": {
+  "corner": "Au-50nm-lod0.5-hod1.6",
+  "eta_ny8_sweep004": 11.50169291622483,
+  "eta_ny16_sweep004": 14.230742368783023,
+  "eta_ny32_sweep005": 15.310040540042488,
+  "pct_dev_ny16_to_ny32": 0.07584271735725083,
+  "pass": true,
+  "verdict": "UNLOCKED",
+  "pre_reg_interval": [
+   14.23,
+   17.0
+  ],
+  "richardson_point_est": 15.14,
+  "si_ny16": {
+   "eta": 15.556210822788994,
+   "eta_pred_at_this_ny": 15.398
+  },
+  "si_vs_au_ranking": "Si > Au"
+ }
+}
