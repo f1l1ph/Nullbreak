@@ -155,7 +155,13 @@ sane; data/t1_surrogate/sphereplate-probe.json). Full GL-8 anchor est
 timeout since raised to 21600 s). NOTE: --row (dielectric) is
 docstring-only, NOT implemented — implement only after the PEC anchor
 passes its 15% PFA gate.
-Prompt: "AFTER 'SWEEP-006 COMPLETE': run `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &` (single container, ~3.7 h; appends verdict row to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA with expected sign BELOW PFA magnitude by O(d/R)=5%). Gate DONE on the JSON row appearing with 'pass'. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
+AUTO-CHAINED (2026-07-13 17:56): scripts/launch_anchor_after_sweep6.sh
+is RUNNING (PID 618721) — it polls sweep-006.log for the COMPLETE
+marker, then execs the anchor itself (log sphereplate-anchor.log).
+DO NOT launch --pec-anchor manually: it has NO pidfile guard, a second
+instance would race the container. This task = VERIFY the chained
+anchor's verdict row, don't start one.
+Prompt: "AFTER 'SWEEP-006 COMPLETE': the anchor should have been auto-launched by launch_anchor_after_sweep6.sh (check `pgrep -f '[r]un_t1_sphereplate'` + data/t1_surrogate/sphereplate-anchor.log; only if BOTH show nothing, launch manually: `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &`). ~3.7 h, single container; verdict row appends to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA, expected sign BELOW PFA magnitude by O(d/R)=5%. Gate DONE on the JSON row appearing. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)
