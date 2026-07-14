@@ -1,0 +1,1 @@
+{"run_id": "PEC-sphereplate-R20.0d", "d_sim_um": 1.0, "ratio_R_over_d": 20.0, "panels": {"sphere": 4490, "plate": 252}, "E_scuff_J": -2.3845031687733745e-20, "E_pfa_J": -2.723118325621068e-20, "rel_dev_vs_pfa": 0.12434830821039135, "wall_s": 11270.1, "gate": 0.15, "pass": true, "expected_sign": "scuff BELOW pfa magnitude by O(d/R)", "timestamp": "2026-07-14T02:09:48+00:00"}
