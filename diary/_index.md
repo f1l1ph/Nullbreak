@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-14-t1-07-anchor-pass-au-row]] — sweep-006 COMPLETE (11 rows, audit pending); PEC sphere–plate anchor PASS (+12.4% vs PFA, correct sign); --row dielectric stage implemented (closed slab, dielectric RAM budget, T=0 Lifshitz-PFA reference validated to 1e-12, Au/PEC=0.93); Au row launched (T1-07c, band gate (0,0.25))
 - [[2026-07-13-sweep005-audit-iter3]] — sweep-005 audit (mesh ladder CONVERGED, h/d=1.6 unlocked; gap-dependence real: η(25nm)=0.899×η(50nm); record E/A −5.13e-5 J/m² = 41.7× S2 row, mesh-soft floor); QC_FLAGs benign (G8 flags the wrong row); scorer fixed (median 9.7%→11.7%, honest); v3 attempt 2 FAIL (data gap); sweep-006 pre-registered; sphere-plate bring-up started
 - [[2026-07-12-t1-08-xu-chan-resolved]] — T1-08: "Xu/Chan 2021 ~500× vs PFA" resolved — actually Wang et al.; PFA-denominator artifact, NOT an S2 lever; claim-blocking flag cleared; best experiment-vs-SCUFF anchor found
 - [[2026-07-12-iter2-propose]] — T1-05: sweep-005 pre-registered (mesh ladder primary + 25nm gap + λ/d=0.25 corner; h/d≥2.0 proven infeasible; PFA-ceiling assumption corrected; NOT launched)

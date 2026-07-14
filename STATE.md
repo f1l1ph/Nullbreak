@@ -7,7 +7,7 @@ date: 2026-07-09
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-13 (sweep-005 COMPLETE + audited: mesh ladder converged, h/d=1.6 unlocked, gap-dependence measured, record E/A −5.13e-5 J/m² = 41.7× S2 row; v3 attempt-2 gate FAIL → v2 kept; sweep-006 pre-registered as T1-09; T1-07 sphere–plate bring-up running)
+**Last updated:** 2026-07-14 (SWEEP-006 COMPLETE 23:01Z — 11 rows written, scoring/audit pending under T1-09; T1-07b PEC sphere–plate anchor **PASS**: dev vs PFA +12.4%, gate |dev|<15%, correct sign [scuff below PFA magnitude], 3.1 h wall; --row dielectric stage implemented + validated: --pfa-selftest quadrature 1e-12 vs PEC closed forms, Au/PEC PFA ratio 0.93 at d=1 µm, --row-budget Au 2482 panels / 0.89 GB LU OK; **Au row RUNNING** since ~02:30Z as T1-07c, verdict appends to data/t1_surrogate/sphereplate.jsonl, band gate dev ∈ (0, 0.25) vs Au Lifshitz-PFA — one-container rule: no other Docker work until it lands)
 
 ## Current Phase
 

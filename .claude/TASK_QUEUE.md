@@ -123,7 +123,14 @@ Second geometry family per Blueprint 20 (the classic experimental geometry;
 first honest cross-FAMILY holdout axis for the surrogate).
 Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit. NOTE: T1-06 (sweep-005) is still running under setsid PID 529930 — do NOT launch any Docker work until 'SWEEP-005 COMPLETE' appears in data/t1_surrogate/sweep-005.log. This task is DESIGN-ONLY (mesh + script + PFA validation, no SCUFF runs)."
 
-### Task T1-09 — Run sweep-006 (iteration 3) [STATUS: DISPATCHED]
+### Task T1-09 — Run sweep-006 (iteration 3) [STATUS: RUN-DONE, AUDIT PENDING] [FABLE]
+RUN GATE MET 2026-07-13 23:01Z: literal "SWEEP-006 COMPLETE" in
+data/t1_surrogate/sweep-006.log, 11/11 rows in sweep-006.jsonl (last
+rows: Si h/d=1.6 η=16.87 [ok], one SiO₂ QC_FLAG η=10.82). REMAINING
+per the prompt: audit (adapt score_sweep005.py, score the 7 point
+predictions, QI gate) + retrain_eta_v3.py — NOT started; blocked on
+the one-container rule until T1-07c (Au row, running) finishes for
+any Docker re-runs, but pure-Python scoring can start now.
 LAUNCHED 2026-07-13 ~18:0x UTC by Claude Code under setsid (PID 618104,
 pidfile data/t1_surrogate/sweep-006.pid, log sweep-006.log). INCIDENT
 (T1-02 pattern, 3rd occurrence): the dispatcher marked this task
@@ -131,8 +138,11 @@ DISPATCHED→DONE on idle+commits while sweep-006 had NEVER RUN (no
 process, no log, no jsonl — the commits were the audit session's).
 Status corrected to DISPATCHED. THE DONE GATE IS THE LITERAL
 "SWEEP-006 COMPLETE" IN data/t1_surrogate/sweep-006.log — never
-idle+commits, and DISPATCHED means "verify the process exists"
-(pgrep -f "[r]un_t1_sweep6"), not "assume it does".
+    idle+commits, and DISPATCHED means "verify the process exists"
+    (pgrep -f "[r]un_t1_sweep6"), not "assume it does".
+    **4th occurrence (2026-07-13 cron): dispatcher marked DONE on
+    idle+commits again while PID 618104 was running (4/11 rows done,
+    Docker container active).** Queue corrected back to DISPATCHED.
 Pre-registered 2026-07-13 by the iteration-3 proposer:
 data/t1_surrogate/sweep-006-predictions.json (11 rows: 5×25 nm gap
 coverage incl. the ny16 champion-convergence row, 4×h/d=1.6 zone
@@ -147,7 +157,12 @@ single instance (pidfile guard), gate DONE on literal
 Docker work while running.
 Prompt: "Run scripts/run_t1_sweep6.py in background under setsid (log: data/t1_surrogate/sweep-006.log), one container at a time, resumable. Gate DONE on 'SWEEP-006 COMPLETE'. After completion: audit (adapt score_sweep005.py; score the 7 pre-registered point predictions; QI gate), then re-run scripts/retrain_eta_v3.py (v3 unblock criteria in the predictions JSON)."
 
-### Task T1-07b — Sphere–plate PEC anchor run [STATUS: DISPATCHED]
+### Task T1-07b — Sphere–plate PEC anchor run [STATUS: DONE — PASS] [FABLE]
+VERDICT 2026-07-14 02:09Z (chained launch worked; row in
+data/t1_surrogate/sphereplate.jsonl): E_scuff −2.385e-20 J vs PFA
+−2.723e-20 J, dev **+12.4%** < 15% gate, sign correct (scuff BELOW
+PFA magnitude; +12.4% ≈ known PEC θ₁·d/R ~7% + mesh residual),
+wall 11270 s. Follow-up (pass branch) executed as T1-07c below.
 Bring-up state (2026-07-13): --budget PASS (4742 panels, 0.81 GB LU,
 ~1.0 GiB observed); --timing-probe PASS (1673 s per ξ; integrand sign
 sane; data/t1_surrogate/sphereplate-probe.json). Full GL-8 anchor est
@@ -162,6 +177,29 @@ DO NOT launch --pec-anchor manually: it has NO pidfile guard, a second
 instance would race the container. This task = VERIFY the chained
 anchor's verdict row, don't start one.
 Prompt: "AFTER 'SWEEP-006 COMPLETE': the anchor should have been auto-launched by launch_anchor_after_sweep6.sh (check `pgrep -f '[r]un_t1_sphereplate'` + data/t1_surrogate/sphereplate-anchor.log; only if BOTH show nothing, launch manually: `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &`). ~3.7 h, single container; verdict row appends to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA, expected sign BELOW PFA magnitude by O(d/R)=5%. Gate DONE on the JSON row appearing. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
+
+### Task T1-07c — Sphere–plate Au dielectric row [STATUS: DISPATCHED] [FABLE]
+LAUNCHED 2026-07-14 ~02:30Z under setsid (pgrep -f
+"[r]un_t1_sphereplate.py --row Au"; log sphereplate-row-au.log).
+--row implemented 2026-07-14 (pass branch of T1-07b): closed Au slab
+(1 µm thick, OpenCASCADE Box) + coarser row mesh (LC_FINE_ROW=0.55,
+PLATE_HALF_ROW=2.5 — dielectric = 2 currents/edge → 3 unk/panel →
+4× LU RAM at equal mesh, so the PEC mesh would NOT fit the box).
+Validated before launch: --pfa-selftest (T=0 Lifshitz quadrature vs
+PEC closed forms, dev ~1e-12; Au/PEC PFA ratio 0.93 at d=1 µm) and
+--row-budget Au (2482 panels, 7446 unk, 0.89 GB LU, OK). Units trap
+handled by reusing the sweep's MATERIAL_BLOCKS (Eps(w) in rad/s).
+GATE: verdict row "Au-sphereplate-R20.0d" appends to
+data/t1_surrogate/sphereplate.jsonl; pass = dev vs Au Lifshitz-PFA
+in band (0, 0.25) — same sign as the PEC control's +12.4% — AND
+eta_vs_pec_anchor ∈ (0.2, 1) (expect ~0.9). Est 4–8 h (dielectric
+assembly 2–4× PEC/ξ; container timeout 36000 s). One-container rule:
+no other Docker work until the row lands. If pass: Si/SiO₂ rows are
+one command each (--row Si / --row SiO2) but check RAM first — Si
+eps(0)=11.9 is fine, mesh unchanged. If fail: inspect whether dev
+sits above band (mesh too coarse → lower LC_FINE_ROW toward 0.45,
+re-budget) vs below 0 (model/units bug → check .byXi integrand sign
+and eps at the smallest ξ node ~1.8e13 rad/s, eps_Au ≈ 1.5e5).
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)

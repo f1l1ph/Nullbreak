@@ -562,3 +562,15 @@ Last updated: 2026-07-13 by Claude Code (sweep-005 audit, v3 attempt 2, sweep-00
   MIKE: DISPATCHED must mean "process verified running"
   (pgrep -f "[r]un_t1_sweep6"); DONE gate = "SWEEP-006 COMPLETE" in
   data/t1_surrogate/sweep-006.log. No other Docker work until then.
+- 2026-07-14: SWEEP-006 COMPLETE (23:01Z, 11/11 rows; Si h/d=1.6
+  η=16.87; audit/scoring NOT done — T1-09 remainder, pure Python,
+  can run anytime). PEC sphere-plate anchor **PASS** (+12.4% vs PFA,
+  correct sign, 3.1 h) — chained launcher worked. --row dielectric
+  stage IMPLEMENTED + validated (--pfa-selftest 1e-12 vs PEC closed
+  forms, Au/PEC PFA 0.93 @ 1 µm; --row-budget Au 0.89 GB OK —
+  dielectric = 3 unk/panel = 4x PEC RAM, hence coarser row mesh).
+  **Au row RUNNING** since ~02:30Z (T1-07c, pgrep -f
+  "[r]un_t1_sphereplate.py --row Au", log sphereplate-row-au.log,
+  est 4-8 h). DONE gate: "Au-sphereplate-R20.0d" row in
+  sphereplate.jsonl, pass = dev in (0, 0.25) + eta_vs_pec ~0.9.
+  MIKE: one-container rule — no Docker dispatches until it lands.
