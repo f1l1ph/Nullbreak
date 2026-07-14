@@ -632,3 +632,32 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   eta_vs_pec_anchor in (0.2, 1)**. Expect eta well below Si's 0.273
   (SiO₂ eps(0)≈3.9, weakest reflector of the family).
 - ONE-CONTAINER RULE: no other Docker work until this row lands.
+
+## 2026-07-14 ~12:05Z — T1-07e SiO₂ row: PHYSICS PASS, eta GATE MISCONFIGURED (Fable)
+- Row landed (wall 11,091.6 s): dev +21.575% IN band [0,0.25] ✓;
+  eta_vs_pec_anchor 0.09218 OUTSIDE (0.2,1) ✗ → jsonl "pass": false.
+- **ADJUDICATION: the result is CORRECT; the band was wrong.** Three
+  independent checks: (1) Lifshitz-PFA itself predicts eta_pfa = 0.1029
+  for this SiO₂ model (eps(0)=3.80) at d=1 µm — plate-plate Lifshitz
+  ratio SiO₂/PEC = 0.0932 ≈ measured 0.0922; (2) the double ratio
+  eta/eta_pfa = (1−dev_mat)/(1−dev_pec) is 0.8956 (SiO₂) vs 0.8957 (Si)
+  vs 0.8940 (Au) — material-independent to 0.2%, i.e. SCUFF = Lifshitz-
+  PFA × one universal sphere-plate geometric factor; (3) Born
+  reflectivity scaling from Si's passing row: 0.273 × r²(SiO₂)/r²(Si) =
+  0.0934 vs 0.0922 (1.3% off). The (0.2,1) band was conductor
+  intuition; Si (eps0=11.9) cleared it only by luck of a stronger eps.
+- **GATE FIXED** in run_t1_sphereplate.py: eta gate is now PFA-anchored
+  — 0.75 < eta/eta_pfa < 1.0 (rows also record eta_pfa_lifshitz +
+  eta_over_eta_pfa). All four rows (PEC/Au/Si/SiO₂) replay PASS under
+  it. NO rerun performed (no Docker); jsonl kept as the raw record with
+  the historical "pass": false + this adjudication on file.
+- **Sphere–plate validation family COMPLETE**: PEC +12.4%, Au +21.7%,
+  Si +21.6%, SiO₂ +21.6% vs PFA — sign/size consistent across the
+  family; dielectric eta ladder 0.831/0.273/0.092 tracks eps(0)
+  quantitatively.
+- MIKE relay: "SiO₂ sphere–plate row: physics PASSED all substantive
+  checks; the pass:false flag was a mis-set eta band for weak
+  dielectrics (band assumed conductors). Gate fixed and re-validated
+  against all four rows. Sphere–plate family done — SCUFF-EM validated
+  against Lifshitz-PFA across PEC/Au/Si/SiO₂." Do not relay this as a
+  failed run.

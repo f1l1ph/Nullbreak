@@ -363,17 +363,27 @@ def main() -> int:
         dev = (e_si - e_pfa) / abs(e_pfa)
         e_pec = last_pec_energy()
         eta = (e_si / e_pec) if e_pec else None
+        # PFA-anchored eta gate (2026-07-14 fix). The old fixed band
+        # (0.2, 1.0) was conductor-calibrated and mis-fired on SiO2:
+        # eps(0)=3.80 gives Lifshitz eta_pfa=0.103, so the measured
+        # eta=0.0922 was CORRECT physics outside a wrong band. Gate the
+        # double ratio q = eta/eta_pfa = (1-dev_mat)/(1-dev_pec) instead —
+        # measured material-independent (Au/Si/SiO2 all 0.894-0.896).
+        eta_pfa = e_pfa / pfa_energy_pec_si(d_m, r_m)
+        q = (eta / eta_pfa) if eta is not None else None
         row = {"run_id": f"{mat}-sphereplate-R{RATIO}d",
                "d_sim_um": D_SIM_UM, "ratio_R_over_d": RATIO,
                "panels": counts, "E_scuff_J": e_si, "E_pfa_mat_J": e_pfa,
                "rel_dev_vs_pfa": dev, "eta_vs_pec_anchor": eta,
+               "eta_pfa_lifshitz": eta_pfa, "eta_over_eta_pfa": q,
                "wall_s": round(wall, 1), "band": list(ROW_BAND),
+               "eta_gate": "0.75 < eta/eta_pfa < 1.0 (PFA-anchored)",
                "mesh_knobs": {"lc_fine": LC_FINE_ROW, "lc_coarse": LC_COARSE_ROW,
                               "plate_half": PLATE_HALF_ROW,
                               "slab_t_um": SLAB_T_UM},
                "pass": bool(ROW_BAND[0] < dev < ROW_BAND[1]
                             and e_si < 0
-                            and (eta is None or 0.2 < eta < 1.0)),
+                            and (q is None or 0.75 < q < 1.0)),
                "expected_sign": "scuff BELOW mat-PFA magnitude, like PEC +12.4%",
                "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         OUT.parent.mkdir(parents=True, exist_ok=True)

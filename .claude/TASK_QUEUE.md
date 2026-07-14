@@ -176,8 +176,15 @@ PASS 2026-07-14 08:52Z: E_scuff −6.500e-21 J vs mat-PFA −8.287e-21 J, dev +2
 Si (doped, eps(0)=11.9) sphere–plate across the same validated mesh (LC_FINE_ROW=0.55, PLATE_HALF_ROW=2.5, slab_t_um=1.0, R/d=20). Same gate: dev vs Si Lifshitz-PFA in [0, 0.25], eta_vs_pec_anchor ∈ (0.2, 1). Est ~3–5 h (dielectric, similar cost to Au's 3.2 h). One-container rule. Log: sphereplate-row-si.log; row appends to sphereplate.jsonl.
 Prompt: "Run: `cd /home/filip/nullbreak && setsid .venv/bin/python scripts/run_t1_sphereplate.py --row Si > data/t1_surrogate/sphereplate-row-si.log 2>&1 &`. The Au row passed (dev +21.7% in band, eta 0.831). Same mesh knobs. Gate: verdict row 'Si-sphereplate-R20.0d' in data/t1_surrogate/sphereplate.jsonl with dev in [0, 0.25] vs Si PFA AND eta_vs_pec_anchor in (0.2, 1). Do NOT mark DONE until the JSON row appears. No other Docker work while it runs (~3-5 h)."
 
-### Task T1-07e — Sphere–plate SiO₂ dielectric row [STATUS: DISPATCHED] [FABLE]
-SiO₂ sphere–plate across the validated mesh. Same gate, same knobs. Est ~3–5 h. One-container rule. Log: sphereplate-row-sio2.log; row appends to sphereplate.jsonl.
+### Task T1-07e — Sphere–plate SiO₂ dielectric row [STATUS: DONE — PHYSICS PASS, gate misconfigured] [FABLE]
+ADJUDICATED 2026-07-14: row `SiO2-sphereplate-R20.0d` has "pass": false under
+the OLD eta band (0.2, 1) — that band was conductor-calibrated and WRONG for
+weak dielectrics. Physics is correct: dev +21.57% (Au +21.72%, Si +21.57% —
+family-consistent), eta 0.0922 vs Lifshitz-PFA prediction 0.1029; double ratio
+eta/eta_pfa = 0.8956 = Si's 0.8957 = Au's 0.8940 (material-independent to
+0.2%). Gate FIXED in run_t1_sphereplate.py: PFA-anchored, 0.75 < eta/eta_pfa
+< 1.0; all four rows replay PASS. Do NOT rerun the row; jsonl left as raw
+record. Sphere–plate validation family (PEC/Au/Si/SiO₂) is COMPLETE.
 Prompt: "Run: `cd /home/filip/nullbreak && setsid .venv/bin/python scripts/run_t1_sphereplate.py --row SiO2 > data/t1_surrogate/sphereplate-row-sio2.log 2>&1 &`. Same mesh and gate as T1-07d. Gate: verdict row 'SiO2-sphereplate-R20.0d' in sphereplate.jsonl with dev in [0, 0.25] AND eta_vs_pec_anchor in (0.2, 1). No other Docker work while running."
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]

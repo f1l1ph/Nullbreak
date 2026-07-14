@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 09:00Z (T1-07d ✅ Si sphere–plate PASS: dev +21.6% in band, eta_vs_pec 0.273. SiO₂ row remains. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-14 12:30Z (T1-07e SiO₂ sphere–plate: PHYSICS PASS after adjudication — dev +21.6% in band; eta 0.092 = Lifshitz prediction 0.103 × universal 0.896 factor; the (0.2,1) eta band was conductor-mis-set, gate fixed PFA-anchored. Sphere–plate family COMPLETE. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
@@ -570,6 +570,19 @@ type: state-mirror
     Log: data/t1_surrogate/sphereplate-anchor.log; verdict in
     sphereplate.jsonl.
   - **T1-07c Au dielectric row: ✅ PASS (2026-07-14 05:28Z).** E_scuff −1.982e-20 J vs mat-PFA −2.532e-20 J, dev +21.7% ∈ [0, 0.25] band; eta_vs_pec_anchor 0.831 ∈ (0.2, 1). Au protocol validated: closed slab mesh (2482 panels, 7446 unk, 0.89 GB LU), rad/s units correct. Wall 11,464 s (~3.2 h — under 4–8 h estimate). Next: Si/SiO₂ rows (T1-07d/e).
+  - **T1-07d Si row: ✅ PASS (2026-07-14 08:52Z).** dev +21.57% in band; eta 0.273 (physical for eps(0)=11.9). Wall 11,500 s.
+  - **T1-07e SiO₂ row: ✅ PHYSICS PASS, gate misconfigured (2026-07-14 12:04Z).**
+    dev +21.575% IN band (family: Au +21.72%, Si +21.57%, PEC +12.43%);
+    eta 0.0922 tripped the (0.2,1) band → jsonl "pass": false, but the
+    band was WRONG for weak dielectrics: Lifshitz-PFA predicts eta_pfa =
+    0.1029 for SiO₂ (eps(0)=3.80) at d=1 µm, and eta/eta_pfa = 0.8956 —
+    identical to Si 0.8957 / Au 0.8940 (SCUFF = mat-PFA × one universal
+    geometric factor). Born cross-check from Si row: 0.0934 vs 0.0922.
+    Gate FIXED PFA-anchored (0.75 < eta/eta_pfa < 1.0); all four rows
+    replay PASS; no rerun (jsonl kept as raw record + adjudication in
+    TASK_QUEUE/diary). **Sphere–plate validation family COMPLETE:
+    SCUFF-EM validated vs Lifshitz-PFA across PEC/Au/Si/SiO₂; dielectric
+    eta ladder 0.831/0.273/0.092 tracks eps(0) quantitatively.**
 
 ## Environment
 

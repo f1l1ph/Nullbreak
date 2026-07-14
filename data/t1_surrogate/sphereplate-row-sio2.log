@@ -1,0 +1,27 @@
+{
+ "run_id": "SiO2-sphereplate-R20.0d",
+ "d_sim_um": 1.0,
+ "ratio_R_over_d": 20.0,
+ "panels": {
+  "sphere": 2342,
+  "slab": 140
+ },
+ "E_scuff_J": -2.1980657087132335e-21,
+ "E_pfa_mat_J": -2.8027593727261343e-21,
+ "rel_dev_vs_pfa": 0.21574940392572445,
+ "eta_vs_pec_anchor": 0.09218128696570164,
+ "wall_s": 11091.6,
+ "band": [
+  0.0,
+  0.25
+ ],
+ "mesh_knobs": {
+  "lc_fine": 0.55,
+  "lc_coarse": 10.0,
+  "plate_half": 2.5,
+  "slab_t_um": 1.0
+ },
+ "pass": false,
+ "expected_sign": "scuff BELOW mat-PFA magnitude, like PEC +12.4%",
+ "timestamp": "2026-07-14T12:04:33+00:00"
+}
