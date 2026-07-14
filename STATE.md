@@ -1,13 +1,13 @@
 ---
 tags: [state]
 type: state-mirror
-status: active
-date: 2026-07-09
----
+|status: active
+|date: 2026-07-14
+|---
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 (SWEEP-006 COMPLETE 23:01Z — 11 rows written, scoring/audit pending under T1-09; T1-07b PEC sphere–plate anchor **PASS**: dev vs PFA +12.4%, gate |dev|<15%, correct sign [scuff below PFA magnitude], 3.1 h wall; --row dielectric stage implemented + validated: --pfa-selftest quadrature 1e-12 vs PEC closed forms, Au/PEC PFA ratio 0.93 at d=1 µm, --row-budget Au 2482 panels / 0.89 GB LU OK; **Au row RUNNING** since ~02:30Z as T1-07c, verdict appends to data/t1_surrogate/sphereplate.jsonl, band gate dev ∈ (0, 0.25) vs Au Lifshitz-PFA — one-container rule: no other Docker work until it lands)
+**Last updated:** 2026-07-14 (cron: T1-07c Au sphere–plate row RUNNING Xi 3/8, est ~3 h remaining; sweep-006 complete, audit pending as T1-09a)
 
 ## Current Phase
 
