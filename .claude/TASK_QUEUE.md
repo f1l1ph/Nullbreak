@@ -123,11 +123,22 @@ Second geometry family per Blueprint 20 (the classic experimental geometry;
 first honest cross-FAMILY holdout axis for the surrogate).
 Prompt: "Design + validate a sphere–plate SCUFF-EM protocol: gmsh sphere mesh above a finite plate patch (budget panels for the 2-core box — pin cost before any grid), anchor = PFA E(d) = 2πR·E_pp(d) for R ≫ d (start R/d ≥ 20, Au + PEC control). Gate: PEC control within 10% of PFA before ANY dielectric batch (units trap: MATERIAL Eps(w) takes rad/s; --Xi takes scuff units 3e14 rad/s). Deliverable: scripts/run_t1_sphereplate.py + 2 validated anchor rows + docs. Commit. NOTE: T1-06 (sweep-005) is still running under setsid PID 529930 — do NOT launch any Docker work until 'SWEEP-005 COMPLETE' appears in data/t1_surrogate/sweep-005.log. This task is DESIGN-ONLY (mesh + script + PFA validation, no SCUFF runs)."
 
-### Task T1-09a — Sweep-006 audit + scoring + v3 retrain [STATUS: PENDING] [FABLE]
-Sweep-006 RUN COMPLETE (2026-07-13 23:01Z, 11/11 rows). REMAINING:
-audit (adapt score_sweep005.py, score 7 pre-registered point predictions,
-QI gate) + retrain_eta_v3.py (v3 unblock). Pure Python — no Docker
-contention with T1-07c. Prompt: "Sweep-006 is complete (11 rows, 2 QC_FLAG
+### Task T1-09a — Sweep-006 audit + scoring + v3 retrain [STATUS: DONE] [FABLE]
+Done 2026-07-14. 11/11 rows, 0 incidents; 2 QC_FLAGs benign
+(pre-annotated). **Prereg scoring median 3.03% / max 9.76% (n=7) —
+best loop iteration (17.8%→11.7%→3.03%).** Champion CONVERGED:
+η=10.382 (Au, 25nm, λ/d=0.5, h/d=1.6, ny16) ⇒ E/A=−6.44e-5 J/m²,
+u=−2576 J/m³ = **52.3× S2 target row** (internal-only; at the 5 nm
+feature floor — family maxed at 25 nm). New best η=16.870 (Si λ/d=0.25
+corner); separability held (4.5%<5%); 25 nm gap ratio
+material-universal (0.32%); λ/d=0.25 ny shift only +2.0% (model-miss
+zone, not mesh). **v3 attempt 3: gate FAIL (3.84%/78.6% vs
+2.22%/16%) → v2 kept. Diagnosis now FORM: corner faces are n=1 (LOO=
+extrapolation), log η super-cubic in h/d. Recommended next: formalize
+the t1_propose.py hybrid (what scored 3.03%) as v3 w/ own prereg gate,
+or ~6–10 corner-replication rows.** QI PASS (static, ~3e-2 ħ).
+docs/t1-sweep-006.md; scripts/score_sweep006.py;
+diary/2026-07-14-sweep006-audit.md. Prompt: "Sweep-006 is complete (11 rows, 2 QC_FLAG
 at SiO2-50nm-lod0.5-hod1.6 and Au-25nm-lod0.5-hod1.6). Adapt
 score_sweep005.py to score the 7 pre-registered point predictions in
 sweep-006-predictions.json against SCUFF truth. Then run
@@ -157,7 +168,7 @@ instance would race the container. This task = VERIFY the chained
 anchor's verdict row, don't start one.
 Prompt: "AFTER 'SWEEP-006 COMPLETE': the anchor should have been auto-launched by launch_anchor_after_sweep6.sh (check `pgrep -f '[r]un_t1_sphereplate'` + data/t1_surrogate/sphereplate-anchor.log; only if BOTH show nothing, launch manually: `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &`). ~3.7 h, single container; verdict row appends to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA, expected sign BELOW PFA magnitude by O(d/R)=5%. Gate DONE on the JSON row appearing. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
 
-### Task T1-07c — Sphere–plate Au dielectric row [STATUS: DISPATCHED] [FABLE]
+### Task T1-07c — Sphere–plate Au dielectric row [STATUS: DONE] [FABLE]
 LAUNCHED 2026-07-14 ~02:30Z under setsid (pgrep -f
 "[r]un_t1_sphereplate.py --row Au"; log sphereplate-row-au.log).
 --row implemented 2026-07-14 (pass branch of T1-07b): closed Au slab

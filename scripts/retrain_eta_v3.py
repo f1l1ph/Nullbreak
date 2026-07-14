@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T1-03/iter-3: v3 eta-ridge retrain on pooled sweep-002..005 corrugated rows.
+"""T1-03/iter-3+4: v3 eta-ridge retrain on pooled sweep-002..006 corrugated rows.
 
 Same conventions as v2 (eta_transfer_analysis.py): target log10(eta),
 ridge lambda 1e-3, material coupling via p = 1 - (eps0-1)/(eps0+1)
@@ -23,6 +23,13 @@ Sweep-005 changes vs the first (failed) v3 attempt:
   25 nm row, any gap coefficient is single-row-determined and its LOO
   error is a pure extrapolation test — expected to gate-fail until
   sweep-006 supplies more 25 nm rows.
+
+Sweep-006 changes (2026-07-14, unblock criteria from the predictions
+JSON all met): 5 trusted 25 nm corrugated rows (4 Au spanning hod
+0.5-1.6 + 1 Si), 3 mesh-converged Au h/d=1.6 geometries, SiO2 + Si
+corner rows at ny16, and a lod=0.25 ny16 row outside the corner. The
+gap features (g*h, gm*h, ...) are now multi-row-determined; measured
+gap ratio is material-universal within 0.4% (H2, sweep-006 scoring).
 
 Model selection: leave-one-out CV over the pooled set; best candidate by
 LOO median (tie -> fewer features). Ship gate (task T1-03, absolute):
@@ -156,21 +163,27 @@ GATE_MAX = 0.16                      # task T1-03 gate
 def main() -> int:
     dry = "--dry" in sys.argv
     with_16 = "--with-16" in sys.argv
-    rows = load_rows((2, 3) if dry else (2, 3, 4, 5), with_16=with_16)
+    rows = load_rows((2, 3) if dry else (2, 3, 4, 5, 6), with_16=with_16)
     if not dry:
+        # sweep-006's Au lod0.25 hod1.0 ny16 supersedes sweep-004's ny8
+        # row under finest-ny dedup, so sweep-004 retains 3 rows, not 4
         n4 = sum(r.get("sweep") == 4 for r in rows)
-        if n4 < 4:
-            print(f"REFUSING: only {n4} clean sweep-004 corrugated rows (<4) "
+        if n4 < 3:
+            print(f"REFUSING: only {n4} clean sweep-004 corrugated rows (<3) "
                   "— sweep incomplete?")
             return 2
         n5 = sum(r.get("sweep") == 5 for r in rows)
         if n5 < 3:
             print(f"REFUSING: only {n5} sweep-005 rows survived pooling (<3)")
             return 2
+        n6 = sum(r.get("sweep") == 6 for r in rows)
+        if n6 < 5:
+            print(f"REFUSING: only {n6} sweep-006 rows survived pooling (<5)")
+            return 2
     n16 = sum(r["h_over_d"] >= 1.6 for r in rows)
     n25 = sum(r["gap_nm"] == 25 for r in rows)
     print(f"pooled rows: {len(rows)} "
-          f"({'sweeps 2+3 [DRY]' if dry else 'sweeps 2+3+4+5, finest-ny'}"
+          f"({'sweeps 2+3 [DRY]' if dry else 'sweeps 2..6, finest-ny'}"
           f"{', INCL mesh-soft h/d=1.6 [diagnostic only]' if with_16 else ''}"
           f"; h/d>=1.6: {n16}, 25nm-gap: {n25})")
 
@@ -213,9 +226,9 @@ def main() -> int:
             "ny16/ny32 rows converged (ladder 7.6%) but residual ~6-9% low",
             "lam/d = 0.25 at h/d >= 1.0: v2 underpredicts ~10-14%",
         ]
-        model["v3_attempt_2026-07-13"] = {
+        model["v3_attempt_2026-07-14"] = {
             "verdict": "gate FAILED - v2 kept",
-            "pool": f"{len(rows)} corrugated rows (sweeps 2+3+4+5, "
+            "pool": f"{len(rows)} corrugated rows (sweeps 2..6, "
                     "finest-ny per geometry; ny8-only h/d>=1.6 excluded)",
             "gate": {"median": GATE_MEDIAN, "max": GATE_MAX},
             "best": {"form": chosen, "median": r["median"], "max": r["max"]},
@@ -231,10 +244,10 @@ def main() -> int:
     coef = fit(names, rows)
     prev = {k: model[k] for k in ("model", "features", "coef", "loo_cv",
                                   "error_band") if k in model}
-    domain = ("lam/d in [0.25,4], h/d in [0.2,1.6], gaps 50-100 nm "
-              "(25 nm: n=1, single-row support)")
+    domain = ("lam/d in [0.25,4], h/d in [0.2,1.6], gaps 25-100 nm "
+              "(25 nm: n=5 corrugated rows, hod 0.5-1.6, Au+Si)")
     model.update({
-        "model": f"v3: log10_eta ~ ridge({chosen}), pooled sweep-002..005",
+        "model": f"v3: log10_eta ~ ridge({chosen}), pooled sweep-002..006",
         "error_band": (f"LOO CV: median {r['median']:.1%}, "
                        f"max {r['max']:.1%} ({domain}); "
                        "LOO is not an untouched holdout"),

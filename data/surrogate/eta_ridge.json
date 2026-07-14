@@ -112,9 +112,9 @@
   "note": "kept for comparison; SiO2 at lam/d<=2 unusable (to 69%)"
  },
  "no_trust": [
-  "gap != 50-100 nm: v2 has NO gap feature; measured eta(25nm)=2.229 vs eta(50nm)=2.480 at Au lod0.5 hod1.0 (-10%) \u2014 only 1 trusted 25nm row, coefficient unfittable",
-  "h/d >= 1.6 at ny8: SCUFF truth mesh-soft (G8 +19-25%); ny16/ny32 rows converged (ladder 7.6%) but residual ~6-9% low",
-  "lam/d = 0.25 at h/d >= 1.0: v2 underpredicts ~10-14%"
+  "gap < 50 nm: v2 has NO gap feature. Measured (sweep-006): eta(25nm)/eta(50nm) = 0.899 at hod1.0, material-universal within 0.4% (Au+Si); depth-coupled (0.720x at hod1.6 ny8). Apply the measured ratio, not raw v2.",
+  "h/d >= 1.6 at ny8: SCUFF truth mesh-soft (G8 +19-30%); ny16/ny32 rows converged (ladder 7.6%) but residual ~6-9% low",
+  "lam/d = 0.25 at h/d >= 1.0: v2 underpredicts ~10-16% (ny16 truth 2.688 vs ny8 2.634 \u2014 mesh shift only +2.0%, the miss is model, not mesh)"
  ],
  "v3_attempt_2026-07-12": {
   "verdict": "gate FAILED - v2 kept",
@@ -211,5 +211,66 @@
    }
   },
   "note": "LOO CV, not an untouched holdout"
+ },
+ "v3_attempt_2026-07-14": {
+  "verdict": "gate FAILED - v2 kept",
+  "pool": "45 corrugated rows (sweeps 2..6, finest-ny per geometry; ny8-only h/d>=1.6 excluded)",
+  "gate": {
+   "median": 0.022216338692630868,
+   "max": 0.16
+  },
+  "best": {
+   "form": "v2+h3+ph3",
+   "median": 0.03836833693299431,
+   "max": 0.7857688272808918
+  },
+  "selection": {
+   "v2-form (baseline)": {
+    "median": 0.06723199135683727,
+    "max": 0.3325321484653517
+   },
+   "v2+h3": {
+    "median": 0.05366234412327745,
+    "max": 0.46306235929965534
+   },
+   "v2+h3+ph3": {
+    "median": 0.03836833693299431,
+    "max": 0.7857688272808918
+   },
+   "v2+h3+h3l": {
+    "median": 0.06369338649413024,
+    "max": 0.45728048123862225
+   },
+   "v2+h3+h3l+ph3": {
+    "median": 0.04173958054295118,
+    "max": 0.7599587319905189
+   },
+   "v2+gh": {
+    "median": 0.08427762604868097,
+    "max": 0.3456198515603113
+   },
+   "v2+gmh": {
+    "median": 0.07079952685119915,
+    "max": 0.34565387710351375
+   },
+   "v2+gmh2": {
+    "median": 0.06565182978708765,
+    "max": 0.33479738488298316
+   },
+   "v2+h3+gmh": {
+    "median": 0.05701170822100352,
+    "max": 0.2762552119746828
+   },
+   "v2+h3+h3l+gmh": {
+    "median": 0.05526045538066977,
+    "max": 0.2759407034298586
+   },
+   "v2+h3+h3l+gmh2": {
+    "median": 0.04885310034554438,
+    "max": 0.2874547249934043
+   }
+  },
+  "note": "LOO CV, not an untouched holdout",
+  "diagnosis": "FORM gap now, not data counts: unblock criteria met (5x 25nm rows, 6 converged corner rows) yet every worst LOO row is a corner row that is the SOLE example on its face (only SiO2 corner, only lod0.25 corner, only 25nm corner) \u2014 LOO there is extrapolation. log10(eta) vs h/d is super-cubic approaching the corner (slope 0.56 -> 0.92 -> 1.72 per unit hod at Au 50nm lod0.5); a global 12-15-term polynomial ridge cannot span eta in [1.02, 16.87]. The production predictor is ALREADY the hybrid used by t1_propose.py (v2 in-domain + measured overrides + mechanistic ratios): it pre-registered sweep-006 at median 3.03% / max 9.76% (n=7) \u2014 better than any global refit's LOO. Candidate paths: formalize the hybrid as v3 (needs a ship gate defined for it), or replicate corner faces so LOO becomes interpolation."
  }
 }

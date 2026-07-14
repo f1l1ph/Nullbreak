@@ -520,7 +520,7 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   test, not findings. Current measured best remains η=11.50 (mesh-soft).
 
 ---
-Last updated: 2026-07-13 by Claude Code (sweep-005 audit, v3 attempt 2, sweep-006 prereg, sphere-plate bring-up)
+Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
@@ -574,3 +574,33 @@ Last updated: 2026-07-13 by Claude Code (sweep-005 audit, v3 attempt 2, sweep-00
   est 4-8 h). DONE gate: "Au-sphereplate-R20.0d" row in
   sphereplate.jsonl, pass = dev in (0, 0.25) + eta_vs_pec ~0.9.
   MIKE: one-container rule — no Docker dispatches until it lands.
+
+## 2026-07-14 — T1-09a sweep-006 audit DONE (Claude Code)
+- Sweep-006: 11/11, ~5 h, ZERO incidents (first clean sweep since 003).
+  2 QC_FLAGs benign (pre-annotated G8 transitions, no re-investigation).
+- MIKE RELAY (headline): **champion mesh-CONVERGED — E/A=−6.44e-5 J/m²,
+  u=−2576 J/m³ = 52.3× the S2 target row** (Au, 25 nm, λ/d=0.5,
+  h/d=1.6, ny16; prereg point 1.36% off). Same caveats verbatim:
+  INTERNAL-ONLY (no independent validation), ~6–9% residual mesh
+  softness biased LOW, and the geometry is at the 5 nm feature floor —
+  this family is maxed out at 25 nm.
+- Loop quality metric: pre-registered prediction score median
+  **3.03% / max 9.76%** (n=7) — trajectory 17.8% → 11.7% → 3.03%.
+  What got good is the HYBRID (measured ratios + mesh-shift transfer +
+  separability), not the raw v2 ridge.
+- New best η=16.870 (Si, 50 nm, λ/d=0.25 corner ny16; Si>Au confirmed
+  again). Separability verdict: multiplicative within 4.5% (<5% bar).
+  25 nm gap ratio material-universal (Si transfer 0.32% off).
+- v3 attempt 3: **gate FAIL (3.84%/78.6% vs 2.22%/16%) → v2 kept
+  byte-identical (3rd fail).** Diagnosis CHANGED: form, not data —
+  corner faces are n=1 so LOO is extrapolation; log η super-cubic in
+  h/d. MIKE: relay as "the polynomial model hit its ceiling; the
+  hybrid predictor already beats it and is pre-registered-validated —
+  Filip's call in next propose: formalize hybrid as v3 vs buy ~6–10
+  corner-replication rows."
+- QI/F3 clean (static rows; champion ~3e-2 ħ; A5 ratio 0.015).
+- T1-07c Au sphere–plate row was RUNNING throughout — untouched
+  (this task was pure Python; one-container rule respected).
+- Files: docs/t1-sweep-006.md, scripts/score_sweep006.py,
+  data/t1_surrogate/sweep-006-scoring.json, eta_ridge.json advisory
+  updated, diary/2026-07-14-sweep006-audit.md.

@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 (cron: T1-07c Au sphere–plate row RUNNING Xi 3/8, est ~3 h remaining; sweep-006 complete, audit pending as T1-09a)
+**Last updated:** 2026-07-14 (T1-09a ✅ sweep-006 audited: prereg score 3.03%/9.76% best yet; champion converged 52.3× S2 row; v3 attempt 3 gate FAIL → v2 kept, diagnosis now FORM. T1-07c Au sphere–plate row still RUNNING)
 
 ## Current Phase
 
@@ -537,6 +537,34 @@ type: state-mirror
     entry's session (see sphereplate.jsonl / diary).
     docs/t1-sweep-005.md; docs/t1-eta-transfer.md updated;
     diary/2026-07-13-sweep005-audit-iter3.md.
+  - **T1-09a ✅ (2026-07-14): sweep-006 audit + scoring + v3 attempt 3.**
+    11/11 rows (~5 h, ZERO incidents — first clean sweep since 003);
+    2 QC_FLAGs benign (pre-annotated g8_expected_transition). **Best
+    loop iteration yet: pre-registered scoring median 3.03% / max 9.76%
+    (n=7)** — trajectory 17.8%→11.7%→3.03%. Headlines: (1) **champion
+    CONVERGED: η=10.382 at (Au, 25 nm, λ/d=0.5, h/d=1.6, ny16) ⇒
+    E/A=−6.440e-5 J/m², u=−2576 J/m³ = 52.3× S2 target row**
+    (internal-only; prereg point 10.241 = 1.36% off; min gap at the
+    5 nm floor — no deeper h/d exists at 25 nm); (2) new best
+    η=16.870 (Si, 50 nm, λ/d=0.25 corner, ny16), Si>Au again;
+    separability held (17.63 pred, 4.5% dev < 5% bar) — corrugation
+    response multiplicative in (material, λ/d) at the corner;
+    (3) 25 nm gap ratio MATERIAL-UNIVERSAL (Si transfer 0.32% off);
+    (4) λ/d=0.25 ny shift only +2.0% — that no-trust zone is model,
+    not mesh; (5) SiO₂ corner shift +30.4% vs +24.4% hyp (4.6% off),
+    SiO₂ stays last. L1 gap-form: quad-leaning but mesh-confounded at
+    hod 1.3 (needs a ny16 pair to decide). **v3 attempt 3: gate FAIL
+    (best 3.84%/78.6% vs ≤2.22%/≤16%) → v2 kept byte-identical.
+    Diagnosis CHANGED to FORM: every worst LOO row is the sole example
+    on its corner face (LOO=extrapolation there) and log η is
+    super-cubic in h/d — a global ridge can't span η∈[1.02,16.9].
+    Recommendation: formalize the t1_propose.py hybrid (v2 + measured
+    overrides + mechanistic ratios — the thing that actually scored
+    3.03%) as v3 with its own prereg gate, or buy ~6–10
+    corner-replication rows.** QI gate PASS (static; champion
+    |E_cell|·τ ~3e-2 ħ; A5 ratio 0.015). scripts/score_sweep006.py;
+    docs/t1-sweep-006.md; eta_ridge.json no_trust updated to measured
+    truth; diary/2026-07-14-sweep006-audit.md.
 
 ## Environment
 

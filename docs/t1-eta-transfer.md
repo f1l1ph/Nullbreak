@@ -189,3 +189,38 @@ est ~5.5–5.9 h.
 
 **Shipped state:** v2 byte-identical; `no_trust` + `v3_attempt_2026-07-13`
 blocks updated. All numbers LOO CV, not an untouched holdout.
+
+## v3 attempt 3 (2026-07-14, post-sweep-006): gate FAIL — diagnosis flips to FORM
+
+Pool 45 rows (sweeps 2–6, finest-ny; all sweep-006 unblock criteria
+MET: 5 trusted 25 nm rows, 3 converged Au corner geometries, SiO₂+Si
+corners, λ/d=0.25 ny16).
+
+| pool | best form | LOO median | LOO max | gate |
+|---|---|---|---|---|
+| 45 rows, finest-ny | v2+h³+p·h³ | **3.84%** | **78.6%** | FAIL (both) |
+| baseline refit | v2-form | 6.72% | 33.3% | FAIL |
+
+**The data-count fix worked where it could and exposed the real limit.**
+Attempt 2's worst rows (the n=1 populations) are now well-predicted by
+mechanistic transfer (sweep-006 pre-registered scoring: 3.03% median).
+But every remaining worst-LOO row is a corner row that is the SOLE
+example on its face (only SiO₂ corner, only λ/d=0.25 corner, only
+25 nm corner) — LOO on those is extrapolation regardless of pool size —
+and log₁₀η vs h/d is super-cubic toward the corner (slope 0.56→0.92→
+1.72 per unit h/d): a global polynomial ridge cannot span η∈[1.02,16.9].
+
+**Recommendation:** the de-facto production predictor is already the
+hybrid in `t1_propose.py` (v2 in-domain + measured overrides +
+mechanistic ratios) — it is what scored 3.03%/9.76% pre-registered on
+sweep-006, beating every global refit's LOO. Next model step =
+formalize the hybrid as v3 with its own pre-registered gate, OR buy
+~6–10 corner-replication rows so LOO becomes interpolation.
+
+**No-trust zones (updated in eta_ridge.json):** gap<50 nm (use measured
+0.899 ratio, material-universal ±0.4% at h/d≤1.0, depth-coupled);
+h/d≥1.6 at ny8 (mesh-soft +19–30%); λ/d=0.25 at h/d≥1.0 (~10–16%,
+now PROVEN model-not-mesh: measured ny shift only +2.0%).
+
+**Shipped state:** v2 byte-identical; `v3_attempt_2026-07-14` block has
+the full selection table + diagnosis. LOO CV, not an untouched holdout.

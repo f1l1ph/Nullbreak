@@ -1,0 +1,195 @@
+{
+ "n_rows": 11,
+ "date": "2026-07-14",
+ "data_file": "sweep-006.jsonl",
+ "gates": {
+  "A1_non_ok_rows": [],
+  "A1_qc_flag_rows": [
+   "Au-25nm-lod0.5-hod1.6-w2-ny16",
+   "SiO2-50nm-lod0.5-hod1.6-w2-ny16"
+  ],
+  "A1_unannotated_g8_flags": [],
+  "A1_g8_flags_benign": "both flags are pre-annotated g8_expected_transition rows (ny8->ny16 soft->converged); the ny16 values are best-available truth, the deviation indicts the ny8 partner",
+  "A2_xi_decay_fail": [],
+  "A4_eta_band_fail": [],
+  "A5_pec_bound_fail": [],
+  "QI_F3": "static configuration: no Ford-Roman sampling-time bound applies; A5 PEC-at-min-gap bound + negative binding energy checked per row"
+ },
+ "scoring": {
+  "per_row": [
+   {
+    "run_id": "Si-25nm-lod0.5-hod1.0-w2",
+    "material": "Si",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.0,
+    "ny_per_lam": 8,
+    "eta_pred": 2.116,
+    "eta_true": 2.1091510846007617,
+    "rel_err": 0.0032472379286829505,
+    "pre_reg_hypothesis": "material-universality of the gap ratio: hypothesis eta = 2.354 * 0.8989 = 2.116 (Au-measured ratio transfers to Si). v2 (gap-blind) would say 2.354-ish; >10% deviation from 2.116 means the gap coupling is material-dependent (p-coupled g-feature needed)."
+   },
+   {
+    "run_id": "Au-25nm-lod0.5-hod0.5-w2",
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 0.5,
+    "ny_per_lam": 8,
+    "eta_pred": 1.265,
+    "eta_true": 1.259427429554256,
+    "rel_err": 0.004424685626956817,
+    "pre_reg_hypothesis": "L1 form discrimination, low-depth end: lin form predicts 1.3064*0.948 = 1.238; quad form 1.3064*0.988 = 1.291 (4.3% apart; both below the 50 nm value 1.306). ny8 trusted here (slope 3.1)."
+   },
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.3-w2",
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.3,
+    "ny_per_lam": 8,
+    "eta_pred": 3.949,
+    "eta_true": 3.8330330163180517,
+    "rel_err": 0.030254626868135903,
+    "pre_reg_hypothesis": "L1 form discrimination, mid-depth: lin predicts 4.6807*0.871 = 4.077; quad 4.6807*0.816 = 3.821 (6.7% apart). slope 8.2 \u2014 mesh_watch flag; the 50 nm anchor is the sweep-004 h/d=1.3 row that validated v2 at 0.25%/2.4%, so a shift here is attributable to gap physics modulo the (unmeasured) ny shift at slope 8."
+   },
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.6-w2-ny16",
+    "material": "Au",
+    "gap_nm": 25,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "ny_per_lam": 16,
+    "eta_pred": 10.241,
+    "eta_true": 10.382121237064498,
+    "rel_err": 0.013592717118414166,
+    "pre_reg_hypothesis": "CHAMPION CONVERGENCE row: mesh-shift transfer hypothesis eta(ny16) = 8.2775 * 1.2373 = 10.241, pre-reg interval (8.28, 12.0]. If it lands: E/A = -6.35e-5 J/m2, u = -2540 J/m3 = 51x S2 target row (new absolute record, still internal-only). Own G8 pair vs the sweep-005 ny8 row; gate dev < 25% expected (soft->converged)."
+   },
+   {
+    "run_id": "Au-50nm-lod0.25-hod1.0-w2-ny16",
+    "material": "Au",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 1.0,
+    "ny_per_lam": 16,
+    "eta_pred": 2.95,
+    "eta_true": 2.6877808275820394,
+    "rel_err": 0.09755973021574693,
+    "pre_reg_hypothesis": "L2 mesh row: ny8 measured 2.634 at slope 12.6 (> the 10.1 that failed G8) \u2014 shift unmeasured below hod1.6. Pre-reg interval [2.634, 3.26] (0 to +23.7%), point estimate +12% -> 2.95. Also: first lod0.25 row outside the corner for the v3 pool."
+   },
+   {
+    "run_id": "SiO2-50nm-lod0.5-hod1.6-w2-ny16",
+    "material": "SiO2",
+    "gap_nm": 50,
+    "lam_over_d": 0.5,
+    "h_over_d": 1.6,
+    "ny_per_lam": 16,
+    "eta_pred": 10.32,
+    "eta_true": 10.815199142324019,
+    "rel_err": 0.04578733463964752,
+    "pre_reg_hypothesis": "material triplet completion at the corner: material-independent mesh-shift hypothesis eta = 8.2934 * 1.244 = 10.32 (Au +23.7%, Si +25.0% -> mean +24.4%). Tests p-scaling of the mesh shift; makes SiO2's only h/d=1.6 row trainable. Ranking pre-reg: SiO2 stays LAST (8.29 ny8 << Au/Si)."
+   },
+   {
+    "run_id": "Si-50nm-lod0.25-hod1.6-w2-ny16",
+    "material": "Si",
+    "gap_nm": 50,
+    "lam_over_d": 0.25,
+    "h_over_d": 1.6,
+    "ny_per_lam": 16,
+    "eta_pred": 17.63,
+    "eta_true": 16.87037603989683,
+    "rel_err": 0.04502709117489329,
+    "pre_reg_hypothesis": "SEPARABILITY test: material ratio (Si/Au @lod0.5 ny16 = 15.5562/14.2307 = 1.0931) x Au corner (16.1315) = 17.63; identically, lod ratio (16.1315/14.2307 = 1.1336) x Si (15.5562) = 17.63. Both hypotheses collapse to the same number by construction \u2014 measured deviation from 17.63 IS the non-separability measure. Within ~5% => multiplicative structure holds and the ridge's h*l / p*h cross-terms are the right basis."
+   }
+  ],
+  "n_scored": 7,
+  "median_rel_err": 0.030254626868135903,
+  "max_rel_err": 0.09755973021574693
+ },
+ "hypotheses": {
+  "H1_champion_convergence": {
+   "eta_ny8_sweep005": 8.2775,
+   "eta_ny16": 10.382121237064498,
+   "pre_reg_interval": [
+    8.28,
+    12.0
+   ],
+   "point_est": 10.241,
+   "in_interval": true,
+   "point_rel_err": 0.013592717118414166,
+   "mesh_shift_measured": 0.2542535439016431
+  },
+  "H2_gap_ratio_material_universal": {
+   "eta_pred": 2.116,
+   "eta_true": 2.1091510846007617,
+   "rel_err": 0.0032472379286829505,
+   "verdict": "UNIVERSAL (within 10%)"
+  },
+  "H3_L1_form_discrimination": {
+   "Au-25nm-lod0.5-hod0.5-w2": {
+    "eta_true": 1.259427429554256,
+    "lin_pred": 1.238,
+    "quad_pred": 1.291,
+    "lin_dev": 0.01701362782120741,
+    "quad_dev": 0.02506898746592986,
+    "favors": "lin"
+   },
+   "Au-25nm-lod0.5-hod1.3-w2": {
+    "eta_true": 3.8330330163180517,
+    "lin_pred": 4.077,
+    "quad_pred": 3.821,
+    "lin_dev": 0.06364854741488736,
+    "quad_dev": 0.003139293678615441,
+    "favors": "quad"
+   }
+  },
+  "H4_mesh_shift_transfer_SiO2": {
+   "eta_pred": 10.32,
+   "eta_true": 10.815199142324019,
+   "rel_err": 0.04578733463964752,
+   "shift_measured": 0.3040730149666022,
+   "shift_hypothesis": 0.244
+  },
+  "H5_separability": {
+   "eta_pred": 17.63,
+   "eta_true": 16.87037603989683,
+   "rel_err": 0.04502709117489329,
+   "verdict": "MULTIPLICATIVE (within 5%)"
+  },
+  "H6_lod025_mesh_shift": {
+   "eta_ny8_sweep004": 2.634,
+   "eta_ny16": 2.6877808275820394,
+   "pre_reg_interval": [
+    2.634,
+    3.26
+   ],
+   "point_est": 2.95,
+   "in_interval": true,
+   "shift_measured": 0.020417929985588223
+  }
+ },
+ "best": {
+  "run_id": "Au-25nm-lod0.5-hod1.6-w2-ny16",
+  "material": "Au",
+  "gap_nm": 25,
+  "lam_over_d": 0.5,
+  "h_over_d": 1.6,
+  "nwave": 2,
+  "ny_per_lam": 16,
+  "eta_true": 10.382121237064498,
+  "eta_over_pfa": 0.6116013237834352,
+  "E_per_A_J_m2": -6.440425017496426e-05,
+  "u_mean_J_m3": -2576.17000699857,
+  "min_local_gap_nm": 4.999999999999999,
+  "pec_bound_ratio_min_gap": 0.018575388122684715,
+  "status": "QC_FLAG",
+  "g8_note": "G8: eta ny16 vs ny8 dev 25.4% >= 10%",
+  "s2_target_E_per_A": -1.2324524938130815e-06,
+  "s2_margin_factor": 52.25698393915705
+ },
+ "best_eta": {
+  "run_id": "Si-50nm-lod0.25-hod1.6-w2-ny16",
+  "eta_true": 16.87037603989683,
+  "ny_per_lam": 16
+ }
+}
