@@ -169,30 +169,15 @@ anchor's verdict row, don't start one.
 Prompt: "AFTER 'SWEEP-006 COMPLETE': the anchor should have been auto-launched by launch_anchor_after_sweep6.sh (check `pgrep -f '[r]un_t1_sphereplate'` + data/t1_surrogate/sphereplate-anchor.log; only if BOTH show nothing, launch manually: `setsid .venv/bin/python scripts/run_t1_sphereplate.py --pec-anchor >> data/t1_surrogate/sphereplate-anchor.log 2>&1 &`). ~3.7 h, single container; verdict row appends to data/t1_surrogate/sphereplate.jsonl, gate |dev| < 15% vs PFA, expected sign BELOW PFA magnitude by O(d/R)=5%. Gate DONE on the JSON row appearing. If pass: implement the --row dielectric stage (Au first, PFA-band gate, rad/s units trap) as a follow-up task. If fail: mesh-knob iteration (LC_FINE, PLATE_HALF) before any dielectric work."
 
 ### Task T1-07c — Sphere–plate Au dielectric row [STATUS: DONE] [FABLE]
-LAUNCHED 2026-07-14 ~02:30Z under setsid (pgrep -f
-"[r]un_t1_sphereplate.py --row Au"; log sphereplate-row-au.log).
---row implemented 2026-07-14 (pass branch of T1-07b): closed Au slab
-(1 µm thick, OpenCASCADE Box) + coarser row mesh (LC_FINE_ROW=0.55,
-PLATE_HALF_ROW=2.5 — dielectric = 2 currents/edge → 3 unk/panel →
-4× LU RAM at equal mesh, so the PEC mesh would NOT fit the box).
-Validated before launch: --pfa-selftest (T=0 Lifshitz quadrature vs
-PEC closed forms, dev ~1e-12; Au/PEC PFA ratio 0.93 at d=1 µm) and
---row-budget Au (2482 panels, 7446 unk, 0.89 GB LU, OK). Units trap
-handled by reusing the sweep's MATERIAL_BLOCKS (Eps(w) in rad/s).
-GATE: verdict row "Au-sphereplate-R20.0d" appends to
-data/t1_surrogate/sphereplate.jsonl; pass = dev vs Au Lifshitz-PFA
-in band (0, 0.25) — same sign as the PEC control's +12.4% — AND
-eta_vs_pec_anchor ∈ (0.2, 1) (expect ~0.9). Est 4–8 h (dielectric
-assembly 2–4× PEC/ξ; container timeout 36000 s). One-container rule:
-no other Docker work until the row lands. If pass: Si/SiO₂ rows are
-one command each (--row Si / --row SiO2) but check RAM first — Si
-eps(0)=11.9 is fine, mesh unchanged. If fail: inspect whether dev
-sits above band (mesh too coarse → lower LC_FINE_ROW toward 0.45,
-re-budget) vs below 0 (model/units bug → check .byXi integrand sign
-and eps at the smallest ξ node ~1.8e13 rad/s, eps_Au ≈ 1.5e5).
-CORRECTION 2026-07-14 (cron): process still RUNNING (scuff-cas3D
-Xi 3/8 as of ~05:00Z) — marked DISPATCHED, not DONE. Autopilot
-prematurely marked DONE (same pattern as T1-09 incident).
+PASS 2026-07-14 05:28Z: E_scuff −1.982e-20 J vs mat-PFA −2.532e-20 J, dev +21.7% in [0, 0.25] band; eta_vs_pec_anchor 0.831 in (0.2, 1). Au slab (1 µm thick, 2482 panels, 7446 unk) within RAM. Wall 11,464 s (~3.2 h). All gates clear: Si and SiO₂ rows are one command each per the original task prompt (same mesh, no RAM concern — Si eps(0)=11.9 fine).
+
+### Task T1-07d — Sphere–plate Si dielectric row [STATUS: PENDING] [FABLE]
+Si (doped, eps(0)=11.9) sphere–plate across the same validated mesh (LC_FINE_ROW=0.55, PLATE_HALF_ROW=2.5, slab_t_um=1.0, R/d=20). Same gate: dev vs Si Lifshitz-PFA in [0, 0.25], eta_vs_pec_anchor ∈ (0.2, 1). Est ~3–5 h (dielectric, similar cost to Au's 3.2 h). One-container rule. Log: sphereplate-row-si.log; row appends to sphereplate.jsonl.
+Prompt: "Run: `cd /home/filip/nullbreak && setsid .venv/bin/python scripts/run_t1_sphereplate.py --row Si > data/t1_surrogate/sphereplate-row-si.log 2>&1 &`. The Au row passed (dev +21.7% in band, eta 0.831). Same mesh knobs. Gate: verdict row 'Si-sphereplate-R20.0d' in data/t1_surrogate/sphereplate.jsonl with dev in [0, 0.25] vs Si PFA AND eta_vs_pec_anchor in (0.2, 1). Do NOT mark DONE until the JSON row appears. No other Docker work while it runs (~3-5 h)."
+
+### Task T1-07e — Sphere–plate SiO₂ dielectric row [STATUS: PENDING] [FABLE]
+SiO₂ sphere–plate across the validated mesh. Same gate, same knobs. Est ~3–5 h. One-container rule. Log: sphereplate-row-sio2.log; row appends to sphereplate.jsonl.
+Prompt: "Run: `cd /home/filip/nullbreak && setsid .venv/bin/python scripts/run_t1_sphereplate.py --row SiO2 > data/t1_surrogate/sphereplate-row-sio2.log 2>&1 &`. Same mesh and gate as T1-07d. Gate: verdict row 'SiO2-sphereplate-R20.0d' in sphereplate.jsonl with dev in [0, 0.25] AND eta_vs_pec_anchor in (0.2, 1). No other Docker work while running."
 
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)

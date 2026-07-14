@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 (T1-09a ✅ sweep-006 audited: prereg score 3.03%/9.76% best yet; champion converged 52.3× S2 row; v3 attempt 3 gate FAIL → v2 kept, diagnosis now FORM. T1-07c Au sphere–plate row still RUNNING)
+**Last updated:** 2026-07-14 06:00Z (T1-07c ✅ Au sphere–plate PASS; Si/SiO₂ rows queued. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
@@ -565,6 +565,11 @@ type: state-mirror
     |E_cell|·τ ~3e-2 ħ; A5 ratio 0.015). scripts/score_sweep006.py;
     docs/t1-sweep-006.md; eta_ridge.json no_trust updated to measured
     truth; diary/2026-07-14-sweep006-audit.md.
+  - **T1-07b sphere–plate PEC anchor: ✅ PASS (2026-07-14 02:09Z).**
+    E_scuff −2.385e-20 J vs PFA −2.723e-20 J, dev +12.4% < 15% gate.
+    Log: data/t1_surrogate/sphereplate-anchor.log; verdict in
+    sphereplate.jsonl.
+  - **T1-07c Au dielectric row: ✅ PASS (2026-07-14 05:28Z).** E_scuff −1.982e-20 J vs mat-PFA −2.532e-20 J, dev +21.7% ∈ [0, 0.25] band; eta_vs_pec_anchor 0.831 ∈ (0.2, 1). Au protocol validated: closed slab mesh (2482 panels, 7446 unk, 0.89 GB LU), rad/s units correct. Wall 11,464 s (~3.2 h — under 4–8 h estimate). Next: Si/SiO₂ rows (T1-07d/e).
 
 ## Environment
 
