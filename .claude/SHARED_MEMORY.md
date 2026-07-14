@@ -618,3 +618,17 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   0a154b4. Remaining dielectric: SiO₂ row (same one-command dispatch,
   queue pattern T1-07e). MIKE: relay "Si sphere–plate passed both
   gates; only SiO₂ left in the sphere–plate validation family."
+
+## 2026-07-14 ~08:55Z — T1-07e SiO₂ sphere–plate row LAUNCHED (Fable)
+- **RUNNING**: setsid PID 676667 (`pgrep -f "[r]un_t1_sphereplate.py --row SiO2"`),
+  log data/t1_surrogate/sphereplate-row-sio2.log, container thirsty_raman.
+  Same mesh/gate as Au/Si rows; est ~3.2 h (Au 11,464 s / Si 11,500 s).
+- NOTE: the runner prints ONLY the final JSON row — an EMPTY log mid-run
+  is NORMAL (verified: meshes built, scuff-cas3D at 190% CPU, xi.dat in
+  /work). Do not relaunch on empty log; relaunch only if PID dead AND no
+  row in sphereplate.jsonl.
+- DONE gate: row `SiO2-sphereplate-R20.0d` in data/t1_surrogate/
+  sphereplate.jsonl with **dev (rel_dev_vs_pfa) in [0, 0.25] AND
+  eta_vs_pec_anchor in (0.2, 1)**. Expect eta well below Si's 0.273
+  (SiO₂ eps(0)≈3.9, weakest reflector of the family).
+- ONE-CONTAINER RULE: no other Docker work until this row lands.
