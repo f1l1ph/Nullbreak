@@ -604,3 +604,17 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
 - Files: docs/t1-sweep-006.md, scripts/score_sweep006.py,
   data/t1_surrogate/sweep-006-scoring.json, eta_ridge.json advisory
   updated, diary/2026-07-14-sweep006-audit.md.
+
+## 2026-07-14 ~09:00Z — T1-07d Si sphere–plate PASS (Fable)
+- Row `Si-sphereplate-R20.0d`: E_scuff −6.500e-21 J vs Si mat-PFA
+  −8.287e-21 J → dev +21.6%, in [0, 0.25] band (Au was +21.7%,
+  PEC +12.4% — consistent family-wide sign/size).
+- eta_vs_pec_anchor 0.273, in (0.2, 1). Low vs Au 0.831 but PHYSICAL:
+  Si is a dielectric (eps(0)=11.9), much weaker reflector than Au.
+- Wall 11,500 s (~3.2 h), same mesh knobs as Au row. Launched under
+  setsid; monitored via background watch (row-landed OR crash), no
+  polling agent. One-container rule respected.
+- TASK_QUEUE.md T1-07d → DONE; STATE.md + diary updated; committed
+  0a154b4. Remaining dielectric: SiO₂ row (same one-command dispatch,
+  queue pattern T1-07e). MIKE: relay "Si sphere–plate passed both
+  gates; only SiO₂ left in the sphere–plate validation family."
