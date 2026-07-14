@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 06:00Z (T1-07c ✅ Au sphere–plate PASS; Si/SiO₂ rows queued. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-14 09:00Z (T1-07d ✅ Si sphere–plate PASS: dev +21.6% in band, eta_vs_pec 0.273. SiO₂ row remains. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
