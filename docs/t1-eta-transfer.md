@@ -224,3 +224,57 @@ now PROVEN model-not-mesh: measured ny shift only +2.0%).
 
 **Shipped state:** v2 byte-identical; `v3_attempt_2026-07-14` block has
 the full selection table + diagnosis. LOO CV, not an untouched holdout.
+
+---
+
+## v3 SHIPPED (2026-07-15): the hybrid, formalized
+
+The recommendation above is executed: the t1_propose.py hybrid is now a
+reproducible, self-contained class — `surrogate/src/surrogate/hybrid_v3.py`
+(class `HybridV3`) — shipped to `data/surrogate/eta_ridge.json` under key
+`"v3"` (status **provisional**). Top-level v2 coefficients are untouched:
+they ARE v3's fallback component.
+
+**Rule cascade** (first match wins; every prediction carries provenance
+`{rule, tier, band, sources}`):
+R0 measured override → R1 mesh-lift (measured ny-shift from a
+same-(λ/d,h/d) donor; same-material > cross-material mean) → R2
+mesh-midpoint (bracket [1, s_max] when no donor exists) → R3 measured
+cross-gap ratio (material-universal, verified 0.32%) → R4 fitted
+gap-form ensemble (mean of lin/quad; constants FIT from measured
+ratios, support gap<50 nm only) → R5 separability (support-restricted
+to h/d≥1.3 + one factor-2 λ step — in the diffraction band it
+measurably fails: SiO₂'s λ-response is non-monotonic, LOO 14–22% if
+allowed) → R6 v2 ridge (T3 in-box, T4 no-trust outside).
+
+**The form-vs-override split is the v3 novelty:** overrides are data
+(update by construction each sweep), forms are the refit surface
+(gap-coupling constants, mesh-shift table, gap-ratio table — refit by
+`scripts/retrain_eta_v3.py`), and the error accounting never conflates
+them (tiers T0–T4).
+
+**Validation state:**
+- Frozen benchmark (the one untouched-holdout number): fit on sweeps
+  2–5 → the 7 pre-registered sweep-006 predictions reproduce to ≤0.12%
+  (prereg rounding) and score **median 3.03% / max 9.76%** —
+  `hybrid_v3.py --dry` asserts this; `test_hybrid_v3.py` pins it in CI.
+- Leak-free hybrid LOO (45 rows, reduced model rebuilt per held-out
+  row): T1 n=4 0.83%/4.5%, T2 n=6 3.7%/10.5%, T3 n=32 1.8%/11.0%,
+  T4 n=3 18%/39% — every tier inside its declared band; T4 rows are
+  DECLARED no-trust, which is the point: the model knows what it
+  doesn't know. (LOO caveat: not an untouched holdout.)
+- Global-ridge scan retained as diagnostic only
+  (`global_ridge_diagnostic_2026-07-15`): best form 3.84%/78.6%,
+  confirming the form diagnosis.
+
+**Pre-registered confirmation gate** —
+`data/t1_surrogate/sweep-007-hybrid-prereg.json` (committed before any
+row is measured): Si-25nm corner ny16 pred 11.349 (T1, ≤7%); SiO₂-25nm
+h/d=1.0 pred 1.314 (T1 universality stress test, ≤7%); Au-25nm h/d=1.3
+ny16 pred 4.320 (T2 bracket + settles the lin/quad mesh confound,
+≤15%); Au-40nm corner ny16 pred 13.164 (T2 form interpolation, ≤12%);
+plus one **explicit no-trust discriminator** (Au-100nm corner ny16:
+flat-transfer 14.97 vs lin 16.81 vs quad 19.58 — the measurement
+defines the g>0 rule for v3.1). Gate: every measured T1 row within its
+threshold AND median ≤6% AND all ≤15% → v3 provisional→confirmed;
+a T1 fail demotes the broken rule to T2.

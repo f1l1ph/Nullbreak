@@ -272,5 +272,169 @@
   },
   "note": "LOO CV, not an untouched holdout",
   "diagnosis": "FORM gap now, not data counts: unblock criteria met (5x 25nm rows, 6 converged corner rows) yet every worst LOO row is a corner row that is the SOLE example on its face (only SiO2 corner, only lod0.25 corner, only 25nm corner) \u2014 LOO there is extrapolation. log10(eta) vs h/d is super-cubic approaching the corner (slope 0.56 -> 0.92 -> 1.72 per unit hod at Au 50nm lod0.5); a global 12-15-term polynomial ridge cannot span eta in [1.02, 16.87]. The production predictor is ALREADY the hybrid used by t1_propose.py (v2 in-domain + measured overrides + mechanistic ratios): it pre-registered sweep-006 at median 3.03% / max 9.76% (n=7) \u2014 better than any global refit's LOO. Candidate paths: formalize the hybrid as v3 (needs a ship gate defined for it), or replicate corner faces so LOO becomes interpolation."
- }
+ },
+ "global_ridge_diagnostic_2026-07-15": {
+  "verdict": "gate FAILED (form diagnosis: log10-eta super-cubic near the corner; a global polynomial cannot span eta in [1.02, 16.87])",
+  "pool": "45 corrugated rows (sweeps 2..6, finest-ny per geometry; ny8-only h/d>=1.6 excluded)",
+  "gate": {
+   "median": 0.022216338692630868,
+   "max": 0.16
+  },
+  "best": {
+   "form": "v2+h3+ph3",
+   "median": 0.03836833693299431,
+   "max": 0.7857688272808918
+  },
+  "selection": {
+   "v2-form (baseline)": {
+    "median": 0.06723199135683727,
+    "max": 0.3325321484653517
+   },
+   "v2+h3": {
+    "median": 0.05366234412327745,
+    "max": 0.46306235929965534
+   },
+   "v2+h3+ph3": {
+    "median": 0.03836833693299431,
+    "max": 0.7857688272808918
+   },
+   "v2+h3+h3l": {
+    "median": 0.06369338649413024,
+    "max": 0.45728048123862225
+   },
+   "v2+h3+h3l+ph3": {
+    "median": 0.04173958054295118,
+    "max": 0.7599587319905189
+   },
+   "v2+gh": {
+    "median": 0.08427762604868097,
+    "max": 0.3456198515603113
+   },
+   "v2+gmh": {
+    "median": 0.07079952685119915,
+    "max": 0.34565387710351375
+   },
+   "v2+gmh2": {
+    "median": 0.06565182978708765,
+    "max": 0.33479738488298316
+   },
+   "v2+h3+gmh": {
+    "median": 0.05701170822100352,
+    "max": 0.2762552119746828
+   },
+   "v2+h3+h3l+gmh": {
+    "median": 0.05526045538066977,
+    "max": 0.2759407034298586
+   },
+   "v2+h3+h3l+gmh2": {
+    "median": 0.04885310034554438,
+    "max": 0.2874547249934043
+   }
+  },
+  "note": "LOO CV, not an untouched holdout; diagnostic only \u2014 the ship path is the hybrid below"
+ },
+ "v3": {
+  "model": "hybrid v3: measured overrides + mechanistic transfer rules (R0 measured > R1 mesh-lift > R2 mesh-midpoint > R3 measured gap-ratio > R4 fitted gap-form ensemble > R5 separability > R6 v2 ridge fallback)",
+  "implementation": "surrogate/src/surrogate/hybrid_v3.py (class HybridV3; --dry reproduces the sweep-006 3.03%/9.76% pre-registration)",
+  "status": "provisional \u2014 pre-registered confirmation gate: data/t1_surrogate/sweep-007-hybrid-prereg.json",
+  "fit_pool": "sweeps (2, 3, 4, 5, 6), finest-ny per geometry, G8-benign rows accepted",
+  "fitted_components": {
+   "lin_A": 0.15038190688621023,
+   "quad_a": -0.04177222020530747,
+   "quad_b": 0.20606587615815047,
+   "n_form_points": 6,
+   "mesh_shifts": {
+    "Au|lod0.25|hod1.0|ny8->16": [
+     1.02041
+    ],
+    "Au|lod0.25|hod1.6|ny8->16": [
+     1.19056
+    ],
+    "Au|lod0.5|hod1.6|ny8->16": [
+     1.23727,
+     1.25425
+    ],
+    "Au|lod0.5|hod1.6|ny16->32": [
+     1.07584
+    ],
+    "Si|lod0.5|hod1.6|ny8->16": [
+     1.24997
+    ],
+    "SiO2|lod0.5|hod1.6|ny8->16": [
+     1.30407
+    ]
+   },
+   "gap_ratios": {
+    "lod0.5|hod0.5|ny8|25nm": {
+     "Au": 0.96404
+    },
+    "lod0.5|hod1.0|ny8|25nm": {
+     "Au": 0.89893,
+     "Si": 0.89613
+    },
+    "lod0.5|hod1.3|ny8|25nm": {
+     "Au": 0.8189
+    },
+    "lod0.5|hod1.6|ny8|25nm": {
+     "Au": 0.71968
+    },
+    "lod0.5|hod1.6|ny16|25nm": {
+     "Au": 0.72956
+    },
+    "lod1|hod0.5|ny8|100nm": {
+     "Au": 1.02196
+    },
+    "lod1|hod1.0|ny8|100nm": {
+     "Au": 1.05167
+    },
+    "lod4|hod0.5|ny8|100nm": {
+     "Au": 1.00874
+    },
+    "lod4|hod1.0|ny8|100nm": {
+     "Au": 1.02484
+    }
+   }
+  },
+  "tier_bands": {
+   "T0": "measured truth (ny16 residual ~6-9% low at h/d>=1.6)",
+   "T1": "<=5% (observed 0.3-4.6% on pre-registered sweep-006 rows)",
+   "T2": "<=10-15% (observed 0.4-9.8% on pre-registered sweep-006 rows)",
+   "T3": "v2 LOO 2.2% median / 15.6% max (in-domain)",
+   "T4": "NO-TRUST: outside every rule's support"
+  },
+  "benchmark_sweep006_frozen": {
+   "median": 0.030254626868135903,
+   "max": 0.09755973021574693,
+   "recomputed_median": 0.03004879721168263,
+   "recomputed_max": 0.09626286344245738,
+   "note": "genuine pre-registration (predictions committed before launch); the ONE untouched-holdout number in this file"
+  },
+  "hybrid_loo": {
+   "per_tier": {
+    "T1": {
+     "n": 4,
+     "median": 0.008328951659343189,
+     "max": 0.04526330040448711
+    },
+    "T2": {
+     "n": 6,
+     "median": 0.036913936472311275,
+     "max": 0.10458296811026033
+    },
+    "T3": {
+     "n": 32,
+     "median": 0.017780786598268886,
+     "max": 0.10961536112817434
+    },
+    "T4": {
+     "n": 3,
+     "median": 0.18419659855894954,
+     "max": 0.385585044946655
+    }
+   },
+   "note": "LOO CV over the pool (exact entry hidden), NOT an untouched holdout; T3/T4 rows fall to the ridge fallback \u2014 do not optimize against T4"
+  },
+  "date": "2026-07-15"
+ },
+ "production": "v3 hybrid cascade (key 'v3'; implementation surrogate/src/surrogate/hybrid_v3.py). Top-level model/coef remain the v2 ridge = v3's R6 fallback component and stay byte-identical for existing consumers."
 }

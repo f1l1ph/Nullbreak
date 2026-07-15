@@ -221,3 +221,19 @@ Independent of SCUFF-EM. Tests negative energy in quantum optics:
 - botorch (optional, for BayesOpt)
 - qutip (for R2 reproduction)
 - matplotlib (for visualization)
+
+## Status update 2026-07-15 — v3 = hybrid cascade (SHIPPED, provisional)
+
+Three global-ridge refits failed their gate with a FORM diagnosis; the
+production model is now the formalized hybrid
+(`surrogate/src/surrogate/hybrid_v3.py`, shipped under `"v3"` in
+`data/surrogate/eta_ridge.json`): measured overrides + mechanistic
+transfer rules (mesh-lift, gap-ratio, gap-form ensemble, support-
+restricted separability) over the v2 ridge as in-domain fallback.
+Frozen benchmark: pre-registered sweep-006 predictions, median 3.03% /
+max 9.76% (fit 2–5; `--dry` + CI test reproduce it). Confirmation gate
+pre-registered in `data/t1_surrogate/sweep-007-hybrid-prereg.json`.
+Predictions carry provenance tiers T0–T4; T4 = declared no-trust, never
+optimized against. Retrain path: `scripts/retrain_eta_v3.py` (global
+scan = diagnostic only; hybrid form-components refit + frozen-benchmark
+hard gate + leak-free hybrid LOO).

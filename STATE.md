@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-14 12:30Z (T1-07e SiO₂ sphere–plate: PHYSICS PASS after adjudication — dev +21.6% in band; eta 0.092 = Lifshitz prediction 0.103 × universal 0.896 factor; the (0.2,1) eta band was conductor-mis-set, gate fixed PFA-anchored. Sphere–plate family COMPLETE. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-15 (HYBRID v3 SHIPPED, provisional: t1_propose hybrid formalized as surrogate/src/surrogate/hybrid_v3.py + "v3" block in eta_ridge.json; frozen sweep-006 benchmark 3.03%/9.76% reproduced by --dry + 6 CI tests; sweep-007 confirmation gate pre-registered. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
@@ -583,6 +583,36 @@ type: state-mirror
     TASK_QUEUE/diary). **Sphere–plate validation family COMPLETE:
     SCUFF-EM validated vs Lifshitz-PFA across PEC/Au/Si/SiO₂; dielectric
     eta ladder 0.831/0.273/0.092 tracks eps(0) quantitatively.**
+  - **HYBRID v3 SHIPPED (2026-07-15, provisional).** The t1_propose.py
+    hybrid (what actually scored the pre-registered 3.03%/9.76% on
+    sweep-006) is formalized as `surrogate/src/surrogate/hybrid_v3.py`
+    (class HybridV3) and shipped to eta_ridge.json under key "v3";
+    top-level v2 coefficients byte-identical (= v3's R6 fallback).
+    Cascade: R0 measured > R1 mesh-lift (donor ny-shift) > R2
+    mesh-midpoint bracket > R3 measured gap-ratio (universal, 0.32%) >
+    R4 fitted gap-form ensemble (gap<50 nm support) > R5 separability
+    (SUPPORT-RESTRICTED to h/d≥1.3 + factor-2 λ step — in the
+    diffraction band it measurably fails, SiO₂ λ-response
+    non-monotonic) > R6 v2 ridge (T3 in-box / T4 no-trust). Provenance
+    tiers T0–T4 on every prediction. **--dry + CI test
+    (surrogate/tests/test_hybrid_v3.py, 6 green) reproduce the frozen
+    sweep-006 benchmark exactly (3.03%/9.76%; recomputed 3.00%/9.63%,
+    prereg values were rounded).** Leak-free hybrid LOO (reduced model
+    rebuilt per held-out row — the first cut leaked via the shift
+    table, caught by a 0.00% tell): T1 4@0.83%/4.5%, T2 6@3.7%/10.5%,
+    T3 32@1.8%/11.0%, T4 3@18%/39% (declared no-trust) — every tier
+    inside its band. retrain_eta_v3.py restructured: global ridge scan
+    = diagnostic only (best 3.84%/78.6%, form diagnosis confirmed);
+    hybrid = production refit path with the frozen benchmark as hard
+    gate. **Confirmation gate PRE-REGISTERED before measurement:
+    data/t1_surrogate/sweep-007-hybrid-prereg.json** — Si-25 corner
+    11.349 (T1≤7%), SiO₂-25 hod1.0 1.314 (T1≤7% universality stress),
+    Au-25 hod1.3 ny16 4.320 (T2≤15%, settles the lin/quad mesh
+    confound), Au-40 corner 13.164 (T2≤12%), + explicit no-trust
+    discriminator Au-100 corner (14.97/16.81/19.58 — defines the g>0
+    rule for v3.1). Pass ⇒ provisional→confirmed; T1 fail ⇒ demote the
+    broken rule. docs/t1-eta-transfer.md + blueprints/40_surrogate.md
+    updated. No Docker work this session.
 
 ## Environment
 
