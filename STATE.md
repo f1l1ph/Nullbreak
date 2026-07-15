@@ -375,7 +375,7 @@ type: state-mirror
     active development. F3: T2 results confirm QI kill criterion at ~1e70.
     S2 target unchanged: "beat any published negative-energy figure for a
     manufacturable geometry by ≥ 1%."
-- **Phase 8 (ADR-003): T1 search loop — ITERATION 1 RUNNING (2026-07-12)**
+- **Phase 8 (ADR-003): T1 search loop — ITERATION 1 COMPLETE (2026-07-15)**
   - Queue rewritten for T1: `.claude/TASK_QUEUE.md` tasks T1-01…T1-07
     (sweep-004 run → QC+prediction scoring+QI gate → v3 retrain →
     S2 benchmark ledger → iter-2 propose → sweep-005 → sphere–plate).
