@@ -638,6 +638,39 @@ type: state-mirror
     scripts/t1_propose_sweep7.py (frozen gate values COPIED, never
     regenerated). Audit spec in the design doc §"what the audit must
     score". No Docker work this session.
+  - **T1-10 DISPATCHED (2026-07-17): sweep-007 RUNNING** (setsid PID
+    975023, pidfile guard, log data/t1_surrogate/sweep-007.log; DONE
+    gate = literal "SWEEP-007 COMPLETE"; est ~6.9 h). No other Docker
+    work until then.
+  - **T1-11 ✅ (2026-07-17, design-only, parallel to the sweep):
+    free-form geometry design — docs/t1-levelset-design.md.**
+    Decision: STAGED parameterization, NOT a raw level-set. L1a =
+    trapezoid family (h, duty, sidewall angle, corner radius — 4
+    params, fab-native, 60-eval CMA-ES ≈ 16 h on this box); L1b =
+    Fourier profile K≤5 (sinusoid = free anchor, warm-started from
+    L1a); L2 = two structured plates (Wang 2021 anchor gives a free
+    literature regression row); L3 = true level-set DEFERRED with
+    explicit escalation criteria. Physics case: ALL 46 measured
+    corrugated rows are sinusoids — the profile-shape axis is
+    unmeasured, and PFA says square-wave duty-0.5 beats sinusoid
+    1.8× at h/d=1.0 and 3.7× at h/d=1.6 (η_pfa 62.6 vs 16.98); with
+    the measured PFA-fraction 0.90–1.14, shape is worth ~2–3× at the
+    champion's coordinates. Honesty limit: the 5 nm corner radius
+    makes profiles at λ/d=0.5, 25–50 nm gaps unavoidably round — the
+    shape lever lives at λ/d ≥ 1 (sets the feasibility batch coords).
+    Protocol: curvature-adaptive profile mesh generator extending
+    s2.geo (elements-per-corner-radius ≥ 4 as the mesh knob), panel
+    budget capped at the sweep-007 ny16 envelope, G-sin generator
+    regression (must reproduce measured 2.218), G-PFA profile-integral
+    reference, NEW G9 mirror-consistency free correctness check.
+    Feasibility batch pre-specified (5 rows ~1.4 h at Au/50nm/λ/d=1:
+    sinusoid anchor + trapezoids duty 0.3/0.5/0.7 + sawtooth) with a
+    pre-registered decision rule (≥+20% ⇒ launch L1a CMA-ES; ±10% ⇒
+    one λ/d=2 probe before abandoning). Surrogate tie-in: v3.1
+    candidate rule R-PFA (η ≈ c·η_pfa[z], c calibrated on the 46
+    sinusoid rows) as CMA initialization heuristic ONLY — never an
+    eval gate (pre-screening with an unvalidated surrogate biases the
+    search). Runs only AFTER sweep-007 frees the container.
 
 ## Environment
 

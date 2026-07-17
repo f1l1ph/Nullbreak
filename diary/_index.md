@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-17-levelset-design]] — T1-11 free-form design: staged parameterization (trapezoid → Fourier → two-sided → level-set deferred with criteria); PFA says the unmeasured shape axis is worth ~2–3× (square vs sinusoid: 1.8× at h/d=1.0, 3.7× at corner); 5 nm corner rounding kills squareness below λ/d=1; G9 mirror check; 5-row feasibility batch pre-specified
 - [[2026-07-17-sweep007-design]] — iter-4 sweep-007 designed (NOT launched): 5 frozen v3 gate rows + Au-10nm double-boundary reach (pred η=1.722 → E/A 1.27× champion, ~66× S2 if it lands) + Au-50nm h/d=1.8 no-trust discriminator ([27.9, 89.3]; ceiling would take the E/A record); PFA-anchored G1 band; λ/d=0.125 + level-set deferred with reasons
 - [[2026-07-15-hybrid-v3]] — hybrid v3 SHIPPED (provisional): t1_propose cascade formalized as HybridV3 class; frozen sweep-006 benchmark 3.03%/9.76% reproduced (--dry + 6 CI tests); R5 support-restricted (diffraction-band failure found); LOO leak caught by a 0.00% tell and fixed; sweep-007 confirmation gate pre-registered incl. an explicit no-trust discriminator
 - [[2026-07-14-t1-07d-pass-si-sphereplate]] — T1-07d Si sphere–plate PASS (dev +21.6% in [0,0.25] band vs Si Lifshitz-PFA; eta_vs_pec 0.273 — low vs Au 0.831 but physical for dielectric Si; ~3.2 h wall). SiO₂ row remains.
