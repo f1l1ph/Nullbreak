@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-15 (HYBRID v3 SHIPPED, provisional: t1_propose hybrid formalized as surrogate/src/surrogate/hybrid_v3.py + "v3" block in eta_ridge.json; frozen sweep-006 benchmark 3.03%/9.76% reproduced by --dry + 6 CI tests; sweep-007 confirmation gate pre-registered. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-17 (SWEEP-007 DESIGNED, not launched: 5 frozen hybrid-v3 gate rows + Au-10nm double-boundary push row (pred η=1.722 → E/A −8.2e-5 J/m² = 1.27× champion, u 3.2×, ~66× S2 row if it lands) + Au-50nm h/d=1.8 no-trust discriminator (interval [27.9, 89.3]; ceiling would take the E/A record). Runner dry-run green; queued as T1-10. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
@@ -613,6 +613,31 @@ type: state-mirror
     rule for v3.1). Pass ⇒ provisional→confirmed; T1 fail ⇒ demote the
     broken rule. docs/t1-eta-transfer.md + blueprints/40_surrogate.md
     updated. No Docker work this session.
+  - **SWEEP-007 DESIGNED (2026-07-17, iter 4 — NOT launched, queued as
+    T1-10).** Axis analysis (docs/t1-sweep-007-design.md): 10 nm gap =
+    reward winner, h/d=1.8 = information winner; λ/d=0.125 deferred
+    (slope-40 mesh cost vs shrinking gradient), free-form level-set =
+    Phase-2 infrastructure, not a row. 12-row grid
+    (scripts/run_t1_sweep7.py, --dry-run green, est ~6.9 h):
+    the 5 FROZEN hybrid-v3 gate rows (values verbatim from the
+    2026-07-15 prereg — Si-25 corner 11.349 would also be the new
+    champion at ~57× S2 if it lands) + 2 push rows:
+    **(Au, 10 nm, λ/d=1.0, h/d=1.0, ny8) — the DOUBLE feasibility
+    boundary (min gap AND min lateral feature both exactly 5 nm),
+    hybrid R4 pred η=1.722 with lin/quad agreeing to 2.3% despite a
+    2.3× g-extrapolation → E/A −8.2e-5 J/m² (1.27× champion), u −8171
+    J/m³ (3.2×), ~66× S2 row (internal-only)**; and (Au, 50 nm,
+    h/d=1.8, ny16) — hybrid T4 no-trust discriminator, prereg interval
+    [27.9, 89.3] (const-log-slope floor vs PFA-fraction transfer, 2.9×
+    spread; ceiling end would take the absolute-E/A record at −9.9e-5,
+    floor end loses). Protocol changes, pre-registered: G1 η-band now
+    PFA-anchored per row (hi = max(25, 1.3·η_pfa(h/2d)) — legacy 25
+    would false-BUG the h/d=1.8 row); cost gate fires after 2 ny8 rows;
+    100 nm ny16 rows get their own 14400 s timeout (unmeasured cell
+    cost). 5 new flats + 2 reused (hash-matched, sweeps 4/6). Generator
+    scripts/t1_propose_sweep7.py (frozen gate values COPIED, never
+    regenerated). Audit spec in the design doc §"what the audit must
+    score". No Docker work this session.
 
 ## Environment
 

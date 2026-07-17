@@ -187,6 +187,20 @@ eta/eta_pfa = 0.8956 = Si's 0.8957 = Au's 0.8940 (material-independent to
 record. Sphere–plate validation family (PEC/Au/Si/SiO₂) is COMPLETE.
 Prompt: "Run: `cd /home/filip/nullbreak && setsid .venv/bin/python scripts/run_t1_sphereplate.py --row SiO2 > data/t1_surrogate/sphereplate-row-sio2.log 2>&1 &`. Same mesh and gate as T1-07d. Gate: verdict row 'SiO2-sphereplate-R20.0d' in sphereplate.jsonl with dev in [0, 0.25] AND eta_vs_pec_anchor in (0.2, 1). No other Docker work while running."
 
+### Task T1-10 — Run sweep-007 (iteration 4) [STATUS: PENDING]
+Designed 2026-07-17: data/t1_surrogate/sweep-007-predictions.json
+(5 frozen hybrid-v3 gate rows + 2 push rows: Au-10nm double-boundary
+reach pred η=1.722 → E/A −8.2e-5 = 1.27× champion if it lands; Au-50nm
+h/d=1.8 no-trust discriminator, prereg interval [27.9, 89.3], PFA-
+anchored G1 band). Runner scripts/run_t1_sweep7.py (--dry-run green;
+12 rows est ~6.9 h; grid frozen in-runner; pidfile guard;
+per-row timeouts incl. 14400 s for the 100 nm ny16 rows). Design doc:
+docs/t1-sweep-007-design.md. DISPATCHER RULES (standing): setsid, one
+container, verify process exists after dispatch, DONE gate = literal
+"SWEEP-007 COMPLETE" in data/t1_surrogate/sweep-007.log — never
+idle+commits (three prior premature-DONE incidents).
+Prompt: "Run scripts/run_t1_sweep7.py in background under setsid (log: data/t1_surrogate/sweep-007.log), one container at a time, resumable. Gate DONE on 'SWEEP-007 COMPLETE'. After completion: audit = score the 5 frozen gate rows (run the gate logic from sweep-007-hybrid-prereg.json → flip v3 provisional→confirmed or demote the failing rule), score the 10 nm row vs 1.722 (≤15%) and the h/d=1.8 row vs [27.9, 89.3] (pick the winning extrapolation → h→hod_max rule for v3.1), standard G-gates + QI, recompute the absolute record, then scripts/retrain_eta_v3.py (hybrid path refits forms; frozen sweep-006 benchmark is the hard gate)."
+
 ### Task T1-08 — Xu/Chan 2021 interpenetrated gratings follow-up [STATUS: DONE] [FABLE]
 RESOLVED: paper is really **Wang et al.** Nat. Commun. 12, 600 (2021)
 (H.B. Chan group; no Xu). ~500× is deviation-from-PFA where PFA≈0

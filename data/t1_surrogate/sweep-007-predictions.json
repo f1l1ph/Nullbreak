@@ -1,0 +1,290 @@
+{
+ "purpose": "T1 loop iteration 4: sweep-007 = hybrid-v3 confirmation gate (5 frozen rows) + 2 push rows (10 nm double-boundary reach; h/d=1.8 no-trust discriminator).",
+ "date": "2026-07-17",
+ "model": "hybrid v3 (eta_ridge.json 'v3', provisional) \u2014 surrogate/src/surrogate/hybrid_v3.py",
+ "frozen_gate_source": "data/t1_surrogate/sweep-007-hybrid-prereg.json (2026-07-15, committed before measurement; values copied verbatim, gate logic lives there)",
+ "rows": [
+  {
+   "material": "Si",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "ny_per_lam": 16,
+   "eta_pred": 11.3491,
+   "rule": "R3-gap-ratio",
+   "tier": "T1",
+   "band": "<=5% (observed 0.3-4.6% on pre-registered sweep-006 rows)",
+   "sources": [
+    "(Si,50,0.5,1.6)+ny16",
+    "measured ratio cross-material mean x0.72956"
+   ],
+   "pass_threshold": 0.07,
+   "tests": "two-hop T1: gap-ratio(ny16, corner) x material transfer \u2014 the champion's material swap; also the highest-|E/A| candidate on the board if it lands",
+   "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)",
+   "E_per_A_J_m2": -6.022175608991134e-05,
+   "u_mean_J_m3": -2408.8702435964533
+  },
+  {
+   "material": "SiO2",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.0,
+   "ny_per_lam": 8,
+   "eta_pred": 1.3144,
+   "rule": "R3-gap-ratio",
+   "tier": "T1",
+   "band": "<=5% (observed 0.3-4.6% on pre-registered sweep-006 rows)",
+   "sources": [
+    "(SiO2,50,0.5,1.0)+ny8",
+    "measured ratio cross-material mean x0.89753"
+   ],
+   "pass_threshold": 0.07,
+   "tests": "gap-ratio universality stress test on the weakest coupler (H2 verified Au->Si at 0.32%; SiO2 is the known diffraction outlier at lod<=1)",
+   "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)",
+   "E_per_A_J_m2": -1.4005556059311715e-06,
+   "u_mean_J_m3": -56.02222423724685
+  },
+  {
+   "material": "Au",
+   "gap_nm": 25,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.3,
+   "ny_per_lam": 16,
+   "eta_pred": 4.3203,
+   "rule": "R2-mesh-midpoint",
+   "tier": "T2",
+   "band": "<=10-15% (observed 0.4-9.8% on pre-registered sweep-006 rows)",
+   "sources": [
+    "('Au', 25, 0.5, 1.3)+ny8",
+    "bracket [1, 1.2543] midpoint x1.12713"
+   ],
+   "pass_threshold": 0.15,
+   "tests": "R2 bracket-midpoint row; ALSO settles the L1 lin-vs-quad mesh confound (sweep-006 verdict was quad-leaning, mesh-confounded)",
+   "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)",
+   "E_per_A_J_m2": -2.6800465500012872e-05,
+   "u_mean_J_m3": -1072.0186200005148
+  },
+  {
+   "material": "Au",
+   "gap_nm": 40,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "ny_per_lam": 16,
+   "eta_pred": 13.1637,
+   "rule": "R4-gap-form",
+   "tier": "T2",
+   "band": "<=10-15% (observed 0.4-9.8% on pre-registered sweep-006 rows)",
+   "sources": [
+    "(Au,50,0.5,1.6)+ny16",
+    "lin x0.94773 / quad x0.90231 -> mean"
+   ],
+   "pass_threshold": 0.12,
+   "tests": "gap-form interpolation between the 25/50 anchors (first never-measured gap; forms disagree by ~5% here)",
+   "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)",
+   "E_per_A_J_m2": -2.7522764987038157e-05,
+   "u_mean_J_m3": -688.069124675954
+  },
+  {
+   "material": "Au",
+   "gap_nm": 100,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.6,
+   "ny_per_lam": 16,
+   "eta_pred": null,
+   "tier": "T4",
+   "verdict": "MODEL DOES NOT TRUST \u2014 pre-registered discriminator",
+   "why": "g > 0 is outside the gap-forms' fitted support (25-50 nm) and no cross-gap ratio is measured at (0.5, 1.6) above 50 nm; the alternatives below disagree by ~25%",
+   "alternatives": {
+    "flat-transfer (nearest measured 100/50 ratio, lod=1 hod=1.0)": 14.966,
+    "gap-form lin (extrapolated, unsupported)": 16.814,
+    "gap-form quad (extrapolated, unsupported)": 19.584
+   },
+   "scoring": "score ALL alternatives; the winner defines the g>0 rule for v3.1 \u2014 no pass/fail on this row",
+   "role": "hybrid-v3 no-trust discriminator (frozen 2026-07-15)"
+  },
+  {
+   "material": "Au",
+   "gap_nm": 10,
+   "lam_over_d": 1.0,
+   "h_over_d": 1.0,
+   "ny_per_lam": 8,
+   "role": "push: 10 nm double-feasibility-boundary reach (absolute-E/A headline row)",
+   "eta_pred": 1.7218,
+   "rule": "R4-gap-form",
+   "tier": "T2",
+   "sources": [
+    "(Au,50,1.0,1.0)+ny8",
+    "lin x0.78503 / quad x0.76765 -> mean"
+   ],
+   "form_split": {
+    "lin": 1.7411,
+    "quad": 1.7025,
+    "spread": 0.0226
+   },
+   "pass_threshold": 0.15,
+   "threshold_note": "T2 wide: g = -0.699 is 2.3x beyond the fitted gap-form support [-0.301, 0]; the two forms agreeing to 2.3% is encouraging, not evidence",
+   "min_local_gap_nm": 5.0,
+   "min_lateral_feature_nm": 5.0,
+   "boundary": "DOUBLE: hod_max(10)=1.0 AND lod_min(10)=1.0 \u2014 this is the deepest-gap feasible corrugated point in the whole domain",
+   "E_per_A_J_m2": -8.17115265580058e-05,
+   "u_mean_J_m3": -8171.152655800581,
+   "reward_if_lands": "E/A 1.27x champion (-8.17e-5 vs -6.44e-5 J/m2), u 3.2x (-8171 vs -2576 J/m3), ~66x the S2 target row (internal-only as always)",
+   "mesh_note": "slope pi*h/lam = 3.14 -> ny8 trusted"
+  },
+  {
+   "material": "Au",
+   "gap_nm": 50,
+   "lam_over_d": 0.5,
+   "h_over_d": 1.8,
+   "ny_per_lam": 16,
+   "role": "push: deepest feasible groove at 50 nm \u2014 hybrid NO-TRUST discriminator (how does eta approach the PFA divergence as min-gap -> 5 nm?)",
+   "eta_pred": null,
+   "tier": "T4",
+   "verdict": "MODEL DOES NOT TRUST \u2014 pre-registered discriminator; no pass/fail, alternatives scored",
+   "alternatives": {
+    "const-log-slope floor (ny32 anchor x measured 1.3->1.6 slope; slope is RISING so this is a floor)": 27.9,
+    "PFA-fraction transfer (eta/eta_pfa = 0.902 at 1.6 held constant; the measured fraction FALLS with hod 1.07->0.98->0.90, so this is a ceiling-flavored estimate)": 80.5
+   },
+   "pre_reg_interval": [
+    27.9,
+    89.3
+   ],
+   "eta_pfa_ceiling": 89.3,
+   "g1_band_note": "G1_HI raised per-row to 1.3*eta_pfa(hod/2) = 116 (sweep-005 rule: only eta > 1.3x PFA is suspect); the legacy flat 25 band would false-BUG this row",
+   "min_local_gap_nm": 5.0,
+   "mesh_note": "slope pi*h/lam = 11.3 -> ny16 required (ladder-converged tier; residual ~6-9% low)",
+   "scoring": "winner defines the h->hod_max rule for v3.1. Stakes: floor eta~28 -> E/A -3.4e-5 (loses to champion -6.44e-5); ceiling eta~80 -> E/A -9.9e-5 (would TAKE the absolute-E/A record, though not the density record: u -1986 vs -2576 J/m3)"
+  }
+ ],
+ "deferred_axes": {
+  "lod_0.125": "needs gap >= 80 nm (C2); groove slope 40 at hod 1.6 \u2014 mesh cost explodes while the measured lod-gradient shrinks (+13.4% at the corner, ny16); EIG/hour poor. Revisit only if the 100 nm discriminator lands high.",
+  "gap_16nm": "redundant if 10 nm + 25 nm both land: the gap forms then interpolate the whole 10-50 nm range.",
+  "free_form_level_set": "Phase-2 infrastructure (blueprint 40) \u2014 geometry generator + adjoint, not a sweep row. The corrugated family's manufacturable-corner map (this sweep completes it) is its starting prior."
+ },
+ "sweep_007_grid": [
+  [
+   "SiO2",
+   25,
+   0.5,
+   0.0,
+   8
+  ],
+  [
+   "SiO2",
+   25,
+   0.5,
+   1.0,
+   8
+  ],
+  [
+   "Au",
+   10,
+   1.0,
+   0.0,
+   8
+  ],
+  [
+   "Au",
+   10,
+   1.0,
+   1.0,
+   8
+  ],
+  [
+   "Si",
+   25,
+   0.5,
+   0.0,
+   16
+  ],
+  [
+   "Si",
+   25,
+   0.5,
+   1.6,
+   16
+  ],
+  [
+   "Au",
+   25,
+   0.5,
+   1.3,
+   16
+  ],
+  [
+   "Au",
+   40,
+   0.5,
+   0.0,
+   16
+  ],
+  [
+   "Au",
+   40,
+   0.5,
+   1.6,
+   16
+  ],
+  [
+   "Au",
+   50,
+   0.5,
+   1.8,
+   16
+  ],
+  [
+   "Au",
+   100,
+   0.5,
+   0.0,
+   16
+  ],
+  [
+   "Au",
+   100,
+   0.5,
+   1.6,
+   16
+  ]
+ ],
+ "flat_reuse": [
+  "Au-25nm-lod0.5 ny16 (sweep-006)",
+  "Au-50nm-lod0.5 ny16 (sweep-004)"
+ ],
+ "g1_band": "per-row hi = max(25, 1.3 * eta_pfa(hod/2)) \u2014 PFA-anchored (needed for hod 1.8; identical to the legacy 25 for every other row)",
+ "qi_f3": "static Casimir configurations: no Ford-Roman sampling-time bound applies; A5 PEC-at-min-gap checked per row (worst projected ratio: 10 nm row 0.024, hod1.8 row <= 0.032 \u2014 both << 1). Any violation = BUG (F3).",
+ "cost_plan_s": {
+  "ny8": {
+   "flats": [
+    360,
+    360
+   ],
+   "corr": [
+    900,
+    900
+   ]
+  },
+  "ny16": {
+   "flats": [
+    850,
+    850,
+    1000
+   ],
+   "corr": [
+    3800,
+    3700,
+    3800,
+    3900,
+    4500
+   ]
+  },
+  "total_est_s": "~24500",
+  "total_est_h": "~6.8",
+  "timeouts_s": {
+   "ny8": 7200,
+   "ny16": 10800,
+   "ny16_100nm": 14400
+  },
+  "note": "ny16 at 100 nm is unmeasured cost territory (largest cell yet at that tier) \u2014 own timeout"
+ }
+}
