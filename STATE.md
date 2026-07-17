@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-17 (SWEEP-007 DESIGNED, not launched: 5 frozen hybrid-v3 gate rows + Au-10nm double-boundary push row (pred η=1.722 → E/A −8.2e-5 J/m² = 1.27× champion, u 3.2×, ~66× S2 row if it lands) + Au-50nm h/d=1.8 no-trust discriminator (interval [27.9, 89.3]; ceiling would take the E/A record). Runner dry-run green; queued as T1-10. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-17 (T1-12 DONE: profile mesher + feasibility batch runner + L1a CMA-ES implemented and tested, CPU-only, parallel to sweep-007 which is RUNNING. Cost revision: corner-resolved trapezoids project ~6 ks/row, batch ~7.8 h, CMA ~118 h — physicist review before launch. Champion 52.3× S2 row stands.)
 
 ## Current Phase
 
@@ -671,6 +671,40 @@ type: state-mirror
     sinusoid rows) as CMA initialization heuristic ONLY — never an
     eval gate (pre-screening with an unvalidated surrogate biases the
     search). Runs only AFTER sweep-007 frees the container.
+  - **T1-12 ✅ (2026-07-17, CPU-only, parallel to the sweep): T1-11
+    design IMPLEMENTED — profile mesher + feasibility batch runner +
+    L1a CMA-ES loop.** `foundry/src/foundry/profile_mesh.py`: profile
+    families (sinusoid via the LEGACY template — byte-identical to
+    s2.geo, verified by test; trapezoid/sawtooth as exact line+fillet
+    piecewise chains, raising on infeasible params; Fourier K≤5 with
+    φ₁=0 gauge), curvature-adaptive sampling (arcs at spacing ≤ r/4,
+    flats at the ny base — steep walls y-project to few elements),
+    gmsh Spline .geo generation with per-point sizes, panel budget
+    (hard cap 640 total panels = ny16 envelope + N² headroom to the
+    ny16 timeout), η_pfa[z] profile integral (matches the sweep-002
+    closed form to 1e-4 for sinusoids; near-square trapezoid → 4.10
+    vs 4.148 ideal), gates G-sin/G-PFA/G9 as bool+detail functions.
+    `scripts/run_feasibility_batch.py`: F1–F5 (+optional F5m mirror
+    row via --with-g9 for a real G9 measurement), flat baseline
+    reused hash-matched from sweep-002, η_pfa pre-registered and
+    FROZEN in feasibility-batch-prereg.json (committed; later runs
+    verify, never overwrite), decision rule encoded in decide(),
+    refuses live runs while any sweep pidfile is alive AND without
+    --go. `scripts/t1_cmaes.py`: seeded CMA-ES (pop 8, 60 evals) over
+    (hod, f, α, r) with CONDITIONAL bounds squashing (α lower bound
+    from (hod,f), r upper bound from (hod,f,α) — raw independent
+    boxes are ~86% unbuildable at λ/d=1, conditioned box ~69%
+    feasible, rest → PENALTY like the T2 crash-region pattern);
+    objective −η (≡ max |E/A| at fixed Au/50nm/λ/d=1), dual-reports
+    η and u, JSONL cache resume (same seed ⇒ zero-Docker replay,
+    tested), G8 winner ladder via --verify-winner (runs its own ny16
+    flat — none exists at lod=1). Tests: 34 new, full fast suite 121
+    green. HONEST COST REVISION vs the design's estimates: corner-
+    resolved trapezoid meshes carry ~460–500 total panels, not ny8's
+    192 ⇒ N² projection ~6 ks/row, feasibility batch ~7.8 h (not
+    ~1.4 h), 60-eval CMA ~118 h (not ~16 h). Knobs to trade corner
+    resolution for cost: ny, elems_per_r. Physicist should review
+    before launch. Zero Docker touched (sweep-007 untouched).
 
 ## Environment
 

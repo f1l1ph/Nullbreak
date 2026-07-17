@@ -15,19 +15,22 @@ No Docker work (CPU-only analysis).
 
 ### Task T1-11 — Level-set / free-form geometry infrastructure (Blueprint 40, Phase 2) [STATUS: DONE]
 Done 2026-07-17 (design-only, zero Docker, parallel to sweep-007).
-docs/t1-levelset-design.md. Decision: STAGED parameterization, not a
-raw level-set — L1a trapezoid family (4 fab-native params, 60-eval
-CMA-ES ≈ 16 h) → L1b Fourier K≤5 → L2 two-sided (Wang 2021 anchor) →
-L3 level-set DEFERRED behind explicit escalation criteria. Physics:
-all 46 measured rows are sinusoids; PFA puts the shape axis at ~2–3×
-(square 62.6 vs sinusoid 16.98 at the corner), but 5 nm corner
-rounding kills squareness below λ/d=1 → feasibility batch at λ/d=1.
-Protocol: curvature-adaptive profile mesher, panel budget = sweep-007
-ny16 envelope, G-sin regression anchor, G-PFA profile integral, NEW
-G9 mirror-consistency check. 5-row feasibility batch (~1.4 h)
-pre-specified with decision rule (≥+20% ⇒ CMA-ES; ±10% ⇒ one λ/d=2
-probe then close). R-PFA surrogate = init heuristic only, never an
-eval gate. NEXT (post-sweep-007, needs Filip's go): implement mesher +
-run the feasibility batch.
-DESIGN ONLY — no Docker. While sweep-007 runs.
-Read the sweep-007-design rationale (docs/t1-sweep-007-design.md) and Blueprint 40. Then: (1) Propose the free-form geometry representation (level-set on a unit cell, polygon, or spline parameterisation). (2) Design the SCUFF-EM protocol: mesh generator, panel budget constraint for the 2-core box, PFA anchor. (3) Sketch the CMA-ES or Bayesian optimisation loop over the shape parameters. (4) Identify the first feasibility run (a few shapes, not a full sweep) to validate the pipeline. (5) Write docs/t1-levelset-design.md. (6) Update STATE.md, diary. Commit. Do NOT run any SCUFF-EM — the sweep container is running.
+docs/t1-levelset-design.md. See T1-12 for implementation.
+
+### Task T1-12 — Implement profile mesher + feasibility batch runner + CMA-ES loop [STATUS: DONE]
+Done 2026-07-17 (CPU-only, zero Docker, parallel to sweep-007). 34 new tests, fast suite 121 green.
+Delivered: foundry/src/foundry/profile_mesh.py (sinusoid byte-identical to legacy generator;
+trapezoid/sawtooth/Fourier; adaptive corner meshing; η_pfa; G-sin/G-PFA/G9 gates; 640-panel cap),
+scripts/run_feasibility_batch.py (F1-F5 + optional F5m mirror; prereg FROZEN in
+feasibility-batch-prereg.json; decision rule in decide(); refuses to run without --go or while
+a sweep pidfile is live), scripts/t1_cmaes.py (pop-8 CMA-ES, conditional bounds squashing,
+JSONL cache resume, --verify-winner G8 ladder incl. its own ny16 flat).
+COST REVISION (honest mesher estimates vs design): batch ~7.8 h not ~1.4 h; 60-eval CMA
+~118 h not ~16 h (corner-resolved trapezoids ≈ 460-500 panels/row). Knobs: ny, elems_per_r.
+
+### Task T1-12a — Physicist review of free-form cost revision [STATUS: PENDING]
+Before launching the feasibility batch: review the panel/cost projections in
+feasibility-batch-prereg.json + both --dry-run outputs. Options: accept ~7.8 h batch;
+or relax elems_per_r/ny for trapezoid rows; or trim the batch. Then, AFTER "SWEEP-007
+COMPLETE" + Filip's go: python scripts/run_feasibility_batch.py --go [--with-g9].
+Decision rule output lands in feasibility-decision.json (LAUNCH_L1a / PROBE_L2 / INCONCLUSIVE).

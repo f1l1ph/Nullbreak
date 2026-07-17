@@ -661,3 +661,25 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   against all four rows. Sphere–plate family done — SCUFF-EM validated
   against Lifshitz-PFA across PEC/Au/Si/SiO₂." Do not relay this as a
   failed run.
+
+## 2026-07-17 — T1-12 DONE: free-form mesher + batch + CMA-ES (Claude Code)
+- CPU-only, zero Docker (sweep-007 untouched, still running). Delivered:
+  foundry/src/foundry/profile_mesh.py (sinusoid byte-identical to the
+  legacy s2.geo generator — test-locked; trapezoid/sawtooth exact
+  line+fillet chains that raise on infeasible params; Fourier K≤5;
+  adaptive corner meshing ≤ r/4; η_pfa profile integral; G-sin/G-PFA/G9
+  gates; 640-total-panel pre-Docker cap), scripts/run_feasibility_batch.py
+  (F1–F5 + optional F5m mirror row; η_pfa FROZEN pre-measurement in
+  feasibility-batch-prereg.json; decision rule in decide(); refuses live
+  runs without --go or while any sweep pidfile is alive),
+  scripts/t1_cmaes.py (pop-8 seeded CMA-ES over (h,f,α,r) with
+  CONDITIONAL bounds squashing → ~69% of the box buildable vs ~14% raw;
+  −η objective; JSONL cache resume, zero-Docker replay tested;
+  --verify-winner G8 ladder incl. running its own ny16 flat).
+- Tests: 34 new; full fast suite 121 green.
+- **HONEST COST REVISION** (relay to Filip): resolving 5 nm fillets
+  makes trapezoid rows ~460–500 panels, not sinusoid-ny8's 192 →
+  batch ~7.8 h (design said ~1.4 h), 60-eval CMA ~118 h (design ~16 h).
+  Did NOT coarsen the mesh to hit the predicted numbers; knobs
+  (ny, elems_per_r) exposed. T1-12a queues physicist review of this
+  trade before any launch. Both dry-runs print the projections.

@@ -1,0 +1,116 @@
+{
+ "coordinate": {
+  "material": "Au",
+  "gap_nm": 50,
+  "lam_over_d": 1.0,
+  "ny": 8,
+  "nwave": 2
+ },
+ "decision_rule": "max(F2,F4) >= 1.20*F1 -> LAUNCH_L1a; F2 and F4 both within +/-10% of F1 -> PROBE_L2 (one lam/d=2 probe); else INCONCLUSIVE",
+ "rows": {
+  "F1-sin-hod1.0": {
+   "profile": {
+    "kind": "sinusoid",
+    "name": "sin-hod1",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0
+    }
+   },
+   "eta_pfa": 2.3094,
+   "panels_total_est": 192,
+   "cost_est_s": 950.0
+  },
+  "F2-trap-f0.5-a85-r5": {
+   "profile": {
+    "kind": "trapezoid",
+    "name": "trap-hod1-f0.5-a85-r5",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0,
+     "f": 0.5,
+     "alpha_deg": 85.0,
+     "r_nm": 5.0,
+     "gap_nm": 50
+    }
+   },
+   "eta_pfa": 3.591029,
+   "panels_total_est": 480,
+   "cost_est_s": 5937.5
+  },
+  "F3-trap-f0.3-a85-r5": {
+   "profile": {
+    "kind": "trapezoid",
+    "name": "trap-hod1-f0.3-a85-r5",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0,
+     "f": 0.3,
+     "alpha_deg": 85.0,
+     "r_nm": 5.0,
+     "gap_nm": 50
+    }
+   },
+   "eta_pfa": 2.050288,
+   "panels_total_est": 492,
+   "cost_est_s": 6238.1
+  },
+  "F4-trap-f0.7-a85-r5": {
+   "profile": {
+    "kind": "trapezoid",
+    "name": "trap-hod1-f0.7-a85-r5",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0,
+     "f": 0.7,
+     "alpha_deg": 85.0,
+     "r_nm": 5.0,
+     "gap_nm": 50
+    }
+   },
+   "eta_pfa": 5.13177,
+   "panels_total_est": 504,
+   "cost_est_s": 6546.1
+  },
+  "F5-saw-rise0.75": {
+   "profile": {
+    "kind": "sawtooth",
+    "name": "saw-hod1-rise0.75",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0,
+     "rise": 0.75,
+     "r_nm": 5.0,
+     "gap_nm": 50
+    }
+   },
+   "eta_pfa": 1.542481,
+   "panels_total_est": 408,
+   "cost_est_s": 4289.8
+  },
+  "F5m-saw-rise0.75-mirror": {
+   "profile": {
+    "kind": "sawtooth",
+    "name": "saw-hod1-rise0.75~m",
+    "lod": 1.0,
+    "hod": 1.0,
+    "params": {
+     "hod": 1.0,
+     "rise": 0.75,
+     "r_nm": 5.0,
+     "gap_nm": 50,
+     "mirrored": true
+    }
+   },
+   "eta_pfa": 1.542481,
+   "panels_total_est": 408,
+   "cost_est_s": 4289.8
+  }
+ },
+ "frozen_utc": "2026-07-17T21:16:30+00:00"
+}
