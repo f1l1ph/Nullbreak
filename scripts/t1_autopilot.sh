@@ -20,8 +20,11 @@ flock -n 9 || { echo "$LOG_PREFIX another autopilot instance holds the lock"; ex
 
 say() { echo "$LOG_PREFIX $*"; }
 
-# 0. never touch a live pipeline
-if pgrep -f "run_feasibility_recommended|run_feasibility_batch|run_t1_sweep|t1_cmaes|run_multilayer_batch|run_neq_probe" >/dev/null 2>&1; then
+# 0. never touch a live pipeline. ANCHORED pattern: match only an actual
+# python interpreter running a runner script — an unanchored pgrep also
+# matches monitor/sampler bash loops whose SCRIPT TEXT contains these
+# names (2026-07-18 bug: a watcher deadlocked stage advancement).
+if pgrep -f "^[^ ]*python[0-9.]* scripts/(run_feasibility_recommended|run_feasibility_batch|run_t1_sweep[0-9]*|t1_cmaes|run_multilayer_batch|run_neq_probe)" >/dev/null 2>&1; then
   say "runner alive — nothing to do"
   exit 0
 fi

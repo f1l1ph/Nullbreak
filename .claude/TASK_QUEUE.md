@@ -60,7 +60,7 @@ JSONL cache resume, --verify-winner G8 ladder incl. its own ny16 flat).
 COST REVISION (honest mesher estimates vs design): batch ~7.8 h not ~1.4 h; 60-eval CMA
 ~118 h not ~16 h (corner-resolved trapezoids ≈ 460-500 panels/row). Knobs: ny, elems_per_r.
 
-### Task T1-12b — Feasibility batch RUNNING (option b, Filip's go 2026-07-18) [STATUS: DISPATCHED]
+### Task T1-12b — Feasibility batch [STATUS: DONE — LAUNCH_L1a] + audit DONE (docs/t1-feasibility-batch.md)
 Launched 12:37Z by Mike via scripts/run_feasibility_recommended.py (PID 1020923; pidfile
 feasibility-batch.pid armed post-hoc so container_busy() guards see it). Option (b): F1-F5 at
 epr=2 + F2 repeat at epr=4; decision uses the epr=4 F2. F1 LANDED 12:58Z: G-sin dev 0.008%
@@ -136,3 +136,13 @@ L1a CMA (auto-launch authorized by the sprint mandate) → G8 verify → multila
 NEVER kills a live runner (2026-07-12 lesson); refuses to touch untracked containers;
 crash-loop guard (3 fails → ALERT + requires touch data/t1_surrogate/autopilot.clear).
 Logs: data/t1_surrogate/autopilot.log.
+
+
+### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING since 2026-07-18 20:08Z]
+Launched by Mike per the LAUNCH_L1a decision (+76.7% lever). 60 evals, pop 8, seed 1,
+epr=2 search tier, ~2 d. Resumable (JSONL cache); pidfile t1-cmaes.pid; monitor armed
+(eval events + exit). AFTER completion: --verify-winner (ny16+epr4 — also covers the
+deferred F2-epr4 corner ladder on the config that matters). Container LOCKED until done;
+autopilot advances sweep-008 next (pgrep self-match bug fixed 2026-07-18).
+CPU-only queue while it runs: (A) batch audit DONE; (B) L1b Fourier design — waits for
+L1a evals to accumulate; (C) 52-row synthesis doc — next CPU task.

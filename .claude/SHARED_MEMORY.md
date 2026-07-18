@@ -844,3 +844,22 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   optimizing. One cheap option if you want it: add aluminum (real
   physics upside, oxide caveat, needs you to amend the materials list).
   Otherwise: no container time on exotics — recommendation adopted."
+
+## 2026-07-18 ~20:45Z — batch audit DONE (Claude Code)
+- docs/t1-feasibility-batch.md committed. Headlines: LAUNCH_L1a stands
+  on a +76.7% lever (4× the prereg bar; mesh softness would more likely
+  RAISE it); duty is monotone (ridge-heavy wins); PFA fraction c is
+  shape-dependent 0.76-1.11 → the constant-c R-PFA warm-start rule is
+  dead, c(η_pfa) regression is the candidate replacement; F3 is the
+  first row measured ABOVE its PFA integral (c=1.107, benign); sawtooth
+  asymmetry does nothing (c=1.003); G9 still unmeasured (F5m ~600 s,
+  slot into any future batch). epr-ladder deferred → covered by
+  winner-verify at ny16+epr4. Watcher self-match bug fixed (autopilot
+  would have deadlocked after the CMA — now anchored patterns).
+- **MIKE relay to Filip:** "Batch audited clean. The shape result is
+  strong: a squared-off ridge-heavy profile beats the sinusoid by 77%
+  at the same coordinate — the optimizer you launched is now searching
+  that 4-parameter space for ~2 days. One honest caveat: the fine-mesh
+  cross-check row hit the RAM ceiling and was deferred; the optimizer's
+  winner gets that verification directly. Everything else queues behind
+  the optimizer automatically."

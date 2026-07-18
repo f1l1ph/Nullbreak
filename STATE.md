@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 (SPRINT MANDATE: multilayer track built + prereg frozen (coated stacks, lateral-contrast hypothesis, ~4.7 h batch queued); NEQ scaffold stage-gated (scuff-neq binary check pending container-free window); Weyl literature researcher running; 24/7 autopilot LIVE (cron */30, idempotent, never kills). Feasibility batch resumed on fixed mesh (F4 sliver bug found+fixed); F2/F1=1.415 interim. Champion: Au-10nm 59.6× S2.)
+**Last updated:** 2026-07-18 (FEASIBILITY BATCH COMPLETE + audited: **LAUNCH_L1a, +76.7% shape lever** (F4 duty-0.7 η=3.919 vs sinusoid 2.218; PFA fraction c spans 0.76-1.11 → constant-c surrogate rule dead; F3 first row ABOVE PFA at 1.107; epr-ladder deferred to winner-verify after F2-epr4 OOM). **L1a CMA-ES RUNNING** (~2 d, epr2, 60 evals). Sweep-008 + ML + NEQ container-locked behind it; autopilot chains them. Champion: Au-10nm 59.6× S2. docs/t1-feasibility-batch.md.)
 
 ## Current Phase
 

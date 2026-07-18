@@ -5,3 +5,18 @@ PHASE 1: Feasibility batch at elems_per_r=2
   skip F2-trap-f0.5-a85-r5 (already done)
   skip F3-trap-f0.3-a85-r5 (already done)
   F4-trap-f0.7-a85-r5          eta_pfa= 5.1318 panels~ 336 cost~  2909s timeout=10800s
+  -> [ok] eta=3.9186 (7442.6s, panels {'corr': 522, 'flat': 96})
+  F5-saw-rise0.75              eta_pfa= 1.5425 panels~ 288 cost~  2138s timeout=10800s
+  -> [ok] eta=1.5470 (596.9s, panels {'corr': 114, 'flat': 96})
+PHASE 1 COMPLETE — 0/5 rows
+============================================================
+PHASE 2: F2 repeat at elems_per_r=4 (corner-mesh error)
+============================================================
+  F2-epr4 eta_pfa=3.5910 panels~480 cost~5938s timeout=17812s
+  -> F2-epr4 FAILED (CalledProcessError: Command '['docker', 'run', '--rm', '--cidfile=/tmp/tmp1k54cu6l/cid', '-v', '/tmp/tmp1k54cu6l:/work', '-w', '/work', 'nullbreak/scuffem:latest', 'bash', '-lc', "set -e; gmsh -2 corr.geo -format msh2 -o corr.msh >/dev/null 2>&1; gmsh -2 flat.geo -format msh2 -o flat.msh >/dev/null 2>&1; TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; $TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat --BZIMethod CC --BZIOrder 7 --FileBase run >log 2>&1"]' returned non-zero exit status 137.) — the epr2 decision stands PROVISIONALLY, corner-mesh ladder deferred (T1-12a contingency)
+PHASE 2 COMPLETE
+============================================================
+DECISION: LAUNCH_L1a
+  shape lever is real — launch the L1a CMA-ES (scripts/t1_cmaes.py)
+NEXT: python scripts/t1_cmaes.py --go --out data/t1_cmaes/run-001 --seed 1
+FEASIBILITY BATCH (RECOMMENDED) COMPLETE
