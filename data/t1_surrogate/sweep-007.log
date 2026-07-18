@@ -1,0 +1,13 @@
+SiO2-25nm-lod0.5-hod0.0-w2: E=-2.22182e-01 [ok] (224.4s)
+SiO2-25nm-lod0.5-hod1.0-w2: E=-3.12633e-01 eta=1.4071 [ok] (824.1s)
+Au-10nm-lod1.0-hod0.0-w2: E=-9.54161e-01 [ok] (184.3s)
+Au-10nm-lod1.0-hod1.0-w2: E=-1.47703e+00 eta=1.5480 [ok] (762.8s)
+Si-25nm-lod0.5-hod0.0-w2-ny16: E=-3.03817e-01 [ok] (824.6s)
+Si-25nm-lod0.5-hod1.6-w2-ny16: E=-3.98959e+00 eta=13.1316 [ok] (3597.5s)
+Au-25nm-lod0.5-hod1.3-w2-ny16: E=-1.36715e+00 eta=4.1283 [ok] (2910.2s)
+Au-40nm-lod0.5-hod0.0-w2-ny16: E=-2.37847e-01 [ok] (767.4s)
+Au-40nm-lod0.5-hod1.6-w2-ny16: E=-3.11797e+00 eta=13.1091 [ok] (3474.9s)
+Au-50nm-lod0.5-hod1.8-w2-ny16: E=-8.33658e+00 eta=40.7999 [ok] (3345.4s)
+Au-100nm-lod0.5-hod0.0-w2-ny16: E=-1.27759e-01 [ok] (802.1s)
+Au-100nm-lod0.5-hod1.6-w2-ny16: E=-2.10953e+00 eta=16.5117 [ok] (3483.7s)
+SWEEP-007 COMPLETE

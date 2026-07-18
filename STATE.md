@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-17 (T1-12 DONE: profile mesher + feasibility batch runner + L1a CMA-ES implemented and tested, CPU-only, parallel to sweep-007 which is RUNNING. Cost revision: corner-resolved trapezoids project ~6 ks/row, batch ~7.8 h, CMA ~118 h — physicist review before launch. Champion 52.3× S2 row stands.)
+**Last updated:** 2026-07-18 (SWEEP-007 COMPLETE + T1-10a audit: 12/12 ok, all QC green. **NEW CHAMPION: Au-10nm λ/d=1 h/d=1 — E/A −7.35e-5 J/m² = 59.6× S2 (1.14× old), u −7346 J/m³ = 2.85×.** Hybrid-v3 gate FAILED its T1 row (Si corner 13.6% > 7%) → R3 material leg demoted, v3 stays provisional. T1-12a cost advisory written (docs/t1-cost-review-advisory.md, recommends epr=2 + F2 ladder → batch ~4.6 h, CMA ~2 d) — awaiting Filip. Container FREE.)
 
 ## Current Phase
 
@@ -705,6 +705,35 @@ type: state-mirror
     ~1.4 h), 60-eval CMA ~118 h (not ~16 h). Knobs to trade corner
     resolution for cost: ny, elems_per_r. Physicist should review
     before launch. Zero Docker touched (sweep-007 untouched).
+  - **T1-10 ✅ + T1-10a ✅ (2026-07-18): SWEEP-007 COMPLETE + audited.**
+    12/12 rows ok, zero QC flags; A1–A5 + G8 (7.7% pair) + cost gate
+    (13.2 min mean) ALL GREEN; ~6.1 h wall. Scoring (n=5 thresholded):
+    median 6.59% / max 13.57% (report: docs/t1-sweep-007.md, JSON:
+    sweep-007-scoring.json via scripts/score_sweep007.py).
+    **NEW CHAMPION (internal-only): Au-10nm λ/d=1.0 h/d=1.0 ny8 —
+    η=1.548, E/A=−7.346e-5 J/m² = 59.6× S2 = 1.141× the sweep-006
+    champion; u=−7346 J/m³ = 2.85×.** The double-feasibility-boundary
+    row landed (min gap exactly 5 nm; PEC ratio 0.026; no ladder pair
+    at 10 nm yet — queued). #2: Si-25 corner η=13.132, E/A −6.968e-5
+    (1.082× old champion) — the material swap paid off.
+    **Hybrid-v3 confirmation gate: T1 FAIL by its own frozen rule** —
+    Si-25 corner pred 11.349 vs true 13.132 (13.57% > 7%): the
+    50→25 nm corner gap ratio is MATERIAL-DEPENDENT (Si 0.844 vs Au
+    0.730). Frozen consequence applied: R3 material-transfer leg
+    demoted to T2, v3 stays PROVISIONAL, prereg re-derivation queued
+    (T1-13). Aggregate median 5.62% ≤ 6% but per-row T1 decides —
+    pre-registration doing its job. Discriminators resolved for v3.1:
+    g>0 → lin gap-form (1.8% err); h/d=1.8 → η=40.80 in [27.9, 89.3]
+    floor-side, PFA fraction collapses to 0.457 at the min-gap floor
+    (no E/A record from that row).
+  - **T1-12a ✅ review written (2026-07-18):
+    docs/t1-cost-review-advisory.md — awaiting Filip's pick.** Costs
+    recalibrated ×0.89 on measured sweep-007 ny16 walls. (a) accept
+    ~5.9 h batch / ~3.8 d CMA; (b) RECOMMENDED epr=2 + one F2 repeat
+    at epr=4 (measures corner-mesh error, G8-style) → ~4.6 h batch /
+    ~2 d CMA, winner verified at ny16+epr4; (c) trim to F1/F2/F4
+    ~3.3 h. η_pfa prereg resolution-independent → stays frozen.
+    elems_per_r threaded through run_one_profile. Container FREE.
 
 ## Environment
 

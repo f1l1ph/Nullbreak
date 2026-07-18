@@ -683,3 +683,32 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   Did NOT coarsen the mesh to hit the predicted numbers; knobs
   (ny, elems_per_r) exposed. T1-12a queues physicist review of this
   trade before any launch. Both dry-runs print the projections.
+
+## 2026-07-18 — SWEEP-007 COMPLETE + T1-10a audit + T1-12a advisory (Claude Code)
+- Sweep-007: 12/12 rows ok (~6.1 h), QC gates A1-A5 + G8 + cost gate ALL
+  GREEN. Audit: scripts/score_sweep007.py → sweep-007-scoring.json;
+  report docs/t1-sweep-007.md. Container is FREE (pidfile gone).
+- **NEW CHAMPION (internal-only): Au-10nm λ/d=1 h/d=1 ny8 — E/A
+  −7.346e-5 J/m² = 59.6× S2 target (1.141× old champion); u −7346 J/m³
+  = 2.85×.** #2: Si-25 corner η=13.13, E/A −6.968e-5 (also beats old).
+- **Hybrid-v3 gate: T1 FAIL by its own frozen rule** — Si-25 corner err
+  13.57% > 7% (corner gap ratio is material-dependent: Si 0.844 vs Au
+  0.730). Applied frozen consequence: R3 material leg demoted to T2, v3
+  stays PROVISIONAL, prereg re-derivation queued as T1-13. Aggregate
+  median 5.62% would have passed — the per-row prereg caught it.
+- Discriminators: g>0 → lin gap-form (1.8% err); h/d=1.8 → η=40.80 in
+  [27.9, 89.3] floor-side, PFA fraction collapses to 0.457. No record.
+- T1-12a advisory DONE: docs/t1-cost-review-advisory.md (costs ×0.89
+  recalibrated on measured ny16 walls). AWAITING FILIP'S PICK.
+- **MIKE relay to Filip:** "Sweep-007 finished clean — new best
+  configuration: Au at 10 nm gap, ~60× the S2 reference row on energy
+  per area and ~2.9× on energy density (internal numbers, static
+  Casimir, no QI issues). The surrogate's confirmation gate failed one
+  of its five frozen tests exactly as pre-registered (the
+  material-transfer rule breaks at the deep-gap corner), so the model
+  stays 'provisional' and gets re-derived — honest loop working as
+  designed. SEPARATELY, your decision needed: the free-form shape batch
+  cost review is ready (docs/t1-cost-review-advisory.md). Three
+  options; recommended (b): coarser corners + one self-checking repeat
+  row → ~4.6 h batch now, ~2-day optimizer later if the batch says the
+  shape lever is real. Reply with (a)/(b)/(c) + go, and it launches."

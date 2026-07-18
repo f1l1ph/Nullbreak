@@ -1,0 +1,211 @@
+{
+ "n_rows": 12,
+ "date": "2026-07-18",
+ "data_file": "sweep-007.jsonl",
+ "gates": {
+  "A1_non_ok_rows": [],
+  "A1_qc_flag_rows": [],
+  "A2_xi_decay_fail": [],
+  "A3_g1_band_fail": [],
+  "A4_eta_band_fail": [],
+  "A5_pec_bound_fail": [],
+  "QI_F3": "static configurations: no Ford-Roman sampling-time bound applies; A5 PEC-at-min-gap + negative binding energy checked per row",
+  "G8_pairs": [
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.3-w2-ny16",
+    "dev": 0.0770384165859825
+   }
+  ],
+  "cost_gate": {
+   "ny8_corr_walls_s": [
+    824.1,
+    762.8
+   ],
+   "mean_min": 13.224166666666667,
+   "limit_min": 25.0,
+   "pass": true
+  }
+ },
+ "scoring": {
+  "per_row": [
+   {
+    "run_id": "Si-25nm-lod0.5-hod1.6-w2-ny16",
+    "rule": "R3-gap-ratio",
+    "tier": "T1",
+    "eta_pred": 11.3491,
+    "eta_true": 13.131551959663083,
+    "rel_err": 0.1357381035492484,
+    "pass_threshold": 0.07,
+    "within_threshold": false,
+    "is_gate_row": true,
+    "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)"
+   },
+   {
+    "run_id": "SiO2-25nm-lod0.5-hod1.0-w2",
+    "rule": "R3-gap-ratio",
+    "tier": "T1",
+    "eta_pred": 1.3144,
+    "eta_true": 1.4071031448232152,
+    "rel_err": 0.06588226681481986,
+    "pass_threshold": 0.07,
+    "within_threshold": true,
+    "is_gate_row": true,
+    "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)"
+   },
+   {
+    "run_id": "Au-25nm-lod0.5-hod1.3-w2-ny16",
+    "rule": "R2-mesh-midpoint",
+    "tier": "T2",
+    "eta_pred": 4.3203,
+    "eta_true": 4.128323810616987,
+    "rel_err": 0.04650221208164422,
+    "pass_threshold": 0.15,
+    "within_threshold": true,
+    "is_gate_row": true,
+    "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)"
+   },
+   {
+    "run_id": "Au-40nm-lod0.5-hod1.6-w2-ny16",
+    "rule": "R4-gap-form",
+    "tier": "T2",
+    "eta_pred": 13.1637,
+    "eta_true": 13.109137920017101,
+    "rel_err": 0.004162140967300771,
+    "pass_threshold": 0.12,
+    "within_threshold": true,
+    "is_gate_row": true,
+    "role": "hybrid-v3 confirmation gate (frozen 2026-07-15)"
+   },
+   {
+    "run_id": "Au-10nm-lod1.0-hod1.0-w2",
+    "rule": "R4-gap-form",
+    "tier": "T2",
+    "eta_pred": 1.7218,
+    "eta_true": 1.5479857304724542,
+    "rel_err": 0.11228415488978483,
+    "pass_threshold": 0.15,
+    "within_threshold": true,
+    "is_gate_row": false,
+    "role": "push: 10 nm double-feasibility-boundary reach (absolute-E/A headline row)"
+   }
+  ],
+  "n_scored": 5,
+  "median_rel_err": 0.06588226681481986,
+  "max_rel_err": 0.1357381035492484
+ },
+ "no_trust_rows": [
+  {
+   "run_id": "Au-100nm-lod0.5-hod1.6-w2-ny16",
+   "eta_true": 16.511709442612858,
+   "alternatives": {
+    "flat-transfer (nearest measured 100/50 ratio, lod=1 hod=1.0)": {
+     "pred": 14.966,
+     "rel_err": 0.09361292651042807
+    },
+    "gap-form lin (extrapolated, unsupported)": {
+     "pred": 16.814,
+     "rel_err": 0.018307647578087873
+    },
+    "gap-form quad (extrapolated, unsupported)": {
+     "pred": 19.584,
+     "rel_err": 0.18606738254842825
+    }
+   },
+   "winner": "gap-form lin (extrapolated, unsupported)",
+   "winner_rel_err": 0.018307647578087873,
+   "pre_reg_interval": null,
+   "in_interval": null,
+   "eta_over_pfa": 0.9726897926193747,
+   "role": "hybrid-v3 no-trust discriminator (frozen 2026-07-15)"
+  },
+  {
+   "run_id": "Au-50nm-lod0.5-hod1.8-w2-ny16",
+   "eta_true": 40.799871254078205,
+   "alternatives": {
+    "const-log-slope floor (ny32 anchor x measured 1.3->1.6 slope; slope is RISING so this is a floor)": {
+     "pred": 27.9,
+     "rel_err": 0.3161743127507733
+    },
+    "PFA-fraction transfer (eta/eta_pfa = 0.902 at 1.6 held constant; the measured fraction FALLS with hod 1.07->0.98->0.90, so this is a ceiling-flavored estimate)": {
+     "pred": 80.5,
+     "rel_err": 0.9730454417047583
+    }
+   },
+   "winner": "const-log-slope floor (ny32 anchor x measured 1.3->1.6 slope; slope is RISING so this is a floor)",
+   "winner_rel_err": 0.3161743127507733,
+   "pre_reg_interval": [
+    27.9,
+    89.3
+   ],
+   "in_interval": true,
+   "eta_over_pfa": 0.4569476738068673,
+   "role": "push: deepest feasible groove at 50 nm \u2014 hybrid NO-TRUST discriminator (how does eta approach the PFA divergence as min-gap -> 5 nm?)"
+  }
+ ],
+ "v3_gate": {
+  "frozen_logic": {
+   "applies_when": ">= 3 trusted rows measured (mesh-converged where ny=16 is specified)",
+   "pass": "every measured T1 row within its per-row threshold AND median over measured trusted rows <= 6% AND every measured trusted row <= 15%",
+   "on_pass": "v3 status provisional -> confirmed in eta_ridge.json",
+   "on_T1_fail": "gap-ratio universality (or separability) is broken: demote the failing rule to T2, keep v3 provisional, re-derive the prereg",
+   "on_T2_fail_only": "tighten/replace the failing form rule; v3 stays provisional"
+  },
+  "n_gate_rows_measured": 4,
+  "t1_rows": [
+   {
+    "run_id": "Si-25nm-lod0.5-hod1.6-w2-ny16",
+    "rel_err": 0.1357381035492484,
+    "pass_threshold": 0.07,
+    "within_threshold": false
+   },
+   {
+    "run_id": "SiO2-25nm-lod0.5-hod1.0-w2",
+    "rel_err": 0.06588226681481986,
+    "pass_threshold": 0.07,
+    "within_threshold": true
+   }
+  ],
+  "median_trusted": 0.05619223944823204,
+  "max_trusted": 0.1357381035492484,
+  "pass": false,
+  "verdict": "T1 FAIL \u2014 gap-ratio universality (or separability) is broken: demote the failing rule to T2, keep v3 provisional, re-derive the prereg",
+  "failing_rows": [
+   "Si-25nm-lod0.5-hod1.6-w2-ny16"
+  ],
+  "diagnosis": {
+   "failing_rule": "R3-gap-ratio (cross-material mean x0.72956, sourced from Au 25/50 corner ratio)",
+   "note": "Si 25/50 corner ratio implied by truth = 13.1316/15.556 = 0.844 vs the Au-derived 0.730 used (+15.7%): the 50->25 nm gap ratio at the corner is MATERIAL-DEPENDENT; SiO2 (weakest coupler) passed at 6.6%, so the break is specific to the strong-coupling corner, not universal"
+  }
+ },
+ "best": {
+  "by_E_per_A": {
+   "run_id": "Au-10nm-lod1.0-hod1.0-w2",
+   "material": "Au",
+   "gap_nm": 10,
+   "lam_over_d": 1.0,
+   "h_over_d": 1.0,
+   "ny_per_lam": 8,
+   "eta_true": 1.5479857304724542,
+   "eta_over_pfa": 0.6702974836424782,
+   "E_per_A_J_m2": -7.346329603696579e-05,
+   "u_mean_J_m3": -7346.3296036965785,
+   "min_local_gap_nm": 5.0,
+   "pec_bound_ratio_min_gap": 0.021188186073918272,
+   "g8_mesh_dev": null,
+   "wall_s": 762.8,
+   "status": "ok",
+   "s2_margin": 59.60740588846381,
+   "vs_champion": 1.1406591309951006
+  },
+  "by_u": {
+   "run_id": "Au-10nm-lod1.0-hod1.0-w2",
+   "u_mean_J_m3": -7346.3296036965785,
+   "vs_champion": 2.851647827487752
+  },
+  "prior_champion": {
+   "run_id": "Au-25nm-lod0.5-hod1.6-w2-ny16",
+   "E_per_A_J_m2": -6.440425017496426e-05,
+   "u_mean_J_m3": -2576.17000699857
+  }
+ }
+}

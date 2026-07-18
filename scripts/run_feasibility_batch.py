@@ -144,15 +144,18 @@ def row_timeout(cost_est_s):
 
 
 def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
-                    ny=NY, nwave=NWAVE, timeout=10800):
+                    ny=NY, nwave=NWAVE, timeout=10800,
+                    elems_per_r=pm.ELEMS_PER_R):
     """One SCUFF-EM eval of a profile row. Physics = run_t1_sweep2.run_one
     (MIN-GAP xi rule generalized to xi_max = 6/(d - max_z), GL-8, CC BZ);
     the corrugated mesh comes from profile_mesh. Records actual panel
-    counts from the generated .msh files."""
+    counts from the generated .msh files. ``elems_per_r`` is the corner
+    resolution knob (T1-12a cost advisory: 2 = search tier, 4 = verify)."""
     d = gap_nm / 1000.0
     lam = lod * d
     lx = 2.0 * d
-    corr_txt, meta = pm.profile_geo(profile, gap_nm, nwave, ny)
+    corr_txt, meta = pm.profile_geo(profile, gap_nm, nwave, ny,
+                                    elems_per_r=elems_per_r)
     if not meta["within_budget"]:
         raise RuntimeError(f"panel budget: est {meta['panels_total_est']} > "
                            f"cap {meta['panel_cap_total']} — reject pre-Docker")
