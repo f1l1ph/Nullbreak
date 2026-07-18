@@ -31,9 +31,19 @@ Re-derivation done 2026-07-18 (CPU-only, parallel to the feasibility batch):
   it lands, u −7646); SiO2-25 corner ny16 pred 8.510 (thr 20%, ordering hypothesis:
   ≥ Si-like 9.129 — falsifiable, not just a mean). eta_ridge.json 'v3_1' block added;
   production pointer → v3.1 (provisional).
-REMAINING (iteration-5 grid assembly + dispatch): wait for feasibility-batch decision
-(shape track may claim container time); then assemble sweep-008 grid around the 3 gate
-rows + flats, dry-run, dispatch. One-container rule.
+GRID ASSEMBLED + DISPATCH READY (2026-07-18, CPU-only):
+- scripts/run_t1_sweep8.py — frozen 7-row grid: 3 gate rows (each annotated with its
+  frozen v3.1 prediction) + 3 flats + the Au-50 lod1 ny16 flat that seeds the CMA
+  --verify-winner (find_flat picks it up from sweep-008.jsonl). ~3.1 h. Dry-run green;
+  cross-runner guard + pidfile + resume + PFA-anchored G1 + G8 (Au-10 ny8 seed 1.548)
+  + cost gate. Launch wrapper: scripts/launch_sweep8.sh.
+- scripts/dispatch_iter5.sh — the hand-off sequencer: requires feasibility-decision.json
+  + free container → dry-run gate → dispatches sweep-008 → waits for "SWEEP-008 COMPLETE"
+  → if LAUNCH_L1a and --with-cmaes: starts the L1a CMA-ES (epr=2 search tier, ~2 d);
+  default WITHOUT the flag prints the command — the 2-day spend stays explicit.
+- t1_cmaes.py now encodes option (b): EPR_SEARCH=2 (in config hash + meta),
+  --verify-winner runs ny16 AND epr4. Dry-run: ~3.5 ks/eval → 60 evals ≈ 2.1 d calibrated.
+TO RUN (after the batch decision lands): bash scripts/dispatch_iter5.sh [--with-cmaes]
 
 ### Task T1-11 — Level-set / free-form geometry infrastructure (Blueprint 40, Phase 2) [STATUS: DONE]
 Done 2026-07-17 (design-only, zero Docker, parallel to sweep-007).

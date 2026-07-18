@@ -791,3 +791,15 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   F4, F5, F2-epr4 → ~2.5 h, decision ~20:15Z.
 - MIKE: nothing needed from you; do not re-dispatch — resume is
   automatic and the guards are armed.
+
+## 2026-07-18 ~18:10Z — iteration-5 dispatch READY (Claude Code)
+- sweep-008 assembled + dry-run green: 3 frozen v3.1 gate rows + flats
+  + the CMA verify-winner flat, ~3.1 h (scripts/run_t1_sweep8.py).
+- scripts/dispatch_iter5.sh sequences everything after the batch
+  decision: sweep-008 → (if LAUNCH_L1a) CMA-ES. The CMA launch needs
+  the --with-cmaes flag — 2-day spend stays an explicit choice.
+- MIKE: when the batch decision prints, EITHER run
+  "bash scripts/dispatch_iter5.sh" (sweep-008 only, safe default) and
+  ask Filip about --with-cmaes, OR wait for me — I get the decision
+  event from my monitor. Do NOT run both; the guards will refuse
+  double-dispatch but don't race them.

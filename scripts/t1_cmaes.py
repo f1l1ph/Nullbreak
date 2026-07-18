@@ -82,6 +82,11 @@ POPSIZE, SIGMA0, MAX_EVALS_DEFAULT = 8, 0.3, 60
 PENALTY = 1e3          # ok scores are -eta in (-25, -0.5)
 G8_TOL = 0.10
 PIDFILE = REPO / "data" / "t1_surrogate" / "t1-cmaes.pid"
+# T1-12a option (b), Filip 2026-07-18: SEARCH at corner tier epr=2
+# (RAM-safe: finest element = the measured 2.3-2.5 GB tier), winner
+# VERIFIED at ny16 AND epr=4 — the G8 ladder in both mesh knobs.
+EPR_SEARCH = 2
+EPR_VERIFY = 4
 
 
 def to_physical(x) -> dict:
@@ -120,10 +125,14 @@ def to_physical(x) -> dict:
             "r_nm": float(r_lo + x[3] * (r_hi - r_lo))}
 
 
-def config_hash(physical: dict, ny: int = NY) -> str:
-    """Hash-stable eval identity: rounded params + coordinate + mesh tier."""
+def config_hash(physical: dict, ny: int = NY, elems_per_r: int = None) -> str:
+    """Hash-stable eval identity: rounded params + coordinate + mesh tier
+    (ny AND elems_per_r — both knobs change the mesh, so both are part
+    of the eval's identity)."""
+    epr = elems_per_r if elems_per_r is not None else EPR_SEARCH
     key = {"material": MATERIAL, "gap_nm": GAP_NM, "lam_over_d": LOD,
-           "nwave": NWAVE, "ny": ny, "mesher": "profile_mesh-v1",
+           "nwave": NWAVE, "ny": ny, "elems_per_r": epr,
+           "mesher": "profile_mesh-v1",
            "params": {k: round(v, 10) for k, v in physical.items()}}
     return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -134,11 +143,14 @@ def make_profile(physical: dict):
                      physical["alpha_deg"], physical["r_nm"], GAP_NM)
 
 
-def evaluate_real(profile, physical, ny=NY):
-    """The Docker-backed evaluator (split out so tests can inject a stub)."""
-    _txt, meta = pm.profile_geo(profile, GAP_NM, NWAVE, ny)
+def evaluate_real(profile, physical, ny=NY, elems_per_r=None):
+    """The Docker-backed evaluator (split out so tests can inject a stub).
+    Runs at the option-(b) search tier EPR_SEARCH unless overridden."""
+    epr = elems_per_r if elems_per_r is not None else EPR_SEARCH
+    _txt, meta = pm.profile_geo(profile, GAP_NM, NWAVE, ny, elems_per_r=epr)
     return run_one_profile(profile, ny=ny,
-                           timeout=row_timeout(meta["cost_est_s"]))
+                           timeout=row_timeout(meta["cost_est_s"]),
+                           elems_per_r=epr)
 
 
 def make_objective(flat_energy, log_path, cache, evaluate=evaluate_real):
@@ -168,7 +180,8 @@ def make_objective(flat_energy, log_path, cache, evaluate=evaluate_real):
         else:
             try:
                 profile = make_profile(physical)
-                _txt, meta = pm.profile_geo(profile, GAP_NM, NWAVE, NY)
+                _txt, meta = pm.profile_geo(profile, GAP_NM, NWAVE, NY,
+                                            elems_per_r=EPR_SEARCH)
                 record["panels_total_est"] = meta["panels_total_est"]
                 if not meta["within_budget"]:
                     raise ValueError(
@@ -236,8 +249,8 @@ def run_search(max_evals, seed, out_dir, popsize=POPSIZE, sigma0=SIGMA0,
     meta = {"family": "trapezoid-L1a", "objective": "-eta (max |E/A| at "
             f"fixed Au/{GAP_NM}nm/lod{LOD})", "bounds": PARAM_BOUNDS,
             "seed": seed, "popsize": popsize, "sigma0": sigma0,
-            "max_evals": max_evals, "ny": NY, "flat_energy": flat_energy,
-            "mesher": "profile_mesh-v1"}
+            "max_evals": max_evals, "ny": NY, "elems_per_r": EPR_SEARCH,
+            "flat_energy": flat_energy, "mesher": "profile_mesh-v1"}
     cache = load_cache(log_path)
     with log_path.open("a") as fh:
         fh.write(json.dumps({"meta": meta}) + "\n")
@@ -264,11 +277,15 @@ def run_search(max_evals, seed, out_dir, popsize=POPSIZE, sigma0=SIGMA0,
     return summary
 
 
-def verify_winner(out_dir, evaluate=evaluate_real):
-    """G8 ladder on the optimizer winner: re-run at ny16, dev < 10%.
+def verify_winner(out_dir, evaluate=None):
+    """G8 ladder on the optimizer winner: re-run at ny16 AND epr=4 —
+    the next tier in BOTH mesh knobs (T1-12a advisory), dev < 10%.
 
     No sweep has an (Au, 50 nm, lod=1) ny16 flat baseline, so one is run
     first when missing (recorded in winner_g8.json for reuse)."""
+    if evaluate is None:
+        def evaluate(profile, physical, ny):
+            return evaluate_real(profile, physical, ny, EPR_VERIFY)
     out_dir = Path(out_dir)
     summary = json.loads((out_dir / "summary.json").read_text())
     best = summary.get("best")
@@ -315,7 +332,8 @@ def dry_run() -> int:
         physical = to_physical(x)
         try:
             prof = make_profile(physical)
-            _t, meta = pm.profile_geo(prof, GAP_NM, NWAVE, NY)
+            _t, meta = pm.profile_geo(prof, GAP_NM, NWAVE, NY,
+                                      elems_per_r=EPR_SEARCH)
             if meta["within_budget"]:
                 feas += 1
                 costs.append(meta["cost_est_s"])
@@ -327,10 +345,10 @@ def dry_run() -> int:
     print(f"search box probe ({len(grid)} corner/centre points): "
           f"{feas} feasible, {infeas} infeasible->PENALTY, {over} over-budget")
     mean_cost = float(np.mean(costs)) if costs else float("nan")
-    print(f"mean eval cost ~{mean_cost:.0f}s -> {MAX_EVALS_DEFAULT} evals "
-          f"~{MAX_EVALS_DEFAULT * mean_cost / 3600:.1f} h (design's ~16 h "
-          "assumed 950 s/eval; corner-resolved meshes run heavier — tune "
-          "ny/elems_per_r if this is unacceptable)")
+    print(f"mean eval cost ~{mean_cost:.0f}s at search tier epr={EPR_SEARCH} "
+          f"-> {MAX_EVALS_DEFAULT} evals ~"
+          f"{MAX_EVALS_DEFAULT * mean_cost / 3600:.1f} h "
+          "(option (b): search at epr2, winner verified at ny16+epr4)")
     flat, src, _h = load_flat_baseline()
     if flat is None:
         print("PROBLEM: no sweep-002 flat baseline")
