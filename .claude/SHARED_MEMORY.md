@@ -826,3 +826,21 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   ("driven") Casimir or gyrotropic Weyl response — NEQ = thermal
   gradients (real, supported), Weyl = literature+representability
   first. No capability theater.
+
+## 2026-07-18 ~18:50Z — T1-WEYL verdict: well-supported NEGATIVE (Claude Code)
+- Researcher report landed + committed: docs/t1-weyl-casimir-literature.md.
+  Nothing in reciprocal scalar-ε physics beats Au at 10-50 nm; every
+  exotic "beats ideal metal" mechanism (Weyl θ-term, Chern insulators,
+  nonreciprocity, hyperbolic anisotropy) is exactly the physics SCUFF
+  cannot represent; gain-media amplification claims fail passivity
+  (F1 reject). Closest real candidate: bare aluminum (ωp 15.8 vs Au's
+  9.0 eV), compromised by ~5 nm native oxide at our gap scale — and Al
+  is outside the standing {Au, Si, SiO₂} constraint (Filip's call).
+- **MIKE relay to Filip:** "Weyl/topological materials review is in,
+  fully cited. Honest bottom line: the exotic-material route can't be
+  computed by our solver AND (per the literature's own numbers) its
+  computable residue loses to gold anyway — the amplification leverage
+  stays with geometry, which is exactly what the 24/7 pipeline is
+  optimizing. One cheap option if you want it: add aluminum (real
+  physics upside, oxide caveat, needs you to amend the materials list).
+  Otherwise: no container time on exotics — recommendation adopted."

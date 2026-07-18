@@ -115,11 +115,20 @@ Casimir/time modulation/gain in SCUFF; neq force ≠ negative-energy density wit
 stress-tensor accounting; F1/F3 firewalls restated. --validate/--probe REFUSE until the
 binary check records positive (the protocol depends on the installed version's CLI).
 
-### Task T1-WEYL — Topological/Weyl material literature search [STATUS: RESEARCH RUNNING]
-Researcher agent dispatched 2026-07-18 → docs/t1-weyl-casimir-literature.md. Key constraint
-it must answer: SCUFF supports only scalar reciprocal ε(iξ) — no gyrotropy/θ-term. Deliverable:
-ranked ≤5 shortlist of SCUFF-representable candidates with ε(iξ) models, or a well-supported
-negative. No solver rows until the report lands and a prereg is frozen.
+### Task T1-WEYL — Topological/Weyl material literature search [STATUS: DONE — well-supported NEGATIVE]
+Report: docs/t1-weyl-casimir-literature.md (committed 9e07b26, 2026-07-18, fully cited).
+VERDICT: no reciprocal scalar-ε material in the literature beats Au's Casimir energy density
+at 10-50 nm. Weyl/Chern/TI repulsion mechanisms (Wilson 2015; Grushin & Cortijo 2011;
+Rodríguez-López & Grushin 2014) are gyrotropic/θ-term — structurally outside SCUFF physics;
+their scalar residue UNDERPERFORMS Au. Graphene "4-orders" claims are vs plain dielectrics,
+not Au. Gain-media amplification claims conflict with passivity → F1 reject.
+SHORTLIST (if Filip wants closure rows): (1) bare Al — real ωp advantage (15.8 vs 9.0 eV)
+but ~5 nm native oxide at our gaps; NOTE: Al is outside the standing materials constraint
+{Au, Si, SiO₂} — needs Filip's amendment + a Drude block; (2) graphene-slab and (3) bulk
+TaAs scalar-ε negative-confirmation rows (cheap, close the hype question in-house).
+RECOMMENDATION (adopted): magnitude leverage stays with geometry/topology optimization —
+container time follows the CMA/shape track, not exotic materials. No prereg frozen; no rows
+queued unless Filip picks shortlist items.
 
 ### Task T1-AUTO — 24/7 pipeline autopilot [STATUS: LIVE]
 scripts/t1_autopilot.sh + crontab (*/30). Idempotent stage-advancer: batch → sweep-008 →
