@@ -150,11 +150,22 @@ statistical rigor as the continuum-limit work. Deliverable: scripts/t2_boundary_
 + stub-tested harness (zero Octave until container free). Then: first campaign at the
 first free window (sequencing vs ML batch decided then).
 
-### Task S1-B — Demand-curve design: Van Den Broeck family + total-negE objective
-[STATUS: DESIGN (physicist agent)] — design doc for a VdB pocket-geometry metric
-family (families.py pattern, anchor tests, params incl. neck/pocket ratio) + a
-minimum-TOTAL-negative-energy objective at fixed tiny transport spec, QI as constraint.
-Implementation queued behind design review.
+### Task S1-B — Demand-curve design: VdB family + total-negE objective
+[STATUS: DESIGN DONE 2026-07-18 — docs/s1-vdb-design.md, 530 lines, implementation-grade]
+Family vdb_pocket (5 params, amp=0 bit-identical Alcubierre anchor + v=0 conformal
+closed form + exact λ-scaling as free anchors). Key traps caught in design: WF covariant
+shift ⇒ beta{1}=−B²vf (naive −vf = silently wrong spacetime); objective MUST use proper
+volume √γ·dV (coordinate volume undercounts neck by B³ = optimizer exploit); payload
+measured from grid (≥27 cells + ≥V_min proper) not parameterized. Grid verdict honest:
+uniform grid caps pocket ratio at ~5–12 (≈1 order, not 30); P2 split-shell protocol
+(disjoint shells + flat buffers + λ-scaling, F7 consistency gate) is the route to large
+ratios. Biggest risk: neck aliasing as optimizer exploit (under-resolved B-transition
+undercounts exactly where the cost lives) — per-shell resolution gates mandatory.
+Pre-registered: P1 collapse-to-amp=0 expected at metre necks; slope break V^{2/3}→flat
+is the VdB signature; E∝V^{1/3} scale-closure = non-result. Literature: NO published
+VdB-parameterized minimization or supply-vs-demand chart exists — the chart is novel.
+[DECISION] markers in doc need Filip sign-off → then S1-B-IMPL (families.py + tests,
+CPU; campaigns at container-free windows after S1-A).
 
 ### Task S1-C — Modified-gravity exotic-matter sweep [STATUS: DONE 2026-07-18]
 docs/s1-modified-gravity.md (590 lines, 51 citations, house verdict-first style).

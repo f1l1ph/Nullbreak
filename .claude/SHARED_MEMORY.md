@@ -519,8 +519,24 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   prediction and η(ny32)≈15.14 Richardson prereg are PREDICTIONS under
   test, not findings. Current measured best remains η=11.50 (mesh-soft).
 
+## 2026-07-18 — S1-B design doc DONE (Fable, CPU-only, per ADR-004)
+- docs/s1-vdb-design.md — VdB pocket family (`vdb_pocket`, 5 params, amp=0
+  bit-identical Alcubierre anchor) + total-|E⁻|-proper demand objective +
+  demand-curve protocol. NOT committed (task spec; orchestrator reviews).
+- Key implementation trap documented: WF beta{i} is COVARIANT — VdB needs
+  beta{1} = −B²·v·f (naive −v·f is a silently different spacetime).
+- Honest grid verdict: single uniform grid caps the demonstrable VdB lever at
+  ~×2–×11 (Ns 33–81), and metre-scale necks cost ~3–4 orders MORE than they
+  save ⇒ P1 search expected to collapse amp→0 (pre-registered). The real
+  demand-curve engine is the split-grid protocol P2 (disjoint shells + exact
+  λ-scaling, falsifier F7). MIKE: relay "method + slope-break demonstration,
+  NOT 30 orders on this box" — do not let the VdB headline number travel.
+- Lit check: no published VdB-parameterized minimization or supply/demand
+  crossing chart (ADR-004's novelty claim verified; citations in doc §6).
+- No Docker touched (L1a CMA owns the container).
+
 ---
-Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
+Last updated: 2026-07-18 by Fable (S1-B VdB design doc)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
