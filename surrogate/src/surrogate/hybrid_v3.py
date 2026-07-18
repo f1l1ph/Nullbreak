@@ -58,6 +58,10 @@ CLI:
   python surrogate/src/surrogate/hybrid_v3.py --prereg
       Emit the pre-registered sweep-007 gate rows (predictions from the
       full 2-6 pool) to data/t1_surrogate/sweep-007-hybrid-prereg.json.
+  python surrogate/src/surrogate/hybrid_v3.py --prereg8
+      T1-13: emit the RE-DERIVED v3.1 gate (class HybridV31, pool 2-7,
+      per-leg thresholds) to data/t1_surrogate/sweep-008-hybrid-prereg.json.
+      Frozen preregs are never overwritten.
 
 No Docker, no solver: pure JSONL reads.
 """
@@ -104,7 +108,15 @@ def load_measured(sweeps, data_dir=DATA):
 
 
 class HybridV3:
-    """Deterministic override + mechanistic-transfer eta predictor."""
+    """Deterministic override + mechanistic-transfer eta predictor.
+
+    Rule-policy decisions are isolated in small hook methods
+    (_r3_tier, _r4_supported, _form_ratio, _hod_matched_shift) so that
+    :class:`HybridV31` can re-derive the policy without touching the
+    frozen v3 behaviour that the sweep-006 benchmark reproduction pins.
+    """
+
+    bands = TIER_BAND
 
     def __init__(self, measured, ridge_model):
         self.M = measured                     # (mat,gap,lod,hod) -> {ny: eta}
@@ -210,6 +222,20 @@ class HybridV3:
                     if (c, f) == (ny_c, ny_f)]
         return max(pool) if pool else None
 
+    # ------------------------------------------------- policy hooks (v3)
+    def _r3_tier(self, same_material: bool) -> str:
+        """v3 treated ALL measured gap-ratio transfers as T1 (the
+        material-universality assumption sweep-007 falsified)."""
+        return "T1"
+
+    def _r4_supported(self, gap, hod) -> bool:
+        """v3: gap-forms fitted on gap < 50 nm only; g > 0 unsupported."""
+        return gap < REF_GAP_NM
+
+    def _hod_matched_shift(self, mat, lod, hod, ny_c, ny_f):
+        """v3 has no hod-matched cross-lod mesh donor (added in v3.1)."""
+        return None
+
     # ------------------------------------------------------------- predict
     def predict(self, mat, gap, lod, hod, ny=8):
         """Return {eta, rule, tier, band, sources}."""
@@ -218,7 +244,7 @@ class HybridV3:
 
         def out(eta, rule, tier, sources):
             return {"eta": float(eta), "rule": rule, "tier": tier,
-                    "band": TIER_BAND[tier], "sources": sources}
+                    "band": self.bands[tier], "sources": sources}
 
         key = (mat, gap, lod, hod)
         by_ny = vis(key)
@@ -233,6 +259,12 @@ class HybridV3:
             if shift is not None:
                 return out(by_ny[nc] * shift, "R1-mesh-lift", tier,
                            [f"{key}+ny{nc}", f"shift {donor} x{shift:.5f}"])
+            hb = self._hod_matched_shift(mat, lod, hod, nc, ny)
+            if hb is not None:
+                hshift, hdonor = hb
+                return out(by_ny[nc] * hshift, "R1b-hod-matched-lift", "T2",
+                           [f"{key}+ny{nc}",
+                            f"shift {hdonor} x{hshift:.5f}"])
             smax = self._smax_shift(mat, nc, ny)
             if smax is not None:
                 mid = 1.0 + (smax - 1.0) / 2.0
@@ -248,11 +280,12 @@ class HybridV3:
                     r = (usable[mat] if mat in usable
                          else float(np.mean(list(usable.values()))))
                     src = mat if mat in usable else "cross-material mean"
-                    return out(ref[ny] * r, "R3-gap-ratio", "T1",
+                    return out(ref[ny] * r, "R3-gap-ratio",
+                               self._r3_tier(mat in usable),
                                [f"({mat},{REF_GAP_NM},{lod},{hod})+ny{ny}",
                                 f"measured ratio {src} x{r:.5f}"])
-                # R4 fitted gap-form ensemble (support: gap < 50 nm only)
-                if gap < REF_GAP_NM and self.lin_A is not None \
+                # R4 fitted gap-form ensemble (v3 support: gap < 50 nm)
+                if self._r4_supported(gap, hod) and self.lin_A is not None \
                         and self.quad_a is not None:
                     ratio, lin, quad = self._form_ratio(gap, hod)
                     return out(ref[ny] * ratio, "R4-gap-form", "T2",
@@ -312,6 +345,80 @@ class HybridV3:
                          "rel_err": abs(p["eta"] - truth) / truth,
                          "rule": p["rule"], "tier": p["tier"]})
         return recs
+
+
+TIER_BAND_V31 = {
+    "T0": "measured truth (ny16 residual ~6-9% low at h/d>=1.6)",
+    "T1": "same-material measured-ratio transfer: <=5% "
+          "(observed 0.3-4.6%, sweeps 006-007)",
+    "T2": "cross-material ratio / hod-matched lift / bracket / form rules: "
+          "per-leg thresholds 10-20% (observed 0.3-13.6%, sweeps 006-007)",
+    "T3": "v2 LOO 2.2% median / 15.6% max (in-domain)",
+    "T4": "NO-TRUST: outside every rule's support",
+}
+
+
+class HybridV31(HybridV3):
+    """v3.1 — the T1-13 re-derivation after the sweep-007 gate failure.
+
+    Every change is anchored to a sweep-007 measurement; the v3 class
+    above is untouched so the frozen sweep-006 benchmark still runs.
+
+    1. R3 tier split (the gate-failure consequence). Sweep-007 measured
+       the cross-gap ratio to be MATERIAL-DEPENDENT, ordered by coupling
+       strength: at (lod 0.5, corner) Au 0.730 / Si 0.844 (+15.7%); at
+       (lod 0.5, hod 1.0) Au 0.899 ~ Si 0.896 / SiO2 0.961 (+7%). The
+       same-material leg keeps T1 (observed 0.3-4.6%); the cross-material
+       leg is DEMOTED to T2 — the uniform 7% T1 threshold was wrong for
+       it (observed 0.32% / 6.6% / 13.57%). Per-leg thresholds live in
+       the sweep-008 prereg gate.
+    2. R4 for g > 0: the 100 nm discriminator picked the LIN form
+       (err 1.8% vs quad 18.6%, flat-transfer 9.4%), so above the 50 nm
+       reference v3.1 predicts with lin alone; support extends to the
+       measured g <= +0.301. (Both forms auto-refit on the 2-7 pool:
+       10 ratio points incl. the g=-0.699 point from the 10 nm row.)
+    3. R1b hod-matched mesh lift: the measured ny8->16 shifts group by
+       hod, not lod (hod 1.0: x1.020; hod 1.3: x1.077; hod 1.6:
+       x1.19-1.30), so a same-material donor at the same hod and ny pair
+       but different lod is a better lift than the R2 bracket midpoint
+       (which is dominated by corner rows). Fires between R1 and R2,
+       tier T2. First live test: the champion's ny16 ladder row.
+    4. h -> hod_max: the 50 nm hod-1.8 row is now MEASURED (R0). The
+       fraction anchor eta/eta_pfa = 0.457 at the min-gap floor (trend
+       1.07 -> 0.98 -> 0.90 -> 0.457) is recorded for bounding OTHER
+       gaps' hod_max rows, which stay T4-with-alternatives — one point
+       does not make a rule.
+    """
+
+    bands = TIER_BAND_V31
+
+    def _r3_tier(self, same_material: bool) -> str:
+        return "T1" if same_material else "T2"
+
+    def _r4_supported(self, gap, hod) -> bool:
+        # g > 0 allowed lin-only, but NOT beyond the fitted hod support:
+        # at hod 1.8 the measured PFA fraction collapses (0.90 -> 0.457),
+        # so hod_max rows at unmeasured gaps stay in the fallback tiers
+        return gap < REF_GAP_NM or hod <= 1.6
+
+    def _form_ratio(self, gap, hod):
+        mean, lin, quad = super()._form_ratio(gap, hod)
+        if gap > REF_GAP_NM:
+            return lin, lin, quad      # lin-only above the reference gap
+        return mean, lin, quad
+
+    def _hod_matched_shift(self, mat, lod, hod, ny_c, ny_f):
+        for pool_filter, label in (
+                (lambda m: m == mat, "same-material"),
+                (lambda m: m != mat, "cross-material")):
+            pool = [(l, float(np.mean(v)))
+                    for (m, l, h, c, f), v in self.shifts.items()
+                    if pool_filter(m) and h == hod and (c, f) == (ny_c, ny_f)
+                    and l != lod]
+            if pool:
+                l, s = min(pool, key=lambda t: abs(np.log10(t[0] / lod)))
+                return s, f"{label} hod-matched donor lod{l}"
+        return None
 
 
 # ------------------------------------------------- sweep-006 frozen benchmark
@@ -464,6 +571,126 @@ def prereg_sweep007(data_dir=DATA, ridge_path=RIDGE_PATH):
     }
 
 
+# ------------------------------------------------ sweep-008 prereg (v3.1)
+def prereg_sweep008(data_dir=DATA, ridge_path=RIDGE_PATH):
+    """T1-13: the re-derived confirmation gate after sweep-007's T1 fail.
+
+    Built with :class:`HybridV31` on the full 2-7 pool. The uniform 7%
+    T1 threshold is replaced by PER-LEG thresholds banded from the
+    observed pre-registered errors (sweeps 006-007); every number below
+    is frozen BEFORE any sweep-008 row is measured.
+    """
+    model = HybridV31.from_sweeps((2, 3, 4, 5, 6, 7), data_dir, ridge_path)
+    thresholds = {
+        "T1 same-material measured ratio": {
+            "threshold": 0.07,
+            "observed": "0.3-4.6% (sweep-006 preregs)"},
+        "T2 R3 cross-material, hod <= 1.0": {
+            "threshold": 0.12,
+            "observed": "0.32% (Si), 6.6% (SiO2) at 25 nm; widened for "
+                        "deeper transfers"},
+        "T2 R3 cross-material, hod >= 1.3": {
+            "threshold": 0.20,
+            "observed": "13.57% (Si corner, the sweep-007 gate breaker)"},
+        "T2 R1b hod-matched lift": {
+            "threshold": 0.15,
+            "observed": "new leg — no direct observation; bracketed by "
+                        "the hod-grouped shift table (1.02-1.30)"},
+        "T2 R2 bracket / R4 forms": {
+            "threshold": 0.15,
+            "observed": "0.4-9.8% (s6), 0.42%/4.65%/11.2% (s7); "
+                        "g>0 lin-only observed 1.8% (n=1)"},
+    }
+
+    def row(mat, gap, lod, hod, ny, thr, leg, tests, extra=None):
+        p = model.predict(mat, gap, lod, hod, ny)
+        r = {"material": mat, "gap_nm": gap, "lam_over_d": lod,
+             "h_over_d": hod, "ny_per_lam": ny,
+             "eta_pred": round(p["eta"], 4), "rule": p["rule"],
+             "tier": p["tier"], "band": p["band"], "sources": p["sources"],
+             "pass_threshold": thr, "threshold_leg": leg, "tests": tests}
+        if extra:
+            r.update(extra)
+        return r
+
+    corner16 = model.M[("SiO2", 50, 0.5, 1.6)][16]
+    au_r = model.gap_ratios[(0.5, 1.6, 16, 25)]["Au"]
+    si_r = model.gap_ratios[(0.5, 1.6, 16, 25)]["Si"]
+    # own-trend: SiO2's measured hod-1.0 ratio scaled by the mean measured
+    # hod-1.0 -> corner ratio decay of Au and Si
+    sio2_r10 = model.gap_ratios[(0.5, 1.0, 8, 25)]["SiO2"]
+    decay = np.mean([au_r / model.gap_ratios[(0.5, 1.0, 8, 25)]["Au"],
+                     si_r / model.gap_ratios[(0.5, 1.0, 8, 25)]["Si"]])
+    rows = [
+        row("Au", 10, 1.0, 1.0, 16, 0.15, "T2 R1b hod-matched lift",
+            "DOUBLE DUTY: the new champion's G8 mesh ladder (no ny16 "
+            "exists at 10 nm — a shift > 10% vs ny8 flags the champion "
+            "row itself) AND the first live test of the v3.1 R1b leg "
+            "(hod-matched donor says x1.020; the old R2 bracket midpoint "
+            "would have said x1.127 — the measurement discriminates)"),
+        row("Si", 10, 1.0, 1.0, 8, 0.12, "T2 R3 cross-material, hod <= 1.0",
+            "the demoted leg probed at its longest transfer (50 -> 10 nm, "
+            "g = -0.699) in the band where it held (hod 1.0: Au~Si to "
+            "0.3%); ALSO the candidate champion-beater — Si beat Au at "
+            "every corner overlap"),
+        row("SiO2", 25, 0.5, 1.6, 16, 0.20, "T2 R3 cross-material, hod >= 1.3",
+            "maps the material-dependence that broke the v3 gate: the "
+            "corner ratio orders by coupling strength (Au 0.730 < Si "
+            "0.844 at 25/50 nm) — does SiO2 (weakest coupler) continue "
+            "the ordering above Si?",
+            extra={"alternatives": {
+                "Au-like ratio x0.72956": round(corner16 * au_r, 3),
+                "Si-like ratio x0.84414": round(corner16 * si_r, 3),
+                "own-trend (SiO2 hod1.0 ratio x mean measured corner "
+                "decay)": round(corner16 * sio2_r10 * decay, 3)},
+                "ordering_hypothesis": "eta_true >= Si-like value "
+                "(coupling-strength ordering); landing at/below Au-like "
+                "would falsify the ordering, not just the mean"}),
+    ]
+    return {
+        "purpose": "hybrid-v3.1 pre-registered confirmation gate "
+                   "(sweep-008 or whichever sweep next measures these)",
+        "date": "2026-07-18",
+        "model": "hybrid v3.1 (class HybridV31; eta_ridge.json 'v3_1')",
+        "fit_pool": "sweeps 2-7, finest-ny, G8-benign accepted",
+        "rederivation": {
+            "trigger": "sweep-007 gate T1 FAIL (Si-25 corner 13.57% > 7%)",
+            "changes": [
+                "R3 tier split: same-material stays T1; cross-material "
+                "demoted to T2 with per-band thresholds (the uniform 7% "
+                "T1 threshold was wrong for cross-material transfers)",
+                "R4 g>0: lin form alone, support extended to g<=+0.301 "
+                "(sweep-007 discriminator: lin 1.8% / quad 18.6%)",
+                "R1b hod-matched mesh lift added (shifts group by hod, "
+                "not lod)",
+                "hod_max fraction anchor recorded: eta/eta_pfa = 0.457 "
+                "at the 50 nm min-gap floor (other gaps stay "
+                "T4-with-alternatives)"],
+            "form_refit": {"lin_A": float(model.lin_A),
+                           "quad_a": float(model.quad_a),
+                           "quad_b": float(model.quad_b),
+                           "n_form_points": len(model.form_pts)},
+        },
+        "thresholds": thresholds,
+        "rows_gate": rows,
+        "gate": {
+            "applies_when": ">= 2 gate rows measured (mesh-converged "
+                            "where ny=16 is specified)",
+            "pass": "every measured gate row within its per-leg "
+                    "threshold AND median over measured gate rows <= 7%",
+            "on_pass": "v3.1 provisional -> confirmed in eta_ridge.json",
+            "on_fail": "the failing leg is demoted one tier (T2 -> "
+                       "T4-with-alternatives); v3.1 stays provisional; "
+                       "re-derive again — thresholds only ever move to "
+                       "match measured errors, never to rescue a rule",
+        },
+        "honesty": "committed before any sweep-008 row is measured; "
+                   "thresholds derived from sweeps 006-007 observed "
+                   "errors and fixed now. The sweep-006 3.03%/9.76% and "
+                   "sweep-007 gate verdicts remain frozen elsewhere.",
+    }
+
+
 def main() -> int:
     if "--dry" in sys.argv:
         print("hybrid v3 --dry: fit on sweeps 2-5, reproduce the "
@@ -475,9 +702,29 @@ def main() -> int:
               + ("REPRODUCED (3.03%/9.76%)" if ok else
                  f"MISMATCH: {r['frozen_median']:.4%}/{r['frozen_max']:.4%}"))
         return 0 if ok else 1
+    if "--prereg8" in sys.argv:
+        out = prereg_sweep008()
+        dest = DATA / "sweep-008-hybrid-prereg.json"
+        if dest.exists():
+            print(f"{dest.relative_to(REPO)} already exists — frozen "
+                  "preregs are never overwritten; delete deliberately "
+                  "if a re-derivation supersedes it")
+            return 1
+        dest.write_text(json.dumps(out, indent=1) + "\n")
+        for r in out["rows_gate"]:
+            print(f"  {r['material']:4s} {r['gap_nm']:>3}nm "
+                  f"lod={r['lam_over_d']:<5g}hod={r['h_over_d']:<4g}"
+                  f"ny{r['ny_per_lam']:<3} pred={r['eta_pred']:8.4f} "
+                  f"[{r['rule']}/{r['tier']}] thr<={r['pass_threshold']:.0%}")
+        print(f"wrote {dest.relative_to(REPO)}")
+        return 0
     if "--prereg" in sys.argv:
         out = prereg_sweep007()
         dest = DATA / "sweep-007-hybrid-prereg.json"
+        if dest.exists():
+            print(f"{dest.relative_to(REPO)} already exists — frozen "
+                  "preregs are never overwritten")
+            return 1
         dest.write_text(json.dumps(out, indent=1) + "\n")
         for r in out["rows_trusted"]:
             print(f"  {r['material']:4s} {r['gap_nm']:>3}nm "

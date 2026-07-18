@@ -75,3 +75,64 @@ def test_out_of_support_is_flagged_no_trust(full):
     # gap above the reference with no measured ratio: must be T4
     p = full.predict("Au", 100, 0.5, 1.6, 16)
     assert p["tier"] == "T4"
+
+
+# ------------------------------- v3.1 (T1-13 re-derivation, sweeps 2-7)
+import json                                                  # noqa: E402
+from pathlib import Path                                     # noqa: E402
+
+from surrogate.hybrid_v3 import DATA, HybridV31, prereg_sweep008  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def full31():
+    return HybridV31.from_sweeps((2, 3, 4, 5, 6, 7))
+
+
+def test_v31_r3_tier_split(full31, full):
+    # the gate-failure consequence: cross-material ratio transfer is T2
+    assert full31._r3_tier(True) == "T1"
+    assert full31._r3_tier(False) == "T2"
+    assert full._r3_tier(False) == "T1"          # v3 frozen behaviour
+    p = full31.predict("SiO2", 25, 0.5, 1.6, 16)
+    assert p["rule"] == "R3-gap-ratio" and p["tier"] == "T2"
+
+
+def test_v31_r1b_hod_matched_lift(full31):
+    # champion ladder row: no (lod,hod) donor, but a hod-matched one
+    p = full31.predict("Au", 10, 1.0, 1.0, 16)
+    assert p["rule"] == "R1b-hod-matched-lift" and p["tier"] == "T2"
+    assert p["eta"] == pytest.approx(
+        full31.M[("Au", 10, 1.0, 1.0)][8] * 1.02041, rel=1e-4)
+
+
+def test_v31_g_above_ref_lin_only(full31, full):
+    # (SiO2, 100, hod 1.0): 50 nm ref measured, no ratio at 100 nm — v3
+    # falls through to the ridge fallback, v3.1 extends the LIN gap-form
+    assert full.predict("SiO2", 100, 0.5, 1.0, 8)["rule"] == "R6-v2-ridge"
+    p = full31.predict("SiO2", 100, 0.5, 1.0, 8)
+    assert p["rule"] == "R4-gap-form" and p["tier"] == "T2"
+    ref = full31.M[("SiO2", 50, 0.5, 1.0)][8]
+    _mean, lin, _quad = full31._form_ratio(100, 1.0)
+    assert p["eta"] == pytest.approx(ref * lin, rel=1e-12)   # lin ALONE
+    # but NOT beyond the fitted hod support: hod 1.8 at an unmeasured
+    # gap must stay in the fallback tiers (fraction collapse, sweep-007)
+    assert full31.predict("Au", 100, 0.5, 1.8, 16)["rule"] != "R4-gap-form"
+
+
+def test_v31_measured_truth_unchanged(full31):
+    # R0 must surface the sweep-007 champion exactly
+    p = full31.predict("Au", 10, 1.0, 1.0, 8)
+    assert p["rule"] == "R0-measured"
+    assert p["eta"] == full31.M[("Au", 10, 1.0, 1.0)][8]
+
+
+def test_prereg8_reproduces_frozen():
+    frozen_path = Path(DATA) / "sweep-008-hybrid-prereg.json"
+    if not frozen_path.exists():
+        pytest.skip("sweep-008 prereg not frozen yet")
+    frozen = json.loads(frozen_path.read_text())
+    regen = prereg_sweep008()
+    for f, r in zip(frozen["rows_gate"], regen["rows_gate"]):
+        assert f["eta_pred"] == r["eta_pred"], f["material"]
+        assert f["pass_threshold"] == r["pass_threshold"]

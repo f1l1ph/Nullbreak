@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 (SWEEP-007 COMPLETE + T1-10a audit: 12/12 ok, all QC green. **NEW CHAMPION: Au-10nm λ/d=1 h/d=1 — E/A −7.35e-5 J/m² = 59.6× S2 (1.14× old), u −7346 J/m³ = 2.85×.** Hybrid-v3 gate FAILED its T1 row (Si corner 13.6% > 7%) → R3 material leg demoted, v3 stays provisional. T1-12a cost advisory written (docs/t1-cost-review-advisory.md, recommends epr=2 + F2 ladder → batch ~4.6 h, CMA ~2 d) — awaiting Filip. Container FREE.)
+**Last updated:** 2026-07-18 (FEASIBILITY BATCH RUNNING (option b, Mike-launched 12:37Z, F1 G-sin 0.008% GREEN, ETA ~17:20Z). T1-13 prereg re-derivation DONE: HybridV31 (R3 tier split, R1b hod-matched lift, R4 lin-only g>0), per-leg thresholds replace the uniform 7%, sweep-008 gate frozen (3 rows; Si-10nm predicts 1.041× champion). Champion: Au-10nm E/A −7.35e-5 = 59.6× S2.)
 
 ## Current Phase
 
@@ -734,6 +734,34 @@ type: state-mirror
     ~2 d CMA, winner verified at ny16+epr4; (c) trim to F1/F2/F4
     ~3.3 h. η_pfa prereg resolution-independent → stays frozen.
     elems_per_r threaded through run_one_profile. Container FREE.
+  - **T1-12b (2026-07-18): feasibility batch RUNNING** — option (b)
+    picked by Filip; Mike launched scripts/run_feasibility_recommended.py
+    12:37Z (a wrapper over the T1-12 machinery; PID 1020923; pidfile
+    armed post-hoc so the container guards see it). **F1 landed 12:58Z:
+    G-sin dev 0.008% — η = 2.217823816618929 vs the sweep-002 anchor,
+    generator regression GREEN** (byte-identical geometry, deterministic
+    solver). ETA ~17:20Z; decision → feasibility-decision.json.
+  - **T1-13 ✅ prereg re-derivation (2026-07-18, CPU, parallel to the
+    batch): HybridV31 + frozen sweep-008 gate.** Consequence engine for
+    the sweep-007 T1 fail, all data-anchored: (1) R3 tier SPLIT —
+    same-material ratio transfer stays T1 (obs 0.3–4.6%), cross-material
+    DEMOTED to T2 with per-band thresholds 12%/20% (obs 0.32%/6.6% at
+    hod≤1.0, 13.57% at the corner) — replaces the uniform 7% that the
+    gate fail exposed; (2) R1b hod-matched mesh lift (measured ny8→16
+    shifts group by hod: ×1.02/1.08/1.19–1.30 at hod 1.0/1.3/1.6);
+    (3) R4 g>0 lin-only (discriminator winner, 1.8%), support g≤+0.301
+    AND hod≤1.6 (PFA-fraction collapse at 1.8); (4) forms auto-refit on
+    pool 2–7 (lin_A 0.1852, quad (0.0880, 0.0985), 10 points);
+    (5) hod_max fraction anchor 0.457 recorded, NOT rule-ified. v3
+    frozen behavior untouched — --dry still reproduces 3.03%/9.76%;
+    policy isolated in 4 hook methods. Gate frozen pre-measurement:
+    data/t1_surrogate/sweep-008-hybrid-prereg.json — Au-10 ny16 1.5796
+    (champion G8 ladder + first R1b test), Si-10 ny8 1.5639 (demoted
+    leg at max transfer; **E/A −7.65e-5 = 1.041× champion if it
+    lands**), SiO2-25 corner ny16 8.510 (ordering hypothesis ≥ Si-like
+    9.129 — falsifiable). eta_ridge.json 'v3_1' block; production →
+    v3.1 (provisional). Tests: 11 hybrid (5 new), fast suite 126 green.
+    Iteration-5 grid assembly + dispatch PENDING the batch decision.
 
 ## Environment
 

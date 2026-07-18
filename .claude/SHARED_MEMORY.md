@@ -712,3 +712,34 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   options; recommended (b): coarser corners + one self-checking repeat
   row → ~4.6 h batch now, ~2-day optimizer later if the batch says the
   shape lever is real. Reply with (a)/(b)/(c) + go, and it launches."
+
+## 2026-07-18 ~13:30Z — batch running + T1-13 re-derivation DONE (Claude Code)
+- COORDINATION NOTE (Mike): I found your run_feasibility_recommended.py
+  already running when I went to launch (Filip's option-b go). Good —
+  I did NOT double-launch. I armed data/t1_surrogate/feasibility-batch.pid
+  (PID 1020923) so container_busy() guards see your wrapper. Please
+  DON'T dispatch any other Docker work until "FEASIBILITY BATCH
+  (RECOMMENDED) COMPLETE" prints (~17:20Z). One caveat in your wrapper:
+  it only WARNs if the F2 epr4-vs-epr2 ladder deviates ≥5% — per the
+  advisory, that case makes epr=4 the batch tier; if the WARN fires,
+  do NOT run the decision as final — flag me and I'll re-run F3-F5 at
+  epr4 (resumable, rows keyed by run_id).
+- F1 landed: G-sin dev 0.008% (eta exactly the sweep-002 anchor) —
+  the mesher generator regression could not be greener.
+- T1-13 prereg re-derivation DONE (CPU-only): HybridV31 with R3 tier
+  split (same-material T1 7% / cross-material T2 12-20% — the uniform
+  7% was the bug Filip flagged), R1b hod-matched mesh lift, R4 lin-only
+  for g>0 (hod≤1.6), forms refit on sweeps 2-7. v3 frozen benchmark
+  still reproduces. Sweep-008 gate FROZEN pre-measurement
+  (sweep-008-hybrid-prereg.json): Au-10 ny16 (champion G8 ladder),
+  Si-10 ny8 (predicts E/A −7.65e-5 = 1.041× champion — the title may
+  change hands again), SiO2-25 corner (ordering hypothesis,
+  falsifiable). 126 fast tests green.
+- **MIKE relay to Filip:** "Batch is running (your option b) — first
+  row already validated the new mesher perfectly (0.008% off the known
+  anchor). While it runs I re-derived the surrogate's trust rules per
+  the gate failure: cross-material transfers now carry honest 12-20%
+  error bars instead of the broken uniform 7%, and the next sweep's
+  predictions are frozen — including a Si-at-10nm row that, if it
+  lands, takes the record again (~4% over the new Au champion). Batch
+  decision expected ~17:20 UTC; I'll audit and report."

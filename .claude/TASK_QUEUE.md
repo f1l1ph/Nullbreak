@@ -15,11 +15,25 @@ Done 2026-07-18. scripts/score_sweep007.py → sweep-007-scoring.json; report do
 - Discriminators: g>0 → gap-form LIN wins (1.8%); h/d=1.8 → η=40.80 in [27.9,89.3],
   floor-side; PFA fraction collapses to 0.457 at the min-gap floor. No E/A record from it.
 
-### Task T1-13 — Iteration 5 propose (after v3 prereg re-derivation) [STATUS: PENDING]
-Inputs queued by the T1-10a audit (docs/t1-sweep-007.md §Consequences): demote R3 material
-leg to T2; adopt lin gap-form for g>0 and floor-anchored h→hod_max (fraction 0.457);
-G8 ladder pair at the new 10 nm champion (ny16); candidate row Si-10nm λ/d=1 h/d=1.0.
-Do NOT dispatch Docker until the T1-12a batch decision is made (one-container rule).
+### Task T1-13 — v3.1 prereg re-derivation [STATUS: DONE] / iteration-5 grid [PENDING]
+Re-derivation done 2026-07-18 (CPU-only, parallel to the feasibility batch):
+- **HybridV31** (surrogate/src/surrogate/hybrid_v3.py) — policy hooks over the frozen v3
+  cascade: R3 tier SPLIT (same-material T1 / cross-material T2 — the uniform 7% T1
+  threshold was wrong for cross-material legs, Filip's point); R1b hod-matched mesh lift
+  (shifts group by hod not lod: 1.02/1.08/1.19-1.30 at hod 1.0/1.3/1.6); R4 g>0 lin-only,
+  support g≤+0.301 AND hod≤1.6 (fraction collapse at 1.8); forms auto-refit on pool 2-7
+  (lin_A 0.1852, quad (0.0880, 0.0985), 10 points). v3 untouched — sweep-006 3.03%/9.76%
+  benchmark still reproduces (--dry green); 11 hybrid tests (5 new), fast suite 126 green.
+- **Frozen gate: data/t1_surrogate/sweep-008-hybrid-prereg.json** (per-leg thresholds
+  7%/12%/15%/20% banded from observed 006-007 errors). 3 gate rows, frozen pre-measurement:
+  Au-10 ny16 pred 1.5796 (champion G8 ladder + first R1b test, thr 15%);
+  Si-10 ny8 pred 1.5639 (demoted leg at max transfer; E/A −7.65e-5 = 1.041× champion if
+  it lands, u −7646); SiO2-25 corner ny16 pred 8.510 (thr 20%, ordering hypothesis:
+  ≥ Si-like 9.129 — falsifiable, not just a mean). eta_ridge.json 'v3_1' block added;
+  production pointer → v3.1 (provisional).
+REMAINING (iteration-5 grid assembly + dispatch): wait for feasibility-batch decision
+(shape track may claim container time); then assemble sweep-008 grid around the 3 gate
+rows + flats, dry-run, dispatch. One-container rule.
 
 ### Task T1-11 — Level-set / free-form geometry infrastructure (Blueprint 40, Phase 2) [STATUS: DONE]
 Done 2026-07-17 (design-only, zero Docker, parallel to sweep-007).
@@ -36,7 +50,16 @@ JSONL cache resume, --verify-winner G8 ladder incl. its own ny16 flat).
 COST REVISION (honest mesher estimates vs design): batch ~7.8 h not ~1.4 h; 60-eval CMA
 ~118 h not ~16 h (corner-resolved trapezoids ≈ 460-500 panels/row). Knobs: ny, elems_per_r.
 
-### Task T1-12a — Physicist review of free-form cost revision [STATUS: REVIEWED — awaiting Filip]
+### Task T1-12b — Feasibility batch RUNNING (option b, Filip's go 2026-07-18) [STATUS: DISPATCHED]
+Launched 12:37Z by Mike via scripts/run_feasibility_recommended.py (PID 1020923; pidfile
+feasibility-batch.pid armed post-hoc so container_busy() guards see it). Option (b): F1-F5 at
+epr=2 + F2 repeat at epr=4; decision uses the epr=4 F2. F1 LANDED 12:58Z: G-sin dev 0.008%
+(eta 2.21782 = sweep-002 anchor exactly) — GENERATOR REGRESSION GREEN. ETA ~17:20Z.
+Gate: "FEASIBILITY BATCH (RECOMMENDED) COMPLETE" in tmux/console; decision →
+feasibility-decision.json. ONE-CONTAINER RULE until then. Note: wrapper only WARNs on
+epr-ladder dev ≥5% (does not auto-escalate F3-F5 to epr4) — check at audit.
+
+### Task T1-12a — Physicist review of free-form cost revision [STATUS: DONE — option (b) chosen]
 Advisory written 2026-07-18: **docs/t1-cost-review-advisory.md** (costs re-calibrated ×0.89
 against measured sweep-007 ny16 walls). Options on the table:
 - (a) accept: batch ~5.9 h (epr=4 everywhere; +F5m mirror ~7.0 h); 60-eval CMA ~3.8 d.

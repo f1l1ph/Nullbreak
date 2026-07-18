@@ -336,7 +336,7 @@
  "v3": {
   "model": "hybrid v3: measured overrides + mechanistic transfer rules (R0 measured > R1 mesh-lift > R2 mesh-midpoint > R3 measured gap-ratio > R4 fitted gap-form ensemble > R5 separability > R6 v2 ridge fallback)",
   "implementation": "surrogate/src/surrogate/hybrid_v3.py (class HybridV3; --dry reproduces the sweep-006 3.03%/9.76% pre-registration)",
-  "status": "provisional \u2014 pre-registered confirmation gate: data/t1_surrogate/sweep-007-hybrid-prereg.json",
+  "status": "provisional \u2014 gate FAILED its T1 row (sweep-007: Si-25 corner 13.57% > 7%; cross-gap ratio is material-dependent). R3 cross-material leg demoted in v3.1 (key 'v3_1'). Kept frozen as the sweep-006-reproducing reference.",
   "fit_pool": "sweeps (2, 3, 4, 5, 6), finest-ny per geometry, G8-benign rows accepted",
   "fitted_components": {
    "lin_A": 0.15038190688621023,
@@ -436,5 +436,58 @@
   },
   "date": "2026-07-15"
  },
- "production": "v3 hybrid cascade (key 'v3'; implementation surrogate/src/surrogate/hybrid_v3.py). Top-level model/coef remain the v2 ridge = v3's R6 fallback component and stay byte-identical for existing consumers."
+ "production": "v3.1 hybrid cascade (key 'v3_1'; class HybridV31 in surrogate/src/surrogate/hybrid_v3.py) \u2014 provisional pending its sweep-008 gate. Top-level model/coef remain the v2 ridge = the R6 fallback and stay byte-identical for existing consumers.",
+ "v3_1": {
+  "model": "hybrid v3.1 = the v3 cascade with re-derived rule policy (T1-13): R3 tier split (same-material T1 / cross-material T2), R1b hod-matched mesh lift, R4 lin-only above the 50 nm reference (support to g<=+0.301)",
+  "implementation": "surrogate/src/surrogate/hybrid_v3.py (class HybridV31)",
+  "status": "provisional \u2014 pre-registered confirmation gate: data/t1_surrogate/sweep-008-hybrid-prereg.json (frozen 2026-07-18 before any sweep-008 measurement)",
+  "trigger": "sweep-007 gate T1 FAIL: the 50->25 nm corner gap ratio is material-dependent, ordered by coupling strength \u2014 Au 0.72956 < Si 0.84414 (+15.7%) at (lod0.5, hod1.6, ny16); SiO2 0.96085 vs Au/Si ~0.898 (+7%) at hod1.0. The uniform 7% T1 threshold was wrong for cross-material transfers.",
+  "fit_pool": "sweeps (2, 3, 4, 5, 6, 7), finest-ny per geometry, G8-benign accepted",
+  "fitted_components": {
+   "lin_A": 0.18521266414165416,
+   "quad_a": 0.08796946086776757,
+   "quad_b": 0.09846912616929084,
+   "n_form_points": 10
+  },
+  "material_dependent_ratios_measured": {
+   "lod0.5|hod1.6|ny16|25nm": {
+    "Au": 0.72956,
+    "Si": 0.84414
+   },
+   "lod0.5|hod1.0|ny8|25nm": {
+    "Au": 0.89893,
+    "Si": 0.89613,
+    "SiO2": 0.96085
+   },
+   "lod1.0|hod1.0|ny8|10nm": {
+    "Au": 0.69798
+   }
+  },
+  "hod_max_fraction_anchor": {
+   "eta_over_eta_pfa": 0.45695,
+   "at": "Au 50nm lod0.5 hod1.8 ny16",
+   "trend": [
+    1.07,
+    0.98,
+    0.9,
+    0.457
+   ],
+   "use": "bounds hod_max rows at OTHER gaps (T4-with-alternatives); not a rule"
+  },
+  "tier_bands": {
+   "T0": "measured truth (ny16 residual ~6-9% low at h/d>=1.6)",
+   "T1": "same-material measured-ratio transfer: <=5% (observed 0.3-4.6%, sweeps 006-007)",
+   "T2": "cross-material ratio / hod-matched lift / bracket / form rules: per-leg thresholds 10-20% (observed 0.3-13.6%, sweeps 006-007)",
+   "T3": "v2 LOO 2.2% median / 15.6% max (in-domain)",
+   "T4": "NO-TRUST: outside every rule's support"
+  },
+  "per_leg_thresholds": {
+   "T1 same-material measured ratio": 0.07,
+   "T2 R3 cross-material hod<=1.0": 0.12,
+   "T2 R3 cross-material hod>=1.3": 0.2,
+   "T2 R1b hod-matched lift": 0.15,
+   "T2 R2 bracket / R4 forms": 0.15
+  },
+  "date": "2026-07-18"
+ }
 }
