@@ -63,3 +63,15 @@ Meanwhile the feasibility batch resumed on the fixed mesh after the F4
 sliver bug (see 2026-07-18 SHARED_MEMORY post-mortems); F2/F1 = 1.415
 interim — LAUNCH_L1a is the likely branch the autopilot will walk
 tonight.
+
+## Addendum (evening): batch DONE → LAUNCH_L1a; audit shipped
+
+The batch completed 20:17Z: **+76.7% shape lever** (F4 ridge-heavy
+η=3.919 vs sinusoid 2.218), decision LAUNCH_L1a, Mike launched the
+CMA-ES (run-001, ~2 d) — container locked, CPU-only until it reports.
+Audit: docs/t1-feasibility-batch.md (F2-epr4 ladder deferred after a
+predicted OOM — covered by winner-verify; PFA fraction c shape-
+dependent 0.76–1.11, constant-c surrogate rule dead; F3 first row
+above PFA; sawtooth inert; G9 still unmeasured). Fixed a watcher
+pgrep self-match bug that would have deadlocked the autopilot after
+the CMA. Next CPU task: the 52-row synthesis (option C).
