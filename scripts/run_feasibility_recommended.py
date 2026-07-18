@@ -66,7 +66,12 @@ for rid, prof in rows:
           f"cost~{cost_s:>6.0f}s timeout={to_s}s", flush=True)
     if DRY:
         continue
-    r = run_one_profile(prof, timeout=to_s, elems_per_r=pm.ELEMS_PER_R)
+    try:
+        r = run_one_profile(prof, timeout=to_s, elems_per_r=pm.ELEMS_PER_R)
+    except Exception as exc:  # noqa: BLE001 — one bad row must not kill the batch
+        print(f"  -> ROW FAILED ({type(exc).__name__}: {exc}) — continuing "
+              "(row stays pending for the next resume)", flush=True)
+        continue
     row = {"run_id": rid, "git_sha": git_sha, "material": MATERIAL,
            "gap_nm": GAP_NM, "lam_over_d": LOD, "nwave": NWAVE,
            "geometry_id": 2, "profile": prof.describe(),
@@ -147,7 +152,13 @@ for rid, prof in rows:
     print(f"  F2-epr4 eta_pfa={prof.eta_pfa():.4f} "
           f"panels~{meta['panels_total_est']} "
           f"cost~{meta['cost_est_s']:.0f}s timeout={to_s}s", flush=True)
-    r = run_one_profile(prof, timeout=to_s, elems_per_r=pm.ELEMS_PER_R)
+    try:
+        r = run_one_profile(prof, timeout=to_s, elems_per_r=pm.ELEMS_PER_R)
+    except Exception as exc:  # noqa: BLE001 — epr4 ladder is best-effort
+        print(f"  -> F2-epr4 FAILED ({type(exc).__name__}: {exc}) — the epr2 "
+              "decision stands PROVISIONALLY, corner-mesh ladder deferred "
+              "(T1-12a contingency)", flush=True)
+        break
     eta = r["energy_cell"] / flat
     row = {"run_id": "F2-epr4", "git_sha": git_sha, "material": MATERIAL,
            "gap_nm": GAP_NM, "lam_over_d": LOD, "nwave": NWAVE,

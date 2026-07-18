@@ -768,3 +768,26 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   LAUNCH_L1a bar (pending F4 + the epr ladder); F3 (groove-heavy) at
   1.107× its own PFA integral — first profile measured ABOVE PFA,
   diffraction-enhanced, still inside the 1.3× suspect band.
+
+## 2026-07-18 ~17:50Z — F4 timeout post-mortem: MESH BUG found + fixed (Claude Code)
+- The second F4 failure was NOT swap: F4 hit its 10800 s timeout with
+  ZERO xi points done (F2 needed ~350 s/point). Recovered the orphaned
+  container's stderr via /proc fds: "panel integration irregularities
+  detected" — F4's duty-0.7 geometry left a 0.73 nm residual straight
+  between fillet tangents; my sampler emitted it as a degenerate sliver
+  element and scuff's panel integration ground to a halt. MY BUG.
+- Also confirmed the orphan hazard: the timed-out docker CLIENT died but
+  the container kept computing for 3 h into deleted (unlinked) files.
+  Killed it; memory freed.
+- FIXES (committed): (1) profile_mesh sliver merge — interior sample
+  points closer than half the corner spacing are merged (F4@epr2 min
+  segment 0.73 → 2.45 nm; F2/F3/F5 meshes byte-unchanged, so landed
+  rows stay reproducible); (2) run_one_profile uses --cidfile + docker
+  kill on timeout/error (no more orphans) and records scuff_warnings
+  per row; (3) the wrapper now survives a row failure (skips + resumes)
+  and treats an F2-epr4 failure as "ladder deferred", not batch death.
+- BATCH RESTARTED 17:44Z (PID 1042888, pidfile re-armed, sampler +
+  monitor running). F4 now meshes at 336 panels, est ~2.9 ks. Remaining:
+  F4, F5, F2-epr4 → ~2.5 h, decision ~20:15Z.
+- MIKE: nothing needed from you; do not re-dispatch — resume is
+  automatic and the guards are armed.

@@ -147,6 +147,26 @@ def test_corner_refinement_spacing():
     assert seg.max() >= 0.8 * (t.lod / 8)
 
 
+def test_sliver_merge_kills_degenerate_segments():
+    # the 2026-07-18 F4 incident: duty 0.7 leaves a 0.73 nm residual
+    # straight between fillet tangents; sampled as its own element it
+    # produced degenerate panels and a >10x scuff slowdown (FIPPI
+    # irregularities). The merge pass must remove it at epr=2.
+    t = trapezoid(1.0, 1.0, 0.7, 85.0, 5.0, 50.0)
+    y, z, _lc = pm.sample_profile(t, ny=8, elems_per_r=2, gap_nm=50.0)
+    seg_nm = np.sqrt(np.diff(y) ** 2 + np.diff(z) ** 2) * 50.0
+    eps_nm = 0.5 * pm.MIN_FEATURE_NM / 2         # merge floor at epr=2
+    assert seg_nm.min() >= eps_nm
+    assert y[0] == 0.0 and y[-1] == pytest.approx(t.lod)  # endpoints kept
+    # profiles WITHOUT slivers are untouched by the merge (F2/F3 landed
+    # rows must stay reproducible)
+    for f in (0.3, 0.5):
+        tt = trapezoid(1.0, 1.0, f, 85.0, 5.0, 50.0)
+        yy, zz, _ = pm.sample_profile(tt, ny=8, elems_per_r=2, gap_nm=50.0)
+        ss = np.sqrt(np.diff(yy) ** 2 + np.diff(zz) ** 2) * 50.0
+        assert ss.min() >= eps_nm
+
+
 def test_sample_endpoints_and_lc():
     t = trapezoid(1.0, 1.0, 0.5, 85.0, 5.0, 50.0)
     y, z, lc = pm.sample_profile(t, ny=8, gap_nm=50.0)

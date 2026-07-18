@@ -404,6 +404,24 @@ def sample_profile(profile: Profile, ny: int = 8,
         y = np.interp(np.linspace(0.0, mu[-1], n_elem + 1), mu, yf)
         y[0], y[-1] = 0.0, L
         z = np.asarray(profile.zfn(y), dtype=float)
+    # Sliver merge (2026-07-18 F4 incident): fillet tangents can leave a
+    # sub-nm residual straight whose sample points sit nearly coincident
+    # with the arc endpoints — the extruded panels are degenerate slivers
+    # and scuff's panel integration grinds (FIPPI irregularities, a >10x
+    # slowdown measured on duty-0.7). Drop interior points closer than
+    # half the corner target spacing to their kept predecessor; geometry
+    # deviation is below the 5 nm fab floor by construction.
+    eps = 0.5 * ((MIN_FEATURE_NM / gap_nm) / elems_per_r if gap_nm
+                 else base / (2 * elems_per_r))
+    keep = [0]
+    for i in range(1, len(y) - 1):
+        if math.hypot(y[i] - y[keep[-1]], z[i] - z[keep[-1]]) >= eps:
+            keep.append(i)
+    keep.append(len(y) - 1)
+    if len(keep) >= 3 and math.hypot(y[keep[-2]] - y[-1],
+                                     z[keep[-2]] - z[-1]) < eps:
+        keep.pop(-2)
+    y, z = y[keep], z[keep]
     seg = np.sqrt(np.diff(y) ** 2 + np.diff(z) ** 2)
     lc = np.empty_like(y)
     lc[0], lc[-1] = seg[0], seg[-1]

@@ -184,14 +184,28 @@ def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
             "TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; "
             "$TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat "
             f"--BZIMethod CC --BZIOrder {s2.BZI_ORDER} --FileBase run >log 2>&1")
-        subprocess.run(["docker", "run", "--rm", "-v", f"{wd}:/work", "-w",
-                        "/work", s2.SCUFF_IMAGE, "bash", "-lc", inner],
-                       check=True, timeout=timeout)
+        # --cidfile + kill-on-failure: a killed docker CLIENT does not stop
+        # the container (2026-07-18: a timed-out F4 left scuff running for
+        # hours against a deleted bind-mount)
+        cid = wd / "cid"
+        try:
+            subprocess.run(["docker", "run", "--rm", f"--cidfile={cid}",
+                            "-v", f"{wd}:/work", "-w", "/work",
+                            s2.SCUFF_IMAGE, "bash", "-lc", inner],
+                           check=True, timeout=timeout)
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError,
+                KeyboardInterrupt):
+            if cid.exists():
+                subprocess.run(["docker", "kill", cid.read_text().strip()],
+                               capture_output=True)
+            raise
         peak_rss_gb = None
         log_txt = (wd / "log").read_text() if (wd / "log").exists() else ""
         mrss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", log_txt)
         if mrss:
             peak_rss_gb = round(int(mrss.group(1)) / 1e6, 3)
+        # mesh-quality telemetry: FIPPI irregularity warnings flag slivers
+        scuff_warnings = log_txt.count("panel integration irregularities")
         panels = {name: pm.count_msh_triangles((wd / f"{name}.msh").read_text())
                   for name in ("corr", "flat")}
         integrand = {}
@@ -206,7 +220,8 @@ def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
     top_frac = abs(vals[-1]) / max(abs(v) for v in vals)  # G3
     return {"energy_cell": energy, "xi_top_frac": top_frac,
             "wall_s": round(time.monotonic() - t0, 1),
-            "panels": panels, "peak_rss_gb": peak_rss_gb, "mesh_meta": meta,
+            "panels": panels, "peak_rss_gb": peak_rss_gb,
+            "scuff_warnings": scuff_warnings, "mesh_meta": meta,
             "protocol": {"nwave": nwave, "ny_per_lam": ny, "nx": pm.NX,
                          "lx_um": lx, "bzi": s2.BZI_ORDER, "n_xi": s2.N_XI,
                          "xi_max": xi_max, "image": s2.SCUFF_IMAGE,
