@@ -185,7 +185,8 @@ def make_objective(flat_energy, log_path, cache, evaluate=evaluate_real):
                     "energy_per_area_J_m2": eta * ref,
                     "u_J_m3": eta * ref / (GAP_NM * 1e-9),
                     "xi_top_frac": r.get("xi_top_frac"),
-                    "panels": r.get("panels"), "status": "ok"})
+                    "panels": r.get("panels"),
+                    "peak_rss_gb": r.get("peak_rss_gb"), "status": "ok"})
                 if r.get("xi_top_frac", 0.0) >= 1e-3:
                     record["status"] = "QC_FLAG"
                     record["qc"] = f"G3: xi_top_frac={r['xi_top_frac']:.2e}"

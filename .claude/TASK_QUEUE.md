@@ -58,6 +58,19 @@ epr=2 + F2 repeat at epr=4; decision uses the epr=4 F2. F1 LANDED 12:58Z: G-sin 
 Gate: "FEASIBILITY BATCH (RECOMMENDED) COMPLETE" in tmux/console; decision →
 feasibility-decision.json. ONE-CONTAINER RULE until then. Note: wrapper only WARNs on
 epr-ladder dev ≥5% (does not auto-escalate F3-F5 to epr4) — check at audit.
+INCIDENT 14:33Z: F4 OOM-killed (kernel log: scuff-cas3D at 2.44 GB anon-RSS; box 3.7G,
+no swap). Mike added 4G swap + restarted; pidfile re-armed (new PID 1027151). ROOT CAUSE
+(revises the T1-12 budget model): RAM is dominated by scuff's periodic-GF interpolation
+tables which scale with the FINEST mesh element, not panel count — epr2 corners (2.5 nm
+elements) ≈ 2.3-2.5 GB peak vs ~25 MB of BEM matrix. Sweep ny16 (3.125 nm) never tripped
+this. RISK AHEAD: phase-2 F2@epr4 (1.25 nm elements) may need 2-4× → could OOM/thrash
+even with swap. If it dies: the epr2 decision stands provisionally, ladder deferred.
+GOOD NEWS: CMA at epr2 is RAM-bounded by the r=5nm case ≈ the measured 2.3-2.5 GB tier
+→ safe with swap. peak-RSS now instrumented in run_one_profile (time -v) for all future
+rows; memory sampler logging to feasibility-batch-mem.log; monitor armed.
+INTERIM RESULTS: F1 G-sin 0.008% | F2 η=3.139 → F2/F1 = 1.415 (+41.5% — shape lever
+looks REAL, pending F4 + epr-ladder) | F3 η=2.270 (ratio to its η_pfa 1.107 — groove-
+heavy row EXCEEDS its PFA integral; diffraction-enhanced, inside the 1.3 suspect band).
 
 ### Task T1-12a — Physicist review of free-form cost revision [STATUS: DONE — option (b) chosen]
 Advisory written 2026-07-18: **docs/t1-cost-review-advisory.md** (costs re-calibrated ×0.89

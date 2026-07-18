@@ -47,6 +47,7 @@ Output: data/t1_surrogate/feasibility-batch.jsonl
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -172,15 +173,25 @@ def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
         (wd / "flat.geo").write_text(pm.flat_geo(gap_nm, lod, nwave, ny))
         (wd / "plates.scuffgeo").write_text(s2.scuffgeo(material, lx, d))
         (wd / "xi.dat").write_text("\n".join(f"{x:.10e}" for x in xi) + "\n")
+        # peak-RSS instrumentation (2026-07-18 OOM incident: scuff-cas3D
+        # hit 2.4+ GB at ~400 panels — the periodic-GF interpolation
+        # tables scale with the FINEST mesh element, not panel count;
+        # every row records its peak so a measured RAM gate can be built)
         inner = (
             "set -e; "
             "gmsh -2 corr.geo -format msh2 -o corr.msh >/dev/null 2>&1; "
             "gmsh -2 flat.geo -format msh2 -o flat.msh >/dev/null 2>&1; "
-            "scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat "
+            "TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; "
+            "$TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat "
             f"--BZIMethod CC --BZIOrder {s2.BZI_ORDER} --FileBase run >log 2>&1")
         subprocess.run(["docker", "run", "--rm", "-v", f"{wd}:/work", "-w",
                         "/work", s2.SCUFF_IMAGE, "bash", "-lc", inner],
                        check=True, timeout=timeout)
+        peak_rss_gb = None
+        log_txt = (wd / "log").read_text() if (wd / "log").exists() else ""
+        mrss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", log_txt)
+        if mrss:
+            peak_rss_gb = round(int(mrss.group(1)) / 1e6, 3)
         panels = {name: pm.count_msh_triangles((wd / f"{name}.msh").read_text())
                   for name in ("corr", "flat")}
         integrand = {}
@@ -195,7 +206,7 @@ def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
     top_frac = abs(vals[-1]) / max(abs(v) for v in vals)  # G3
     return {"energy_cell": energy, "xi_top_frac": top_frac,
             "wall_s": round(time.monotonic() - t0, 1),
-            "panels": panels, "mesh_meta": meta,
+            "panels": panels, "peak_rss_gb": peak_rss_gb, "mesh_meta": meta,
             "protocol": {"nwave": nwave, "ny_per_lam": ny, "nx": pm.NX,
                          "lx_um": lx, "bzi": s2.BZI_ORDER, "n_xi": s2.N_XI,
                          "xi_max": xi_max, "image": s2.SCUFF_IMAGE,
@@ -354,7 +365,8 @@ def main() -> int:
                "geometry_id": 2, "profile": prof.describe(),
                "energy_cell_scuff": r["energy_cell"],
                "xi_top_frac": r["xi_top_frac"], "wall_s": r["wall_s"],
-               "panels": r["panels"], "protocol": r["protocol"],
+               "panels": r["panels"], "peak_rss_gb": r.get("peak_rss_gb"),
+               "protocol": r["protocol"],
                "flat_source": flat_src, "flat_config_hash": flat_hash,
                "status": "ok", "batch": "feasibility-1",
                "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}

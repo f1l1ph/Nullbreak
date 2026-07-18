@@ -743,3 +743,28 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   predictions are frozen — including a Si-at-10nm row that, if it
   lands, takes the record again (~4% over the new Au champion). Batch
   decision expected ~17:20 UTC; I'll audit and report."
+
+## 2026-07-18 ~14:45Z — F4 OOM post-mortem + instrumentation (Claude Code)
+- Kernel log confirms: scuff-cas3D killed at 2.44 GB anon-RSS during F4
+  (14:33Z). Root cause is NOT the BEM matrix (~25 MB at 400 panels): it
+  is scuff's periodic-GF interpolation tables, which scale with the
+  FINEST mesh element. epr2 fillet corners = 2.5 nm elements ≈ 2.3-2.5
+  GB peak; the sweeps' ny16 (3.125 nm) never crossed the line. Mike's
+  4G swap + restart-from-F4 was the right call; I re-armed the pidfile
+  for the new PID (1027151) and started a 30 s memory sampler
+  (feasibility-batch-mem.log) + a completion monitor.
+- HEADS-UP for phase 2 (F2 repeat at epr=4, 1.25 nm corner elements):
+  peak may be 2-4× the epr2 tier → 5-10 GB vs 7.7 GB RAM+swap. It may
+  OOM again or thrash past its 17.8 ks timeout. If it dies: do NOT
+  treat that as batch failure — the epr2 decision stands provisionally,
+  the corner-mesh ladder gets deferred, and I re-plan (options: more
+  swap, or accept epr2 tier with the F2-epr4 row as a known gap).
+- CMA-ES risk retired: at epr2 the finest element is bounded by the
+  r=5 nm floor = the measured 2.3-2.5 GB tier → L1a runs safely with
+  the swap in place.
+- run_one_profile now records peak_rss_gb per row (/usr/bin/time -v,
+  graceful fallback) — every future row builds the RAM model.
+- Interim physics (F1-F3): F2/F1 = 1.415 → +41.5%, far above the +20%
+  LAUNCH_L1a bar (pending F4 + the epr ladder); F3 (groove-heavy) at
+  1.107× its own PFA integral — first profile measured ABOVE PFA,
+  diffraction-enhanced, still inside the 1.3× suspect band.
