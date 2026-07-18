@@ -1,0 +1,7 @@
+============================================================
+PHASE 1: Feasibility batch at elems_per_r=2
+============================================================
+  skip F1-sin-hod1.0 (already done)
+  skip F2-trap-f0.5-a85-r5 (already done)
+  skip F3-trap-f0.3-a85-r5 (already done)
+  F4-trap-f0.7-a85-r5          eta_pfa= 5.1318 panels~ 336 cost~  2909s timeout=10800s

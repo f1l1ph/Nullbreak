@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 (FEASIBILITY BATCH RUNNING (option b, Mike-launched 12:37Z, F1 G-sin 0.008% GREEN, ETA ~17:20Z). T1-13 prereg re-derivation DONE: HybridV31 (R3 tier split, R1b hod-matched lift, R4 lin-only g>0), per-leg thresholds replace the uniform 7%, sweep-008 gate frozen (3 rows; Si-10nm predicts 1.041× champion). Champion: Au-10nm E/A −7.35e-5 = 59.6× S2.)
+**Last updated:** 2026-07-18 (SPRINT MANDATE: multilayer track built + prereg frozen (coated stacks, lateral-contrast hypothesis, ~4.7 h batch queued); NEQ scaffold stage-gated (scuff-neq binary check pending container-free window); Weyl literature researcher running; 24/7 autopilot LIVE (cron */30, idempotent, never kills). Feasibility batch resumed on fixed mesh (F4 sliver bug found+fixed); F2/F1=1.415 interim. Champion: Au-10nm 59.6× S2.)
 
 ## Current Phase
 

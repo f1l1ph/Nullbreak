@@ -1,0 +1,75 @@
+{
+ "coordinate": {
+  "upper": "Au",
+  "gap_nm": 50,
+  "lam_over_d": 1.0,
+  "h_over_d": 1.0,
+  "ny": 8,
+  "nwave": 2,
+  "convention": "mean-plane; iface fixed at -(h/2 + t) in flat AND corr"
+ },
+ "rows": {
+  "ML1": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "Si",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.226749081234288e-06,
+   "flat_ratio_vs_bulk_upper": 0.9953723063506102,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML2": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "Si",
+    "t_nm": 20.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.2301614352140586e-06,
+   "flat_ratio_vs_bulk_upper": 0.9981410572735876,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML3": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "SiO2",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.2210004814008376e-06,
+   "flat_ratio_vs_bulk_upper": 0.9907079482010601,
+   "eta_interval_no_contrast": [
+    1.5274115815388152,
+    2.217823816618929
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML4": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Si",
+    "sub": "Au",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.0645533007067047e-06,
+   "flat_ratio_vs_bulk_upper": 0.863768223157297,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  }
+ },
+ "g2_ml": "each flat-stack row: sign negative AND the measured stack/bulk-Au flat ratio within 20% of the coated-Lifshitz ratio (validates multi-region plumbing)",
+ "frozen_utc": "2026-07-18T18:15:42+00:00"
+}

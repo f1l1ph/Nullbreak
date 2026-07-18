@@ -94,3 +94,36 @@ against measured sweep-007 ny16 walls). Options on the table:
 Mechanics ready: run_one_profile(..., elems_per_r=...) threaded; sweep-007 done, container
 FREE. On Filip's pick + go: python scripts/run_feasibility_batch.py --go [--with-g9].
 Decision output → feasibility-decision.json (LAUNCH_L1a / PROBE_L2 / INCONCLUSIVE).
+
+## SPRINT TRACKS (Filip mandate 2026-07-18: full engineering sprint, Casimir amplification)
+
+### Task T1-ML — Multilayer coated-stack batch [STATUS: READY, queued behind L1a chain]
+Built + dry-run green 2026-07-18. scripts/run_multilayer_batch.py: 4 stacks × (flat + corr)
+= 8 rows ~4.7 h at (Au upper, 50nm, λ/d=1, h/d=1, ny8). Multi-region scuffgeo (4 regions,
+3 surfaces), mean-plane convention, differential η per stack. Analytic anchor:
+scripts/lifshitz_multilayer.py (coated Lifshitz; limits pinned by tests — flat 10nm-Au-on-Si
+= 0.948× bulk Au, so flat stacks CANNOT beat bulk). PRE-REGISTERED hypothesis
+(multilayer-batch-prereg.json, frozen): etched coating ⇒ lateral ridge/groove material
+contrast ⇒ η escaping the [η(sub), η(coat)] no-contrast interval. G2-ML plumbing gate
+before any corrugated row is trusted. Autopilot dispatches it after the L1a chain.
+
+### Task T1-NEQ — Non-equilibrium Casimir bring-up [STATUS: SCAFFOLD, stage-gated]
+scripts/run_neq_probe.py. Staging: --check-binary (2 s container; run at next container-free
+window) → R-NEQ-1 equilibrium-limit validation → first probe row. HONESTY CONSTRAINTS
+baked into the module: scuff-neq = thermal non-equilibrium (stationary) ONLY — no dynamic
+Casimir/time modulation/gain in SCUFF; neq force ≠ negative-energy density without
+stress-tensor accounting; F1/F3 firewalls restated. --validate/--probe REFUSE until the
+binary check records positive (the protocol depends on the installed version's CLI).
+
+### Task T1-WEYL — Topological/Weyl material literature search [STATUS: RESEARCH RUNNING]
+Researcher agent dispatched 2026-07-18 → docs/t1-weyl-casimir-literature.md. Key constraint
+it must answer: SCUFF supports only scalar reciprocal ε(iξ) — no gyrotropy/θ-term. Deliverable:
+ranked ≤5 shortlist of SCUFF-representable candidates with ε(iξ) models, or a well-supported
+negative. No solver rows until the report lands and a prereg is frozen.
+
+### Task T1-AUTO — 24/7 pipeline autopilot [STATUS: LIVE]
+scripts/t1_autopilot.sh + crontab (*/30). Idempotent stage-advancer: batch → sweep-008 →
+L1a CMA (auto-launch authorized by the sprint mandate) → G8 verify → multilayer batch.
+NEVER kills a live runner (2026-07-12 lesson); refuses to touch untracked containers;
+crash-loop guard (3 fails → ALERT + requires touch data/t1_surrogate/autopilot.clear).
+Logs: data/t1_surrogate/autopilot.log.

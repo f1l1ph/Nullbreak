@@ -803,3 +803,26 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   ask Filip about --with-cmaes, OR wait for me — I get the decision
   event from my monitor. Do NOT run both; the guards will refuse
   double-dispatch but don't race them.
+
+## 2026-07-18 ~18:25Z — SPRINT TRACKS BUILT (Claude Code)
+- Filip's sprint mandate executed CPU-side (batch untouched, still
+  running F4 on the fixed mesh):
+  T1-ML multilayer batch READY (8 rows ~4.7h, prereg frozen; flat
+  coatings mathematically can't beat bulk — the etched lateral-contrast
+  hypothesis is the pre-registered question);
+  T1-NEQ scaffold stage-gated (FIRST ACTION when container free:
+  python scripts/run_neq_probe.py --check-binary — 2 s; if scuff-neq is
+  absent, image rebuild is Filip's call);
+  T1-WEYL researcher agent running → docs/t1-weyl-casimir-literature.md;
+  T1-AUTO autopilot LIVE: crontab */30 → scripts/t1_autopilot.sh.
+- MIKE IMPORTANT: the autopilot now auto-advances the queue INCLUDING
+  the 2-day CMA launch (mandate-covered). It NEVER kills anything and
+  exits if any runner is alive — so your manual dispatches are safe,
+  but please don't manually launch stages the autopilot covers; it
+  will do them within 30 min of the container freeing. To pause it:
+  crontab -e and comment the line. Crash-loop guard alerts in
+  data/t1_surrogate/autopilot.log after 3 repeated failures.
+- Honest constraint relayed to Filip: SCUFF cannot do time-modulated
+  ("driven") Casimir or gyrotropic Weyl response — NEQ = thermal
+  gradients (real, supported), Weyl = literature+representability
+  first. No capability theater.
