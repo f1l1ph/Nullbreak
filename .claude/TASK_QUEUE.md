@@ -142,13 +142,19 @@ Logs: data/t1_surrogate/autopilot.log.
 Container discipline: T1 chain keeps priority; S1 Octave runs start at the first
 container-free window after the chain. CPU/design/literature work runs NOW in parallel.
 
-### Task S1-A — Violation-free boundary harness [STATUS: IMPLEMENTING (worker agent)]
-Reframe T2 as boundary mapping: continuation along structural-realism levers
-(mass/compactness, EOS Γ + causal-limit stiffness, anisotropy λ, geometry, smoothing)
-tracking the peak-NEC floor vs lever; extrapolate floor → 0 test with the same
-statistical rigor as the continuum-limit work. Deliverable: scripts/t2_boundary_map.py
-+ stub-tested harness (zero Octave until container free). Then: first campaign at the
-first free window (sequencing vs ML batch decided then).
+### Task S1-A — Violation-free boundary harness [STATUS: BUILT 2026-07-18, campaign PENDING window]
+scripts/t2_boundary_map.py + ignition/tests/test_boundary_map.py (39 tests; full fast
+suite 172 green, independently re-verified). Continuation over any family.bounds lever
+(Mshell_t/Gamma_p/lambda_an/...), small CMA-ES per lever point, JSONL resume per
+(lever_value, seed), --analyze fits floor-vs-lever with CI-primary verdict (nested
+exponential a+b·exp(-c·x): a>0 bounded / a~0 consistent-with-zero / INCONCLUSIVE on
+degenerate fit — deliberate deviation from pure AICc, documented in _floor_verdict).
+F3 guard: zero/positive NEC min ⇒ VERIFY-REQUIRED flag, never auto-celebrated. Mutual
+one-container rule: arms data/t1_surrogate/t2-boundary-map.pid so T1 guards see it;
+refuses --go while any t1 pidfile is live. Zero-transport evals excluded from floors.
+FIRST CAMPAIGN (at first Octave window, after T1 chain): warp_shell_poly lever Gamma_p
++ warp_shell_tov lever Mshell_t, 8-pt ladders × 2 seeds × 20 budget (~160 evals each);
+sequencing vs ML batch decided at dispatch.
 
 ### Task S1-B — Demand-curve design: VdB family + total-negE objective
 [STATUS: DESIGN DONE 2026-07-18 — docs/s1-vdb-design.md, 530 lines, implementation-grade]

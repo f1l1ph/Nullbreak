@@ -7,8 +7,13 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 late (T1 SYNTHESIS: canonical dataset of all 65
-measured corrugated rows + docs/t1-synthesis.md; L1a CMA-ES running. Prior:
+**Last updated:** 2026-07-18 late (STAGE-1 PROGRAM LAUNCHED per ADR-004 —
+S1-C modified-gravity sweep DONE (negative verdict, 2 closure calcs + Fell &
+Heisenberg 2021 scrutiny spawned), S1-B VdB demand-curve design DONE
+([DECISION] markers await Filip), S1-A boundary-map harness BUILT (39 tests,
+suite 172 green; first campaign at first Octave window). Also today: T1
+SYNTHESIS canonical dataset of all 65 measured corrugated rows +
+docs/t1-synthesis.md; L1a CMA-ES running (eval 1 slow — ETA ~2-3 d). Prior:
 FEASIBILITY BATCH COMPLETE + audited: **LAUNCH_L1a, +76.7% shape lever** (F4 duty-0.7 η=3.919 vs sinusoid 2.218; PFA fraction c spans 0.76-1.11 → constant-c surrogate rule dead; F3 first row ABOVE PFA at 1.107; epr-ladder deferred to winner-verify after F2-epr4 OOM). **L1a CMA-ES RUNNING** (~2 d, epr2, 60 evals). Sweep-008 + ML + NEQ container-locked behind it; autopilot chains them. Champion: Au-10nm 59.6× S2. docs/t1-feasibility-batch.md.)
 
 ## Current Phase

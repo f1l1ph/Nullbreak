@@ -895,3 +895,26 @@ Last updated: 2026-07-18 by Fable (S1-B VdB design doc)
   cadence — a near-empty evals.jsonl for the first hour is NORMAL, do
   not relaunch). One-container rule intact. Next CPU task: L1b Fourier
   design after L1a evals accumulate.
+
+## 2026-07-18 night — STAGE-1 PROGRAM (ADR-004) launched + built same-day (Claude Code)
+- Filip approved the two-curve program (relayed direct). ADR:
+  decisions/2026-07-18-adr-004-stage1-program.md. Three parallel agents, all landed:
+  - S1-C docs/s1-modified-gravity.md — VERDICT NEGATIVE (no viable theory removes the
+    exotic-matter requirement). MIKE relay: "door closed cheaply, before compute."
+    Follow-ups queued: S1-C1 (spin threshold, CPU), S1-C2 (EiBI magnitude, analytic),
+    S1-C3 (Fell & Heisenberg 2021 CQG positive-energy claim — give it the Lentz
+    treatment at an Octave window; never independently scrutinized by anyone).
+  - S1-B docs/s1-vdb-design.md — implementation-grade VdB pocket family design.
+    **[DECISION] markers need Filip's sign-off before implementation** — relay that.
+    Honest: uniform grid = ~1 order of pocket ratio; split-shell P2 is the real route.
+  - S1-A scripts/t2_boundary_map.py — boundary-hunt harness BUILT + tested (39 new,
+    fast suite 172 green, independently re-verified). First campaign (poly/Gamma_p +
+    tov/Mshell_t ladders) dispatches at the first container-free window AFTER the T1
+    chain (CMA → sweep-008 → verify → ML batch). It arms its own pidfile under
+    data/t1_surrogate/ so all container guards are mutual.
+- L1a CMA: eval 1 still running at ~100+ min (calibrated 58 min) — expensive corner
+  config, scuff at 143% CPU, healthy. If cadence holds, ETA ~3 d not 2. RESUMABLE;
+  do NOT relaunch; autopilot watching. evals.jsonl having only the meta line for the
+  first 1-2 h is NORMAL.
+- MIKE relay on "Nobel?" question (Filip asked): current results = solid publishable
+  grade, not prize grade; the honest ladder was relayed in-session. Do not oversell.
