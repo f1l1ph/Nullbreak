@@ -863,3 +863,19 @@ Last updated: 2026-07-14 by Claude Code (T1-09a sweep-006 audit + v3 attempt 3)
   cross-check row hit the RAM ceiling and was deferred; the optimizer's
   winner gets that verification directly. Everything else queues behind
   the optimizer automatically."
+
+## 2026-07-18 late — T1 synthesis DONE (Claude Code, CPU-only)
+- Canonical dataset shipped: data/t1_surrogate/canonical-rows.json via
+  scripts/build_canonical_rows.py + narrative docs/t1-synthesis.md
+  (commit e38fc23). **65 measured corrugated rows** (not "52" — the
+  queue label was stale), 55 canonical, champions verified exact.
+- MIKE relay: "all measured Casimir data is now one audited dataset;
+  headline findings: depth super-cubic, gap ratio material-dependent at
+  the corner, Si>Au in every deep corner, PFA fraction 0.46–1.16,
+  shape lever +76.7% orthogonal to all of it." Caveats unchanged:
+  internal SCUFF-only, champion Au-10nm has no mesh ladder yet
+  (sweep-008 measures it).
+- L1a CMA-ES untouched and healthy (meta written, first eval ~1 h/eval
+  cadence — a near-empty evals.jsonl for the first hour is NORMAL, do
+  not relaunch). One-container rule intact. Next CPU task: L1b Fourier
+  design after L1a evals accumulate.
