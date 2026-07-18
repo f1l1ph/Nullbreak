@@ -145,4 +145,7 @@ epr=2 search tier, ~2 d. Resumable (JSONL cache); pidfile t1-cmaes.pid; monitor 
 deferred F2-epr4 corner ladder on the config that matters). Container LOCKED until done;
 autopilot advances sweep-008 next (pgrep self-match bug fixed 2026-07-18).
 CPU-only queue while it runs: (A) batch audit DONE; (B) L1b Fourier design — waits for
-L1a evals to accumulate; (C) 52-row synthesis doc — next CPU task.
+L1a evals to accumulate; (C) synthesis doc ✅ DONE 2026-07-18 (docs/t1-synthesis.md +
+data/t1_surrogate/canonical-rows.json via scripts/build_canonical_rows.py — true count
+65 corrugated rows, not 52; 55 canonical, champions verified, aggregates = gap ratios /
+mesh shifts / PFA fractions / material pairs).

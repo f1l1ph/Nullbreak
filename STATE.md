@@ -7,7 +7,9 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 (FEASIBILITY BATCH COMPLETE + audited: **LAUNCH_L1a, +76.7% shape lever** (F4 duty-0.7 η=3.919 vs sinusoid 2.218; PFA fraction c spans 0.76-1.11 → constant-c surrogate rule dead; F3 first row ABOVE PFA at 1.107; epr-ladder deferred to winner-verify after F2-epr4 OOM). **L1a CMA-ES RUNNING** (~2 d, epr2, 60 evals). Sweep-008 + ML + NEQ container-locked behind it; autopilot chains them. Champion: Au-10nm 59.6× S2. docs/t1-feasibility-batch.md.)
+**Last updated:** 2026-07-18 late (T1 SYNTHESIS: canonical dataset of all 65
+measured corrugated rows + docs/t1-synthesis.md; L1a CMA-ES running. Prior:
+FEASIBILITY BATCH COMPLETE + audited: **LAUNCH_L1a, +76.7% shape lever** (F4 duty-0.7 η=3.919 vs sinusoid 2.218; PFA fraction c spans 0.76-1.11 → constant-c surrogate rule dead; F3 first row ABOVE PFA at 1.107; epr-ladder deferred to winner-verify after F2-epr4 OOM). **L1a CMA-ES RUNNING** (~2 d, epr2, 60 evals). Sweep-008 + ML + NEQ container-locked behind it; autopilot chains them. Champion: Au-10nm 59.6× S2. docs/t1-feasibility-batch.md.)
 
 ## Current Phase
 
@@ -762,6 +764,20 @@ type: state-mirror
     9.129 — falsifiable). eta_ridge.json 'v3_1' block; production →
     v3.1 (provisional). Tests: 11 hybrid (5 new), fast suite 126 green.
     Iteration-5 grid assembly + dispatch PENDING the batch decision.
+  - **T1-SYNTH ✅ (2026-07-18, CPU, parallel to the CMA): canonical
+    measured-rows dataset + synthesis doc.** scripts/build_canonical_rows.py
+    → data/t1_surrogate/canonical-rows.json: **65 corrugated measured rows**
+    (60 sinusoid sweeps 002–007 + 5 feasibility profiles; the queue's
+    "52-row" label undercounted), 55 canonical (9 mesh-ladder losers +
+    1 cross-generator F1 duplicate, all with reason fields), 29 flats
+    separate; champions verified exact (Au-10nm 59.6× / sweep-006 52.2×).
+    Aggregates: gap ratios η(25)/η(50) 0.68–0.96 depth-coupled &
+    material-dependent at the corner; mesh shifts ny16/ny8 ×1.02/1.08/
+    1.19–1.30 by hod; PFA fraction 0.46–1.16 (constant-c dead); matched
+    per-material pairs (Si>Au in every deep corner). Narrative:
+    docs/t1-synthesis.md (champion ladder, 7 established findings,
+    no-trust map, open questions keyed to sweep-008/L1a/ML batch).
+    Assembly by worker agent, physics review + doc by Fable.
 
 ## Environment
 
