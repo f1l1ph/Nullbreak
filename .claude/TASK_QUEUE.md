@@ -138,6 +138,32 @@ crash-loop guard (3 fails → ALERT + requires touch data/t1_surrogate/autopilot
 Logs: data/t1_surrogate/autopilot.log.
 
 
+## STAGE-1 PROGRAM (ADR-004, Filip 2026-07-18): two-curve attack
+Container discipline: T1 chain keeps priority; S1 Octave runs start at the first
+container-free window after the chain. CPU/design/literature work runs NOW in parallel.
+
+### Task S1-A — Violation-free boundary harness [STATUS: IMPLEMENTING (worker agent)]
+Reframe T2 as boundary mapping: continuation along structural-realism levers
+(mass/compactness, EOS Γ + causal-limit stiffness, anisotropy λ, geometry, smoothing)
+tracking the peak-NEC floor vs lever; extrapolate floor → 0 test with the same
+statistical rigor as the continuum-limit work. Deliverable: scripts/t2_boundary_map.py
++ stub-tested harness (zero Octave until container free). Then: first campaign at the
+first free window (sequencing vs ML batch decided then).
+
+### Task S1-B — Demand-curve design: Van Den Broeck family + total-negE objective
+[STATUS: DESIGN (physicist agent)] — design doc for a VdB pocket-geometry metric
+family (families.py pattern, anchor tests, params incl. neck/pocket ratio) + a
+minimum-TOTAL-negative-energy objective at fixed tiny transport spec, QI as constraint.
+Implementation queued behind design review.
+
+### Task S1-C — Modified-gravity exotic-matter sweep [STATUS: RESEARCHING (researcher agent)]
+Literature sweep: warp solitons/wormholes in observationally-viable gravity extensions
+(f(R), Horndeski, braneworld, EiBI, ...) — which reduce/eliminate exotic matter needs,
+what each predicts falsifiably, what's already excluded. Deliverable:
+docs/s1-modified-gravity.md, verdict-first, F4-clean (no "portal by year" framing).
+
+### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-A/B data]
+
 ### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING since 2026-07-18 20:08Z]
 Launched by Mike per the LAUNCH_L1a decision (+76.7% lever). 60 evals, pop 8, seed 1,
 epr=2 search tier, ~2 d. Resumable (JSONL cache); pidfile t1-cmaes.pid; monitor armed
