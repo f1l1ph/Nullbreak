@@ -1,0 +1,21 @@
+{
+ "flag": "LAUNCH_L1a",
+ "detail": {
+  "verdict": "max(F2,F4)=3.919 >= 1.20*F1=2.661 (+76.7% shape lever) -> LAUNCH_L1a CMA-ES trapezoid search",
+  "decision_rule": "max(F2,F4) >= 1.20*F1 -> LAUNCH_L1a",
+  "F1_sin_eta": 2.2178,
+  "F2_trap_f05_eta": 3.1388,
+  "F4_trap_f07_eta": 3.9186,
+  "ratio_vs_sin": 1.767,
+  "F4_best_profile": "trapezoid f=0.7 a=85 r=5 at Au/50nm/lod=1",
+  "F2_epr4_corner_mesh": "deferred — Phase 2 timed out at ~3h (terminal timeout), epr2 decision stands provisionally per T1-12a contingency",
+  "container_freed": true
+ },
+ "etas": {
+  "F1": 2.217823816618929,
+  "F2": 3.138772054847209,
+  "F4": 3.9185551974490576,
+  "F5": 1.5470108632478996
+ },
+ "timestamp": "2026-07-18T20:17:00Z"
+}
