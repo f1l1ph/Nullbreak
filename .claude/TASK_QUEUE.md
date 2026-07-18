@@ -156,11 +156,31 @@ family (families.py pattern, anchor tests, params incl. neck/pocket ratio) + a
 minimum-TOTAL-negative-energy objective at fixed tiny transport spec, QI as constraint.
 Implementation queued behind design review.
 
-### Task S1-C — Modified-gravity exotic-matter sweep [STATUS: RESEARCHING (researcher agent)]
-Literature sweep: warp solitons/wormholes in observationally-viable gravity extensions
-(f(R), Horndeski, braneworld, EiBI, ...) — which reduce/eliminate exotic matter needs,
-what each predicts falsifiably, what's already excluded. Deliverable:
-docs/s1-modified-gravity.md, verdict-first, F4-clean (no "portal by year" framing).
+### Task S1-C — Modified-gravity exotic-matter sweep [STATUS: DONE 2026-07-18]
+docs/s1-modified-gravity.md (590 lines, 51 citations, house verdict-first style).
+**VERDICT: well-supported NEGATIVE** — no observationally-viable theory eliminates the
+NEC-violation requirement; every claim is (a) dead theory, (b) relabeling (f(R)
+curvature-fluid, braneworld bulk-routing, negligible graviton mass), or (c) swaps in an
+equally-forbidding resource (Einstein-Cartan macroscopic aligned spin; EiBI κ bounded).
+Consistent with T1-WEYL's materials verdict. Follow-ups spawned:
+
+### Task S1-C1 — Einstein-Cartan spin-threshold check [STATUS: PENDING, CPU-only]
+Cheap post-processing: DeBenedictis & Ilijić (CQG 2018, arXiv:1807.09745) closed-form
+spin-density threshold vs our existing WF T^eff for Alcubierre/Lentz/warp_shell configs,
+compared to best documented coherent spin-polarization densities. No solver runs.
+CAUTION from the sweep: a ScienceOpen document (DOI 10.14293/PR2199.003732.v2) mimicking
+the DI paper is NOT peer-reviewed — cite only the CQG paper.
+
+### Task S1-C2 — EiBI NCC-relief magnitude at the NS κ bound [STATUS: PENDING, analytic]
+Half-day derivation (physicist agent): magnitude of the Palatini NCC≠NEC split at
+κ ~ 1e-2 m⁵ kg⁻¹ s⁻² — an unclosed question in the literature; publishable either way.
+
+### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: PENDING, needs Octave window]
+"Positive Energy Warp Drive from Hidden Geometric Structures" (CQG 2021,
+arXiv:2104.06488, superluminal claim) — reproduce in Warp Factory with the same
+protocol that tested Lentz (R3 pattern). A published positive-energy claim we can
+independently check = exactly our pipeline's job. Also noted (steering, not wall):
+arXiv:2606.22531. Queue behind the T1 chain with the S1-A campaign.
 
 ### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-A/B data]
 
