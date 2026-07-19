@@ -535,8 +535,26 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   crossing chart (ADR-004's novelty claim verified; citations in doc §6).
 - No Docker touched (L1a CMA owns the container).
 
+## 2026-07-19 — S1-C1 Einstein-Cartan spin-threshold DONE (Fable, CPU-only)
+- docs/s1-ec-spin-threshold.md (NOT committed — orchestrator reviews). VERDICT:
+  well-supported NEGATIVE, as the S1-C sweep pre-registered. DI 2018 (CQG 35,
+  215001) closed form: s_min = sqrt(|rho_viol| c²/8πG). Our configs (gen_alc /
+  lentz_smoothed champion / poly shell Γ1.7-rsf0.88) need s ~1e33–6e33 kg/(m·s)
+  = 2e67–1e68 (ħ/2)/m³ — vs saturated-Fe lab best 9.7e-6 kg/(m·s) (1.8e29
+  ħ/2/m³). **Gap: 38 orders in spin density, 76 in energy density**; fully
+  polarized nuclear matter still 23/46 orders short. Carrier self-defeat:
+  needed spin carriers = 3.5e40 kg/m³ POSITIVE mass (23 orders above NS).
+- Conversion convention pinned against the paper's own anchor (0.2% match);
+  found an internal ×8π inconsistency in DI's illustrative SI energy-density
+  conversion (footnoted in doc, magnitude-irrelevant). ScienceOpen mimic
+  document excluded per S1-C caution.
+- MIKE relay: "EC torsion route closed: needs ~1e38× more aligned spin than
+  the best lab source, and the spin carriers would out-mass a neutron star
+  ×1e23 — bigger wall than the 30-order Casimir gap." No solver time spent;
+  L1a container untouched. S1-C2 (EiBI) is the remaining S1-C closure calc.
+
 ---
-Last updated: 2026-07-18 by Fable (S1-B VdB design doc)
+Last updated: 2026-07-19 by Fable (S1-C1 EC spin threshold)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

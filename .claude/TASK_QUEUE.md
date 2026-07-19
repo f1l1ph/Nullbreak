@@ -181,12 +181,16 @@ curvature-fluid, braneworld bulk-routing, negligible graviton mass), or (c) swap
 equally-forbidding resource (Einstein-Cartan macroscopic aligned spin; EiBI κ bounded).
 Consistent with T1-WEYL's materials verdict. Follow-ups spawned:
 
-### Task S1-C1 — Einstein-Cartan spin-threshold check [STATUS: PENDING, CPU-only]
-Cheap post-processing: DeBenedictis & Ilijić (CQG 2018, arXiv:1807.09745) closed-form
-spin-density threshold vs our existing WF T^eff for Alcubierre/Lentz/warp_shell configs,
-compared to best documented coherent spin-polarization densities. No solver runs.
-CAUTION from the sweep: a ScienceOpen document (DOI 10.14293/PR2199.003732.v2) mimicking
-the DI paper is NOT peer-reviewed — cite only the CQG paper.
+### Task S1-C1 — Einstein-Cartan spin-threshold check [STATUS: DONE 2026-07-19, pending review/commit]
+docs/s1-ec-spin-threshold.md. VERDICT: well-supported NEGATIVE. Required spin density
+for our v=0.1 configs s_min ~1e33–6e33 kg/(m·s) (2e67–1e68 ħ/2 per m³, strict lower
+bounds — DI all-observer condition needs ~4x more) vs best lab (saturated Fe) ~1e-5
+⇒ **38 orders gap in s, 76 in energy density (quadratic)**; fully polarized nuclear
+matter still 23/46 orders short. Self-defeating: required carriers = 3.5e40 kg/m³
+positive mass (23 orders above NS density). DI paper read in full; their own SI anchor
+reproduced to 0.2% (note: paper's energy-density SI conversion has an internal ×8π
+inconsistency — footnoted). Only CQG/arXiv paper cited (ScienceOpen mimic excluded).
+Zero Docker. Main session: review + commit.
 
 ### Task S1-C2 — EiBI NCC-relief magnitude at the NS κ bound [STATUS: PENDING, analytic]
 Half-day derivation (physicist agent): magnitude of the Palatini NCC≠NEC split at
