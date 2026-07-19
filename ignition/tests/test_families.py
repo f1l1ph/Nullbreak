@@ -20,7 +20,7 @@ from ignition.metrics.families import FAMILIES, evaluate_family
 
 EXPECTED_FAMILIES = {"gen_alcubierre", "warp_shell", "warp_shell_tov",
                      "warp_shell_poly", "warp_shell_aniso", "lentz_smoothed",
-                     "modified_time", "natario"}
+                     "modified_time", "natario", "vdb_pocket"}
 
 ALL_FAMILIES = sorted(FAMILIES.values(), key=lambda f: f.name)
 
@@ -176,6 +176,9 @@ def test_family_smoke_real(family):
     """Family builds, solves, and produces a finite NEC map (Ns=17, ~10 s)."""
     if not _octave_available():
         pytest.skip(f"docker or {OCTAVE_IMAGE} not available")
+    if family.name == "vdb_pocket":
+        pytest.skip("mid-bounds infeasible at Ns=17 by design (nesting "
+                    "guards); S1 smoke lives in test_s1_vdb.py")
 
     result = evaluate_family(family, _mid_params(family))
     assert result["status"] == "ok"

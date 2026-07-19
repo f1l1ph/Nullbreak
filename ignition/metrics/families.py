@@ -15,7 +15,7 @@ tests verify against the real container.
 
 from dataclasses import dataclass, field
 
-from ignition.driver import evaluate_custom_metric
+from ignition.driver import evaluate_custom_metric, evaluate_custom_metric_s1
 
 # Shared reference grid for all Phase-3 families: the S3 common-grid box, so
 # search results and S3 comparisons live on the same footing. v is FIXED
@@ -37,6 +37,10 @@ class MetricFamily:
     # moving-bubble displacement); families that hardcode slice 1 must refuse
     # Nt>1 or the extra slices are silently Minkowski (wrong physics).
     time_dependent: bool = False
+    # Driver template: "legacy" (byte-identical validated path) or "s1"
+    # (Stage-1 template with proper-volume energies, contravariant payload,
+    # face gates and support counts — required by the `demand` objective).
+    template: str = "legacy"
 
     @property
     def param_names(self) -> tuple:
@@ -65,9 +69,17 @@ class MetricFamily:
 
 
 def evaluate_family(family: MetricFamily, params: dict,
-                    evaluate_custom=evaluate_custom_metric) -> dict:
-    """Evaluate one family member; params = grid keys + physical parameters."""
+                    evaluate_custom=None) -> dict:
+    """Evaluate one family member; params = grid keys + physical parameters.
+
+    The evaluator follows ``family.template`` unless one is injected
+    (tests / stubs): "legacy" -> evaluate_custom_metric (byte-identical
+    validated path), "s1" -> evaluate_custom_metric_s1.
+    """
     family.validate(params)
+    if evaluate_custom is None:
+        evaluate_custom = (evaluate_custom_metric_s1 if family.template == "s1"
+                           else evaluate_custom_metric)
     return evaluate_custom(family.name, family.code, params)
 
 
@@ -493,6 +505,96 @@ if smoothS_c>0
 end
 beta{1}=BX; beta{2}=BY;
 metric=struct(); metric.type="metric"; metric.name="ParamLentz";
+metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
+metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
+""",
+))
+
+# =============================================================================
+# Family (f) — Van Den Broeck pocket (S1-B, ADR-004; docs/s1-vdb-design.md).
+#
+# VdB (CQG 16, 3973 (1999)) modifies Alcubierre by one conformal factor on the
+# spatial slice: gamma_ij = B^2(r) delta_ij with B = 1+amp inside a pocket of
+# coordinate radius Rp = Rp_frac*R_v, -> 1 across a neck of thickness ~4/sigp_v,
+# all nested deep inside the f = 1 warp interior. Interior proper volume is
+# (1+amp)^3 x coordinate volume: a large proper payload bay behind a small
+# exterior surface, so the warp wall only encloses the neck. Lapse = 1 exactly
+# (B^2 v^2 f^2 terms cancel), preserving the driver's Eulerian-T00 convention.
+#
+# THE trap (design doc §1.2): WF's threePlusOneBuilder takes the COVARIANT
+# shift, so beta{1} = gamma_xx beta^x = -B^2 v f. A naive -v*f is a silently
+# different spacetime that still runs fine.
+#
+# Pre-registered expectation (§4.3): at metre-scale necks the neck stress
+# DOMINATES what the wall saves — the demand-objective optimizer should drive
+# amp_v -> 0. amp > 0 winning at metre scale is a probable aliasing exploit
+# (falsifier F3) before it is a result. The 30-order VdB reduction lives at
+# sub-mm necks, reached via the split-grid protocol (§4.4), not on one grid.
+#
+# Infeasible params (pocket+neck not nested inside f=1, or wall tail not
+# closed before the box face) raise an Octave error() -> driver exception ->
+# CMA PENALTY (v1 decision per design doc; upgrade to conditional-bounds
+# squashing only if the early failure rate exceeds ~30%).
+#
+# Uses the S1 driver template: proper-volume energy integrals (the objective
+# measure — coordinate volume undercounts the neck by B^3), contravariant
+# payload spec, in-run face gates, neck/wall support counts.
+# Reference departs from DEFAULT_REFERENCE: the two-scale geometry needs
+# Ns=33 (cost ~2.3x per eval; bounds re-derived if the reference changes:
+# sig bounds satisfy sig_max <= 0.8*(Ns-1)/L at dx = 0.9375 m).
+#
+# F3/F4 statement: this family REDUCES the total-negative-energy demand at
+# best; it does not remove the NEC/WEC violation (Santiago-Schuster-Visser
+# 2021 — generic warp drives violate the NEC) and every macroscopic config
+# remains QI-forbidden as a semiclassical field configuration.
+# =============================================================================
+VDB_POCKET = register(MetricFamily(
+    name="vdb_pocket",
+    bounds={
+        "R_v": (4.0, 10.0),        # warp bubble radius, m
+        "sig_v": (0.3, 1.0),       # warp wall sharpness, 1/m (Delta ~ 4/sig)
+        "amp_v": (0.0, 9.0),       # pocket amplitude; B_max = 1+amp; 0 = anchor
+        "Rp_frac": (0.15, 0.55),   # pocket radius as fraction of R_v
+        "sigp_v": (0.4, 0.85),     # neck sharpness, 1/m (neck ~ 4/sigp)
+    },
+    doc=("Van Den Broeck pocket: conformal factor B on the spatial slice "
+         "puts a (1+amp)^3-times-larger proper payload bay behind a small "
+         "neck nested inside an Alcubierre wall. Demand-curve family for "
+         "minimum TOTAL negative energy at fixed transport spec. Still "
+         "violates NEC/WEC; reduces the demand, never removes it."),
+    anchor=("amp_v=0 -> stock metricGet_Alcubierre BIT-IDENTICAL (target "
+            "tensor dev 0.0; WF's own shapeFunction_Alcubierre for f); "
+            "v=0 closed form rho_E = -(c^4/2piG) psi^-5 lap(psi); exact "
+            "lambda-scaling of totals"),
+    reference={"Ns": 33, "domain": 30.0, "v": 0.1},
+    time_dependent=True,
+    template="s1",
+    code=r"""
+[alpha,beta,gamma]=setMinkowskiThreePlusOne(gridSize);
+Rp = Rp_frac*R_v; L_box = (Ns-1)*gs;
+if (Rp + 2/sigp_v + 2*gs) > (R_v - 2/sig_v)
+  error('vdb_pocket: pocket+neck does not nest inside the f=1 interior');
+end
+if sig_v*(0.45*L_box - R_v) < 4
+  error('vdb_pocket: outer wall tail not closed before the box face');
+end
+for i=1:gridSize(2)
+ for j=1:gridSize(3)
+  for k=1:gridSize(4)
+   x=i*gsc(2)-wc(2); y=j*gsc(3)-wc(3); z=k*gsc(4)-wc(4);
+   for t=1:gridSize(1)
+    xp=(x-(t*gsc(1)-wc(1))*v*c);
+    r=sqrt(xp^2+y^2+z^2);
+    fs=shapeFunction_Alcubierre(r,R_v,sig_v);   % WF's own f: exact anchor
+    gB=0.5*(1-tanh(sigp_v*(r-Rp)));             % pocket profile 1 -> 0
+    B2=(1+amp_v*gB)^2;
+    gamma{1,1}(t,i,j,k)=B2; gamma{2,2}(t,i,j,k)=B2; gamma{3,3}(t,i,j,k)=B2;
+    beta{1}(t,i,j,k)=-B2*v*fs;                  % COVARIANT shift (doc §1.2)
+   end
+  end
+ end
+end
+metric=struct(); metric.type="metric"; metric.name="VdBPocket";
 metric.scaling=gsc; metric.coords="cartesian"; metric.index="covariant"; metric.date=date;
 metric.tensor=threePlusOneBuilder(alpha,beta,gamma);
 """,

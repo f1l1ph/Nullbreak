@@ -177,12 +177,51 @@ def qi_score(result: dict) -> float:
     return math.log10(abs(t00_min) / rho_qi)
 
 
+# Demand objective constants (S1-B, docs/s1-vdb-design.md §3.2-3.3)
+PAYLOAD_MIN_CELLS = 27   # 3^3 coordinate cells: payload resolvability guard (F6)
+FACE_TOL = 1e-3          # in-run domain-clipping gate on the 6 faces (F2)
+VOLUME_BARRIER = 50.0    # graded-barrier weight, points per decade below V_min
+
+
+def demand_score(result: dict, v_min: float) -> float:
+    """TOTAL negative energy (proper measure) at a fixed transport spec — S1-B.
+
+    ``log10(1 + |E-_proper|)`` plus a graded barrier of ``VOLUME_BARRIER``
+    points per decade of proper payload volume below ``v_min`` (a smooth
+    constraint keeps the CMA landscape informative near it; 50/decade
+    dominates any feasible score ~40-47, so no optimum sits below V_min).
+    PENALTY paths: payload under the 27-cell resolvability floor (F6 — a
+    sub-resolution pocket fails the volume constraint instead of silently
+    winning) and in-run face-gate violations (F2 — the box-45 lesson:
+    domain-clipped evals are penalized during search, not discovered post
+    hoc). Requires an S1-template result (proper_energy/payload/faces).
+    QI is deliberately NOT a term here: every macroscopic candidate violates
+    the flat-space QI by ~70 orders, so it would be a constant offset with
+    zero gradient — it is a mandatory REPORT on every curve point instead
+    (ADR-004; F3: a metre-scale QI-compliance report is a bug).
+    """
+    payload = result["payload"]
+    faces = result["faces"]
+    if payload["cells"] < PAYLOAD_MIN_CELLS:
+        return PENALTY
+    if faces["shift_max"] > FACE_TOL or faces["gamma_dev"] > FACE_TOL:
+        return PENALTY
+    score = math.log10(1.0 + abs(min(0.0, result["proper_energy"]["negative"])))
+    vol = payload["volume_proper"]
+    if vol < v_min:
+        score += VOLUME_BARRIER * math.log10(v_min / vol)
+    return score
+
+
 _SCORE_FNS = {
     "violation": violation_score,
     "utility": utility_score,
     "intensity": intensity_score,
     "qi": qi_score,
+    # "demand" is dispatched in make_objective (needs V_min from the reference)
 }
+
+_OBJECTIVES = sorted(_SCORE_FNS) + ["demand"]
 
 
 def _driver_params(physical: dict, reference: dict) -> dict:
@@ -219,9 +258,8 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None,
         (objective, records) — the callable and the in-memory list of records.
     """
     mode = objective if objective is not None else ("utility" if utility else "violation")
-    if mode not in _SCORE_FNS:
-        raise ValueError(f"unknown objective {mode!r}; known: {sorted(_SCORE_FNS)}")
-    score_fn = _SCORE_FNS[mode]
+    if mode not in _OBJECTIVES:
+        raise ValueError(f"unknown objective {mode!r}; known: {_OBJECTIVES}")
     if family is None:
         reference = reference if reference is not None else REFERENCE
         evaluate = evaluate if evaluate is not None else evaluate_metric
@@ -234,6 +272,18 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None,
         evaluate = evaluate if evaluate is not None else evaluate_family
         to_phys = family.to_physical
         family_label = family.name
+
+    if mode == "demand":
+        # V_min (proper m^3, the transport spec) travels via the reference
+        # dict — mirroring how v does — so it is recorded in the run meta.
+        if "V_min" not in reference:
+            raise ValueError(
+                "demand objective requires 'V_min' (proper m^3) in the "
+                "reference dict")
+        v_min = float(reference["V_min"])
+        score_fn = lambda r: demand_score(r, v_min)  # noqa: E731
+    else:
+        score_fn = _SCORE_FNS[mode]
 
     records = []
     log_file = Path(log_path) if log_path else None
@@ -261,6 +311,16 @@ def make_objective(evaluate=None, log_path=None, reference=None, family=None,
                 "status": "ok",
                 "t_wall_s": round(time.monotonic() - t0, 2),
             }
+            if "proper_energy" in result:  # S1-template extras (demand curve)
+                record.update(
+                    neg_energy_proper=result["proper_energy"]["negative"],
+                    payload_cells=result["payload"]["cells"],
+                    payload_volume_proper=result["payload"]["volume_proper"],
+                    face_shift_max=result["faces"]["shift_max"],
+                    face_gamma_dev=result["faces"]["gamma_dev"],
+                    neck_cells=result["support"]["neck_cells"],
+                    wall_cells=result["support"]["wall_cells"],
+                )
         except Exception as exc:  # noqa: BLE001 — any eval failure -> penalty
             score = PENALTY
             record = {
@@ -387,7 +447,8 @@ def run_search(
     best = min(ok, key=lambda r: r["score"]) if ok else None
     # Compare like-for-like; intensity has no cached baseline key -> None.
     _bkey = {"violation": "score", "utility": "utility_score",
-             "intensity": "intensity_score", "qi": "qi_score"}[mode]
+             "intensity": "intensity_score", "qi": "qi_score",
+             "demand": "demand_score"}[mode]
     summary = {
         "meta": meta,
         "n_evals": len(records),
@@ -418,8 +479,12 @@ def main(argv=None) -> int:
                         help="volume-normalized objective (violation per m^3 "
                              "of transported interior)")
     parser.add_argument("--objective", default=None,
-                        choices=["violation", "utility", "intensity", "qi"],
+                        choices=["violation", "utility", "intensity", "qi",
+                                 "demand"],
                         help="objective mode (overrides --utility)")
+    parser.add_argument("--v-min", type=float, default=None,
+                        help="transport spec for the demand objective: "
+                             "minimum proper payload volume, m^3")
     args = parser.parse_args(argv)
 
     family = None
@@ -437,8 +502,13 @@ def main(argv=None) -> int:
         print(f"Lentz baseline: score={baseline['score']:.2f} "
               f"nec_min={baseline['nec_min']:.3e}")
 
+    reference = None
+    if args.v_min is not None:
+        reference = {**(family.reference if family else REFERENCE),
+                     "V_min": args.v_min}
+
     summary = run_search(args.max_evals, args.seed, args.out, baseline=baseline,
-                         popsize=args.popsize, family=family,
+                         popsize=args.popsize, family=family, reference=reference,
                          utility=args.utility, objective=args.objective)
     best = summary["best"]
     if best:
