@@ -7,7 +7,18 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-18 late (STAGE-1 PROGRAM LAUNCHED per ADR-004 —
+**Last updated:** 2026-07-19 (Filip "just work" mandate: papers/outreach
+deprioritized. S1-B IMPLEMENTED (49cacfa): vdb_pocket family + S1 driver
+template + `demand` objective, 14 fast tests, suite 186 green; 4 container
+anchors (F1) queued for first Octave window, then P1 pilot. Doc's two
+[DECISION]s resolved by adopting its own recommendations. S1-C1 DONE
+(4d48045): Einstein-Cartan spin-torsion route CLOSED — 38 orders short in
+spin density, 76 in energy density, carrier self-defeat +23 orders above
+NS density (docs/s1-ec-spin-threshold.md). S1-C2 EiBI derivation running
+(physicist agent). L1a CMA-ES healthy: 6/60 evals, 0 failed, best raw
+η=36.7 (~1.8 h/eval ⇒ ~4 d, slower than 2-3 d est). Prior state below.)
+
+**Prior (2026-07-18 late):** (STAGE-1 PROGRAM LAUNCHED per ADR-004 —
 S1-C modified-gravity sweep DONE (negative verdict, 2 closure calcs + Fell &
 Heisenberg 2021 scrutiny spawned), S1-B VdB demand-curve design DONE
 ([DECISION] markers await Filip), S1-A boundary-map harness BUILT (39 tests,

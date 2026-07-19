@@ -157,7 +157,21 @@ FIRST CAMPAIGN (at first Octave window, after T1 chain): warp_shell_poly lever G
 sequencing vs ML batch decided at dispatch.
 
 ### Task S1-B — Demand-curve design: VdB family + total-negE objective
-[STATUS: DESIGN DONE 2026-07-18 — docs/s1-vdb-design.md, 530 lines, implementation-grade]
+[STATUS: IMPL DONE 2026-07-19 (49cacfa) — container anchors PENDING first Octave window]
+Implemented per the design doc under Filip's 2026-07-19 "just work" mandate — the
+doc's two [DECISION] markers resolved by adopting its own recommendations
+(v1 infeasible handling = Octave error() -> CMA PENALTY; Ns=33 reference).
+Delivered: _S1_TEMPLATE in driver.py (proper-volume integrals, contravariant
+payload, face gates F2, neck/wall support counts) + evaluate_custom_metric_s1
+(extra_out hook for test diagnostics); vdb_pocket family (template="s1",
+covariant -B²vf shift, nesting/face guards); `demand` objective in search.py
+(graded 50/decade volume barrier, F6 27-cell floor, V_min threaded via
+reference + --v-min CLI). Tests: 14 fast green (suite 186); 4 slow container
+anchors written & QUEUED for the first free window (amp=0 bit-identity,
+v=0 B-sector closed form Ns=41, lambda-scaling, proper-volume plumbing) —
+these are F1 of the falsifier ladder and MUST pass before the P1 pilot
+(V_min=100, v=0.1 CMA + paired amp=0 baseline).
+[STATUS previously: DESIGN DONE 2026-07-18 — docs/s1-vdb-design.md, 530 lines, implementation-grade]
 Family vdb_pocket (5 params, amp=0 bit-identical Alcubierre anchor + v=0 conformal
 closed form + exact λ-scaling as free anchors). Key traps caught in design: WF covariant
 shift ⇒ beta{1}=−B²vf (naive −vf = silently wrong spacetime); objective MUST use proper
