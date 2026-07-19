@@ -206,9 +206,16 @@ reproduced to 0.2% (note: paper's energy-density SI conversion has an internal �
 inconsistency — footnoted). Only CQG/arXiv paper cited (ScienceOpen mimic excluded).
 Zero Docker. Main session: review + commit.
 
-### Task S1-C2 — EiBI NCC-relief magnitude at the NS κ bound [STATUS: PENDING, analytic]
-Half-day derivation (physicist agent): magnitude of the Palatini NCC≠NEC split at
-κ ~ 1e-2 m⁵ kg⁻¹ s⁻² — an unclosed question in the literature; publishable either way.
+### Task S1-C2 — EiBI NCC-relief magnitude at the NS κ bound [STATUS: DONE 2026-07-19]
+docs/s1-eibi-ncc.md. VERDICT: NEGATIVE, closed. Key upgrade: NS bound (1e-2) is
+superseded by Delhom-Olmo-Ronco 2018 LEP bound λ_BI ≲ 2 cm ⇒ κ ≲ 6.7e-13 m⁵kg⁻¹s⁻²
+(11 orders tighter). Fractional NCC relief at that κ: 4.2e-7 @ 1e40 J/m³,
+4.2e-43 @ 1e4 J/m³. O(1) relief needs T ≳ 2c⁴/κ = 2.4e46 J/m³ (~1e12× n_sat).
+At the NS-only bound the split at 1e40 would be ~6e3 (nonperturbative + excluded +
+pathological regime — honesty-flagged in doc, not VERIFY-REQUIRED). Loophole
+self-destructs: relief operator = the collider-constrained non-metricity operator.
+Derivation numerically verified (fsolve vs closed-form h², fluid contraction exact).
+NOT committed — main session reviews.
 
 ### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: PENDING, needs Octave window]
 "Positive Energy Warp Drive from Hidden Geometric Structures" (CQG 2021,

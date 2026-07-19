@@ -553,8 +553,31 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   ×1e23 — bigger wall than the 30-order Casimir gap." No solver time spent;
   L1a container untouched. S1-C2 (EiBI) is the remaining S1-C closure calc.
 
+## 2026-07-19 — S1-C2 EiBI NCC-relief DONE (Fable, CPU-only, analytic)
+- docs/s1-eibi-ncc.md (NOT committed — orchestrator reviews). VERDICT: NEGATIVE,
+  closed, publishable-either-way. The EiBI Palatini NCC≠NEC split cannot
+  substitute for exotic matter at any observationally allowed κ.
+- KEY FINDING (upgrades the S1-C sweep): the NS bound κ≲1e-2 m⁵kg⁻¹s⁻² (Avelino
+  2012, verified) is NOT the current best — Delhom-Olmo-Ronco PLB 780 (2018),
+  arXiv:1709.04249 (LEP Bhabha; read directly via pypdf) gives λ_BI ≲ 2 cm ⇒
+  κ ≲ 6.7e-13 m⁵kg⁻¹s⁻², ELEVEN orders tighter. S1-C item-5 table inherits this.
+- Leading-order split derived + numerically verified (exact nonlinear solve vs
+  closed-form h⁽²⁾; perfect-fluid contraction machine-exact). Fractional relief
+  ε = κT/2c⁴: **4.2e-7 @ 1e40 J/m³ (WF throat), 4.2e-43 @ 1e4 J/m³ (Casimir)**.
+  O(1) relief needs T ≳ 2c⁴/κ = 2.4e46 J/m³ (~1e12× nuclear saturation).
+  Gradient channel fractionally larger but sign-indefinite; absolute-demand
+  test still needs ≥1.2e30 J/m³ (L=10 nm structuring, r=1 m throat).
+- MIKE RELAY GUARD: at the OLD NS-only bound the split at 1e40 J/m³ evaluates
+  to ~6e3 — do NOT relay as "EiBI gives relief": that κ is excluded (2018),
+  the expansion is invalid there (κT/c⁴≫1), and the regime is known-pathological
+  (Pani-Sotiriou surface singularities). Honest headline: "the last open
+  loophole from the modified-gravity sweep is closed with numbers — the same
+  term that would give relief is the operator LEP already constrains."
+- No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
+  (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
+
 ---
-Last updated: 2026-07-19 by Fable (S1-C1 EC spin threshold)
+Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

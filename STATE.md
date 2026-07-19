@@ -14,9 +14,14 @@ anchors (F1) queued for first Octave window, then P1 pilot. Doc's two
 [DECISION]s resolved by adopting its own recommendations. S1-C1 DONE
 (4d48045): Einstein-Cartan spin-torsion route CLOSED — 38 orders short in
 spin density, 76 in energy density, carrier self-defeat +23 orders above
-NS density (docs/s1-ec-spin-threshold.md). S1-C2 EiBI derivation running
-(physicist agent). L1a CMA-ES healthy: 6/60 evals, 0 failed, best raw
-η=36.7 (~1.8 h/eval ⇒ ~4 d, slower than 2-3 d est). Prior state below.)
+NS density (docs/s1-ec-spin-threshold.md). S1-C2 DONE (uncommitted,
+docs/s1-eibi-ncc.md): EiBI NCC≠NEC route CLOSED — current best bound is
+Delhom-Olmo-Ronco 2018 LEP λ_BI≲2cm ⇒ κ≲6.7e-13 m⁵kg⁻¹s⁻² (11 orders
+below the NS bound the task assumed); relief ε=κT/2c⁴ = 4.2e-7 @ 1e40
+J/m³, 4.2e-43 @ 1e4; O(1) relief needs 2.4e46 J/m³ (~1e12× n_sat).
+All S1-C closure calcs done; S1-C3 awaits an Octave window. L1a CMA-ES
+healthy: 6/60 evals, 0 failed, best raw η=36.7 (~1.8 h/eval ⇒ ~4 d,
+slower than 2-3 d est). Prior state below.)
 
 **Prior (2026-07-18 late):** (STAGE-1 PROGRAM LAUNCHED per ADR-004 —
 S1-C modified-gravity sweep DONE (negative verdict, 2 closure calcs + Fell &
