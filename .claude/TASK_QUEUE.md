@@ -243,3 +243,11 @@ L1a evals to accumulate; (C) synthesis doc ✅ DONE 2026-07-18 (docs/t1-synthesi
 data/t1_surrogate/canonical-rows.json via scripts/build_canonical_rows.py — true count
 65 corrugated rows, not 52; 55 canonical, champions verified, aggregates = gap ratios /
 mesh shifts / PFA fractions / material pairs).
+
+### Task T1-15 — L1b Fourier profile design (CPU-only, parallel to CMA) [STATUS: IN PROGRESS 2026-07-21]
+Started while L1a runs (36 evals in; do-not-touch). Deliverables: constrained PFA-optimal
+Fourier analysis (scripts/l1b_pfa_analysis.py), frozen prereg (l1b-prereg.json),
+docs/t1-l1b-design.md with pre-registered hypothesis. Key question from L1a interim data:
+the optimizer pins the depth boundary where trapezoid fillets become INFEASIBLE (b < tdist
+at hod≈1.8, f≥0.6) — Fourier profiles are smooth by construction and may reach ridge-heavy
+deep shapes the L1a family cannot express. Quantify via PFA + the measured c(η_pfa) trend.
