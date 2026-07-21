@@ -226,12 +226,18 @@ arXiv:2606.22531. Queue behind the T1 chain with the S1-A campaign.
 
 ### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-A/B data]
 
-### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING since 2026-07-18 20:08Z]
-Launched by Mike per the LAUNCH_L1a decision (+76.7% lever). 60 evals, pop 8, seed 1,
-epr=2 search tier, ~2 d. Resumable (JSONL cache); pidfile t1-cmaes.pid; monitor armed
-(eval events + exit). AFTER completion: --verify-winner (ny16+epr4 — also covers the
-deferred F2-epr4 corner ladder on the config that matters). Container LOCKED until done;
-autopilot advances sweep-008 next (pgrep self-match bug fixed 2026-07-18).
+### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING — resumed 2026-07-21 14:40Z]
+Original run (2026-07-18 20:08Z, Mike) died after ~36 distinct live evals (mean 4.8 ks/eval
+— deep-hod meshes heavier than the 3.5 ks est; 6 evals lost to the old 10.8 ks timeout
+floor, 10 infeasible-geometry penalties = normal). Mike raised the timeout floor to
+21.6 ks (committed 2006ea1) and RESUMED 2026-07-21 14:40Z — cache replays the 36
+measured configs instantly, timeout casualties re-run at the new floor. INTERIM BEST:
+**η=36.72 at (hod 1.77, f 0.39, α 84.1°, r 5.07 nm)** — the optimizer ran straight to
+the depth boundary as PFA predicts (cf. sweep-007's η=40.8 at the hod-1.8 sinusoid);
+E/A ≈ −4.5e-5 J/m² at this coordinate (below the Au-10nm champion — the depth axis is
+doing the work, shape refines it). ETA ~1-1.5 d more. AFTER completion: --verify-winner
+(ny16+epr4, covers the deferred corner ladder). Monitor re-armed crash-proof
+(2026-07-21; the old one died on a formatting edge). Autopilot chains sweep-008 next.
 CPU-only queue while it runs: (A) batch audit DONE; (B) L1b Fourier design — waits for
 L1a evals to accumulate; (C) synthesis doc ✅ DONE 2026-07-18 (docs/t1-synthesis.md +
 data/t1_surrogate/canonical-rows.json via scripts/build_canonical_rows.py — true count
