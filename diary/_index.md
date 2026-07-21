@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-21-l1b-verdict]] — T1-15 L1b design: SKIP verdict (K≤5 Fourier ceiling 202-207 vs trapezoid 697, dominated at every coordinate; my fillet-infeasibility premise corrected — vertical walls fix it); frozen P1: c-law at the trapezoid ceiling → η≈150 ≈ 2.5× champion IF the ×130 extrapolation holds — graded free by the running CMA's deep evals
 - [[2026-07-18-sprint-tracks]] — SPRINT: multilayer track built (coated-Lifshitz anchor; frozen lateral-contrast hypothesis — flat 10nm-Au-on-Si=0.948× bulk so only etched contrast can win); NEQ scaffold stage-gated on binary check; Weyl literature agent running (scalar-ε representability is the gate); 24/7 autopilot live (cron */30, idempotent, never kills)
 - [[2026-07-18-v31-rederivation]] — T1-13 prereg re-derivation: HybridV31 (R3 tier split same-mat T1 / cross-mat T2 12-20%, R1b hod-matched lift, R4 lin-only g>0 hod≤1.6); per-leg thresholds replace the uniform 7%; sweep-008 gate frozen (Si-10nm predicts 1.041× champion); batch running in parallel (Mike-launched, F1 G-sin 0.008% green)
 - [[2026-07-18-sweep007-audit]] — sweep-007 COMPLETE + audited (12/12 ok, QC all green): NEW CHAMPION Au-10nm λ/d=1 h/d=1 (E/A −7.35e-5 = 59.6× S2, 1.14×; u 2.85×); Si-25 corner also beats old champion; v3 gate T1 FAIL by frozen rule (Si corner 13.6% > 7% — corner gap ratio is material-dependent) → R3 leg demoted, v3 provisional; discriminators: lin gap-form wins g>0, PFA fraction collapses to 0.457 at h/d=1.8; T1-12a cost advisory written (recommends epr=2 + F2 ladder)
