@@ -139,9 +139,10 @@ def container_busy():
 
 
 def row_timeout(cost_est_s):
-    """Container timeout: 3x the N^2 planning estimate, floored at the
-    ny16-tier 10.8 ks, capped at 6 h."""
-    return int(min(21600, max(10800, 3 * cost_est_s)))
+    """Container timeout: 3x the N^2 planning estimate, floored at
+    21.6 ks (6 h), capped at 43.2 ks (12 h). Raised 2026-07-21:
+    too many ny8 ny16 rows timed out at the old 10.8 ks floor."""
+    return int(min(43200, max(21600, 3 * cost_est_s)))
 
 
 def run_one_profile(profile, material=MATERIAL, gap_nm=GAP_NM, lod=LOD,
