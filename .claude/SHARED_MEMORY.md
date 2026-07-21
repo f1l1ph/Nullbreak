@@ -982,3 +982,19 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   worth ~2.5× the current champion — and (b) the two-plate track as
   the next new geometry family. Override available: one cheap Fourier
   confirmation row if you want the negative on record."
+
+## 2026-07-21 evening — P1 interim grade: the c-law is HOLDING (Claude Code)
+- Frozen hypothesis P1 vs the CMA's own deep evals (4 configs at
+  η_pfa 29-117): measured/law ratios 1.18, 1.11, 0.982, 1.029 — all
+  PASS, and the two deepest are within 3% of a power law fitted only
+  up to η_pfa 5.1 (a 20× extrapolation landing dead-on). If this holds
+  to the trapezoid ceiling (697), the CMA endpoint projects to η≈150
+  ≈ 2.5× champion E/A. Still a projection, not a claim — but it is
+  now a data-supported one at half the extrapolation distance.
+- New absolute η record in-repo: 41.56 (hod 1.77, f 0.36, epr2/ny8,
+  provisional) — note this is an η record, NOT an E/A record: at the
+  50 nm coordinate E/A = −5.1e-5 vs the champion's −7.4e-5.
+- MIKE relay if Filip asks how the optimizer is doing: "on plan —
+  climbing the depth boundary, the deep-groove trend is confirming the
+  extrapolation so far, and the endpoint projection (2.5× the current
+  best configuration) stays alive. Verification pass comes after."
