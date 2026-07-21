@@ -959,3 +959,26 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   first 1-2 h is NORMAL.
 - MIKE relay on "Nobel?" question (Filip asked): current results = solid publishable
   grade, not prize grade; the honest ladder was relayed in-session. Do not oversell.
+
+## 2026-07-21 — T1-15 L1b design DONE: skip the Fourier search (Claude Code)
+- Analysis (docs/t1-l1b-design.md, prereg frozen): K≤5 Fourier ceiling
+  η_pfa ∈ [202,207] vs trapezoid family 697 at the depth boundary —
+  dominated 3.4×, at every coordinate (PFA is scale-free in λ). The
+  trapezoid ceiling config (hod 1.8, f 0.78, α 89.5°, r 5nm) IS
+  buildable and REACHABLE by the running CMA. Corrected my own earlier
+  claim that ridge-heavy deep fillets were infeasible (α≈85 intuition;
+  vertical walls fix it).
+- FROZEN HYPOTHESIS P1 (the exciting-but-honest one): the measured
+  c(η_pfa) law extrapolated to the trapezoid ceiling predicts η≈150
+  [129,174] → E/A ≈ 2.5× the Au-10nm champion. ×130 extrapolation —
+  a hypothesis the CMA's own deep evals grade for FREE within ~a day.
+  Do NOT relay as a result; relay as "the optimizer's own data will
+  tell us within a day whether the deep-groove trend holds".
+- **MIKE relay to Filip:** "L1b Fourier verdict: math says skip it —
+  the smooth-profile family tops out 3.4× below the trapezoid family
+  your optimizer is already searching, at any coordinate. Its budget
+  redirects to (a) a free test riding the optimizer's own deep
+  evaluations — if the measured trend holds, the trapezoid ceiling is
+  worth ~2.5× the current champion — and (b) the two-plate track as
+  the next new geometry family. Override available: one cheap Fourier
+  confirmation row if you want the negative on record."

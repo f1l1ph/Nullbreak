@@ -1,0 +1,278 @@
+{
+ "coordinate": {
+  "material": "Au",
+  "gap_nm": 50.0,
+  "lam_over_d": 1.0,
+  "ny": 8,
+  "nwave": 2,
+  "elems_per_r": 2,
+  "convention": "mean-plane"
+ },
+ "constraints": {
+  "z_max": 0.9,
+  "max_slope": 12.0,
+  "K_max": 5,
+  "note": "design-doc L1b set (spectral + slope); a strict 5 nm curvature floor would forbid the already-measured sinusoids \u2014 reported as sensitivity only"
+ },
+ "per_K_optima": [
+  {
+   "K": 1,
+   "eta_pfa": 89.28784102164526,
+   "a": [
+    -0.9
+   ],
+   "phi": [
+    0.0
+   ],
+   "max_zeta": 0.9,
+   "min_zeta": -0.9,
+   "max_slope": 5.654857905499482,
+   "min_curv_radius_nm": 1.4072430768678676,
+   "constraint": "slope"
+  },
+  {
+   "K": 2,
+   "eta_pfa": 202.00702515876034,
+   "a": [
+    -1.271963,
+    -0.433755
+   ],
+   "phi": [
+    0.0,
+    6.283185
+   ],
+   "max_zeta": 0.8999999999999999,
+   "min_zeta": -1.7057180422798335,
+   "max_slope": 11.682198144303038,
+   "min_curv_radius_nm": 0.4297358590439606,
+   "constraint": "slope"
+  },
+  {
+   "K": 3,
+   "eta_pfa": 158.45902915440647,
+   "a": [
+    -1.059679,
+    -0.04932,
+    0.186227
+   ],
+   "phi": [
+    0.0,
+    -6.05772,
+    -12.625556
+   ],
+   "max_zeta": 0.8999999999999999,
+   "min_zeta": -0.9632099982526438,
+   "max_slope": 10.343930251511411,
+   "min_curv_radius_nm": 0.9351977661274992,
+   "constraint": "slope"
+  },
+  {
+   "K": 4,
+   "eta_pfa": 146.650243375716,
+   "a": [
+    -1.045611,
+    0.069389,
+    -0.211971,
+    0.006768
+   ],
+   "phi": [
+    0.0,
+    4.131433,
+    2.866181,
+    7.426881
+   ],
+   "max_zeta": 0.9,
+   "min_zeta": -1.0315707014003632,
+   "max_slope": 11.511532605863103,
+   "min_curv_radius_nm": 0.6505859479383856,
+   "constraint": "slope"
+  },
+  {
+   "K": 5,
+   "eta_pfa": 150.40719978189375,
+   "a": [
+    -1.066089,
+    0.071278,
+    -0.200094,
+    0.00469,
+    -0.000964
+   ],
+   "phi": [
+    0.0,
+    2.832748,
+    3.258789,
+    6.280704,
+    0.000617
+   ],
+   "max_zeta": 0.8999999999999998,
+   "min_zeta": -1.0010064238013066,
+   "max_slope": 10.890197826861831,
+   "min_curv_radius_nm": 0.8390379755442697,
+   "constraint": "slope"
+  }
+ ],
+ "best": {
+  "K": 2,
+  "eta_pfa": 202.00702515876034,
+  "a": [
+   -1.271963,
+   -0.433755
+  ],
+  "phi": [
+   0.0,
+   6.283185
+  ],
+  "max_zeta": 0.8999999999999999,
+  "min_zeta": -1.7057180422798335,
+  "max_slope": 11.682198144303038,
+  "min_curv_radius_nm": 0.4297358590439606,
+  "constraint": "slope"
+ },
+ "bandwidth_only_K5": {
+  "K": 5,
+  "eta_pfa": 206.68805934880731,
+  "a": [
+   1.075169,
+   -0.007981,
+   0.279247,
+   0.005072,
+   0.090172
+  ],
+  "phi": [
+   0.0,
+   -3.042963,
+   -3.129249,
+   -11.148877,
+   -6.314755
+  ],
+  "max_zeta": 0.9000000000000001,
+  "min_zeta": -0.9070361583955256,
+  "max_slope": 14.96609420815114,
+  "min_curv_radius_nm": 0.48328832850886405,
+  "constraint": "none"
+ },
+ "strict_curvature_K5": {
+  "K": 5,
+  "eta_pfa": 1.0245269407484088,
+  "a": [
+   -0.078312,
+   -0.050586,
+   -0.005726,
+   0.000175,
+   -0.001295
+  ],
+  "phi": [
+   0.0,
+   0.027147,
+   2.043323,
+   -1.459056,
+   4.628483
+  ],
+  "max_zeta": 0.070770223538574,
+  "min_zeta": -0.12644190428988386,
+  "max_slope": 1.1074216404387927,
+  "min_curv_radius_nm": 4.995685928432404,
+  "constraint": "curvature"
+ },
+ "trapezoid_ceiling_hod1.8": {
+  "hod": 1.8,
+  "f": 0.78,
+  "alpha_deg": 89.5,
+  "r_nm": 5.0,
+  "eta_pfa": 696.8896785901597
+ },
+ "sinusoid_hod1.8_eta_pfa": 89.28784102164526,
+ "c_regression": {
+  "A": 0.1907256135636361,
+  "b": -0.26391748525085096,
+  "resid_std_log": 0.07431644769478579,
+  "points": [
+   {
+    "row": "F5-sawtooth",
+    "eta_pfa": 1.5425,
+    "eta": 1.547,
+    "c": 1.0029
+   },
+   {
+    "row": "F3-trap-f0.3",
+    "eta_pfa": 2.0503,
+    "eta": 2.2698,
+    "c": 1.1071
+   },
+   {
+    "row": "F1-sinusoid",
+    "eta_pfa": 2.3094,
+    "eta": 2.2178,
+    "c": 0.9603
+   },
+   {
+    "row": "F2-trap-f0.5",
+    "eta_pfa": 3.591,
+    "eta": 3.1388,
+    "c": 0.8741
+   },
+   {
+    "row": "F4-trap-f0.7",
+    "eta_pfa": 5.1318,
+    "eta": 3.9186,
+    "c": 0.7636
+   }
+  ]
+ },
+ "prediction_fourier_optimum": {
+  "eta_pfa": 202.00702515876034,
+  "c_pred": 0.29812923066239033,
+  "eta_pred": 60.22419899897935,
+  "band_2sigma": [
+   51.906361394454755,
+   69.8749449514706
+  ],
+  "caveat": "c-law extrapolated ~30x beyond its fitted domain (max eta_pfa 5.13); scatter band does NOT include extrapolation error. Consistency point: measured c=0.457 at eta_pfa=89.3 (lod 0.5 sinusoid) vs law 0.369 \u2014 the law under-predicts c there by 24%, i.e. it is conservative in the deep regime."
+ },
+ "prediction_trapezoid_depth_boundary": {
+  "eta_pfa_ceiling": 696.8896785901597,
+  "c_pred": 0.21501580277837262,
+  "eta_pred": 149.8422936900253,
+  "band_2sigma": [
+   129.14689406795256,
+   173.85406858080506
+  ],
+  "basis": "the SAME c-law applied to the L1a family ceiling \u2014 testable for FREE from the running CMA's deep evals; this, not a Fourier search, is the actionable prediction",
+  "caveat": "~130x extrapolation; treat as a hypothesis the CMA data will grade, never as a claim"
+ },
+ "l1a_best_projection_warm_start": {
+  "a": [
+   0.99284,
+   0.27568,
+   0.10253,
+   0.08323,
+   0.00354
+  ],
+  "phi": [
+   0.0,
+   0.0,
+   -3.14159,
+   -3.14159,
+   -3.14159
+  ],
+  "eta_pfa_full": 105.87971909919136,
+  "eta_pfa_projected": 1821.7440760161908,
+  "max_zeta_projected": 1.0828118452385003,
+  "note": "projection may violate C1/C2' \u2014 warm start only"
+ },
+ "l1a_best_interim": {
+  "hod": 1.7686,
+  "f": 0.3899,
+  "alpha_deg": 84.053,
+  "r_nm": 5.075,
+  "eta_measured": 36.715
+ },
+ "mesh_cost": {
+  "panels_total_est": 684,
+  "within_budget": false,
+  "cost_est_s": 12056.8,
+  "hod_effective": 2.605718260954725,
+  "max_slope": 11.682245824504662
+ },
+ "frozen_utc": "2026-07-21T15:00:51+00:00"
+}

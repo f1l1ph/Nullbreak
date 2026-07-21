@@ -244,10 +244,17 @@ data/t1_surrogate/canonical-rows.json via scripts/build_canonical_rows.py — tr
 65 corrugated rows, not 52; 55 canonical, champions verified, aggregates = gap ratios /
 mesh shifts / PFA fractions / material pairs).
 
-### Task T1-15 — L1b Fourier profile design (CPU-only, parallel to CMA) [STATUS: IN PROGRESS 2026-07-21]
-Started while L1a runs (36 evals in; do-not-touch). Deliverables: constrained PFA-optimal
-Fourier analysis (scripts/l1b_pfa_analysis.py), frozen prereg (l1b-prereg.json),
-docs/t1-l1b-design.md with pre-registered hypothesis. Key question from L1a interim data:
-the optimizer pins the depth boundary where trapezoid fillets become INFEASIBLE (b < tdist
-at hod≈1.8, f≥0.6) — Fourier profiles are smooth by construction and may reach ridge-heavy
-deep shapes the L1a family cannot express. Quantify via PFA + the measured c(η_pfa) trend.
+### Task T1-15 — L1b Fourier design [STATUS: DONE — verdict: SKIP the search]
+Done 2026-07-21: docs/t1-l1b-design.md + scripts/l1b_pfa_analysis.py + frozen
+l1b-prereg.json. VERDICT: K≤5 Fourier is DOMINATED by the trapezoid family at every
+coordinate — constrained ceiling η_pfa ∈ [202, 207] (K=2 certificate at slope bound;
+bandwidth-only 206.7) vs trapezoid 696.9 at (hod 1.8, f 0.78, α 89.5, r 5) — which IS
+buildable (CORRECTION of the start-of-task hypothesis: near-vertical walls make ridge-heavy
+deep fillets fit; the earlier infeasibility claim was an α≈85° intuition). Scale-free in λ
+⇒ no coordinate rescues it. Also: strict 5nm curvature floor would forbid already-measured
+sinusoids → C2 stays spectral+slope (design-doc reading confirmed).
+FROZEN PREDICTIONS: P1 — c-law (c=1.210·η_pfa^-0.264, 2σ ×/÷1.16) at the trapezoid ceiling
+→ η≈150 [129,174] ≈ 2.5× champion E/A IF the ×130 extrapolation holds; GRADED FREE by
+run-001's deep evals (survives if within ×/÷1.5 at η_pfa>50). P2 — K=2 Fourier optimum
+η=60.2 [51.9,69.9] if ever run. RECOMMENDATION: redirect L1b budget → P1 grading + L2
+two-plate track next. Filip can override (single K=2 row ~3.4ks would grade P2).
