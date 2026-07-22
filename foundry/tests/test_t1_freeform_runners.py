@@ -66,9 +66,12 @@ def test_decision_rule_branches():
 
 
 def test_row_timeout_floors_and_caps():
-    assert rfb.row_timeout(950) == 10800
-    assert rfb.row_timeout(6000) == 18000
-    assert rfb.row_timeout(50000) == 21600
+    # floors raised 2026-07-21 (Mike): 21.6 ks floor / 43.2 ks cap after
+    # deep-hod evals timed out at the old 10.8 ks floor
+    assert rfb.row_timeout(950) == 21600
+    assert rfb.row_timeout(6000) == 21600
+    assert rfb.row_timeout(10000) == 30000
+    assert rfb.row_timeout(50000) == 43200
 
 
 def test_dry_run_green(tmp_path, monkeypatch):
