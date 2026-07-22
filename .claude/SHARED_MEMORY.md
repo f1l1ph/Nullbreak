@@ -998,3 +998,23 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   climbing the depth boundary, the deep-groove trend is confirming the
   extrapolation so far, and the endpoint projection (2.5× the current
   best configuration) stays alive. Verification pass comes after."
+
+## 2026-07-22 — briefing processed; parallel CPU streams dispatched (Claude Code)
+- Briefing corrections (relay to Mike): (1) S1-C1/C2 docs are ALREADY
+  committed (4d48045, b06c48d) — no review needed; (2) post-CMA, do NOT
+  use --with-cmaes on dispatch_iter5.sh (the CMA will already be done);
+  (3) autopilot cron is ACTIVE, not paused — and that is GOOD: it
+  auto-chains sweep-008 → winner-verify with correct guards (sweep-008
+  runs FIRST on purpose — it provides the ny16 flat verify needs). If
+  you truly want it paused, comment the crontab line.
+- L1b task completed as ADDENDUM to the existing frozen design (skip
+  verdict stands): prereg-format decision rule for the one-row override
+  (branches 72.3 / ±15% of 60.2 / 48.2), honest costs (single row
+  ~10-12ks after a 640→700 cap bump; full L1b CMA would be 9-11 DAYS —
+  part of why the bar is high). Commit cca6e19.
+- Parallel agents: S1-B decision brief DONE (c748da1 — note: 49cacfa
+  already implemented both decisions; Filip's reply is ratify-or-revert,
+  format "1A 2A go"); sweep-008 scorer + Al amendment proposal agents
+  still running (each commits its own work — /clear-safe).
+- Filip's new standing rules persisted to memory: 250k context cap
+  (/clear immediately) + subagents for all CPU-only work.
