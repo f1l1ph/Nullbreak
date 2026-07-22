@@ -999,6 +999,32 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   extrapolation so far, and the endpoint projection (2.5× the current
   best configuration) stays alive. Verification pass comes after."
 
+## 2026-07-22 — Al materials amendment proposal (Claude worker, CPU-only)
+- `docs/t1-al-amendment-proposal.md` (committed 4b2e9e8, PROPOSAL ONLY —
+  does NOT change the {Au,Si,SiO2} constraint or any script). No Docker used.
+- Drude params sourced+verified: Ordal et al. 1985 (Appl. Opt. 24, 4493)
+  gives Al ħωp=14.75 eV, ħγ=81.8 meV → ωp=2.241e16 rad/s, γ=1.243e14 rad/s
+  (matches the task's ballpark to <2%). Proposed `eps_al` + MATERIAL block
+  text included in the doc, clearly marked proposed/not applied.
+- Bare-metal Lifshitz prize (exact formula): Al beats Au by **31–48%**
+  at 10/25/50 nm (ratio 1.484/1.395/1.314) — real, larger than most
+  geometry-search wins this sprint.
+- Realistic case (both plates oxidized, oxide modeled as SiO2 via
+  lifshitz_multilayer.py's Fresnel algebra, extended to symmetric
+  double-coating — sanity-checked against the shipped asymmetric fn in
+  two limits, <0.1% residual): at the literature-cited native-oxide
+  thickness (5 nm/side) **Al LOSES to bare Au at all three gaps**
+  (ratio 0.669/0.877/0.976 at 10/25/50 nm). At an optimistic 2 nm/side
+  it survives but shrinks to 1–16% margin, weakest exactly at the
+  smallest gaps where our corrugated-geometry wins live.
+- MIKE relay: this is a well-quantified SAVE, not a green light — "Al
+  beats Au on paper (31-48%) but realistic native oxide erases it at
+  our gap scale; only a thin-oxide (<=2nm, unproven process control)
+  regime keeps a small edge." Recommendation to Filip: do NOT amend
+  the materials list yet; if he wants to pursue it anyway, the doc
+  specs 2 cheap validation rows (~1-2 ks each, after the L1a queue)
+  that would settle it with SCUFF-EM directly. No F1-F4 concerns.
+
 ## 2026-07-22 — briefing processed; parallel CPU streams dispatched (Claude Code)
 - Briefing corrections (relay to Mike): (1) S1-C1/C2 docs are ALREADY
   committed (4d48045, b06c48d) — no review needed; (2) post-CMA, do NOT
