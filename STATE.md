@@ -7,7 +7,7 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-21 (L1a CMA resumed by Mike (timeout floor 21.6ks) after ~36/60 live evals; interim best η=36.72 at the hod-1.8 depth boundary (trapezoid f 0.39, α 84°, r 5nm); ETA ~1-1.5 d, then winner-verify → sweep-008 → ML → S1-A boundary campaign via autopilot. 65-row canonical dataset + synthesis shipped; Stage-1 (ADR-004) built: S1-A harness ready, S1-B awaits Filip [DECISION]s, S1-C/C1/C2 negative verdicts. Champion: Au-10nm 59.6× S2.)
+**Last updated:** 2026-07-22 (L1b design COMPLETE incl. prereg-format decision rule + cost addendum (skip verdict stands; one-row override path pre-registered: K=2 optimum, branches at 72.3/±15%/48.2). CMA run-001 ~15 evals into resume, best η=41.56 (repo η record, provisional); P1 c-law holding within 3% at η_pfa~117. Parallel CPU agents dispatched: sweep-008 scorer, S1-B decision brief, Al amendment proposal. Autopilot cron ACTIVE (briefing said paused — discrepancy flagged); it auto-chains sweep-008 → winner-verify post-CMA. Champion: Au-10nm 59.6× S2.)
 deprioritized. S1-B IMPLEMENTED (49cacfa): vdb_pocket family + S1 driver
 template + `demand` objective, 14 fast tests, suite 186 green; 4 container
 anchors (F1) queued for first Octave window, then P1 pilot. Doc's two

@@ -113,3 +113,48 @@ without a search.
 
 QI/F3: static configurations; no Ford–Roman bound applies; every
 number above is internal SCUFF-relative until independently validated.
+
+## 6. Addendum (2026-07-22): requested prereg-format elements
+
+Added per Filip's task spec, consistent with (not replacing) the frozen
+analysis above.
+
+**Parameterization recap.** ζ(y) = Σ_{k=1..K} a_k cos(2πky/λ + φ_k),
+φ₁ = 0 (translation gauge), K ≤ 5 → 9 free parameters (a₁..a₅, φ₂..φ₅).
+The sinusoid is the K=1 member, so every measured sinusoid row IS an
+L1b data point: F1 (η=2.2178 at h/d=1.0, λ/d=1) anchors K=1 exactly,
+and the K=1 constrained optimum (a₁=0.9) is the measured-family
+extrapolation η_pfa = 89.3 whose λ/d=0.5 cousin was measured at
+η = 40.8 (sweep-007). The family needs no generator validation — the
+mesher's Fourier path is tested and the K=1 limit is anchored.
+
+**Pre-registered decision rule** (feasibility-batch format; applies to
+the ONE-row override path, since the analysis above already recommends
+against a blind search):
+
+- Run the single K=2-optimum row (coefficients frozen in
+  l1b-prereg.json). Then:
+  - η ≥ 1.20 × 60.2 = **72.3** → smooth profiles BEAT the c-law → the
+    family analysis under-rates Fourier → LAUNCH the L1b CMA.
+  - η within ±15% of **60.2** → c-law confirmed for smooth deep
+    profiles → skip verdict STANDS (family ceiling ≈ 60 measured,
+    dominated by trapezoids as computed).
+  - η ≤ 0.80 × 60.2 = **48.2** → smooth profiles UNDERPERFORM the law
+    → dominance is even stronger than computed; skip stands, and the
+    c-law gains a shape-dependence term for v3.2.
+  Document either way — all three branches are informative.
+
+**Cost estimate (honest, from the mesher + measured wall-time law).**
+K=2-optimum row: ~684 total panels (over the 640 cap — requires a
+one-line budget raise to ~700, RAM-safe: finest elements ≈ 1.3–2 nm
+sit at the measured epr2 tier ≈ 2.5 GB with swap in place), projected
+wall ≈ 10–12 ks + reused flat baseline; timeout at the current 21.6 ks
+floor. IF the launch branch triggers: 9-parameter CMA, pop 8,
+~80 evals × ~10–12 ks ≈ **9–11 days of container time** — stating this
+plainly is part of why the trigger bar is set at +20%, not at "looks
+promising".
+
+**Baseline framing.** All comparisons are against the measured K=1
+family (sinusoids, 65-row canonical dataset) and the measured trapezoid
+rows at the same coordinate; the flat baseline is the hash-matched
+sweep-002 row, unchanged.
