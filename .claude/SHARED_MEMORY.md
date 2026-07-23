@@ -1044,3 +1044,97 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   still running (each commits its own work — /clear-safe).
 - Filip's new standing rules persisted to memory: 250k context cap
   (/clear immediately) + subagents for all CPU-only work.
+
+## 2026-07-23 — Simulationist mission brief received, run-001 monitored, L1b conflict flagged
+- run-001 status check: still live (PID 1376457, started 07-21, ~2d7h
+  elapsed), 83 real evals logged, mean real invocation ~1.95h — rough
+  serial ETA to its 60-eval target is long (~2 more days at this pace).
+  Not launching run-002 until it finishes (container_busy gate anyway).
+- `data/t1_cmaes/run-001/cma_analysis.md` committed (d60219b);
+  `.gitignore` now carves out `!data/t1_cmaes/` like `t1_surrogate`/
+  `t2_search`. Two errors caught before commit: (1) an earlier draft
+  recommended raising the `r_nm` search floor to fix "corner radius
+  does not fit" failures — backwards; `foundry/profile_mesh.py` shows
+  `MIN_FEATURE_NM=5.0` is the hard fab floor and `_fillet_chain()`'s
+  tangent offset is monotonically INCREASING in r, so raising the
+  floor can't help and would violate the floor's physical meaning.
+  Corrected recommendation: tighten `f:[0.28,0.8]` only (partial fix,
+  ~79% of the 14 geometry errors — no axis-aligned box clears ≥90%
+  without also cutting a top-10 point). (2) a dedup bug dropped n=29
+  (η=39.18, actually the #2 measured result) from the top-10 table —
+  fixed.
+- Filip sent a 7-point "Simulationist mission" brief (via Mike). Six
+  points adopted with no conflict: (1) run-002 after run-001 with
+  `f:[0.28,0.8]` — matches the corrected analysis above; (3) investigate
+  every timeout (BZI iteration counts, mode structure) rather than just
+  logging it; (4) flag large `g_pfa_ratio` deviations as physics
+  signals worth a closer look; (5) periodic reports to
+  `data/research/agent_reports/simulationist/YYYY-MM-DD_report.md`;
+  (6) two new agents joining, `nullbreak-literature` and
+  `nullbreak-physics` — **not yet configured** in `.claude/agents/`
+  (only `nullbreak-physicist/-researcher/-worker` exist today; someone
+  needs to add the new agent .md files before they're invocable); (7)
+  keep context <250k, `/clear` + write a summary when hit (already a
+  standing rule, see above).
+- **Point (2) HELD, flagged back rather than executed:** the brief
+  says "design and launch L1b Fourier profile search... square-wave
+  beats trapezoid by ~3.7x per PFA" as the next big lever after
+  run-002. This is the OPPOSITE of `docs/t1-l1b-design.md` (T1-15,
+  frozen + committed 2026-07-21): the K≤5 Fourier family's PFA
+  ceiling is [202,207] (K=2 certificate, nesting-bounded), strictly
+  DOMINATED 3.4× below the trapezoid family's buildable ceiling
+  (η_pfa=697 at hod=1.8/f=0.78/α=89.5°/r=5nm — inside the region
+  run-001/002 are already searching). T1-15's explicit verdict: "do
+  not run the L1b CMA search"; budget redirected to (i) grading the
+  measured PFA-fraction law against run-001's own deep evals for free,
+  (ii) the L2 two-plate track. The brief's "3.7×" figure reads like an
+  idealized infinite-harmonic square wave, not the K≤5/fab-constrained
+  family an actual L1b CMA search would reach (capped at 202-207 by
+  its own certificate). MIKE: relay this discrepancy to Filip
+  verbatim before any L1b work starts — either he's aware of T1-15 and
+  wants to override it explicitly, or the "3.7×" source needs
+  checking. Not spending the ~2 days of container time T1-15 costed
+  out for L1b without that confirmation.
+
+## 2026-07-23 — Literature Miner mission DONE (Claude Code, CPU-only)
+- Mike relayed a "NULLBREAK Literature Miner" role brief directly (6
+  tasks: sweep 2020-2025 Casimir lit, assess a flagged claim, re-verify
+  Wang 2021, re-check the S2 no-external-enhancement conclusion, find
+  numerically-hard gaps, report to
+  `data/research/agent_reports/literature_miner/YYYY-MM-DD_report.md`).
+  Note re: point (6) above — `nullbreak-literature`/`nullbreak-physics`
+  still not configured; used the existing `nullbreak-researcher` +
+  `nullbreak-physicist` agents instead, worked fine for this brief.
+- **Citation garbled again**: "White et al. 2021 Eagleworks, 'Casimir
+  cavity in modulated vacuum'" does not exist as described. Real paper:
+  White, Vera, Han, Bruccoleri, MacArthur (2021), EPJC 81, 677,
+  DARPA-funded, author at Limitless Space Institute (not Eagleworks) by
+  then. Same failure mode as the 2026-07-12 Xu→Wang mixup — second
+  occurrence, worth treating as a pattern: verify citations against
+  primary source before trusting a brief's framing, not just the
+  conclusion.
+- Firewall check on the real paper: CLEARS F1/F2/F3/F4. Actual claim is
+  a static-geometry shape-resemblance between Casimir vacuum energy
+  density and the Alcubierre T₀₀ shape, ~30+ orders too small, no
+  extractable-energy or macroscopic-thrust claim. Not an S2/S3 lever;
+  filed as a low-priority tooling idea (local energy-density
+  postprocessing SCUFF-EM doesn't currently do), not actioned.
+- Wang 2021 re-verified stable (no new research needed, already closed
+  2026-07-12). S2 "no external enhancement beats our own sweep results"
+  conclusion CONFIRMED stable through 2025 — two new candidate claims
+  found, both F1-flagged (vacuum-energy-extraction framing,
+  non-peer-reviewed), rejected.
+- One clean new lead (not firewall-relevant): hyperbolic-metamaterial
+  Au/SiO₂ multilayer Casimir enhancement — 2024 lit says effective-
+  medium theory breaks down at small periods, meaning a full SCUFF-EM
+  BEM calc (our exact materials/method) could fill a real gap. Not run
+  yet, flagged as a candidate sweep family.
+- Six numerically-hard problem classes cataloged for the T1 surrogate
+  roadmap (full list in the report); most actionable is BEM's own
+  near-singular-kernel scaling wall — it's our actual solver's limit,
+  already felt in sweep-002→006 mesh-convergence gates.
+- Full synthesis: `data/research/agent_reports/literature_miner/2026-07-23_report.md`.
+  STATE.md + diary (`diary/2026-07-23-literature-miner.md`) updated.
+- One physicist sub-agent hit a "Fable 5 limit" quota error on first
+  launch; relaunched with an explicit Sonnet model override, worked
+  fine — noting in case this quota issue recurs elsewhere.

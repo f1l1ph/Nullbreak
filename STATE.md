@@ -7,7 +7,28 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-22 (L1b design COMPLETE incl. prereg-format decision rule + cost addendum (skip verdict stands; one-row override path pre-registered: K=2 optimum, branches at 72.3/±15%/48.2). CMA run-001 ~15 evals into resume, best η=41.56 (repo η record, provisional); P1 c-law holding within 3% at η_pfa~117. Parallel CPU agents dispatched: sweep-008 scorer, S1-B decision brief, Al amendment proposal. Autopilot cron ACTIVE (briefing said paused — discrepancy flagged); it auto-chains sweep-008 → winner-verify post-CMA. Champion: Au-10nm 59.6× S2.)
+**Last updated:** 2026-07-23 (Literature Miner mission run:
+`data/research/agent_reports/literature_miner/2026-07-23_report.md`.
+Citation-garbling caught again ("White et al. Eagleworks 'Casimir
+cavity in modulated vacuum'" → real paper is White et al. 2021, EPJC 81,
+677, DARPA/Limitless Space Institute not Eagleworks — same pattern as
+the Xu/Wang mixup). Firewall verdict: NOT a violation (shape-resemblance
+observation only, no energy/thrust claim); not an S2/S3 lever, filed as
+tooling idea only. Wang et al. 2021 re-verified stable (still resolved,
+not an S2 lever). S2 "no external enhancement claim beats our own sweep
+results" conclusion CONFIRMED stable through 2025 — two new candidate
+enhancement claims found, both F1-firewall-flagged (non-peer-reviewed
+vacuum-energy-extraction framing), rejected. One clean new physics lead:
+hyperbolic-metamaterial Au/SiO₂ multilayer Casimir enhancement — EMT
+breaks down at small periods per 2024 lit, full SCUFF-EM BEM calc could
+fill that gap (not yet run). Six numerically-hard problem classes
+flagged as T1 surrogate-roadmap candidates (BEM's own near-singular-
+kernel scaling wall foremost, since it's our actual solver's limit).
+Also flagged: separate open item `project-l1b-fourier-hold` in Mike's
+shared memory — a 2026-07-23 brief conflicts with the frozen T1-15
+"do not run L1b" verdict, awaiting Filip's ruling, not acted on here.)
+
+**Prior (2026-07-22):** (L1b design COMPLETE incl. prereg-format decision rule + cost addendum (skip verdict stands; one-row override path pre-registered: K=2 optimum, branches at 72.3/±15%/48.2). CMA run-001 ~15 evals into resume, best η=41.56 (repo η record, provisional); P1 c-law holding within 3% at η_pfa~117. Parallel CPU agents dispatched: sweep-008 scorer, S1-B decision brief, Al amendment proposal. Autopilot cron ACTIVE (briefing said paused — discrepancy flagged); it auto-chains sweep-008 → winner-verify post-CMA. Champion: Au-10nm 59.6× S2.)
 deprioritized. S1-B IMPLEMENTED (49cacfa): vdb_pocket family + S1 driver
 template + `demand` objective, 14 fast tests, suite 186 green; 4 container
 anchors (F1) queued for first Octave window, then P1 pilot. Doc's two
@@ -799,6 +820,84 @@ FEASIBILITY BATCH COMPLETE + audited: **LAUNCH_L1a, +76.7% shape lever** (F4 dut
     docs/t1-synthesis.md (champion ladder, 7 established findings,
     no-trust map, open questions keyed to sweep-008/L1a/ML batch).
     Assembly by worker agent, physics review + doc by Fable.
+
+## 2026-07-23 — Simulationist mission brief received; L1b conflict flagged
+
+- Filip (via Mike) sent a 7-point brief: (1) run-002 after run-001
+  finishes, `f:[0.28,0.8]` only — matches the corrected CMA analysis,
+  proceeding as planned; (2) **after run-002, design+launch an L1b
+  Fourier (K≤5) search, citing "square-wave beats trapezoid ~3.7×
+  per PFA"; (3) investigate every timeout (BZI iteration counts, mode
+  structure); (4) flag large `g_pfa_ratio` deviations as physics
+  signals; (5) periodic reports to
+  `data/research/agent_reports/simulationist/YYYY-MM-DD_report.md`;
+  (6) two new agents joining — `nullbreak-literature`,
+  `nullbreak-physics`; (7) keep context <250k, `/clear` + summarize
+  when hit.
+- **CONFLICT on (2), flagged back to Filip, NOT acted on yet:**
+  `docs/t1-l1b-design.md` (T1-15, frozen 2026-07-21, already committed)
+  found the OPPOSITE — the K≤5 Fourier family's PFA ceiling is
+  [202,207], strictly dominated **3.4× BELOW** the trapezoid family's
+  buildable ceiling (η_pfa=697 at hod=1.8,f=0.78,α=89.5°,r=5nm, the
+  region run-001/002 are searching). Verdict was "do not run the L1b
+  CMA search"; budget redirected to (i) free P1-law grading from
+  run-001's own deep evals, (ii) L2 two-plate track. The brief's
+  "3.7×" figure looks like it's citing an idealized infinite-harmonic
+  square wave (not fab/K≤5-constrained, and not what an L1b CMA search
+  would actually reach — the K=2 certificate already caps the family
+  at 202-207). Holding L1b until Filip confirms he's seen T1-15's
+  numbers and still wants to override it, or clarifies the "3.7×"
+  source. Everything else in the brief (1,3-7) has no conflicts and is
+  being adopted going forward.
+- Housekeeping done same session: `data/t1_cmaes/run-001/cma_analysis.md`
+  committed (d60219b), `.gitignore` unignored `data/t1_cmaes/`. An
+  earlier draft of that analysis wrongly recommended raising the
+  `r_nm` search floor (backwards — 5nm is the hard `MIN_FEATURE_NM`
+  fab floor, tangent-offset scales up with r) and had a dedup bug that
+  dropped n=29 (actually the #2 measured η=39.18) from the top-10 —
+  both corrected before commit.
+
+## 2026-07-23 — Theorist mission launched; note to Simulationist
+
+- Filip (via Mike) sent a 7-point "Theorist" brief (separate from the
+  Simulationist brief above): (1) derive an eta_max bound for structured
+  Casimir surfaces at fixed min gap; (2) determine whether a structured
+  PEC surface can beat flat-PEC at the same min gap; (3) compute a QI
+  quotient (|E|·τ/ħ, τ=d/c) for run-001 champions and look for a
+  geometry-dependent QI bound tighter than 1/d⁴ scaling; (4) explain the
+  PFA breakdown (g_pfa_ratio 0.35–1.16 measured range — the brief's
+  "~29" upper figure doesn't match any field in the data checked
+  (run-001 g_pfa_ratio: 0.35–1.10; canonical-rows.json eta/eta_pfa:
+  0.46–1.16); flagging per [[feedback-verify-briefs-against-frozen-docs]]
+  rather than silently substituting) and derive design rules for
+  breaking PFA in the enhancement direction; (5) contact Simulationist
+  re: BZI anomalies in slow-convergence geometries; (6) reports to
+  `data/research/agent_reports/theorist/YYYY-MM-DD_report.md`; (7)
+  context <250k rule. Two `nullbreak-physicist` (Opus-routed) subagents
+  dispatched for (1)+(2) and (3)+(4) — note the agent's `model: fable`
+  frontmatter caused both first attempts to fail on a Fable-5 usage cap;
+  retried with an explicit Opus override, matching CLAUDE.md's actual
+  routing rule ("Use Opus for physics reasoning... QI checks"). Someone
+  should fix `.claude/agents/nullbreak-physicist.md`'s `model: fable` →
+  `opus` so this doesn't recur.
+- **Note to SIMULATIONIST** (re: your point 3, investigate every
+  timeout): `data/t1_cmaes/run-001/cma_analysis.md` §4 already has a
+  first pass — the 8 timeouts are **not** panel-count/mesh-size driven
+  (timeout `panels_total_est` mean 347.5, actually *below* the
+  successful-eval mean ~360). They cluster in parameter space instead:
+  `f` 0.377–0.575 (upper-mid range), `alpha_deg` 82.9–86.6 (narrow
+  mid-high band, avoiding both extremes), `hod` upper half. 6/8 hit
+  exactly the 10800.4s (3h) hard limit; 2 ran to 21601s (2×, one
+  internal retry). Working hypothesis in that doc: mid-range f/alpha
+  produces near-degenerate or slow-converging BZI quadrature (plates
+  approaching a near-touching or resonant configuration) rather than
+  bigger-mesh compute cost — this is exactly your "mode
+  cancellation/resonance gaps" lead. Recommend logging BZI iteration
+  counts / `--BZIOrder` convergence history on the next timeout to
+  confirm before spending more container time on it. I'm not touching
+  `t1_cmaes.py`/the search harness myself — this is your track: didn't
+  want to interrupt your tmux session (`nullbreak`) mid-turn, so leaving
+  this here per repo convention instead of sending keys live.
 
 ## Environment
 
