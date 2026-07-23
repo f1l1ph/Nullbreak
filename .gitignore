@@ -10,6 +10,8 @@ data/*
 !data/.gitkeep
 # ...except surrogate training data (small JSONL, versioned provenance)
 !data/t1_surrogate/
+# ...and CMA-ES run logs/analysis (small JSONL, versioned provenance)
+!data/t1_cmaes/
 # ...and the Gamma x rsf ridge sweep (small JSON, Task AB deliverable)
 !data/t2_search/
 data/t2_search/*
