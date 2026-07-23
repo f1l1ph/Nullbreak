@@ -7,7 +7,32 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-23 (Literature Miner mission run:
+**Last updated:** 2026-07-23 (Theorist mission run:
+`data/research/agent_reports/theorist/2026-07-23_report.md`. Headline:
+**η ≲ (d/s_floor)³** — the PFA/projected-area enhancement ceiling set
+by the 5nm fab floor — is 1000× at a 50nm mean gap but only 8× at 10nm,
+explaining from first principles why every T1 win lives at 50nm and why
+10nm is structurally starved. Resolved the brief's "beats PEC" arithmetic
+flag: `d` in profile_mesh.py is the MEAN gap, true min separation is
+s_min=d(1-hod/2) — the champion (hod=1.768) sits at s_min=5.80nm, at the
+fab floor, not 50nm; its E/A is 14.77× the mean-gap PEC ceiling (brief's
+"4.25×" was an arithmetic slip) but only 2.31% of the correct min-gap
+PEC ceiling — no F3 concern. QI quotient (|ρ|/|ρ_QI(d/c)|) for champions
+= 14-21, but this is scale-degenerate with η itself (flat PEC alone
+gives 1.44) and Ford-Roman doesn't bound static configs anyway — F3
+clean, reinforces standing convention. PFA breakdown (measured g=η/η_pfa
+0.35-1.16, NOT "0.35-29" as the brief stated — flagged, see report §6)
+explained via diffraction+waveguide screening (deep grooves, matches
+Chan 2008/Intravaia 2013) vs. lateral inter-ridge cavity resonance
+(shallow short-period outliers, links to Emig et al. 2001/2003, not yet
+in S2 ledger); 4 falsifiable design rules for the next sweep. Simulationist
+handed a BZI-timeout lead (mid-range f/alpha clustering, likely
+near-resonant quadrature, not panel-count). Infra note: both
+`nullbreak-physicist` dispatches failed once on a `model: fable` quota
+cap before an explicit Opus override worked — `.claude/agents/
+nullbreak-physicist.md` frontmatter should be fixed to `model: opus`.)
+
+**Prior (2026-07-23, literature-miner):** (Literature Miner mission run:
 `data/research/agent_reports/literature_miner/2026-07-23_report.md`.
 Citation-garbling caught again ("White et al. Eagleworks 'Casimir
 cavity in modulated vacuum'" → real paper is White et al. 2021, EPJC 81,
