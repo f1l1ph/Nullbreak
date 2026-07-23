@@ -1135,6 +1135,35 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   already felt in sweep-002→006 mesh-convergence gates.
 - Full synthesis: `data/research/agent_reports/literature_miner/2026-07-23_report.md`.
   STATE.md + diary (`diary/2026-07-23-literature-miner.md`) updated.
+
+## 2026-07-23 — Theorist: eta_max bound + structured-PEC ceiling (Fable, analytic)
+- Delivered as message to orchestrator (no report file per task spec). Key
+  results, all traced to verified numbers (docs/s2-benchmark.md, profile_mesh.py):
+- **DEFINITION CLARIFIED (the crux):** in profile_mesh.py `d` is the MEAN/
+  reference gap (flat counter-plate at z=d above the corrugation datum; flat
+  baseline = flat-plate-at-gap-d). The TRUE minimum surface separation is
+  s_min = d(1 - hod/2). Champion (hod=1.768, d=50nm): **s_min = 5.80 nm**, at
+  the 5nm fab floor — NOT 50nm. eta is vs flat-at-MEAN-gap (41.56×1.233e-6 =
+  5.12e-5 confirms). The task's "minimum gap d=50nm" is loose wording.
+- **Q2 arithmetic flag RESOLVED:** champion E/A=-5.12e-5 = 14.77× |PEC-flat@50nm|
+  (task's "4.25×" is an arithmetic error; correct exceedance is 14.77×). BUT NOT
+  a violation: the applicable ceiling is PEC-flat at the TRUE min sep 5.8nm =
+  -2.22e-3 J/m²; champion is 2.31% of it — comfortably UNDER. The "beats PEC"
+  reading is a mean-gap-vs-min-gap category error.
+- **Q2 verdict:** structured PEC vs flat PEC — depends on which gap is held
+  fixed. Same MEAN gap: structuring HELPS (eta>1, up to (d/s_floor)³ in PFA).
+  Same MINIMUM separation: flat PEC already saturates, structuring canNOT beat
+  it (PFA gives it rigorously as a bound; exact/non-PFA version is conjectured-
+  monotonic, not a proven theorem). Correct picture = "recover lost ground
+  toward the small-gap PEC ceiling," not "beat PEC outright."
+- **Q1 bound (heuristic, PFA-level — NOT a theorem):** eta ≲ (d/s_floor)³ (PEC
+  projected-area ceiling). 50nm→1000, 10nm→8 (5nm floor). Measured 41.56 = 4.2%
+  of the 50nm ceiling. 10nm is structurally starved (ceiling only 8×). Real
+  materials fall further below via a near-field dispersion penalty
+  ρ(s_min)/ρ(d) (Au: ~0.18). PFA is NOT a strict upper bound (data g=eta/eta_pfa
+  up to 1.16), so the bound is heuristic; a rigorous version needs a receding-
+  boundary monotonicity theorem or a closed T-operator/Emig-Graham-Kardar
+  spectral bound — OPEN.
 - One physicist sub-agent hit a "Fable 5 limit" quota error on first
   launch; relaunched with an explicit Sonnet model override, worked
   fine — noting in case this quota issue recurs elsewhere.
