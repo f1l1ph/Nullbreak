@@ -1,7 +1,7 @@
 ---
 name: nullbreak-physicist
 description: "Complex physics reasoning, Casimir calculations, warp metric analysis, and research. Uses Opus for maximum capability."
-model: fable
+model: opus
 tools:
   - Read
   - Edit
