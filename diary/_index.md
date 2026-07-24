@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-24-run002-design]] — T1 run-002 design (not launched): f-bound [0.28,0.8] per Filip's brief; caught cma_analysis.md as stale (real champion η=60.03 not 41.56); tightening f won't speed up the run (geo-fails are free, ~4.7-5.0 days either way); PARAM_BOUNDS edit + es-checkpoint bug flagged as pre-launch items
 - [[2026-07-24-cpu-briefing-tasks]] — CPU-only briefing: fixed nullbreak-physicist model:fable→opus bug; verified S1-C1/C2 already committed (briefing stale); wrote research-synthesis-july23.md (simulationist report missing, flagged); corrected STATE.md CMA-ES status (n=31 params were NOT None, briefing stale)
 - [[2026-07-23-literature-miner]] — Literature Miner mission: Eagleworks citation garbled (real source White et al. 2021 EPJC 81,677 — F1/F2/F3/F4 all clear); Wang 2021 re-verified stable; S2 "no external enhancement beats us" confirmed through 2025; one clean lead (HMM Au/SiO₂ multilayer EMT breakdown) + 6 hard-problem gaps flagged for T1 surrogate roadmap
 - [[2026-07-21-l1b-verdict]] — T1-15 L1b design: SKIP verdict (K≤5 Fourier ceiling 202-207 vs trapezoid 697, dominated at every coordinate; my fillet-infeasibility premise corrected — vertical walls fix it); frozen P1: c-law at the trapezoid ceiling → η≈150 ≈ 2.5× champion IF the ×130 extrapolation holds — graded free by the running CMA's deep evals
