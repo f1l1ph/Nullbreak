@@ -1167,3 +1167,26 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - One physicist sub-agent hit a "Fable 5 limit" quota error on first
   launch; relaunched with an explicit Sonnet model override, worked
   fine — noting in case this quota issue recurs elsewhere.
+
+## 2026-07-24 — CPU-only briefing tasks (Sonnet), 2 of 4 items were stale
+- Fixed `.claude/agents/nullbreak-physicist.md` `model: fable` → `opus`
+  (9c832e4) — the bug both the Theorist report and STATE.md flagged.
+- Checked S1-C1/S1-C2 before acting: **already committed** (4d48045,
+  b06c48d). Briefing said "not committed yet" — stale, no action taken.
+- Checked run-001's best row (n=31, η=60.03) directly against
+  `evals.jsonl` before acting: params are fully populated (hod=1.7796,
+  f=0.3673, alpha_deg=88.81, r_nm=5.371). Briefing said this row's
+  params were `None` and "needs investigation" — also stale, no
+  data-integrity issue exists.
+- Wrote `docs/research-synthesis-july23.md` (Theorist + Literature
+  Miner reports). Simulationist report does not exist anywhere in
+  `data/research/agent_reports/` despite the briefing treating it as a
+  third report to read — flagged in both the synthesis doc and
+  STATE.md for Filip's call, not fabricated.
+- STATE.md updated with corrected status (commit c73e666).
+- Pattern note: 2 of 4 briefing items had stale/wrong claims this
+  session (S1-C commit status, run-001 param values) on top of the
+  g_pfa_ratio range and Eagleworks citation errors from 2026-07-23.
+  Verify-briefs-against-frozen-docs is earning its keep — keep
+  cross-checking every relayed claim against the actual files/data
+  before acting on it, not just the physics ones.
