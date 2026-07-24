@@ -7,7 +7,24 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-24 (CPU-only briefing tasks: fixed
+**Last updated:** 2026-07-24 (run-002 design: `docs/t1-run-002-design.md`
+designed (NOT launched, container still owned by run-001) per Filip's
+brief point (1), `f:[0.28,0.8]` only, other bounds unchanged. Caught the
+committed `cma_analysis.md` snapshot as stale — recomputed live from
+`evals.jsonl` (89 rows now): true champion is **η=60.030** (n=31,
+hod=1.7796/f=0.3673/alpha=88.81°/r=5.37nm), not the doc's stale 41.557.
+All top-5 points already sit inside the proposed `f` bound, so the
+tightening doesn't risk the optimum. Non-obvious finding: tightening
+`f` will NOT speed up run-002 — geometry-error rejects are free (~0s),
+so removing them just means more of the fixed eval budget goes to full-
+cost invocations (~2h each); estimated ~4.7-5.0 days for 60 evals,
+essentially unchanged from run-001's pace. Flagged the outstanding
+CMA-ES resume/checkpoint bug (cma_analysis.md §0) as an unfixed risk for
+run-002 if it's ever interrupted. `PARAM_BOUNDS["f"]` edit in
+`scripts/t1_cmaes.py` described but NOT applied — next session should
+apply it before launch.)
+
+**Prior (2026-07-24, CPU briefing):** (CPU-only briefing tasks: fixed
 `nullbreak-physicist` frontmatter `model: fable` → `opus` (9c832e4),
 closing the quota-cap bug flagged by both the 2026-07-23 Theorist report
 and prior STATE entries. Verified S1-C1/S1-C2 docs were already
