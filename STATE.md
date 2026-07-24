@@ -7,7 +7,27 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-23 (Theorist mission run:
+**Last updated:** 2026-07-24 (CPU-only briefing tasks: fixed
+`nullbreak-physicist` frontmatter `model: fable` → `opus` (9c832e4),
+closing the quota-cap bug flagged by both the 2026-07-23 Theorist report
+and prior STATE entries. Verified S1-C1/S1-C2 docs were already
+committed (4d48045, b06c48d) — the relayed brief's "not committed yet"
+was stale, no action needed. Wrote `docs/research-synthesis-july23.md`
+synthesizing the Theorist + Literature Miner 2026-07-23 reports
+(headline: η≲(d/s_floor)³ ceiling; no external Casimir-enhancement
+claim beats our own results); flagged that no Simulationist report was
+ever produced despite being referenced as a third report — awaiting
+Filip's call on whether one is still expected. CMA-ES run-001 status
+checked directly against `evals.jsonl` (89 rows, 22 errors): best is
+still η=60.03 at n=31, and — correcting the brief's claim that this
+row's params were `None` — the row has fully populated params (hod=
+1.7796, f=0.3673, alpha_deg=88.81, r_nm=5.371, config_hash 9febb7e); no
+data-integrity issue found, brief's "needs investigation" flag was
+itself the stale info. Docker container `charming_wu` (SCUFF-EM,
+CMA-ES run-001) still running, ~4h+ into current eval as of this
+check — no container work touched this session per constraint.)
+
+**Prior (2026-07-23, theorist):** (Theorist mission run:
 `data/research/agent_reports/theorist/2026-07-23_report.md`. Headline:
 **η ≲ (d/s_floor)³** — the PFA/projected-area enhancement ceiling set
 by the 5nm fab floor — is 1000× at a 50nm mean gap but only 8× at 10nm,
