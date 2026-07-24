@@ -1190,3 +1190,25 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   Verify-briefs-against-frozen-docs is earning its keep — keep
   cross-checking every relayed claim against the actual files/data
   before acting on it, not just the physics ones.
+
+## 2026-07-24 — T1 run-002 design (Sonnet, CPU-only, not launched)
+- Designed (not launched — container still owned by run-001):
+  `docs/t1-run-002-design.md`, `f:[0.28,0.8]` per Filip's brief, other
+  bounds unchanged.
+- Recomputed run-001 status live from `evals.jsonl` instead of trusting
+  the committed `cma_analysis.md` (which labels itself an 83-eval
+  snapshot): true current champion is **η=60.030** (n=31, hod=1.7796,
+  f=0.3673, alpha=88.81°, r=5.37nm) — the committed doc's top-10 table
+  tops out at the now-stale 41.557. All top-5 sit inside the proposed
+  `f` bound.
+- Non-obvious calibration result: tightening `f` does NOT speed up
+  run-002. Geometry-error rejects cost ~0s each, so removing them (11
+  of run-001's 14) just shifts more of the fixed 60-eval budget onto
+  full ~2h invocations. Estimated wall time ~4.7-5.0 days, essentially
+  flat vs run-001's 5.46 days.
+- Two pre-launch items flagged, neither fixed yet: (1) `PARAM_BOUNDS`
+  in `scripts/t1_cmaes.py` is a hardcoded constant with no CLI
+  override — the `f` bound edit has to be applied to the script before
+  launch; (2) the CMA-ES resume path only checkpoints `evals.jsonl`,
+  not the `es` object (same bug `cma_analysis.md` §0 found in run-001)
+  — still a risk if run-002 is ever interrupted.
