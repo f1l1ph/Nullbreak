@@ -63,15 +63,18 @@ from foundry import profile_mesh as pm                      # noqa: E402
 from foundry.profile_mesh import trapezoid                  # noqa: E402
 
 # hod upper bound 1.8 = hod_max(50 nm): min local gap d - h/2 >= 5 nm (C1).
-# f in [0.2, 0.8]: 10 nm lateral floor at lam = 50 nm (C2). alpha and r use
-# CONDITIONAL squashing (see to_physical): at lam/d = 1 a 50 nm period simply
-# cannot hold a shallow wall or a big fillet at large hod, so independent
-# boxes are ~86% infeasible geometry; instead alpha's lower bound is derived
-# from (hod, f) and r's upper bound from (hod, f, alpha) — constraints
-# encoded in the parameterization, never post-hoc (design SS1).
+# f in [0.28, 0.8]: 10 nm lateral floor at lam = 50 nm (C2); floor raised
+# from 0.2 to 0.28 for run-002 (docs/t1-run-002-design.md) — removes
+# 11/14 (79%) of run-001's "corner radius does not fit" geometry errors
+# without excluding any top-12 point (min top-12 f = 0.293). alpha and r
+# use CONDITIONAL squashing (see to_physical): at lam/d = 1 a 50 nm period
+# simply cannot hold a shallow wall or a big fillet at large hod, so
+# independent boxes are ~86% infeasible geometry; instead alpha's lower
+# bound is derived from (hod, f) and r's upper bound from (hod, f, alpha)
+# — constraints encoded in the parameterization, never post-hoc (design SS1).
 PARAM_BOUNDS = {
     "hod": (0.2, 1.8),
-    "f": (0.2, 0.8),
+    "f": (0.28, 0.8),
     "alpha_deg": (60.0, 89.5),      # outer envelope; live lower bound is
     "r_nm": (5.0, 15.0),            # conditional, as is r's upper bound
 }

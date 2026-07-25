@@ -98,14 +98,14 @@ def test_to_physical_bounds_and_conditioning():
     lo = tc.to_physical([0, 0, 0, 0])
     hi = tc.to_physical([1, 1, 1, 1])
     assert lo["hod"] == 0.2 and hi["hod"] == 1.8
-    assert lo["f"] == 0.2 and hi["f"] == 0.8
+    assert lo["f"] == 0.28 and hi["f"] == 0.8
     assert hi["alpha_deg"] == pytest.approx(89.5)
     # conditional bounds: every parameter set inside its envelope
     rng = np.random.default_rng(7)
     feasible = 0
     for _ in range(300):
         p = tc.to_physical(rng.uniform(size=4))
-        assert 0.2 <= p["hod"] <= 1.8 and 0.2 <= p["f"] <= 0.8
+        assert 0.2 <= p["hod"] <= 1.8 and 0.28 <= p["f"] <= 0.8
         assert 60.0 <= p["alpha_deg"] <= 89.5
         assert 5.0 <= p["r_nm"] <= 15.0
         try:
