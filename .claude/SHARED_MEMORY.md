@@ -1231,3 +1231,54 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - Still not launched: run-001's container (`hardcore_davinci`) was
   still up/busy as of this check. Launch command in the design doc is
   ready to go once it frees.
+
+## 2026-07-25 — run-001 trajectory analysis (Sonnet, CPU-only, [T1-21])
+- Docker busy cooking n=47+; used the CPU-only window to analyze
+  `evals.jsonl` in depth. Verified the relayed brief's headline numbers
+  (103 lines, 74 ok, η=72.63 at n=46) directly against the file first —
+  all correct this time.
+- **New finding: `n` is not a reliable unique key post-resume.** 74 `ok`
+  rows dedupe to **67 unique configs** by `config_hash` — 7 are harmless
+  exact cache re-logs (`t_wall_s=0.0`), but 22 more reuse an `n` label
+  for a genuinely *different* genome after a resume (e.g. two distinct
+  evals both logged as `n=9`). Doesn't change champion identity (both
+  raw and deduped agree), but any `n`-indexed convergence plot without
+  dedup is misleading. Ties into the known CMA-ES resume/checkpoint bug
+  (`cma_analysis.md` §0) — same root cause, new visible symptom.
+- Champion now **η=72.628** (n=46, hod=1.7792/f=0.4255/alpha=89.47°/
+  r=6.080nm), up from η=60.03 (n=31) as of the last entry. Trajectory:
+  **still climbing, not plateaued** — champion is only 3 unique evals
+  old, 5 total champion updates, jump sizes decaying ~0.3x each step
+  (44.5%→15.5%→4.7%).
+- Updated T1-17's c-law fit with 16 deep evals (η_pfa>50, was 11):
+  **η=1.888·η_pfa^0.650** (R²=0.966) vs the old a=2.103/b=0.624 — power
+  law still holds, champion runs ~9% above the fit line.
+- **hod is the dominant driver** (Pearson r=0.78 raw/0.95 log-log), and
+  both hod and alpha_deg sit pinned at their *physical* fab-constraint
+  bounds (98.7%/99.9% of range) across every top performer — confirmed
+  via `t1_cmaes.py` comments these are C1 min-gap / wall-fit derived,
+  not arbitrary search-box edges. f and r_nm aren't pinned, still have
+  headroom.
+- Ran a CPU-only PFA grid scan (`profile_mesh.trapezoid(...).eta_pfa()`,
+  no SCUFF-EM/Docker) over the full bound box: confirms the bound-corner
+  ceiling **η_pfa≈697** referenced in earlier docs (hod=1.8/f=0.775/
+  alpha=89.5°/r=5nm). Feeding that into the new fit gives η≈133, but
+  flagged this as an optimistic upper-bound-on-upper-bound — no real
+  deep eval sits near f≈0.775 (all are f∈[0.29,0.53]), and the whole
+  premise of the c-law fit is that PFA overpredicts worse as geometry
+  gets more aggressive. Realistic 30-more-eval estimate: η≈75-85.
+- **T1-14b (verify-winner) recommendation: hold, don't freeze the
+  champion yet.** It's too fresh and still improving; locking in now
+  risks burning an expensive Docker verify ladder on a config that gets
+  superseded a few evals later. Suggested gate: N consecutive unique
+  evals with no new champion, or the run hitting its nominal budget.
+- Error breakdown: 18 free geometry rejects (C1 working as intended),
+  9 costly Docker timeouts (~36h total). Total wall time so far: 6.89
+  days.
+- Full writeup: `docs/t1-run-001-trajectory-analysis.md` +
+  `docs/figures/t1-run-001-convergence.png`, committed `3abf88e`. Left
+  other pre-existing uncommitted files (`TASK_QUEUE.md`,
+  `p1-c-law-grade.md`, `t1-l2-design.md`, `t1_compute_l2_prereg.py`,
+  `evals.jsonl` itself) untouched — belong to other in-progress work.
+  CPU-only throughout, no Docker touched. Diary:
+  `diary/2026-07-25-run001-trajectory-analysis.md`.

@@ -7,7 +7,29 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-25 (run-002 `f` bound APPLIED to code, still
+**Last updated:** 2026-07-25 (run-001 trajectory analysis, CPU-only,
+Docker still busy: `docs/t1-run-001-trajectory-analysis.md` +
+`docs/figures/t1-run-001-convergence.png` (`3abf88e`). evals.jsonl now
+103 lines (74 ok, up from 89/n=31 champion as of the last entry below).
+Champion is now **η=72.628** (n=46, hod=1.7792/f=0.4255/alpha=89.47°/
+r=6.080nm, config_hash dfdad018...), up from η=60.03. Found `n` is not
+a reliable unique key post-resume — 74 ok rows dedupe to 67 unique
+configs by config_hash (7 harmless cache re-logs, 22 more reuse an `n`
+label for a genuinely different genome after a resume). Champion is
+only 3 unique evals old and still climbing (5 total champion updates,
+jump sizes decaying ~0.3x each: 44.5%→15.5%→4.7%) — **not plateaued**.
+Updated the T1-17 c-law fit with 16 deep evals (was 11): η=1.888·
+η_pfa^0.650 (R²=0.966), close to the old a=2.103/b=0.624. Confirmed the
+bound-corner PFA ceiling η_pfa≈697 via a CPU-only grid scan (no
+SCUFF-EM) — matches the figure referenced in earlier docs — but the
+fit-implied η≈133 there is flagged optimistic since no real eval sits
+near that f≈0.775 corner (all deep evals are f∈[0.29,0.53]). **T1-14b
+verify-winner recommendation: hold** — champion too fresh, still
+improving, don't freeze yet; wait for a stall (no new champion over N
+evals) or the nominal eval budget. Diary:
+`diary/2026-07-25-run001-trajectory-analysis.md`.)
+
+**Prior (2026-07-25, run-002 bound applied):** (run-002 `f` bound APPLIED to code, still
 NOT launched: relayed brief duplicated the 2026-07-24 design task
 verbatim — `docs/t1-run-002-design.md` already existed (d4b693d) and
 `evals.jsonl` was unchanged at 89 rows, so flagged the duplicate to
