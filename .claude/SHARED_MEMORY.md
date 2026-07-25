@@ -1212,3 +1212,22 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   launch; (2) the CMA-ES resume path only checkpoints `evals.jsonl`,
   not the `es` object (same bug `cma_analysis.md` §0 found in run-001)
   — still a risk if run-002 is ever interrupted.
+
+## 2026-07-25 — run-002 `f` bound applied to code (Sonnet, CPU-only, not launched)
+- Relayed brief duplicated 2026-07-24's design task verbatim; design
+  doc already existed (committed d4b693d) and `evals.jsonl` was
+  unchanged (89 rows) — flagged the duplicate to Filip via a question
+  rather than silently redoing or skipping. He chose to apply item (1)
+  above: edited `PARAM_BOUNDS["f"]` `(0.2,0.8)` → `(0.28,0.8)` in
+  `scripts/t1_cmaes.py`, updated the one test that hardcoded the old
+  floor. Committed `0602b45`.
+- Full suite run (212 passed / 1 skipped / 2 failed, 18.5 min incl.
+  Docker tests). Both failures (`test_vdb_bsector_closed_form`,
+  `test_vdb_proper_volume_plumbing`) confirmed pre-existing via
+  `git stash` (reproduce on unmodified main) — T2 vdb-pocket physics,
+  unrelated to this change, not investigated.
+- Item (2) — the CMA-ES resume/checkpoint bug — still NOT fixed, still
+  a risk if run-002 is ever interrupted.
+- Still not launched: run-001's container (`hardcore_davinci`) was
+  still up/busy as of this check. Launch command in the design doc is
+  ready to go once it frees.

@@ -7,7 +7,27 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-24 (run-002 design: `docs/t1-run-002-design.md`
+**Last updated:** 2026-07-25 (run-002 `f` bound APPLIED to code, still
+NOT launched: relayed brief duplicated the 2026-07-24 design task
+verbatim — `docs/t1-run-002-design.md` already existed (d4b693d) and
+`evals.jsonl` was unchanged at 89 rows, so flagged the duplicate to
+Filip instead of silently redoing/skipping; he chose to apply the one
+outstanding item. Edited `scripts/t1_cmaes.py::PARAM_BOUNDS["f"]`
+`(0.2,0.8)` → `(0.28,0.8)`, updated the one test that hardcoded the old
+floor (`test_t1_freeform_runners.py`). Full suite (212 passed / 1
+skipped / 2 failed, 18.5 min incl. Docker): the 2 failures
+(`test_vdb_bsector_closed_form`, `test_vdb_proper_volume_plumbing`,
+`ignition/tests/test_s1_vdb.py`) reproduce identically on unmodified
+main — pre-existing, T2 vdb-pocket physics, unrelated to this change,
+not investigated further. Committed `0602b45` (code+test only; left
+other pre-existing uncommitted files — `TASK_QUEUE.md`,
+`docs/p1-c-law-grade.md`, `docs/t1-l2-design.md`,
+`scripts/t1_compute_l2_prereg.py` — untouched, they belong to other
+in-progress work). Run-001's container (`hardcore_davinci`, 3h+ into
+current eval) still busy; run-002 launch command from the design doc
+is ready once it frees up. Diary: `2026-07-25-run002-bound-applied.md`.)
+
+**Prior (2026-07-24, run-002 design):** (run-002 design: `docs/t1-run-002-design.md`
 designed (NOT launched, container still owned by run-001) per Filip's
 brief point (1), `f:[0.28,0.8]` only, other bounds unchanged. Caught the
 committed `cma_analysis.md` snapshot as stale — recomputed live from
