@@ -1,146 +1,53 @@
 ## Queue (T1 search loop, per ADR-003 + Blueprint 20/40)
 
-### Task T1-10 — Run sweep-007 (the hybrid v3 confirmation gate) [STATUS: DONE]
-Complete 2026-07-18 (~6.1 h wall). 12/12 rows ok, zero QC flags. Container is FREE.
+### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING — resumed 2026-07-21 14:40Z]
+~68 ok + 24 error evals as of n=39. Best η=69.34 (n=39 — hod=1.80, f=0.365, α=89.3°, r=5.02nm). Docker container `ecstatic_satoshi` active (eval n=40+). AFTER completion: --verify-winner (ny16+epr4, covers the deferred corner ladder).
+ETA: container eval finishing ~12:00Z Jul 24, then ~1-2 more evals at ~4h each.
 
-### Task T1-10a — Sweep-007 audit + prereg scoring + v3 confirmation [STATUS: DONE]
-Done 2026-07-18. scripts/score_sweep007.py → sweep-007-scoring.json; report docs/t1-sweep-007.md.
-- QC: A1-A5 + G8 + cost gate ALL GREEN (12/12 ok; G8 pair 7.7%; ny8 corr mean 13.2 min).
-- Scoring (n=5 thresholded): median 6.59% / max 13.57%.
-- **v3 gate: T1 FAIL** — Si-25 corner err 13.57% > 7% (per frozen rule: R3 material-transfer
-  leg demoted to T2, v3 stays PROVISIONAL, prereg to re-derive). SiO₂ T1 passed 6.6%;
-  T2 rows 4.65% / 0.42%; aggregate median 5.62% ≤ 6% but the per-row T1 test decides.
-- **NEW CHAMPION: Au-10nm λ/d=1 h/d=1 ny8 — E/A −7.346e-5 J/m² (1.141×, 59.6× S2),
-  u −7346 J/m³ (2.85×).** #2: Si-25 corner η=13.13, E/A −6.968e-5 (also beats old champion).
-- Discriminators: g>0 → gap-form LIN wins (1.8%); h/d=1.8 → η=40.80 in [27.9,89.3],
-  floor-side; PFA fraction collapses to 0.457 at the min-gap floor. No E/A record from it.
+### Task T1-15 — L1b Fourier design [STATUS: DONE — verdict: SKIP the search]
+docs/t1-l1b-design.md. Verdict: K≤5 Fourier ceiling η_pfa∈[202,207] vs trapezoid 697 — dominated. FROZEN P1: c-law → η≈150 [129,174] ≈ 2.5× champion IF ×130 extrapolation holds. GRADED FREE by run-001's deep evals.
 
-### Task T1-13 — v3.1 prereg re-derivation [STATUS: DONE] / iteration-5 grid [PENDING]
-Re-derivation done 2026-07-18 (CPU-only, parallel to the feasibility batch):
-- **HybridV31** (surrogate/src/surrogate/hybrid_v3.py) — policy hooks over the frozen v3
-  cascade: R3 tier SPLIT (same-material T1 / cross-material T2 — the uniform 7% T1
-  threshold was wrong for cross-material legs, Filip's point); R1b hod-matched mesh lift
-  (shifts group by hod not lod: 1.02/1.08/1.19-1.30 at hod 1.0/1.3/1.6); R4 g>0 lin-only,
-  support g≤+0.301 AND hod≤1.6 (fraction collapse at 1.8); forms auto-refit on pool 2-7
-  (lin_A 0.1852, quad (0.0880, 0.0985), 10 points). v3 untouched — sweep-006 3.03%/9.76%
-  benchmark still reproduces (--dry green); 11 hybrid tests (5 new), fast suite 126 green.
-- **Frozen gate: data/t1_surrogate/sweep-008-hybrid-prereg.json** (per-leg thresholds
-  7%/12%/15%/20% banded from observed 006-007 errors). 3 gate rows, frozen pre-measurement:
-  Au-10 ny16 pred 1.5796 (champion G8 ladder + first R1b test, thr 15%);
-  Si-10 ny8 pred 1.5639 (demoted leg at max transfer; E/A −7.65e-5 = 1.041× champion if
-  it lands, u −7646); SiO2-25 corner ny16 pred 8.510 (thr 20%, ordering hypothesis:
-  ≥ Si-like 9.129 — falsifiable, not just a mean). eta_ridge.json 'v3_1' block added;
-  production pointer → v3.1 (provisional).
-GRID ASSEMBLED + DISPATCH READY (2026-07-18, CPU-only):
-- scripts/run_t1_sweep8.py — frozen 7-row grid: 3 gate rows (each annotated with its
-  frozen v3.1 prediction) + 3 flats + the Au-50 lod1 ny16 flat that seeds the CMA
-  --verify-winner (find_flat picks it up from sweep-008.jsonl). ~3.1 h. Dry-run green;
-  cross-runner guard + pidfile + resume + PFA-anchored G1 + G8 (Au-10 ny8 seed 1.548)
-  + cost gate. Launch wrapper: scripts/launch_sweep8.sh.
-- scripts/dispatch_iter5.sh — the hand-off sequencer: requires feasibility-decision.json
-  + free container → dry-run gate → dispatches sweep-008 → waits for "SWEEP-008 COMPLETE"
-  → if LAUNCH_L1a and --with-cmaes: starts the L1a CMA-ES (epr=2 search tier, ~2 d);
-  default WITHOUT the flag prints the command — the 2-day spend stays explicit.
-- t1_cmaes.py now encodes option (b): EPR_SEARCH=2 (in config hash + meta),
-  --verify-winner runs ny16 AND epr4. Dry-run: ~3.5 ks/eval → 60 evals ≈ 2.1 d calibrated.
-TO RUN (after the batch decision lands): bash scripts/dispatch_iter5.sh [--with-cmaes]
+### Task T1-16 — Design L1a run-002 (f:[0.28,0.8]) [STATUS: DONE]
+Analyze run-001 results to design run-002 with reduced `f` bounds [0.28,0.8] per Filip brief instructions. Read data/t1_cmaes/run-001/cma_analysis.md, evals.jsonl, and produce a pre-registered design.
+Prompt: Read data/t1_cmaes/run-001/cma_analysis.md and evals.jsonl. Design L1a run-002 with f:[0.28,0.8] bounds per Filip's brief. Write docs/t1-run-002-design.md with frozen predictions. CPU-only.
 
-### Task T1-11 — Level-set / free-form geometry infrastructure (Blueprint 40, Phase 2) [STATUS: DONE]
-Done 2026-07-17 (design-only, zero Docker, parallel to sweep-007).
-docs/t1-levelset-design.md. See T1-12 for implementation.
+### Task T1-17 — Grade P1 c-law from run-001 deep evals [STATUS: DONE]
+T1-15's frozen P1 prediction (c-law → η≈150 at trapezoid ceiling) should be graded against run-001's deep evals at η_pfa>50. Read evals.jsonl and cma_analysis.md. If data supports, update the prediction.
+Verdict: C+ — η scales as η_pfa^0.62, not 1.0. Best-fit extrapolation η≈125 at η_pfa=697 (16.5% below forecast, just outside its CI). Prediction revised: η≈125 [110,145]. docs/p1-c-law-grade.md.
+Prompt: Read data/t1_cmaes/run-001/evals.jsonl and cma_analysis.md. Grade the T1-15 frozen P1 prediction (c-law → η≈150) against run-001's deep evals at η_pfa>50. Write results to docs/p1-c-law-grade.md. CPU-only.
 
-### Task T1-12 — Implement profile mesher + feasibility batch runner + CMA-ES loop [STATUS: DONE]
-Done 2026-07-17 (CPU-only, zero Docker, parallel to sweep-007). 34 new tests, fast suite 121 green.
-Delivered: foundry/src/foundry/profile_mesh.py (sinusoid byte-identical to legacy generator;
-trapezoid/sawtooth/Fourier; adaptive corner meshing; η_pfa; G-sin/G-PFA/G9 gates; 640-panel cap),
-scripts/run_feasibility_batch.py (F1-F5 + optional F5m mirror; prereg FROZEN in
-feasibility-batch-prereg.json; decision rule in decide(); refuses to run without --go or while
-a sweep pidfile is live), scripts/t1_cmaes.py (pop-8 CMA-ES, conditional bounds squashing,
-JSONL cache resume, --verify-winner G8 ladder incl. its own ny16 flat).
-COST REVISION (honest mesher estimates vs design): batch ~7.8 h not ~1.4 h; 60-eval CMA
-~118 h not ~16 h (corner-resolved trapezoids ≈ 460-500 panels/row). Knobs: ny, elems_per_r.
+### Task T1-18 — L2 two-plate track design [STATUS: DONE]
+Design the L2 two-plate track (Wang 2021 anchor). Read docs/s2-xu-chan-2021.md for the Wang 2021 paper notes. Design a sweep protocol for two structured plates.
+Prompt: Read docs/s2-xu-chan-2021.md and docs/t1-levelset-design.md §L2. Design a sweep protocol for the two-plate track. Write docs/t1-l2-design.md with pre-registered predictions. CPU-only.
 
-### Task T1-12b — Feasibility batch [STATUS: DONE — LAUNCH_L1a] + audit DONE (docs/t1-feasibility-batch.md)
-Launched 12:37Z by Mike via scripts/run_feasibility_recommended.py (PID 1020923; pidfile
-feasibility-batch.pid armed post-hoc so container_busy() guards see it). Option (b): F1-F5 at
-epr=2 + F2 repeat at epr=4; decision uses the epr=4 F2. F1 LANDED 12:58Z: G-sin dev 0.008%
-(eta 2.21782 = sweep-002 anchor exactly) — GENERATOR REGRESSION GREEN. ETA ~17:20Z.
-Gate: "FEASIBILITY BATCH (RECOMMENDED) COMPLETE" in tmux/console; decision →
-feasibility-decision.json. ONE-CONTAINER RULE until then. Note: wrapper only WARNs on
-epr-ladder dev ≥5% (does not auto-escalate F3-F5 to epr4) — check at audit.
-INCIDENT 14:33Z: F4 OOM-killed (kernel log: scuff-cas3D at 2.44 GB anon-RSS; box 3.7G,
-no swap). Mike added 4G swap + restarted; pidfile re-armed (new PID 1027151). ROOT CAUSE
-(revises the T1-12 budget model): RAM is dominated by scuff's periodic-GF interpolation
-tables which scale with the FINEST mesh element, not panel count — epr2 corners (2.5 nm
-elements) ≈ 2.3-2.5 GB peak vs ~25 MB of BEM matrix. Sweep ny16 (3.125 nm) never tripped
-this. RISK AHEAD: phase-2 F2@epr4 (1.25 nm elements) may need 2-4× → could OOM/thrash
-even with swap. If it dies: the epr2 decision stands provisionally, ladder deferred.
-GOOD NEWS: CMA at epr2 is RAM-bounded by the r=5nm case ≈ the measured 2.3-2.5 GB tier
-→ safe with swap. peak-RSS now instrumented in run_one_profile (time -v) for all future
-rows; memory sampler logging to feasibility-batch-mem.log; monitor armed.
-INTERIM RESULTS: F1 G-sin 0.008% | F2 η=3.139 → F2/F1 = 1.415 (+41.5% — shape lever
-looks REAL, pending F4 + epr-ladder) | F3 η=2.270 (ratio to its η_pfa 1.107 — groove-
-heavy row EXCEEDS its PFA integral; diffraction-enhanced, inside the 1.3 suspect band).
+### Task T1-19 — Clean up nullbreak-literature and nullbreak-physics sessions [STATUS: DONE]
+Two idle tmux sessions exist from the 2026-07-23 autonomous agent runs: nullbreak-literature (104k context, idle) and nullbreak-physics (161k context, idle). Both are >24h old. Kill them to free resources.
+Prompt: Kill the stale nullbreak-literature and nullbreak-physics tmux sessions. Both are >24h old with stale context. Use: tmux kill-session -t nullbreak-literature && tmux kill-session -t nullbreak-physics. CPU-only.
 
-### Task T1-12a — Physicist review of free-form cost revision [STATUS: DONE — option (b) chosen]
-Advisory written 2026-07-18: **docs/t1-cost-review-advisory.md** (costs re-calibrated ×0.89
-against measured sweep-007 ny16 walls). Options on the table:
-- (a) accept: batch ~5.9 h (epr=4 everywhere; +F5m mirror ~7.0 h); 60-eval CMA ~3.8 d.
-- (b) RECOMMENDED: elems_per_r=2 for trapezoid/sawtooth rows + one F2 repeat at epr=4
-  (an epr-ladder that MEASURES corner-mesh error) → batch ~4.6 h; CMA ~2.0 d;
-  winner G8-verified at ny16 AND epr=4. Fallback: 40 evals ≈ 31 h.
-- (c) trim to F1/F2/F4 at epr=4 → ~3.3 h; loses F3 duty-gradient + F5/G9 check.
-η_pfa prereg is resolution-independent — stays frozen and valid under every option.
-Mechanics ready: run_one_profile(..., elems_per_r=...) threaded; sweep-007 done, container
-FREE. On Filip's pick + go: python scripts/run_feasibility_batch.py --go [--with-g9].
-Decision output → feasibility-decision.json (LAUNCH_L1a / PROBE_L2 / INCONCLUSIVE).
+### Task T1-20 — Verify research synthesis [STATUS: DONE]
+Read docs/research-synthesis-july23.md and cross-check against the actual theorist and literature-miner reports. Report any discrepancies.
+Prompt: Read docs/research-synthesis-july23.md, data/research/agent_reports/theorist/2026-07-23_report.md, and data/research/agent_reports/literature_miner/2026-07-23_report.md. Cross-check the synthesis for factual accuracy. Report discrepancies if any. CPU-only.
 
-## SPRINT TRACKS (Filip mandate 2026-07-18: full engineering sprint, Casimir amplification)
+### Task T1-22 — Refresh trajectory analysis + design T1-14b stability gate [STATUS: DONE]
+Docker busy with run-001 (background, non-Docker CMA-ES driver, but each eval still shells to Docker). CPU-only refresh of T1-21's trajectory analysis with 5 new unique evals (n=46→54, 67→72 unique configs); champion unchanged (n=46, η=72.628) but now 7 unique evals stale (was 3 at T1-21) — cooling signal, not yet a confirmed stall. c-law fit updated to η=1.816·η_pfa^0.661 (R²=0.959, 19 deep points). Designed a concrete T1-14b readiness gate: N=15 unique completed evals without a new champion (justified from historical jump gaps + eval/verify cost economics), implemented in `scripts/check-champion-stable.py` (exit 0=stable, 1=still improving). docs/t1-run-001-trajectory-analysis.md §6 has full justification. T1-14b entry below updated to reference the gate.
 
-### Task T1-ML — Multilayer coated-stack batch [STATUS: READY, queued behind L1a chain]
-Built + dry-run green 2026-07-18. scripts/run_multilayer_batch.py: 4 stacks × (flat + corr)
-= 8 rows ~4.7 h at (Au upper, 50nm, λ/d=1, h/d=1, ny8). Multi-region scuffgeo (4 regions,
-3 surfaces), mean-plane convention, differential η per stack. Analytic anchor:
-scripts/lifshitz_multilayer.py (coated Lifshitz; limits pinned by tests — flat 10nm-Au-on-Si
-= 0.948× bulk Au, so flat stacks CANNOT beat bulk). PRE-REGISTERED hypothesis
-(multilayer-batch-prereg.json, frozen): etched coating ⇒ lateral ridge/groove material
-contrast ⇒ η escaping the [η(sub), η(coat)] no-contrast interval. G2-ML plumbing gate
-before any corrugated row is trusted. Autopilot dispatches it after the L1a chain.
+### Task T1-14b — --verify-winner on CMA-ES champion [STATUS: PENDING] [DOCKER — gated after T1-14 RUNNING completes]
+After run-001 finishes: run --verify-winner (ny16+epr4 ladder). Check evals.jsonl for the champion, then: python scripts/t1_cmaes.py --verify-winner --out data/t1_cmaes/run-001 --seed 1. DOCKER. DO NOT dispatch while any Docker container is running.
+**Additional gate (T1-22):** before dispatching, run `python scripts/check-champion-stable.py` (exit 0 = champion stable, safe to verify; exit 1 = still improving, hold). Stability threshold N=15 unique completed evals without a new champion, justified in `docs/t1-run-001-trajectory-analysis.md` §6. As of 2026-07-26: 7/15, NOT stable yet — hold regardless of container availability.
+Prompt: After run-001 finishes AND `scripts/check-champion-stable.py` exits 0: run --verify-winner (ny16+epr4 ladder). Check evals.jsonl for the champion, then: python scripts/t1_cmaes.py --verify-winner --out data/t1_cmaes/run-001 --seed 1. DOCKER. DO NOT dispatch while any Docker container is running.
 
-### Task T1-NEQ — Non-equilibrium Casimir bring-up [STATUS: SCAFFOLD, stage-gated]
-scripts/run_neq_probe.py. Staging: --check-binary (2 s container; run at next container-free
-window) → R-NEQ-1 equilibrium-limit validation → first probe row. HONESTY CONSTRAINTS
-baked into the module: scuff-neq = thermal non-equilibrium (stationary) ONLY — no dynamic
-Casimir/time modulation/gain in SCUFF; neq force ≠ negative-energy density without
-stress-tensor accounting; F1/F3 firewalls restated. --validate/--probe REFUSE until the
-binary check records positive (the protocol depends on the installed version's CLI).
+### Task T1-09 — Sweep-008 [STATUS: PENDING] [DOCKER — gated after T1-14b]
+After --verify-winner: run sweep-008 (3 gate rows + flats, ~3.1h). bash scripts/dispatch_iter5.sh. DOCKER. DO NOT dispatch while any Docker container is running.
 
-### Task T1-WEYL — Topological/Weyl material literature search [STATUS: DONE — well-supported NEGATIVE]
-Report: docs/t1-weyl-casimir-literature.md (committed 9e07b26, 2026-07-18, fully cited).
-VERDICT: no reciprocal scalar-ε material in the literature beats Au's Casimir energy density
-at 10-50 nm. Weyl/Chern/TI repulsion mechanisms (Wilson 2015; Grushin & Cortijo 2011;
-Rodríguez-López & Grushin 2014) are gyrotropic/θ-term — structurally outside SCUFF physics;
-their scalar residue UNDERPERFORMS Au. Graphene "4-orders" claims are vs plain dielectrics,
-not Au. Gain-media amplification claims conflict with passivity → F1 reject.
-SHORTLIST (if Filip wants closure rows): (1) bare Al — real ωp advantage (15.8 vs 9.0 eV)
-but ~5 nm native oxide at our gaps; NOTE: Al is outside the standing materials constraint
-{Au, Si, SiO₂} — needs Filip's amendment + a Drude block; (2) graphene-slab and (3) bulk
-TaAs scalar-ε negative-confirmation rows (cheap, close the hype question in-house).
-RECOMMENDATION (adopted): magnitude leverage stays with geometry/topology optimization —
-container time follows the CMA/shape track, not exotic materials. No prereg frozen; no rows
-queued unless Filip picks shortlist items.
-
-### Task T1-AUTO — 24/7 pipeline autopilot [STATUS: LIVE]
-scripts/t1_autopilot.sh + crontab (*/30). Idempotent stage-advancer: batch → sweep-008 →
-L1a CMA (auto-launch authorized by the sprint mandate) → G8 verify → multilayer batch.
-NEVER kills a live runner (2026-07-12 lesson); refuses to touch untracked containers;
-crash-loop guard (3 fails → ALERT + requires touch data/t1_surrogate/autopilot.clear).
-Logs: data/t1_surrogate/autopilot.log.
-
+### Task T1-ML — Multilayer coated-stack batch [STATUS: PENDING] [DOCKER — gated after T1-09]
+After sweep-008: run multilayer batch (8 rows, ~4.7h). DOCKER. DO NOT dispatch while any Docker container is running.
 
 ## STAGE-1 PROGRAM (ADR-004, Filip 2026-07-18): two-curve attack
 Container discipline: T1 chain keeps priority; S1 Octave runs start at the first
 container-free window after the chain. CPU/design/literature work runs NOW in parallel.
+(Restored 2026-07-26 — this section was dropped from a prior uncommitted TASK_QUEUE.md
+edit; S1-C3 in particular is still genuinely PENDING, not stale. See STATE.md/
+SHARED_MEMORY.md 2026-07-19 through 2026-07-23 entries for the fuller history.)
 
 ### Task S1-A — Violation-free boundary harness [STATUS: BUILT 2026-07-18, campaign PENDING window]
 scripts/t2_boundary_map.py + ignition/tests/test_boundary_map.py (39 tests; full fast
@@ -225,36 +132,3 @@ independently check = exactly our pipeline's job. Also noted (steering, not wall
 arXiv:2606.22531. Queue behind the T1 chain with the S1-A campaign.
 
 ### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-A/B data]
-
-### Task T1-14 — L1a CMA-ES run-001 [STATUS: RUNNING — resumed 2026-07-21 14:40Z]
-Original run (2026-07-18 20:08Z, Mike) died after ~36 distinct live evals (mean 4.8 ks/eval
-— deep-hod meshes heavier than the 3.5 ks est; 6 evals lost to the old 10.8 ks timeout
-floor, 10 infeasible-geometry penalties = normal). Mike raised the timeout floor to
-21.6 ks (committed 2006ea1) and RESUMED 2026-07-21 14:40Z — cache replays the 36
-measured configs instantly, timeout casualties re-run at the new floor. INTERIM BEST:
-**η=36.72 at (hod 1.77, f 0.39, α 84.1°, r 5.07 nm)** — the optimizer ran straight to
-the depth boundary as PFA predicts (cf. sweep-007's η=40.8 at the hod-1.8 sinusoid);
-E/A ≈ −4.5e-5 J/m² at this coordinate (below the Au-10nm champion — the depth axis is
-doing the work, shape refines it). ETA ~1-1.5 d more. AFTER completion: --verify-winner
-(ny16+epr4, covers the deferred corner ladder). Monitor re-armed crash-proof
-(2026-07-21; the old one died on a formatting edge). Autopilot chains sweep-008 next.
-CPU-only queue while it runs: (A) batch audit DONE; (B) L1b Fourier design — waits for
-L1a evals to accumulate; (C) synthesis doc ✅ DONE 2026-07-18 (docs/t1-synthesis.md +
-data/t1_surrogate/canonical-rows.json via scripts/build_canonical_rows.py — true count
-65 corrugated rows, not 52; 55 canonical, champions verified, aggregates = gap ratios /
-mesh shifts / PFA fractions / material pairs).
-
-### Task T1-15 — L1b Fourier design [STATUS: DONE — verdict: SKIP the search]
-Done 2026-07-21: docs/t1-l1b-design.md + scripts/l1b_pfa_analysis.py + frozen
-l1b-prereg.json. VERDICT: K≤5 Fourier is DOMINATED by the trapezoid family at every
-coordinate — constrained ceiling η_pfa ∈ [202, 207] (K=2 certificate at slope bound;
-bandwidth-only 206.7) vs trapezoid 696.9 at (hod 1.8, f 0.78, α 89.5, r 5) — which IS
-buildable (CORRECTION of the start-of-task hypothesis: near-vertical walls make ridge-heavy
-deep fillets fit; the earlier infeasibility claim was an α≈85° intuition). Scale-free in λ
-⇒ no coordinate rescues it. Also: strict 5nm curvature floor would forbid already-measured
-sinusoids → C2 stays spectral+slope (design-doc reading confirmed).
-FROZEN PREDICTIONS: P1 — c-law (c=1.210·η_pfa^-0.264, 2σ ×/÷1.16) at the trapezoid ceiling
-→ η≈150 [129,174] ≈ 2.5× champion E/A IF the ×130 extrapolation holds; GRADED FREE by
-run-001's deep evals (survives if within ×/÷1.5 at η_pfa>50). P2 — K=2 Fourier optimum
-η=60.2 [51.9,69.9] if ever run. RECOMMENDATION: redirect L1b budget → P1 grading + L2
-two-plate track next. Filip can override (single K=2 row ~3.4ks would grade P2).
