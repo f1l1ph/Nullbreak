@@ -7,7 +7,29 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-25 (run-001 trajectory analysis, CPU-only,
+**Last updated:** 2026-07-26 (T1-22, CPU-only, Docker still busy:
+refreshed the run-001 trajectory analysis with 5 new unique evals
+(67→72; n=46→54) and designed a concrete T1-14b readiness gate.
+Champion unchanged (n=46, η=72.628) but now 7 unique evals stale (was
+3 at T1-21) — cooling signal, not a confirmed stall. c-law fit updated
+to η=1.816·η_pfa^0.661 (R²=0.959, 19 deep points). New gate:
+`scripts/check-champion-stable.py`, N=15 unique completed evals
+without a new champion (justified from historical jump gaps + eval/
+verify Docker cost economics, full writeup in
+`docs/t1-run-001-trajectory-analysis.md` §6); currently reports 7/15,
+still improving. **Found and fixed a real data-loss risk**: a
+pre-existing, already-uncommitted `TASK_QUEUE.md` rewrite (present
+before this session started) silently dropped the entire S1-A..S1-D
+task section (T2/ignition boundary-harness + VdB demand-curve track)
+while condensing old T1 items — S1-C3 is still genuinely PENDING per
+earlier STATE/SHARED_MEMORY entries, not stale. Flagged to Filip via
+AskUserQuestion rather than guessing; he chose to restore S1-A..D
+before committing. Restored verbatim from git HEAD, re-verified the
+diff no longer drops any task section, then committed
+`.claude/TASK_QUEUE.md` + this refresh's deliverables together
+(`9be329a`). Diary: `diary/2026-07-26-run001-trajectory-refresh-gate.md`.)
+
+**Prior (2026-07-25, run-001 trajectory analysis, CPU-only,
 Docker still busy: `docs/t1-run-001-trajectory-analysis.md` +
 `docs/figures/t1-run-001-convergence.png` (`3abf88e`). evals.jsonl now
 103 lines (74 ok, up from 89/n=31 champion as of the last entry below).

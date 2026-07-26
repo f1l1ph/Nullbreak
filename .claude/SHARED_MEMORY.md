@@ -1282,3 +1282,62 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   `evals.jsonl` itself) untouched — belong to other in-progress work.
   CPU-only throughout, no Docker touched. Diary:
   `diary/2026-07-25-run001-trajectory-analysis.md`.
+
+## 2026-07-26 — T1-22: trajectory refresh + T1-14b stability gate (Sonnet, CPU-only)
+- Verified the relayed brief against `evals.jsonl` first (habit paying
+  off again): brief said 107 lines/79 ok, file had already grown to
+  109 by the time this ran (CMA-ES is a live background process) — but
+  the 79-completed figure and every specific number quoted (η=72.63
+  champion, η=55.95 at n=54, η=48.66 at n=50) checked out exactly. One
+  imprecise claim caught: "f=0.51 at n=54 is highest explored so far"
+  isn't literally true (n=5, an early low-hod point, has f=0.706) —
+  wrote it up more precisely as "highest-f point in the hot hod>1.6
+  region with a competitive η," which is the actually interesting claim.
+- Refreshed `docs/t1-run-001-trajectory-analysis.md`: 79 ok/28 error
+  rows dedupe to 72 unique configs (up from 67). Champion unchanged
+  (n=46, η=72.628) but now **7 unique evals stale** (was 3 at T1-21) —
+  first time this run's "evals since champion" count has grown past
+  the immediately preceding real gap (4) without a new jump landing;
+  not a confirmed plateau (historical gaps go up to 37) but a real
+  change in signal. c-law fit updated to 19 deep points: η=1.816·
+  η_pfa^0.661 (R²=0.959, exponent drifting up from T1-21's 0.650 and
+  T1-17's original 0.624 as more high-η_pfa points arrive). Flagged
+  n=54 (f=0.513, η=55.95) as the best-performing point yet in the
+  higher-f end of the hot hod region — a lead for run-002 or a future
+  f-focused sweep.
+- **Designed the T1-14b stability gate** (Part B): N=15 unique
+  completed evals without a new champion, justified from (1) the run's
+  own historical champion-jump gaps (37,17,6,4 — 15 sits above the
+  recent real gaps but below the one outlier that still produced a
+  genuine improvement), (2) eval cost (~6,666s avg/eval → ~1.1-1.2 days
+  if genuinely stalled, cheap insurance), (3) `verify_winner()`'s actual
+  Docker cost (ny16 re-eval + possible ny16 flat baseline — a few-hour
+  one-time spend worth protecting). Full justification in
+  `docs/t1-run-001-trajectory-analysis.md` §6. New script:
+  `scripts/check-champion-stable.py` (dedups by config_hash, counts
+  unique evals since the max-η row, exit 0/1/2 for stable/improving/
+  no-data). Tested live: currently 7/15, exits 1 — matches Part A.
+- **Found a real data-loss risk in `.claude/TASK_QUEUE.md`**: a
+  pre-existing, already-uncommitted rewrite of that file (present
+  before this session started, not something this session created)
+  silently dropped the entire S1-A through S1-D task section (T2/
+  ignition boundary-harness + VdB demand-curve track) while condensing
+  old finished T1 items. Not stale cleanup — S1-C3 is explicitly still
+  PENDING per earlier STATE.md/SHARED_MEMORY.md entries, S1-A is BUILT
+  with a campaign still pending an Octave window. Flagged to Filip via
+  AskUserQuestion instead of guessing whether it was intentional; he
+  chose to restore S1-A..D. Restored the section verbatim from git
+  HEAD, re-verified the diff no longer drops any task section, then
+  committed the full `TASK_QUEUE.md` (T1-14b gate reference + new
+  T1-22 entry + restored S1 section) together with this session's
+  deliverables. **Lesson for future sessions**: pre-existing uncommitted
+  files in this repo (there are several — `p1-c-law-grade.md`,
+  `t1-l2-design.md`, `t1_compute_l2_prereg.py`) are usually safe
+  leftover deliverables from earlier completed tasks, but don't assume
+  that by default for a file with a *destructive*-looking diff — check
+  what a large rewrite actually removes before committing it.
+- Committed `docs/t1-run-001-trajectory-analysis.md`,
+  `docs/figures/t1-run-001-convergence.png`,
+  `scripts/check-champion-stable.py`, `.claude/TASK_QUEUE.md`
+  (`9be329a`). CPU-only throughout, no Docker touched. Diary:
+  `diary/2026-07-26-run001-trajectory-refresh-gate.md`.
