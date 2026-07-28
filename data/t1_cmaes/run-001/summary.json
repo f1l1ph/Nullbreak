@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "family": "trapezoid-L1a",
+    "objective": "-eta (max |E/A| at fixed Au/50nm/lod1.0)",
+    "bounds": {
+      "hod": [
+        0.2,
+        1.8
+      ],
+      "f": [
+        0.2,
+        0.8
+      ],
+      "alpha_deg": [
+        60.0,
+        89.5
+      ],
+      "r_nm": [
+        5.0,
+        15.0
+      ]
+    },
+    "seed": 1,
+    "popsize": 8,
+    "sigma0": 0.3,
+    "max_evals": 60,
+    "ny": 8,
+    "elems_per_r": 2,
+    "flat_energy": -0.3688445467099374,
+    "mesher": "profile_mesh-v1"
+  },
+  "n_evals": 64,
+  "n_failed": 14,
+  "n_cached": 7,
+  "best": {
+    "n": 60,
+    "x": [
+      0.9963464227800187,
+      0.3455653543761053,
+      0.9092027408301858,
+      0.09472626705865872
+    ],
+    "params": {
+      "hod": 1.79415427644803,
+      "f": 0.4073392126256632,
+      "alpha_deg": 88.7254760043042,
+      "r_nm": 5.371571770592348
+    },
+    "config_hash": "db34a8f080b2850f",
+    "panels_total_est": 408,
+    "score": -76.56398073298628,
+    "eta": 76.56398073298628,
+    "eta_pfa_profile": 271.92002174994366,
+    "energy_per_area_J_m2": -9.436146899062565e-05,
+    "u_J_m3": -1887.2293798125127,
+    "xi_top_frac": 1.1753705502398796e-05,
+    "panels": {
+      "corr": 648,
+      "flat": 96
+    },
+    "peak_rss_gb": null,
+    "status": "ok",
+    "g_pfa_ratio": 0.2815680148900332,
+    "t_wall_s": 12219.94
+  },
+  "g8_verified": {
+    "params": {
+      "hod": 1.79415427644803,
+      "f": 0.4073392126256632,
+      "alpha_deg": 88.7254760043042,
+      "r_nm": 5.371571770592348
+    },
+    "eta_ny8": 76.56398073298628,
+    "eta_ny16": 84.54078207321022,
+    "flat16_source": "run:this-verify",
+    "flat16_energy": -0.3710409790605803,
+    "g8_dev": 0.10418477806218969,
+    "g8_tol": 0.1,
+    "pass": false,
+    "timestamp": "2026-07-28T02:33:17+00:00"
+  },
+  "note": "best is NOT a result until the G8 ladder passes (--verify-winner)"
+}

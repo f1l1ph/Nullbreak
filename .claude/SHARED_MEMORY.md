@@ -1341,3 +1341,61 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   `scripts/check-champion-stable.py`, `.claude/TASK_QUEUE.md`
   (`9be329a`). CPU-only throughout, no Docker touched. Diary:
   `diary/2026-07-26-run001-trajectory-refresh-gate.md`.
+
+## 2026-07-28 — T1-14/T1-14b/T1-09 close-out: verify-winner FAILS G8 (Sonnet, CPU-only)
+- Run-001 CMA-ES finished its max_evals=60 budget on its own (118 raw
+  rows / 79 unique configs, 14 failed). Champion held steady at
+  **n=60, η=76.564** (hod=1.7942/f=0.4073/alpha=88.73°/r=5.372nm,
+  config_hash db34a8f080b2850f) through the run's last few evals.
+- `--verify-winner` (ny16+epr4 combined tier) had already been run —
+  found already-present, uncommitted result files
+  (`winner_g8.json`/`verify_winner.log`, timestamp 02:33Z today) when
+  this session started, from a direct manual dispatch of the queued
+  T1-14b command. **Result: FAIL.** eta_ny16=84.541 vs eta_ny8=76.564,
+  dev=10.42% > the 10% tolerance — just over. Same direction as the
+  sweep-004 precedent (ny8 undermeshing underestimates η), so the true
+  value is probably ≥84.5, but per house convention η=76.564 is NOT a
+  verified/citable result until a dev<10% ladder passes. **Open
+  question for Filip**: does a G8 FAIL block using this champion
+  downstream, or just flag it unverified pending a finer-mesh follow-up
+  sweep (like T1-06 did after sweep-004's G8 fail)?
+- **Found a gap**: the T1-22 stability gate (`check-champion-stable.py`)
+  is a manual pre-check documented in `.claude/TASK_QUEUE.md` but was
+  never wired into `scripts/t1_autopilot.sh`'s own stage-4 verify
+  trigger (fires on summary.json existing + no winner_g8.json, no
+  stability check). Not a problem this run (budget was already
+  exhausted), but could bite on a future early-stopped run. Flagged,
+  not fixed — out of scope for this write-up.
+- **T1-09 (sweep-008) also completed**, fully autonomously via the
+  `t1_autopilot.sh` cron — no human dispatched it. It fired stage 2
+  once it saw run-001's process exit and the SWEEP-008 COMPLETE marker
+  still missing (2026-07-28 03:00-05:22Z). 7/7 rows ok; flagging one
+  for follow-up: SiO2-25nm-lod0.5-hod1.6-w2-**ny16** measured η=10.1245,
+  unusually high vs the sweep-005/T1-06 h/d≥1.6 no-trust-zone finding —
+  but that finding was at ny8, this row is the finer ny16 tier, so it
+  may be legitimately trustworthy. **Not yet audited** (no QC-gate
+  pass run on these 7 rows) — needs one before citing any of them.
+  Per the autopilot's stage order it will likely auto-advance to the
+  multilayer batch (T1-ML) next; expected/authorized, not blocked.
+- **It did, and it came back broken: T1-ML (multilayer batch) FAILED
+  8/8 rows**, 2026-07-28 05:30Z, identical-shaped Docker exit-1 errors,
+  zero rows reached `multilayer-batch.jsonl` (doesn't exist). First-ever
+  run of this new multi-region SCUFF-EM feature — likely a systematic
+  bug, not a fluke. Couldn't root-cause it: `run_one_layered()` in
+  `scripts/run_multilayer_batch.py` re-raises the subprocess error
+  before reading the container's log file, and the tempdir gets deleted
+  on the way out regardless — the real scuff-cas3D/gmsh error message
+  was never captured, just a generic "exit status 1". **Flagging as the
+  top-priority next task**: fix that diagnostic-swallowing bug first
+  (log the file / keep the tempdir on failure), then retry — otherwise
+  a retry just fails silently again with zero new information.
+  Autopilot considers this stage done (it only checks exit status, not
+  row success) and is now idle; it will NOT retry on its own.
+- Updated `.claude/TASK_QUEUE.md` (T1-14/T1-14b/T1-09 all closed out)
+  and `STATE.md`. Also swept up one pre-existing uncommitted one-line
+  fix (`foundry/src/foundry/profile_mesh.py` PANEL_CAP_TOTAL 640→720,
+  dated 2026-07-27, unrelated to this write-up). Docker: confirmed
+  zero containers running throughout this session; did not dispatch
+  anything new (both T1-14b and T1-09 were already done before this
+  session touched them). Diary:
+  `diary/2026-07-28-verify-winner-g8-fail.md`.

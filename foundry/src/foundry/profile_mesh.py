@@ -68,7 +68,7 @@ MAX_TRUSTED_SLOPE = 8.0  # sweep-007 rule: ny8 is mesh-soft above this slope
 # Panel budget: sweep-007 ny16 envelope = 384 total panels (~3900 s/row
 # measured on this box); N^2 wall-time scaling from 950 s @ 192 panels
 # reaches the ny16 timeout (10.8 ks) near 640 panels -> hard cap.
-PANEL_CAP_TOTAL = 640
+PANEL_CAP_TOTAL = 720  # bumped from 640 on 2026-07-27: stale after timeout raised to 21.6-43.2ks (est 3.3h at 684 panels)
 ETA_SIN_REF = 2.218      # measured (Au, 50 nm, lam/d=1, h/d=1.0), sweep-002
 
 

@@ -1,0 +1,8 @@
+Si-10nm-lod1.0-hod0.0-w2: E=-9.42666e-01 [ok] (174.2s)
+Si-10nm-lod1.0-hod1.0-w2: E=-1.73762e+00 eta=1.8433 [ok] (690.1s)
+Au-50nm-lod1.0-hod0.0-w2-ny16: E=-3.71041e-01 [ok] (647.8s)
+Au-10nm-lod1.0-hod0.0-w2-ny16: E=-9.56479e-01 [ok] (633.2s)
+Au-10nm-lod1.0-hod1.0-w2-ny16: E=-1.53797e+00 eta=1.6080 [ok] (2296.0s)
+SiO2-25nm-lod0.5-hod0.0-w2-ny16: E=-2.22398e-01 [ok] (706.7s)
+SiO2-25nm-lod0.5-hod1.6-w2-ny16: E=-2.25166e+00 eta=10.1245 [ok] (3391.6s)
+SWEEP-008 COMPLETE

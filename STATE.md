@@ -7,8 +7,60 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-26 (T1-22, CPU-only, Docker still busy:
-refreshed the run-001 trajectory analysis with 5 new unique evals
+**Last updated:** 2026-07-28 (T1-14/T1-14b/T1-09 close-out). **Run-001
+CMA-ES COMPLETE**: hit its max_evals=60 budget (118 raw rows / 79
+unique configs after dedup, 14 failed). Final champion unchanged from
+the last few evals: **n=60, η=76.564** (hod=1.7942/f=0.4073/
+alpha=88.73°/r=5.372nm), config_hash db34a8f080b2850f.
+**T1-14b (--verify-winner, ny16+epr4 combined tier): FAILS the G8
+mesh-convergence gate** — eta_ny16=84.541 vs eta_ny8=76.564, dev=10.42%
+> the 10% tolerance (just over). Direction matches the sweep-004
+precedent (ny8 undermeshing underestimates η, not overestimates), so
+the true converged value is likely ≥84.5, but **η=76.564 is NOT a
+verified result** by this project's own convention until a dev<10%
+ladder passes — don't cite it as a confirmed number yet. Ruling needed:
+does this block downstream use of the champion, or just flag it
+unverified pending a finer-mesh sweep (T1-06/sweep-005 precedent)?
+Ran as a direct manual dispatch of the queued command, ahead of
+`t1_autopilot.sh`'s own stage-4 trigger for the same check.
+**Gap found in the autopilot script**: the T1-22 stability gate
+(`check-champion-stable.py`, N=15 unique evals since last champion) is
+documented in `.claude/TASK_QUEUE.md` as a pre-check but was never
+wired into `t1_autopilot.sh` stage 4 — it fires on `summary.json`
+existing + no `winner_g8.json`, no stability check. Harmless this time
+(run-001 had already exhausted its budget), but a future early-stopped
+run could get auto-verified prematurely. Not fixed, flagged for a
+future task.
+**T1-09 (sweep-008) also completed**, autonomously, via the
+`t1_autopilot.sh` cron (stage 2 fired once it saw the CMA-ES process
+exit and no `SWEEP-008 COMPLETE` marker; 2026-07-28 03:00-05:22Z, no
+human dispatch). 7/7 rows ok: Si-10nm hod0/1 (η=1.8433), Au-50nm/10nm-
+ny16 hod0/1 (η=1.6080), SiO2-25nm-ny16 hod0/1.6 (**η=10.1245**, high —
+flagged for audit against the sweep-005/T1-06 h/d≥1.6 no-trust-zone
+finding; this row is the finer ny16 tier so may be legitimately trusted,
+not yet checked). **Not audited** — needs a dedicated QC pass before
+any of these 7 rows are cited.
+**Update mid-write-up: the cron DID auto-advance to T1-ML (multilayer
+batch) and it came back BROKEN — 8/8 rows FAILED**, identical-shaped
+Docker exit-1 errors, zero rows landed in `multilayer-batch.jsonl`
+(file doesn't exist). This is the first-ever run of this new
+multi-region SCUFF-EM feature, so a systematic bug is likely. Root
+cause NOT identified: `run_one_layered()` re-raises the subprocess
+exception before it reads the container log, and the tempdir is
+deleted on the way out either way — the actual scuff-cas3D/gmsh error
+was never captured, only a generic "exit status 1". **Fix that
+diagnostic-swallowing bug before any retry**, or a re-run will just
+fail silently again with no new information. Autopilot marked the
+stage COMPLETE (it only checks "did the runner exit", not "did any row
+succeed") and is now idle — it will NOT auto-retry. No Docker
+container running as of this write-up.
+Also committed alongside: `foundry/src/foundry/profile_mesh.py`
+`PANEL_CAP_TOTAL` 640→720 (pre-existing uncommitted one-line comment
+fix dated 2026-07-27, unrelated to this write-up but sitting ready).
+Docker: none running at write-up time. Diary:
+`diary/2026-07-28-verify-winner-g8-fail.md`.)
+
+**Prior (2026-07-26, T1-22, CPU-only, Docker still busy):** (refreshed the run-001 trajectory analysis with 5 new unique evals
 (67→72; n=46→54) and designed a concrete T1-14b readiness gate.
 Champion unchanged (n=46, η=72.628) but now 7 unique evals stale (was
 3 at T1-21) — cooling signal, not a confirmed stall. c-law fit updated
