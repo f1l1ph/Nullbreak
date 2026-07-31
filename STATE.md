@@ -7,8 +7,45 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-28 (T1-14/T1-14b/T1-09 close-out). **Run-001
-CMA-ES COMPLETE**: hit its max_evals=60 budget (118 raw rows / 79
+**Last updated:** 2026-07-31 (T1-23: G8-FAIL ruling + autopilot gate
+wiring + sweep-008 audit, CPU-only, no Docker). Per Filip's 2026-07-31
+directive ("Claude DECIDES — do not bounce back"), ruled on the
+run-001 G8 FAIL directly rather than asking: **does NOT block
+downstream use**. **η=84.541 (ny16) is now the champion number of
+record** (was η=76.564/ny8), still flagged provisional/not-certified
+pending an ny32 confirm — same treatment sweep-004's G8 FAIL got before
+sweep-005 confirmed it. Full reasoning:
+`decisions/2026-07-31-t1-23-g8-fail-ruling.md`.
+**Wired `check-champion-stable.py` into `t1_autopilot.sh` stage 4**
+(the gap flagged 2026-07-28): stage 4 now holds `--verify-winner`
+unless the gate reports STABLE. Fixed a bug this wiring surfaced along
+the way — the plain "N unique evals without a new champion" rule would
+hold FOREVER on a run that exhausts its eval budget while still
+climbing (run-001 itself: n_evals=64≥max_evals=60, yet only 2/15 unique
+evals since its last champion — the old gate said STILL IMPROVING for
+an already-finished run). Added a budget-exhaustion short-circuit:
+`check-champion-stable.py` now reports STABLE whenever
+`summary.json`'s n_evals≥max_evals, regardless of the N-rule. Verified
+against run-001 (now STABLE) and a synthetic early-stopped/budget-
+remaining case (correctly still holds). Did NOT execute the live
+autopilot script — stage 5 (multilayer batch) is currently owned by a
+separate in-progress rework task (T1-ML, dispatched 2026-07-31 by
+Mike), didn't want to race it.
+**QC-audited sweep-008's SiO2-25nm-hod1.6-ny16 row** (η=10.1245,
+flagged 2026-07-28 vs the sweep-005 h/d≥1.6 no-trust zone):
+`docs/t1-sweep-008.md`. Found no ny8 G8 companion exists anywhere for
+this exact geometry — a structurally different situation from the
+original no-trust finding (which was ny8 measurements disagreeing, not
+being absent). Ruled **provisional trust**: same slope regime
+(hod/lod=3.2) as the mesh-ladder-verified Au/Si 50nm corner, the
+material-independence of that corner's mesh-shift bias was already
+confirmed in sweep-005 (1.02% error), and the row passes its v3.1
+prereg gate C (18.97% < 20% threshold). Recommended a cheap ny8
+companion run as non-blocking follow-up. Other 6 sweep-008 rows all
+pass QC cleanly. Diary: `diary/2026-07-31-t1-23-g8-ruling-autopilot-gate.md`.
+
+**Prior (2026-07-28, T1-14/T1-14b/T1-09 close-out, CPU-only):** (Run-001
+CMA-ES COMPLETE: hit its max_evals=60 budget (118 raw rows / 79
 unique configs after dedup, 14 failed). Final champion unchanged from
 the last few evals: **n=60, η=76.564** (hod=1.7942/f=0.4073/
 alpha=88.73°/r=5.372nm), config_hash db34a8f080b2850f.

@@ -1399,3 +1399,63 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   anything new (both T1-14b and T1-09 were already done before this
   session touched them). Diary:
   `diary/2026-07-28-verify-winner-g8-fail.md`.
+
+## 2026-07-31 — T1-23: G8-FAIL ruling + autopilot stability-gate wiring + sweep-008 QC audit (Sonnet, CPU-only, no Docker)
+- Filip's directive: Claude decides directly, no bounce-back to him.
+  Acted on it — this is a Claude-authored ruling, not a proposal.
+- **Ruling: run-001's G8 FAIL (dev=10.42%, marginally over the 10%
+  tolerance) does NOT block downstream use.** η=84.541 (ny16) becomes
+  the provisional number of record, superseding η=76.564 (ny8, a known
+  mesh-soft floor) — same treatment as the sweep-004→sweep-005
+  precedent, and a smaller deviation than that precedent's +23.7%.
+  Direction (ny8 underestimates, never overestimates) is unbroken
+  across every mesh-ladder measurement in the project's history, so
+  "true η ≥ 84.5" isn't speculative. What it DOES still block: citing
+  either number as "verified"/"confirmed" externally until an ny32
+  ladder closes the loop (recommended as a cheap non-blocking
+  follow-up, not queued/launched this session — no Docker). Full
+  writeup: `decisions/2026-07-31-t1-23-g8-fail-ruling.md`.
+- **Wired `check-champion-stable.py` into `t1_autopilot.sh` stage 4**
+  (closing the gap flagged 2026-07-28): stage 4 now calls the gate
+  before dispatching `--verify-winner`, holding (not advancing to
+  stage 5) if it isn't STABLE.
+- **Found and fixed a real bug the wiring surfaced**: the gate's plain
+  "N=15 unique evals without a new champion" rule would hold FOREVER on
+  a run that exhausts its eval budget while still climbing — run-001
+  itself is exactly this case (n_evals=64 ≥ max_evals=60, but only
+  2/15 unique evals since its last champion; the un-patched gate
+  reported STILL IMPROVING for a run that had already fully finished
+  and can never produce another eval). Added a budget-exhaustion
+  short-circuit to `check-champion-stable.py`: if `summary.json` shows
+  n_evals≥max_evals, report STABLE unconditionally (nothing left to
+  wait for), regardless of the N-rule. Verified two ways: run-001's
+  real data now reports STABLE (was STILL IMPROVING pre-fix), and a
+  synthetic early-stopped/budget-remaining case still correctly holds.
+  Did not execute the live `t1_autopilot.sh` end-to-end — stage 5
+  (multilayer batch) is currently owned by a separate in-progress
+  rework task (T1-ML, dispatched 2026-07-31 by Mike); running the real
+  script risked racing it. Validated via `bash -n` + direct calls to
+  the gate script against real and synthetic data instead.
+- **QC-audited sweep-008's SiO2-25nm-lod0.5-hod1.6-ny16 row**
+  (η=10.1245), flagged 2026-07-28 against the sweep-005/T1-06 h/d≥1.6
+  no-trust-zone finding. `docs/t1-sweep-008.md` (also closes out the
+  "not yet audited" flag on all 7 sweep-008 rows — A1/A2/A4/A5 all
+  clean project-wide). **Key finding: no ny8 G8 companion exists
+  anywhere for this exact geometry** — checked sweep-008 itself plus
+  every seed sweep (2-7); the closest prior SiO2-25nm data (sweep-007)
+  only reaches hod=1.0. This is structurally different from the
+  original no-trust finding, which is about ny8 measurements
+  disagreeing with ny16/ny32, not about ny8 measurements being absent.
+  **Ruled provisional trust** on three lines of indirect evidence: (1)
+  same corrugation-slope regime (hod/lod=3.2) as the Au/Si 50nm corner
+  that sweep-005's mesh ladder already verified converges by ny16
+  (residual ~6-9% low vs true); (2) sweep-005 directly tested and
+  confirmed the mesh-shift bias is material-independent (1.02% error
+  Au vs Si) — supporting evidence it transfers to SiO2 too, not proof;
+  (3) the row passes its own v3.1 prereg gate C (18.97% dev < 20%
+  threshold), ruling out a gross outlier. Recommended a cheap
+  retroactive ny8 companion run (~14 min per the sweep's own cost
+  table) as non-blocking follow-up.
+- `.claude/TASK_QUEUE.md` T1-23/T1-14b/T1-09 entries closed out;
+  `decisions/_index.md` updated. `STATE.md` refreshed. Diary:
+  `diary/2026-07-31-t1-23-g8-ruling-autopilot-gate.md`.

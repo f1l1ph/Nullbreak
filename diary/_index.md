@@ -11,6 +11,7 @@ Session logs. Newest first.
 
 ## 2026-07
 
+- [[2026-07-31-t1-23-g8-ruling-autopilot-gate]] — T1-23: G8-FAIL ruling (Claude-decided, does NOT block downstream use — η=84.541 ny16 supersedes 76.564 ny8 as provisional record); wired check-champion-stable.py into t1_autopilot.sh stage 4 + fixed a budget-exhaustion bug it surfaced (plain N-rule held forever on a finished-but-recently-improving run); sweep-008 SiO2 hod1.6 row QC-audited — no ny8 G8 companion exists for this geometry, ruled provisional trust via slope-regime + material-independence precedent
 - [[2026-07-24-run002-design]] — T1 run-002 design (not launched): f-bound [0.28,0.8] per Filip's brief; caught cma_analysis.md as stale (real champion η=60.03 not 41.56); tightening f won't speed up the run (geo-fails are free, ~4.7-5.0 days either way); PARAM_BOUNDS edit + es-checkpoint bug flagged as pre-launch items
 - [[2026-07-24-cpu-briefing-tasks]] — CPU-only briefing: fixed nullbreak-physicist model:fable→opus bug; verified S1-C1/C2 already committed (briefing stale); wrote research-synthesis-july23.md (simulationist report missing, flagged); corrected STATE.md CMA-ES status (n=31 params were NOT None, briefing stale)
 - [[2026-07-23-literature-miner]] — Literature Miner mission: Eagleworks citation garbled (real source White et al. 2021 EPJC 81,677 — F1/F2/F3/F4 all clear); Wang 2021 re-verified stable; S2 "no external enhancement beats us" confirmed through 2025; one clean lead (HMM Au/SiO₂ multilayer EMT breakdown) + 6 hard-problem gaps flagged for T1 surrogate roadmap

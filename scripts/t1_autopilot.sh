@@ -78,9 +78,21 @@ if [ "$FLAG" = "LAUNCH_L1a" ] && [ ! -f "$CMA/summary.json" ]; then
   exit 0
 fi
 
-# 4. winner G8 verify
+# 4. winner G8 verify -- gated on champion stability (T1-23, 2026-07-31).
+# summary.json can exist from CMA-ES's own internal es.stop() convergence
+# exit, not just max_evals exhaustion (run_search's loop condition is
+# `not es.stop() and len(records) < max_evals`) -- so its mere presence
+# does not mean the champion has actually stopped improving. Without this
+# gate an early-stopped run could auto-dispatch verify-winner (a
+# multi-hour Docker spend) on a premature champion that a few more evals
+# would have superseded. check-champion-stable.py exit 0=stable (safe to
+# verify), 1=still improving, 2=no data -- both non-zero cases hold.
 if [ -f "$CMA/summary.json" ] && [ ! -f "$CMA/winner_g8.json" ]; then
-  launch "winner G8 verify" .venv/bin/python scripts/t1_cmaes.py --go --verify-winner --out "$CMA"
+  if .venv/bin/python scripts/check-champion-stable.py --dir "$CMA"; then
+    launch "winner G8 verify" .venv/bin/python scripts/t1_cmaes.py --go --verify-winner --out "$CMA"
+  else
+    say "champion not stable yet (or no data) -- holding winner G8 verify"
+  fi
   exit 0
 fi
 
