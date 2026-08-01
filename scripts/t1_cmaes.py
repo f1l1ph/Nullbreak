@@ -23,9 +23,13 @@ rules. Pipeline per eval:
 Population 8, ~60 evals (design SS3); the surrogate PFA rule ranks
 nothing here -- it must NOT gate or pre-screen evals (design SS3: an
 unvalidated surrogate that filters the search biases it toward its own
-prior). Resumable: evals.jsonl is a cache keyed by config hash; CMA-ES
-is deterministic given (seed, popsize, sigma0), so a restart replays the
-same ask sequence and cached evals return instantly without Docker.
+prior). Resumable: the CMA-ES object itself is checkpointed to
+es_state.pkl after every tell() (see _load_es_checkpoint) alongside the
+evals.jsonl config-hash cache, so a restart continues the exact prior
+internal state instead of re-deriving it by replaying the ask sequence
+from scratch -- the earlier replay-based scheme could fork silently
+whenever a replayed eval's outcome differed from its first attempt
+(e.g. a timeout that succeeds on retry).
 
 G8 ladder (standing rule: no optimum exists until SCUFF re-verifies it
 at the next mesh tier): ``--verify-winner`` re-runs the summary's best
@@ -43,6 +47,7 @@ import argparse
 import hashlib
 import json
 import os
+import pickle
 import sys
 import time
 from datetime import datetime, timezone
@@ -238,10 +243,57 @@ def load_cache(log_path):
     return cache
 
 
+def _es_checkpoint_paths(out_dir):
+    out_dir = Path(out_dir)
+    return out_dir / "es_state.pkl", out_dir / "es_state_meta.json"
+
+
+def _load_es_checkpoint(out_dir, seed, popsize, sigma0, max_evals):
+    """Load a checkpointed CMA-ES object if this run's launch params match
+    the checkpoint's — refuses a mismatched resume rather than silently
+    diverging.
+
+    Replaces the old ask-sequence-replay resume: a fresh `es` re-asked from
+    x0 only reproduces the original trajectory if every replayed eval tells()
+    the SAME score as it did originally. An eval whose outcome flips between
+    attempts (e.g. a Docker timeout that succeeds on retry) forks the
+    replay from the real historical trajectory right there — silently,
+    since CMA-ES has no way to notice. Checkpointing the actual `es` object
+    sidesteps this: a resume continues the exact prior internal state
+    (mean, covariance, step size, RNG) instead of re-deriving it.
+    """
+    es_path, meta_path = _es_checkpoint_paths(out_dir)
+    if not es_path.exists():
+        return None
+    ckpt_meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    expected_raw = {"seed": seed, "popsize": popsize, "sigma0": sigma0,
+                     "max_evals": max_evals, "bounds": PARAM_BOUNDS}
+    # round-trip through JSON so e.g. PARAM_BOUNDS tuples compare equal to
+    # the lists the checkpoint's meta file was deserialized into
+    expected = json.loads(json.dumps(expected_raw))
+    if ckpt_meta != expected:
+        raise SystemExit(
+            f"es_state.pkl in {out_dir} was checkpointed with launch params "
+            f"{ckpt_meta} but this call passed {expected} — resuming with "
+            "changed settings would silently diverge; use a fresh --out dir")
+    with es_path.open("rb") as fh:
+        return pickle.load(fh)
+
+
+def _save_es_checkpoint(out_dir, es, seed, popsize, sigma0, max_evals):
+    es_path, meta_path = _es_checkpoint_paths(out_dir)
+    with es_path.open("wb") as fh:
+        pickle.dump(es, fh)
+    meta_path.write_text(json.dumps(
+        {"seed": seed, "popsize": popsize, "sigma0": sigma0,
+         "max_evals": max_evals, "bounds": PARAM_BOUNDS}, indent=2) + "\n")
+
+
 def run_search(max_evals, seed, out_dir, popsize=POPSIZE, sigma0=SIGMA0,
                evaluate=evaluate_real, flat_energy=None):
-    """Seeded CMA-ES loop; writes evals.jsonl + summary.json. Deterministic
-    given (seed, popsize, sigma0) -> resumable through the eval cache."""
+    """Seeded CMA-ES loop; writes evals.jsonl + summary.json. Resumable via
+    an es_state.pkl checkpoint of the actual CMA-ES object (see
+    _load_es_checkpoint) plus the config-hash eval cache."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     log_path = out_dir / "evals.jsonl"
@@ -259,19 +311,27 @@ def run_search(max_evals, seed, out_dir, popsize=POPSIZE, sigma0=SIGMA0,
         fh.write(json.dumps({"meta": meta}) + "\n")
     objective, records = make_objective(flat_energy, log_path, cache, evaluate)
 
-    es = cma.CMAEvolutionStrategy(
-        [0.5] * len(PARAM_BOUNDS), sigma0,
-        {"bounds": [0.0, 1.0], "seed": seed, "popsize": popsize,
-         "maxfevals": max_evals, "verbose": -9})
-    while not es.stop() and len(records) < max_evals:
+    es = _load_es_checkpoint(out_dir, seed, popsize, sigma0, max_evals)
+    if es is None:
+        es = cma.CMAEvolutionStrategy(
+            [0.5] * len(PARAM_BOUNDS), sigma0,
+            {"bounds": [0.0, 1.0], "seed": seed, "popsize": popsize,
+             "maxfevals": max_evals, "verbose": -9})
+    while not es.stop() and es.countevals < max_evals:
         xs = es.ask()
         es.tell(xs, [objective(x) for x in xs])
+        _save_es_checkpoint(out_dir, es, seed, popsize, sigma0, max_evals)
 
-    ok = [r for r in records if r["status"] in ("ok", "QC_FLAG")]
+    # summary is derived from the FULL cache (this session's evals merged
+    # with whatever was already on disk), not the local `records` list --
+    # a resumed session only performs the evals still missing, so `records`
+    # alone would undercount everything from before the resume.
+    all_recs = list(cache.values())
+    ok = [r for r in all_recs if r["status"] in ("ok", "QC_FLAG")]
     best = min(ok, key=lambda r: r["score"]) if ok else None
-    summary = {"meta": meta, "n_evals": len(records),
-               "n_failed": sum(1 for r in records if r["status"] == "error"),
-               "n_cached": sum(1 for r in records if r.get("cached")),
+    summary = {"meta": meta, "n_evals": len(all_recs),
+               "n_failed": sum(1 for r in all_recs if r["status"] == "error"),
+               "n_cached": sum(1 for r in all_recs if r.get("cached")),
                "best": best,
                "g8_verified": None,   # set by --verify-winner
                "note": "best is NOT a result until the G8 ladder passes "

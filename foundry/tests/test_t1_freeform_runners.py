@@ -153,21 +153,61 @@ def test_run_search_with_stub(tmp_path):
         == pytest.approx(best["eta"])
 
 
-def test_resume_replays_from_cache(tmp_path):
-    calls1, calls2 = [], []
-    tc.run_search(max_evals=8, seed=3, out_dir=tmp_path, popsize=4,
-                  evaluate=lambda pr, ph, ny=8: _stub_evaluate(pr, ph, ny, calls1),
-                  flat_energy=-0.37)
-    n_docker_first = len(calls1)
+def test_resume_continues_es_checkpoint_no_replay(tmp_path):
+    """A crash mid-run must not re-derive completed evals by replaying the
+    ask sequence from x0 (the old bug: a replayed eval whose outcome flips
+    on retry forks the trajectory silently). Resuming should pick up the
+    checkpointed CMA-ES state and only evaluate what's still missing."""
+    calls1 = []
+    budget = [4]
+
+    def evaluate_then_crash(pr, ph, ny=8):
+        if len(calls1) >= budget[0]:
+            raise KeyboardInterrupt("simulated crash")
+        calls1.append(ph)
+        return _stub_evaluate(pr, ph, ny)
+
+    with pytest.raises(KeyboardInterrupt):
+        tc.run_search(max_evals=8, seed=3, out_dir=tmp_path, popsize=4,
+                      evaluate=evaluate_then_crash, flat_energy=-0.37)
+    assert (tmp_path / "es_state.pkl").exists()
+    n_before_crash = len(calls1)
+    assert 0 < n_before_crash < 8
+
+    calls2 = []
     summary = tc.run_search(
         max_evals=8, seed=3, out_dir=tmp_path, popsize=4,
         evaluate=lambda pr, ph, ny=8: _stub_evaluate(pr, ph, ny, calls2),
         flat_energy=-0.37)
-    assert len(calls2) == 0                     # same seed -> no Docker at all
-    # feasible evals replay from cache; error evals (infeasible geometry)
-    # re-derive CPU-side without an evaluator call
-    assert summary["n_cached"] + summary["n_failed"] == 8
-    assert summary["n_cached"] == n_docker_first > 0
+    # resume must not re-derive the pre-crash evals: at most the still-
+    # missing ones get a Docker call (some may be geometry-infeasible and
+    # never reach evaluate() at all), and none of them repeat a pre-crash
+    # config (that would mean the ask sequence replayed instead of
+    # continuing from the checkpointed CMA-ES state).
+    assert 0 < len(calls2) <= 8 - n_before_crash
+    assert not any(c in calls1 for c in calls2)
+    assert summary["n_evals"] == 8
+    # the interrupted generation's own not-yet-told evals may get
+    # re-derived once more on resume (cheap: only ever the CPU-only
+    # geometry-error ones, since a completed real eval is cached under
+    # "ok" and skipped) -- that's a harmless re-logged duplicate, the
+    # project's own standing dedupe-by-config_hash convention, NOT the
+    # trajectory-forking bug being fixed here. The real invariant is the
+    # unique-config count, which must land exactly on the budget.
+    evals = [json.loads(ln) for ln in
+             (tmp_path / "evals.jsonl").read_text().splitlines()]
+    hashes = [e["config_hash"] for e in evals if "config_hash" in e]
+    assert len(set(hashes)) == 8
+
+
+def test_resume_mismatched_params_refuses(tmp_path):
+    tc.run_search(max_evals=4, seed=3, out_dir=tmp_path, popsize=4,
+                  evaluate=lambda pr, ph, ny=8: _stub_evaluate(pr, ph, ny),
+                  flat_energy=-0.37)
+    with pytest.raises(SystemExit):
+        tc.run_search(max_evals=8, seed=3, out_dir=tmp_path, popsize=4,
+                      evaluate=lambda pr, ph, ny=8: _stub_evaluate(pr, ph, ny),
+                      flat_energy=-0.37)
 
 
 def test_objective_penalty_paths(tmp_path):
