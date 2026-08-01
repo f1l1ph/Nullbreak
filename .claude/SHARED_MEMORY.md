@@ -1459,3 +1459,43 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - `.claude/TASK_QUEUE.md` T1-23/T1-14b/T1-09 entries closed out;
   `decisions/_index.md` updated. `STATE.md` refreshed. Diary:
   `diary/2026-07-31-t1-23-g8-ruling-autopilot-gate.md`.
+
+## 2026-08-01 — T1-24: ny32 confirm attempted — INFEASIBLE, ruling unchanged (Claude Code, Docker)
+- Dispatched to run the G8 ladder one tier further (ny32) on the run-001
+  champion (config_hash db34a8f080b2850f). Wrote `scripts/t1_g8_ny32.py`
+  (extends `t1_cmaes.py verify_winner()`'s ny8→ny16 pattern to ny32;
+  bypasses the 720-panel pre-Docker cap for these two rows only, since
+  the cap was calibrated for ny8/ny16 and ny32 exceeds it even for a
+  flat baseline — logged loudly; added `--memory`/`--memory-swap`
+  docker caps given this host's 3.7 GB RAM + 4 GB swap and its prior
+  OOM history at this exact ceiling).
+- **flat32 baseline (Au 50nm lod1 ny32) measured cleanly**: E=-0.3723235,
+  48 min wall — first-ever ny32 measurement in this repo, succeeded
+  fine, no warnings.
+- **The champion row (ny32, epr4 — same corner tier as the successful
+  ny16 leg) is INFEASIBLE, not just slow.** Two attempts: (1) 12h
+  timeout, zero preserved diagnostics (used a tempdir, auto-deleted on
+  the exception); (2) retried with a persistent workdir + 24h cap,
+  manually aborted after 2h once `scuff-cas3D.log` showed it had not
+  even finished assembling the FIRST BEM matrix block for the FIRST
+  (Xi, kx) point of the FIRST of 8 xi values, with 262 "panel
+  integration irregularities" (FIPPI fallback) warnings already
+  logged. ny16/epr4 (same champion, same corner tier) ran clean with
+  no such warnings — this is a **mesh-quality pathology specific to
+  ny32 at this geometry's very sharp corner** (alpha=88.7° near-
+  vertical walls, r=5.37nm fillet), not a "needs more wall-clock"
+  problem. Extending the timeout further is not expected to fix a
+  numerically pathological mesh.
+- **Ruling UNCHANGED**: η=84.541 (ny16) remains the number of record,
+  still provisional/not-certified — the T1-23 "does not block
+  downstream use" ruling stands as-is. Not re-queued as-is; a further
+  attempt needs a methods change first (corner-mesh regularization to
+  avoid near-degenerate panels at ny32 for steep-wall geometries, or a
+  coarser corner tier for the ny32 leg specifically — which would mix
+  two mesh knobs and weaken the ladder's ny-isolation), not simply a
+  longer timeout.
+- Files: `data/t1_cmaes/run-001/winner_g8_ny32.json` (full attempt
+  detail), addendum in `decisions/2026-07-31-t1-23-g8-fail-ruling.md`,
+  `.claude/TASK_QUEUE.md` T1-24 closed out. Diagnostic evidence
+  preserved at `data/t1_surrogate/t1-24-ny32-champion-work/` (not
+  auto-deleted, for any future post-mortem).

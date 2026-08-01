@@ -1,0 +1,6 @@
+# scuff-cas3D run on 8086cad8c643 at 08/01/26::02:51:35
+# data file columns: 
+#1: transform tag
+#2: imaginary angular frequency
+#3: energy Xi integrand
+#4: energy error due to numerical Brillouin-zone integration 

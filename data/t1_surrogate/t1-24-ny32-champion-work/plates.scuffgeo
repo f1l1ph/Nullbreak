@@ -1,0 +1,20 @@
+LATTICE
+	VECTOR 0.1 0.0
+ENDLATTICE
+MATERIAL GOLD
+    wp = 1.37e16;      # 9.02 eV Drude plasma frequency, rad/s (scuff material
+    gamma = 5.32e13;   # functions take w in rad/s, NOT scuff units — docs
+    Eps(w) = 1 - wp^2/(w*(w+i*gamma));
+ENDMATERIAL
+REGION UpperSlab MATERIAL Gold
+REGION Gap       MATERIAL Vacuum
+REGION LowerSlab MATERIAL Gold
+SURFACE LowerSurface
+	MESHFILE corr.msh
+	REGIONS LowerSlab Gap
+ENDOBJECT
+SURFACE UpperSurface
+	MESHFILE flat.msh
+	REGIONS UpperSlab Gap
+	DISPLACED 0 0 0.05
+ENDOBJECT

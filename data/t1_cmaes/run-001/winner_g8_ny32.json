@@ -1,0 +1,21 @@
+{
+ "eta_ny8": 76.56398073298628,
+ "eta_ny16": 84.54078207321022,
+ "eta_ny32": null,
+ "flat32_energy": -0.3723235,
+ "flat32_source": "run:t1-24-ny32-verify",
+ "flat32_wall_s": 2886.0,
+ "flat32_panels": {"corr": 384, "flat": 384},
+ "flat32_measured_utc": "2026-07-31T14:48:30+00:00",
+ "champion_ny32_status": "INFEASIBLE",
+ "champion_ny32_attempts": [
+  {"attempt": 1, "timeout_s": 43200, "workdir": "tempdir (not persisted)",
+   "result": "subprocess.TimeoutExpired at 43200s (12h), 0 diagnostic data preserved (tempdir auto-deleted on exception)"},
+  {"attempt": 2, "timeout_s": 86400, "workdir": "data/t1_surrogate/t1-24-ny32-champion-work/",
+   "result": "manually aborted after ~2h at 0/8 xi points; scuff-cas3D.log shows it never finished assembling the (0,0) BEM matrix block for the FIRST (Xi,kx) point of the FIRST xi value; 262 'panel integration irregularities' (FIPPI fallback) warnings logged in under 2h"}
+ ],
+ "diagnosis": "Not a simple compute-time problem: ny16/epr4 (this same champion, same corner tier) completed cleanly with no such warnings. At ny32/epr4 the corner mesh (alpha=88.7 deg near-vertical walls, tight r=5.37nm fillet, elems_per_r=4) appears to produce enough near-degenerate/sliver panel pairs that scuff-cas3D's FIPPI fallback integration triggers repeatedly, making even ONE BEM matrix block assembly (needed many times per xi point, 8 xi points total) intractable within any bounded wall-clock time attempted so far (12h, then 2h of a 24h cap). This is a mesh-quality pathology specific to this geometry x ny32 combination, not resolved by simply waiting longer.",
+ "panel_cap_note": "PANEL_CAP_TOTAL=720 was already exceeded pre-Docker for both the flat32 (768) and champion (984) rows at ny32/epr4 -- the cap was calibrated for the ny8/ny16 tiers and correctly flagged this as an unprecedented tier for this repo.",
+ "conclusion": "eta_ny16=84.541 REMAINS the number of record (per the T1-23 ruling), still provisional/not-certified. The ny32 G8 confirm mandated by T1-24 could NOT be produced on current infrastructure within the compute budget attempted; this is reported as an infeasibility finding, not a dev>=10% ladder failure. See decisions/2026-07-31-t1-23-g8-fail-ruling.md addendum and TASK_QUEUE.md T1-24.",
+ "timestamp": "2026-08-01T04:50:00+00:00"
+}

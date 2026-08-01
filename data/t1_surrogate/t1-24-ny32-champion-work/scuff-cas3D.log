@@ -1,0 +1,30 @@
+08/01/26::02:51:31: scuff-cas3D running on 8086cad8c643:11 (08/01/26::02:51:31)
+08/01/26::02:51:31: Adding lattice basis vector (0.1,0,0).
+08/01/26::02:51:31:  Opened mesh file .//
+08/01/26::02:51:31:  Opened mesh file .//
+08/01/26::02:51:31:  Mem before straddlers: 36
+08/01/26::02:51:31:  Surface LowerSurface: 
+08/01/26::02:51:31:   324 straddlers normal to lattice vector #0
+08/01/26::02:51:31:   324 total straddlers 
+08/01/26::02:51:31: Surface LowerSurface: {Straddlers, ExteriorEdges}={324,330} {open}
+08/01/26::02:51:31:  Surface UpperSurface: 
+08/01/26::02:51:31:   64 straddlers normal to lattice vector #0
+08/01/26::02:51:31:   64 total straddlers 
+08/01/26::02:51:31: Surface UpperSurface: {Straddlers, ExteriorEdges}={64,70} {open}
+08/01/26::02:51:31: Flipped 240 panel normals to comport with region definitions.
+08/01/26::02:51:31: FC::P could not open file corr.scuffcache (skipping cache preload)
+08/01/26::02:51:31: FC::P could not open file flat.scuffcache (skipping cache preload)
+08/01/26::02:51:31: Read 8 Xi points from file xi.dat.
+08/01/26::02:51:31: Using a single (empty) geometrical transformation with label DEFAULT.
+08/01/26::02:51:32: Trying to allocate accelerator for (0,0) matrix-block assembly...
+08/01/26::02:51:32: ...success!
+08/01/26::02:51:32: Trying to allocate accelerator for (1,1) matrix-block assembly...
+08/01/26::02:51:32: ...success!
+08/01/26::02:51:35: Trying to allocate accelerator for (0,1) matrix-block assembly...
+08/01/26::02:51:35: ...success!
+08/01/26::02:51:35: Evaluating BZ integral by 
+08/01/26::02:51:35: Clenshaw-Curtis cubature, order 7: 08/01/26::02:51:35: Computing Casimir integrand at (Xi,kx)=(23.1495,-31.4159)
+08/01/26::02:51:35: Mem usage: 2728
+08/01/26::02:51:35: Assembling T1 at Xi=2.314946e+01...
+08/01/26::02:51:35: Assembling BEM matrix block (0,0)
+08/01/26::02:51:36:  Step 1: Contributions of innermost grid cells...
