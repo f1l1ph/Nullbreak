@@ -7,8 +7,30 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-07-31 (T1-23: G8-FAIL ruling + autopilot gate
-wiring + sweep-008 audit, CPU-only, no Docker). Per Filip's 2026-07-31
+**Last updated:** 2026-08-01 (T1-25: run-002 LAUNCHED, Docker). Applied
+both flagged pre-launch items from `docs/t1-run-002-design.md`:
+PARAM_BOUNDS["f"] was already `(0.28, 0.8)` (commit 0602b45, verified,
+no action needed); the CMA-ES resume/checkpoint bug was real and is now
+fixed (commit b12d1e5) — `run_search` pickles the actual `es` object to
+`es_state.pkl` after every `tell()` and resumes from it directly,
+instead of reconstructing a fresh object and replaying the deterministic
+ask sequence (which could fork the trajectory if a replayed eval's
+outcome flipped between attempts — the mechanism behind run-001's 7
+duplicate cache-hit rows). Added a launch-param mismatch guard + rebased
+summary.json's counts on the full eval cache (a resumed process no
+longer replays every historical eval). Rewrote the resume test to match
+the new no-full-replay semantics + added a mismatch-guard test; full
+fast suite 195 passed. Launched `python scripts/t1_cmaes.py --go --seed
+2 --out data/t1_cmaes/run-002 --max-evals 60` under `setsid` (PID
+2193811); meta line confirms seed=2/popsize=8/sigma0=0.3/max_evals=60/
+f=[0.28,0.8]; first SCUFF-EM container up within 15s. Est ~4.7-5.0 days
+per the design doc (tightening `f` does NOT speed the run up — see
+design doc for why). ONE-CONTAINER RULE: no other Docker work until
+`data/t1_cmaes/run-002/summary.json` exists. Diary:
+`diary/2026-08-01-run002-launch.md`.
+
+**Prior (2026-07-31, T1-23: G8-FAIL ruling + autopilot gate
+wiring + sweep-008 audit, CPU-only, no Docker):** (Per Filip's 2026-07-31
 directive ("Claude DECIDES — do not bounce back"), ruled on the
 run-001 G8 FAIL directly rather than asking: **does NOT block
 downstream use**. **η=84.541 (ny16) is now the champion number of
@@ -42,7 +64,7 @@ material-independence of that corner's mesh-shift bias was already
 confirmed in sweep-005 (1.02% error), and the row passes its v3.1
 prereg gate C (18.97% < 20% threshold). Recommended a cheap ny8
 companion run as non-blocking follow-up. Other 6 sweep-008 rows all
-pass QC cleanly. Diary: `diary/2026-07-31-t1-23-g8-ruling-autopilot-gate.md`.
+pass QC cleanly. Diary: `diary/2026-07-31-t1-23-g8-ruling-autopilot-gate.md`.)
 
 **Prior (2026-07-28, T1-14/T1-14b/T1-09 close-out, CPU-only):** (Run-001
 CMA-ES COMPLETE: hit its max_evals=60 budget (118 raw rows / 79

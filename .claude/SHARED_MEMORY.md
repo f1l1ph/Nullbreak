@@ -1499,3 +1499,30 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   `.claude/TASK_QUEUE.md` T1-24 closed out. Diagnostic evidence
   preserved at `data/t1_surrogate/t1-24-ny32-champion-work/` (not
   auto-deleted, for any future post-mortem).
+
+## 2026-08-01 — T1-25: run-002 LAUNCHED (Docker)
+- Both pre-launch items from docs/t1-run-002-design.md resolved before
+  launch: PARAM_BOUNDS["f"] was already (0.28, 0.8) (0602b45, verified
+  not a fresh edit); the CMA-ES resume/checkpoint bug (flagged since
+  2026-07-24, root cause of run-001's 7 duplicate cache-hit rows) is
+  now FIXED (b12d1e5) — scripts/t1_cmaes.py pickles the actual `es`
+  object after every tell() and resumes from that state directly
+  instead of replaying the deterministic ask sequence from x0 (which
+  could fork silently if a replayed eval's outcome flipped between
+  attempts). Launch-param mismatch guard added; summary.json now reads
+  off the full eval cache, not the in-process record list.
+- Tests updated: rewrote the resume test for the new no-full-replay
+  contract (simulates a mid-run crash, confirms no re-derivation of
+  completed evals), added a mismatch-guard test. Fast suite 195 passed.
+- LAUNCHED: `python scripts/t1_cmaes.py --go --seed 2 --out
+  data/t1_cmaes/run-002 --max-evals 60` under setsid, PID 2193811, log
+  data/t1_cmaes/run-002.log. meta line confirms seed=2/popsize=8/
+  sigma0=0.3/max_evals=60/f=[0.28,0.8]. First container up in ~15s.
+- MIKE relay: run-002 is a genuinely new CMA-ES search (seed=2, not a
+  resume of run-001), ~4.7-5.0 days estimated — tightening `f` does NOT
+  speed it up (geometry-error rejects were free; removing them just
+  shifts more of the fixed budget onto full-cost invocations). Nothing
+  to report until it's done or a fail-criterion trips (see design doc
+  §"Fail criteria"). ONE-CONTAINER RULE: no other Docker work until
+  data/t1_cmaes/run-002/summary.json exists.
+- Diary: diary/2026-08-01-run002-launch.md.
