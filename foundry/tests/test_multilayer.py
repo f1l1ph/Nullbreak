@@ -5,6 +5,7 @@ scuffgeo will be validated against), the four-region geometry file
 structure, and the frozen prereg's physics content.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -17,6 +18,12 @@ sys.path.insert(0, str(REPO / "foundry" / "src"))
 from lifshitz_ref import EPS, lifshitz_E_per_A               # noqa: E402
 from lifshitz_multilayer import lifshitz_coated_E_per_A      # noqa: E402
 import run_multilayer_batch as ml                            # noqa: E402
+
+
+def _wd_from_docker_cmd(cmd):
+    """Recover the host workdir SCUFF-EM mounted from a `docker run` argv
+    (the ["-v", f"{wd}:/work", ...] entry), mirroring run_one_layered."""
+    return Path(cmd[cmd.index("-v") + 1].split(":/work", 1)[0])
 
 
 def test_coated_limits_reproduce_half_spaces():
@@ -83,3 +90,90 @@ def test_dry_run_green(tmp_path, monkeypatch):
     assert ml.dry_run() == 0
     assert (tmp_path / "prereg.json").exists()
     assert ml.dry_run() == 0                         # verify path
+
+
+def test_run_one_layered_failure_saves_diagnostic_log(tmp_path, monkeypatch):
+    """A failing container must not vanish silently: the log written
+    inside the (about-to-be-deleted) workdir has to survive as an
+    artifact, and the raised error must surface its content."""
+    monkeypatch.setattr(ml, "FAIL_DIR", tmp_path / "failures")
+
+    def fake_run(cmd, check=True, timeout=None):
+        wd = _wd_from_docker_cmd(cmd)
+        (wd / "log").write_text(
+            "gmsh: error 'Unable to open file iface.geo'\n"
+            "scuff-cas3D never started\n")
+        raise subprocess.CalledProcessError(1, cmd)
+
+    monkeypatch.setattr(ml.subprocess, "run", fake_run)
+    with pytest.raises(RuntimeError) as excinfo:
+        ml.run_one_layered("Au", "Si", 10.0, 0.0, timeout=5, run_id="ML1f-test")
+
+    assert "Unable to open file iface.geo" in str(excinfo.value)
+    saved = list((tmp_path / "failures").glob("ML1f-test-*.log"))
+    assert len(saved) == 1
+    assert "Unable to open file iface.geo" in saved[0].read_text()
+
+
+def test_run_one_layered_failure_without_log_still_saves_placeholder(
+        tmp_path, monkeypatch):
+    monkeypatch.setattr(ml, "FAIL_DIR", tmp_path / "failures")
+
+    def fake_run(cmd, check=True, timeout=None):
+        raise subprocess.CalledProcessError(1, cmd)   # container never ran
+
+    monkeypatch.setattr(ml.subprocess, "run", fake_run)
+    with pytest.raises(RuntimeError):
+        ml.run_one_layered("Au", "Si", 10.0, 0.0, timeout=5, run_id="ML2f-test")
+
+    saved = list((tmp_path / "failures").glob("ML2f-test-*.log"))
+    assert len(saved) == 1
+    assert "no log file" in saved[0].read_text()
+
+
+def test_run_one_layered_timeout_saves_diagnostic(tmp_path, monkeypatch):
+    monkeypatch.setattr(ml, "FAIL_DIR", tmp_path / "failures")
+
+    def fake_run(cmd, check=True, timeout=None):
+        wd = _wd_from_docker_cmd(cmd)
+        (wd / "log").write_text("scuff-cas3D: still integrating xi=...\n")
+        raise subprocess.TimeoutExpired(cmd, timeout)
+
+    monkeypatch.setattr(ml.subprocess, "run", fake_run)
+    with pytest.raises(RuntimeError) as excinfo:
+        ml.run_one_layered("Au", "Si", 10.0, 1.0, timeout=1, run_id="ML3-test")
+
+    assert "still integrating" in str(excinfo.value)
+    saved = list((tmp_path / "failures").glob("ML3-test-*.log"))
+    assert len(saved) == 1
+
+
+def test_run_one_layered_keyboard_interrupt_reraised_after_saving_log(
+        tmp_path, monkeypatch):
+    """Ctrl+C must still stop the batch (KeyboardInterrupt propagates
+    unwrapped) — but the diagnostic still has to be captured first."""
+    monkeypatch.setattr(ml, "FAIL_DIR", tmp_path / "failures")
+
+    def fake_run(cmd, check=True, timeout=None):
+        wd = _wd_from_docker_cmd(cmd)
+        (wd / "log").write_text("scuff-cas3D: xi=1.2e10\n")
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(ml.subprocess, "run", fake_run)
+    with pytest.raises(KeyboardInterrupt):
+        ml.run_one_layered("Au", "Si", 10.0, 0.0, timeout=5, run_id="ML4f-test")
+
+    saved = list((tmp_path / "failures").glob("ML4f-test-*.log"))
+    assert len(saved) == 1
+    assert "xi=1.2e10" in saved[0].read_text()
+
+
+def test_run_one_layered_failure_default_run_id(tmp_path, monkeypatch):
+    monkeypatch.setattr(ml, "FAIL_DIR", tmp_path / "failures")
+    monkeypatch.setattr(ml.subprocess, "run",
+                        lambda cmd, check=True, timeout=None: (_ for _ in ())
+                        .throw(subprocess.CalledProcessError(1, cmd)))
+    with pytest.raises(RuntimeError):
+        ml.run_one_layered("Au", "Si", 10.0, 0.0, timeout=5)   # no run_id
+    saved = list((tmp_path / "failures").glob("row-*.log"))
+    assert len(saved) == 1

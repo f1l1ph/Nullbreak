@@ -70,6 +70,7 @@ MIN_COAT_NM = pm.MIN_FEATURE_NM        # coating under grooves >= 5 nm
 OUT = REPO / "data" / "t1_surrogate" / "multilayer-batch.jsonl"
 PREREG = REPO / "data" / "t1_surrogate" / "multilayer-batch-prereg.json"
 PIDFILE = REPO / "data" / "t1_surrogate" / "multilayer-batch.pid"
+FAIL_DIR = REPO / "data" / "t1_surrogate" / "multilayer-batch-failures"
 G1_LO = 0.5
 
 # measured single-material eta anchors at (50 nm, lod 1, hod 1.0, ny8):
@@ -136,7 +137,20 @@ def stack_params(t_nm, hod=HOD, gap_nm=GAP_NM):
     return d_um, iface_disp_um
 
 
-def run_one_layered(coat, sub, t_nm, hod, timeout=10800):
+def _save_failure_log(wd, run_id):
+    """Copy the container log out of a doomed TemporaryDirectory before
+    cleanup. Returns the saved path (log content may be empty if the
+    container never got far enough to write anything)."""
+    log_txt = (wd / "log").read_text() if (wd / "log").exists() else (
+        "(no log file — container exited before writing one)\n")
+    FAIL_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
+    diag_path = FAIL_DIR / f"{run_id or 'row'}-{ts}.log"
+    diag_path.write_text(log_txt)
+    return diag_path, log_txt
+
+
+def run_one_layered(coat, sub, t_nm, hod, timeout=10800, run_id=None):
     """One SCUFF eval of a coated row (hod=0 -> the flat-stack baseline).
     Hardened per the 2026-07-18 incidents: cidfile kill, peak RSS,
     FIPPI warning count."""
@@ -162,23 +176,31 @@ def run_one_layered(coat, sub, t_nm, hod, timeout=10800):
         (wd / "xi.dat").write_text("\n".join(f"{x:.10e}" for x in xi) + "\n")
         inner = (
             "set -e; "
-            "gmsh -2 corr.geo -format msh2 -o corr.msh >/dev/null 2>&1; "
-            "gmsh -2 iface.geo -format msh2 -o iface.msh >/dev/null 2>&1; "
-            "gmsh -2 flat.geo -format msh2 -o flat.msh >/dev/null 2>&1; "
+            "gmsh -2 corr.geo -format msh2 -o corr.msh >log 2>&1; "
+            "gmsh -2 iface.geo -format msh2 -o iface.msh >>log 2>&1; "
+            "gmsh -2 flat.geo -format msh2 -o flat.msh >>log 2>&1; "
             "TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; "
             "$TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat "
-            f"--BZIMethod CC --BZIOrder {s2.BZI_ORDER} --FileBase run >log 2>&1")
+            f"--BZIMethod CC --BZIOrder {s2.BZI_ORDER} --FileBase run >>log 2>&1")
         cid = wd / "cid"
         try:
             subprocess.run(["docker", "run", "--rm", f"--cidfile={cid}",
                             "-v", f"{wd}:/work", "-w", "/work",
                             s2.SCUFF_IMAGE, "bash", "-lc", inner],
                            check=True, timeout=timeout)
-        except (subprocess.TimeoutExpired, subprocess.CalledProcessError,
-                KeyboardInterrupt):
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
             if cid.exists():
                 subprocess.run(["docker", "kill", cid.read_text().strip()],
                                capture_output=True)
+            diag_path, log_txt = _save_failure_log(wd, run_id)
+            raise RuntimeError(
+                f"{type(exc).__name__}: {exc} — container log saved to "
+                f"{diag_path}\n--- log tail ---\n{log_txt[-2000:]}") from exc
+        except KeyboardInterrupt:
+            if cid.exists():
+                subprocess.run(["docker", "kill", cid.read_text().strip()],
+                               capture_output=True)
+            _save_failure_log(wd, run_id)
             raise
         log_txt = (wd / "log").read_text() if (wd / "log").exists() else ""
         mrss = re.search(r"Maximum resident set size \(kbytes\): (\d+)",
@@ -354,7 +376,7 @@ def main() -> int:
             continue
         try:
             r = run_one_layered(coat, sub, t_nm, hod,
-                                timeout=row_timeout(COST_EST_S))
+                                timeout=row_timeout(COST_EST_S), run_id=rid)
         except Exception as exc:  # noqa: BLE001
             print(f"{rid}: ROW FAILED ({type(exc).__name__}: {exc}) — "
                   "continuing", flush=True)
