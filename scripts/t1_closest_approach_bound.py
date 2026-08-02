@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""T1 closest-approach (Lifshitz) bound on the corrugation enhancement eta.
+
+RIGOROUS CEILING
+----------------
+For two disjoint bodies of ordinary passive NONMAGNETIC media (eps(i xi) >= 1,
+mu = 1) at T = 0, the zero-point interaction energy obeys
+
+    |E| is monotonically non-decreasing under (a) enlarging either body and
+    (b) increasing either body's permittivity.
+
+Proof chain (see the 2026-08-02 theorist note):
+  * Kenneth & Klich, PRB 78, 014103 (2008) [arXiv:0707.4017], Lemma B.1:
+    T = sqrt(chi) xi^2 [1 + xi^2 sqrt(chi) G0 sqrt(chi)]^-1 sqrt(chi) > 0.
+  * hence T^-1 = chi^-1/xi^2 + G0  =>  T is operator-monotone in chi;
+    Omega subset Omega' => chi <= chi' => T <= T'.
+  * N = T_A G_AB T_B G_BA is isospectral to M = B^dagger B >= 0, and
+    T_B <= T_B' => M <= M' => (Weyl monotonicity) lambda_k(M) <= lambda_k(M')
+    => -tr ln(1 - M) <= -tr ln(1 - M') pointwise in xi.
+  * E = (hbar c / 2 pi) int dkappa log det(1 - N)   [Rahi, Emig, Graham,
+    Jaffe & Kardar, PRD 80, 085021 (2009), Eq. (V.16)].
+
+A corrugated plate whose closest approach to the flat counter-plate is s_min
+is contained in the half-space at distance s_min, so
+
+    eta <= eta_max(d, s_min, material) = |E_flat,m(s_min)| / |E_flat,m(d)|
+                                       = (d/s_min)^3 * rho_m(s_min)/rho_m(d)
+
+with rho_m(s) = |E_flat,m(s)| / |E_PEC(s)| the Lifshitz material factor.
+
+Asymptotically SATURATED (PEC/Dirichlet) in the short-period limit:
+T. Emig, A. Hanke, R. Golestanian & M. Kardar, PRA 67, 022114 (2003), Eq. (41),
+citing T. Emig, EPL 62, 466 (2003) [cond-mat/0206585].
+
+SCOPE / where the bound is VOID: magnetic (mu != 1) or gain media, nonzero
+temperature is fine but must be applied consistently to both sides, and the
+statement is about the two-body INTERACTION energy (self-energies cancel).
+
+Usage:
+    python scripts/t1_closest_approach_bound.py            # design table + gate
+    python scripts/t1_closest_approach_bound.py --check    # gate all canonical rows
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "foundry" / "src"))
+
+from lifshitz_ref import EPS, lifshitz_E_per_A, pec  # noqa: E402
+
+_GRID = np.geomspace(2.0, 300.0, 60)
+_TAB: dict[str, np.ndarray] = {}
+
+
+def E_flat(material: str, s_nm: float) -> float:
+    """|E/A| (J/m^2) of flat half-spaces of `material` at gap s_nm, Lifshitz.
+
+    Log-log interpolated on a 60-point grid over [2, 300] nm; interpolation
+    error vs. a direct quadrature is <= 0.02% across the grid.
+    """
+    if material not in _TAB:
+        _TAB[material] = np.log(np.array(
+            [abs(lifshitz_E_per_A(s * 1e-9, EPS[material])) for s in _GRID]))
+    return float(np.exp(np.interp(np.log(s_nm), np.log(_GRID), _TAB[material])))
+
+
+def s_min_nm(gap_nm: float, hod: float) -> float:
+    """True minimum surface separation for a profile of depth h/d = hod."""
+    return gap_nm * (1.0 - hod / 2.0)
+
+
+def eta_max(gap_nm: float, hod: float, material: str) -> float:
+    """Rigorous closest-approach ceiling on eta = |E_corr(d)|/|E_flat,m(d)|."""
+    s = s_min_nm(gap_nm, hod)
+    if s <= 0.0:
+        raise ValueError(f"hod={hod} at d={gap_nm} nm implies contact (s_min<=0)")
+    return E_flat(material, s) / E_flat(material, gap_nm)
+
+
+def rho(material: str, s_nm: float) -> float:
+    """Lifshitz material factor |E_flat,m(s)| / |E_PEC(s)|."""
+    return E_flat(material, s_nm) / abs(pec(s_nm * 1e-9))
+
+
+def eta_pfa_material(profile, gap_nm: float, material: str) -> float:
+    """Derjaguin/PWS reference computed with the REAL-MATERIAL flat energy.
+
+    This is Emig et al. PRA 67, 022114 (2003) Eq. (24) evaluated with the
+    same material's flat-plate energy as the pair potential, i.e. the honest
+    PFA for a dispersive mirror. `Profile.eta_pfa()` instead uses PEC d^-3
+    local-gap scaling, which bundles material dispersion into the ratio.
+    """
+    y, z = profile.dense()
+    dy = np.diff(y)
+    zmid = 0.5 * (z[1:] + z[:-1])
+    local = gap_nm * (1.0 - zmid)
+    vals = np.array([E_flat(material, s) for s in local])
+    return float(np.sum(dy * vals) / profile.lod / E_flat(material, gap_nm))
+
+
+def check_rows(path: Path) -> int:
+    rows = json.load(open(path))["corrugated_rows"]
+    bad = []
+    n = 0
+    worst = (0.0, "")
+    for r in rows:
+        if not r.get("eta") or not r.get("hod"):
+            continue
+        if r.get("qc_status") not in ("ok", "QC_FLAG"):
+            continue
+        try:
+            emax = eta_max(r["gap_nm"], r["hod"], r["material"])
+        except ValueError:
+            continue
+        frac = r["eta"] / emax
+        n += 1
+        if frac > worst[0]:
+            worst = (frac, r["run_id"])
+        if frac > 1.0:
+            bad.append((r["run_id"], r["eta"], emax))
+    print(f"G-CA gate: {n} rows checked, {len(bad)} above the ceiling")
+    print(f"  worst    : {worst[1]} at {worst[0]:.1%} of eta_max")
+    for rid, e, m in bad:
+        print(f"  VIOLATION: {rid} eta={e:.3f} > eta_max={m:.3f}  (BUG, not a result)")
+    return 1 if bad else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true",
+                    help="gate data/t1_surrogate/canonical-rows.json")
+    args = ap.parse_args()
+    if args.check:
+        return check_rows(ROOT / "data" / "t1_surrogate" / "canonical-rows.json")
+
+    print("rho_m(s) = |E_flat,m(s)| / |E_PEC(s)|")
+    print(f"{'s nm':>8} {'Au':>8} {'Si':>8} {'SiO2':>8}")
+    for s in (5.0, 5.146143, 6.0, 10.0, 25.0, 50.0, 100.0):
+        print(f"{s:8.3f} {rho('Au', s):8.4f} {rho('Si', s):8.4f} {rho('SiO2', s):8.4f}")
+
+    print("\neta_max at the 5 nm fab floor (s_min = 5 nm):")
+    print(f"{'d nm':>6} {'PEC (d/s)^3':>12} {'Au':>9} {'Si':>9} {'SiO2':>9}")
+    for d in (10, 15, 20, 25, 50, 75, 100):
+        print(f"{d:6g} {(d / 5.0) ** 3:12.1f} "
+              f"{eta_max(d, 2 * (1 - 5.0 / d), 'Au'):9.1f} "
+              f"{eta_max(d, 2 * (1 - 5.0 / d), 'Si'):9.1f} "
+              f"{eta_max(d, 2 * (1 - 5.0 / d), 'SiO2'):9.1f}")
+
+    hod = 1.79415427644803
+    print(f"\nCMA-ES run-001 champion: d=50 nm, hod={hod}, Au")
+    print(f"  s_min   = {s_min_nm(50.0, hod):.6f} nm")
+    print(f"  eta_max = {eta_max(50.0, hod, 'Au'):.3f}")
+    for eta in (84.541, 76.564):
+        print(f"  eta={eta:7.3f} -> {eta / eta_max(50.0, hod, 'Au'):.1%} of ceiling")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
