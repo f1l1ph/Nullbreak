@@ -97,12 +97,44 @@ competing screening reading predicts ~0.3–0.5, ~5× apart, so the run
 cannot return ambiguous. Either outcome settles the G-PFA gate's
 calibration.
 
-**Open / flagged, not done:** the P1 c-law fit
-(`η = 1.816·η_pfa^0.661`, `docs/p1-c-law-grade.md`) is fitted against the
-PEC-scaled `eta_pfa`, so its sub-linear exponent is at least partly the
-material factor, not a diffraction law — **needs re-fitting against
-`eta_pfa_material`**, own task, NOT done here. Same for "PFA breakdown"
-language across `docs/` — hold until the PEC run rules.
+**T1-27 c-law re-fit — DONE same session.** The sub-linear c-law is
+**mostly a material artifact**: re-fitting on the completed run-001
+(22 deep evals, vs the doc's 11-point snapshot) moves the exponent
+**0.673 → 0.949** (95% CI [0.913, 0.985]) and R² **0.969 → 0.993** when
+the reference changes from PEC-scaled `eta_pfa` to `eta_pfa_material`.
+Against the correct PFA, η is very nearly **proportional** to the
+local-additive prediction; a genuine ~5% sub-linearity survives (CI
+excludes 1.0). **Constant-c is resurrected with the right reference**:
+`g_MAT = 1.579 ± 0.051` (**cv 3.3%**) vs `g_PEC` cv 16.7% — 5× less
+scatter (this does NOT contradict the feasibility-batch "constant-c
+dead" note further down; that used the PEC reference).
+`η ≈ 1.58·eta_pfa_material` is worth testing as a surrogate feature.
+**Extrapolation to the bound corner is now FORBIDDEN, not just
+optimistic**: corner geometry hod=1.8/f=0.7818/α=89.5/r=5.0 gives
+`eta_pfa_PEC = 698.7` (reproduces the documented ≈697) but the MAT-fit
+extrapolates to 175.7 and constant-g_MAT to 189.6, **both above the
+proven G-CA ceiling 168.20**. Mechanism: PFA fill
+(`eta_pfa_material/eta_max`) is 0.18–0.42 at every deep eval (headroom
+2.4–5.4×, bound never binds) but **0.714 at the corner**, permitting
+only `g_MAT ≤ 1.401` < the measured 1.579 — **magnitude and
+non-additivity trade**, answering 2026-07-23 design rule 4 in the
+negative for the high-duty corner. **Grade:** the frozen T1-15 P1
+(η≈150 [129,174]) had a partly **impossible** CI (174 > 168.20);
+T1-17's revision 125 [110,145] is feasible and stands, though the
+PEC-fit extrapolates plausibly *for the wrong reason*. **The
+extrapolation exercise is largely superseded — the family maximum is
+known exactly and fit-free: η ≤ 168.20.** Deliverables:
+`scripts/t1_claw_refit.py` + ADDENDUM in `docs/p1-c-law-grade.md`
+(§1-5 preserved). Also vectorised a Python-loop perf bug in
+`E_flat` (values bit-identical).
+
+**Still open / NOT done:** the G-PFA QC gate
+(`profile_mesh.g_pfa_check`, "suspect above 1.3×") is calibrated on the
+PEC reference — on `g_MAT` the deep evals sit at 1.42–1.65, so **every
+deep row would trip a 1.3 threshold**. Re-calibrate against
+`eta_pfa_material` (or the G-CA ceiling, the principled choice) once
+T1-26's PEC-limit run measures the diffraction factor directly. Same
+for "PFA breakdown" language across `docs/` — hold until that run rules.
 
 Housekeeping: merged a duplicate bound script into
 `t1_closest_approach_bound.py` (deleted `t1_eta_max_bound.py`); added a

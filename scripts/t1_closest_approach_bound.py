@@ -59,16 +59,19 @@ _GRID = np.geomspace(2.0, 300.0, 60)
 _TAB: dict[str, np.ndarray] = {}
 
 
-def E_flat(material: str, s_nm: float) -> float:
+def E_flat(material: str, s_nm):
     """|E/A| (J/m^2) of flat half-spaces of `material` at gap s_nm, Lifshitz.
 
     Log-log interpolated on a 60-point grid over [2, 300] nm; interpolation
-    error vs. a direct quadrature is <= 0.02% across the grid.
+    error vs. a direct quadrature is <= 0.025% across the grid. Accepts a
+    scalar or an array (vectorised -- eta_pfa_material evaluates it at
+    every point of a dense profile polyline).
     """
     if material not in _TAB:
         _TAB[material] = np.log(np.array(
             [abs(lifshitz_E_per_A(s * 1e-9, EPS[material])) for s in _GRID]))
-    return float(np.exp(np.interp(np.log(s_nm), np.log(_GRID), _TAB[material])))
+    out = np.exp(np.interp(np.log(s_nm), np.log(_GRID), _TAB[material]))
+    return float(out) if np.isscalar(s_nm) or np.ndim(s_nm) == 0 else out
 
 
 def s_min_nm(gap_nm: float, hod: float) -> float:
@@ -101,7 +104,7 @@ def eta_pfa_material(profile, gap_nm: float, material: str) -> float:
     dy = np.diff(y)
     zmid = 0.5 * (z[1:] + z[:-1])
     local = gap_nm * (1.0 - zmid)
-    vals = np.array([E_flat(material, s) for s in local])
+    vals = E_flat(material, local)
     return float(np.sum(dy * vals) / profile.lod / E_flat(material, gap_nm))
 
 
