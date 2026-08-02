@@ -9,6 +9,11 @@ date: 2026-07-09
 
 Session logs. Newest first.
 
+## 2026-08
+
+- [[2026-08-02-theorist-eta-ceiling]] — Theorist: the closest-approach η ceiling becomes a THEOREM (Kenneth–Klich 2008 Lemma B.1 + Weyl monotonicity; void for μ≠1) — supersedes the 2026-07-23 (d/s_floor)³ heuristic, which was PEC-scaled and 5.9× optimistic (real Au keeps 6.0% of PEC at 5 nm): ceiling 168× not 1000×, champion at 50.3% not 8.5%, ≤1.99× left from shape. Absolute ceiling is INDEPENDENT of mean gap d ⇒ η partly illusory, material (33×) not shape is binding. G-CA gate 166/166. Emig kH branch verified (crossing kH=0.886) but out of regime at our amplitudes — provably, it violates the new bound. `eta_pfa` is PEC-scaled ⇒ champion is +70% ABOVE material-correct PFA, not 69% below; frozen as a sign prediction, PEC-limit rerun pre-registered (NOT run)
+- [[2026-08-01-run002-launch]] — T1-25: run-002 LAUNCHED (seed 2, 60 evals, ~4.7-5.0 d); es-checkpoint bug fixed (pickles the actual CMA-ES object after every tell() instead of replaying the ask sequence — the replay could fork silently when an eval's outcome flipped, the mechanism behind run-001's 7 duplicate rows) + launch-param mismatch guard; ONE-CONTAINER RULE in force until run-002/summary.json exists
+
 ## 2026-07
 
 - [[2026-07-31-t1-23-g8-ruling-autopilot-gate]] — T1-23: G8-FAIL ruling (Claude-decided, does NOT block downstream use — η=84.541 ny16 supersedes 76.564 ny8 as provisional record); wired check-champion-stable.py into t1_autopilot.sh stage 4 + fixed a budget-exhaustion bug it surfaced (plain N-rule held forever on a finished-but-recently-improving run); sweep-008 SiO2 hod1.6 row QC-audited — no ny8 G8 companion exists for this geometry, ruled provisional trust via slope-regime + material-independence precedent

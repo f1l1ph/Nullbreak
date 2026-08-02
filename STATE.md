@@ -7,7 +7,111 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-01 (T1-25: run-002 LAUNCHED, Docker). Applied
+**Last updated:** 2026-08-02 (Theorist: η ceiling is now a THEOREM;
+`eta_pfa` found materially confounded. CPU-only, NO Docker — run-002
+still owns the container, untouched, ~27 h in at write-up).
+
+**HEADLINE — the G-CA bound.** The corrugation enhancement obeys a
+rigorous *closest-approach* ceiling: **`eta ≤ eta_max = |E_flat,m(s_min)|
+/ |E_flat,m(d)| = (d/s_min)³·ρ(s_min)/ρ(d)`**, i.e. *no corrugation of
+any shape can beat a flat plate of the same material moved in to the
+closest-approach distance*. Proved (not conjectured) from **Kenneth &
+Klich, PRB 78, 014103 (2008), Lemma B.1** (`T⁻¹ = χ⁻¹/ξ² + G₀` ⇒ T
+operator-monotone in χ) + Weyl monotonicity on the isospectral positive
+`M`, over the RGEJK `E = (ħc/2π)∫dκ log det(1−N)` master formula.
+Hypotheses: T=0, local isotropic passive, **μ = 1**, two-body
+interaction, same material both sides. **VOID for μ≠1 or gain media**
+(the magnetic term is a negative operator after Wick rotation — Boyer
+repulsion). Asymptotically **saturated** (Emig 2003 Eq. 41), so the
+functional form cannot be improved. NB the Kenneth–Klich *2006* /
+Bachas *2007* attraction theorems require a **mirror-symmetric** pair
+and do **not** apply here — do not cite them for monotonicity.
+Implemented + gated: `scripts/t1_closest_approach_bound.py --check`
+(**G-CA**), **166/166 measured rows pass** (61 canonical + 105 CMA-ES
+evals), worst 82.4%. Recommended as standing CI — a row above `eta_max`
+is a solver BUG, the static analogue of the F3 convention.
+
+**This supersedes the 2026-07-23 `η ≲ (d/s_floor)³` heuristic, which was
+5.9× too optimistic** — it is PEC scaling on a real-material problem.
+Root cause: that report *guessed* `ρ_Au ≈ 0.18` at s_min (flagged as
+extrapolated below Table B's 10 nm floor); computed directly it is
+**0.0614** at 5.146 nm (5 s.f. converged, <1% Drude-vs-plasma
+sensitivity). **Corrected ceiling at Au/50 nm: 168×, not 1000×. The
+champion (η = 84.541) is at 50.3% of it, not 8.5%** — headroom ×1.87,
+so **≤1.99× remains from shape**. Corrected scaling law
+`eta_max ≈ (d/s_floor)^2.2` (Au is plasma-dominated below ~22 nm), not
+`^3`. "10 nm is structurally starved" survives and strengthens: 4.4×,
+not 8×. (Also: the brief's "s_min ≈ 5.8 nm" is the OLDER n=31 champion;
+the current one is at **5.146143 nm** — worth 197 vs 158 in eta_max.)
+
+**Strategically the biggest item: the absolute ceiling is INDEPENDENT of
+the mean gap d.** Since `s_min ≥ 5 nm`, every family ceiling collapses to
+`|E_flat,m(5 nm)|` = **2.073e-4 J/m² (Au)**, 2.317e-4 (Si), 5.509e-5
+(SiO₂), vs 3.467e-3 (PEC, any passive nonmagnetic material). So **η is a
+partly illusory objective** — raising `d` inflates it by weakening its
+own denominator, not by producing more negative energy; keep dual-
+reporting absolute |E/A|. And **material, not shape, is binding**: shape
+≤1.99×, material 33× (Au is 16.7× below PEC at 5 nm). This is a
+first-principles argument for weighting **T1-ML** over further trapezoid
+search — with the μ≠1 caveat attached, which cuts both ways (the theorem
+neither forbids nor protects a magnetic metamaterial).
+
+**`eta_pfa` is materially confounded — do not trust "PFA breakdown"
+claims.** `Profile.eta_pfa()` uses PEC `d³/(d−z)³` scaling while η is
+normalised to a **real-material** flat baseline, so `g = η/eta_pfa`
+multiplies two unrelated effects. The material-aware PFA (Emig Eq. 24
+with the same material's flat Lifshitz energy) factors it exactly:
+champion **dispersion 0.183 × diffraction 1.700**. **The champion is
++70% ABOVE PFA, not 69% below**; 19/22 canonical sinusoid rows have a
+diffraction factor > 1 (median 1.55), and it is *largest* for the deep
+grooves the 2026-07-23 report called most screened. Sharpest
+diagnostic: `eta_pfa = 271.92` at the champion **exceeds the proven
+ceiling 158.35** — a reference that violates a theorem is not a valid
+reference. **NOT acted on in docs yet** (it is arithmetic on an
+approximation): frozen instead as a **sign prediction** in the Task-3
+pre-registration.
+
+**Emig et al. cross-check (existing data only, no runs).** Citations
+verified (PRL 87, 260402 (2001); PRA 67, 022114 (2003)). Convention
+pinned: their `x = H/λ` with H the MEAN gap ⇒ `kH = 2π/lod`; the prior
+"kd ≳ 1" rule of thumb is quantitatively right, exact PFA crossing
+**kH = 0.886**. Sign and trend match our data — the 2026-07-23 mechanism
+ID is correct — but at our amplitudes (`a/λ` up to 3.2) their 2nd-order
+formula over-predicts **2.5–6×** and, extrapolated, **violates the G-CA
+bound in 2 rows**: a clean out-of-regime proof, not a judgement call.
+**Correction: the "g>1 requires lod ≲ 0.5" pattern is ordered by
+AMPLITUDE, not period** (every g>1 row has hod ≤ 1.0; every hod ≥ 1.3 row
+has g ≤ 0.98) — this **undermines design rule 1** of the 2026-07-23
+report; rules 2–4 untouched. First enhancement-direction anchor for
+`docs/s2-benchmark.md` Table D (currently reduction-direction only).
+
+**Task 3 — PEC-limit rerun PRE-REGISTERED ONLY, NOT RUN.**
+`docs/t1-pec-limit-prereg.md` (frozen) + `scripts/t1_pec_limit.py`
+(dry-run verified; refuses to run while the container is busy or before
+run-002 writes `summary.json`). Champion geometry verbatim, verify tier
+(ny16/epr4), **material the only changed variable**. Frozen: **P2 (load-
+bearing, a SIGN prediction) `g_PEC > 1`**, P1 `g_PEC = 1.70 [1.3, 2.2]`,
+P3 `η_PEC = 462 [354, 598]`, P4 QC `E_flat,PEC/E_flat,Au = 2.813 ±10%`
+(run flat FIRST so a P4 failure aborts cheaply). Falsifier named: the
+competing screening reading predicts ~0.3–0.5, ~5× apart, so the run
+cannot return ambiguous. Either outcome settles the G-PFA gate's
+calibration.
+
+**Open / flagged, not done:** the P1 c-law fit
+(`η = 1.816·η_pfa^0.661`, `docs/p1-c-law-grade.md`) is fitted against the
+PEC-scaled `eta_pfa`, so its sub-linear exponent is at least partly the
+material factor, not a diffraction law — **needs re-fitting against
+`eta_pfa_material`**, own task, NOT done here. Same for "PFA breakdown"
+language across `docs/` — hold until the PEC run rules.
+
+Housekeeping: merged a duplicate bound script into
+`t1_closest_approach_bound.py` (deleted `t1_eta_max_bound.py`); added a
+`!data/research/` .gitignore negation so agent reports are versioned
+(the 2026-07-23 reports had never been committed at all). Full fast
+suite **200 passed**. Commits `6843fd6` + `1d2e781`. Diary:
+`diary/2026-08-02-theorist-eta-ceiling.md`.
+
+**Prior (2026-08-01, T1-25: run-002 LAUNCHED, Docker):** (Applied
 both flagged pre-launch items from `docs/t1-run-002-design.md`:
 PARAM_BOUNDS["f"] was already `(0.28, 0.8)` (commit 0602b45, verified,
 no action needed); the CMA-ES resume/checkpoint bug was real and is now
@@ -27,7 +131,7 @@ f=[0.28,0.8]; first SCUFF-EM container up within 15s. Est ~4.7-5.0 days
 per the design doc (tightening `f` does NOT speed the run up — see
 design doc for why). ONE-CONTAINER RULE: no other Docker work until
 `data/t1_cmaes/run-002/summary.json` exists. Diary:
-`diary/2026-08-01-run002-launch.md`.
+`diary/2026-08-01-run002-launch.md`.)
 
 **Prior (2026-07-31, T1-23: G8-FAIL ruling + autopilot gate
 wiring + sweep-008 audit, CPU-only, no Docker):** (Per Filip's 2026-07-31
