@@ -1526,3 +1526,29 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   §"Fail criteria"). ONE-CONTAINER RULE: no other Docker work until
   data/t1_cmaes/run-002/summary.json exists.
 - Diary: diary/2026-08-01-run002-launch.md.
+
+## 2026-08-02 — T1-ML CPU fix: container-log-swallowing bug (no Docker)
+- `run_one_layered()` in scripts/run_multilayer_batch.py was re-raising
+  the subprocess `CalledProcessError` before reading the container log,
+  and `tempfile.TemporaryDirectory()` deleted the workdir on the way
+  out — so the 8/8 batch failure from the original run had zero
+  diagnostic evidence, only "exit status 1". FIXED (7d53fe0): the
+  `except` block now saves the log to
+  `data/t1_surrogate/multilayer-batch-failures/<run_id>-<ts>.log`
+  before cleanup, and the raised `RuntimeError` includes the log tail.
+  Also found the three `gmsh` calls inside the container script were
+  redirected to `/dev/null 2>&1` (not the log) — if gmsh itself failed
+  (plausible for a same-shaped error across the whole 4-material grid),
+  its stderr was never captured even before the tempdir was deleted.
+  Now all gmsh + scuff-cas3D output appends into one `log` file.
+  KeyboardInterrupt still propagates unwrapped (batch-stopping Ctrl+C
+  preserved) but the log is saved first.
+- 6 new tests in foundry/tests/test_multilayer.py mock `subprocess.run`
+  to hit the failure/timeout/no-log/interrupt/default-run_id paths —
+  no Docker invoked. Full fast suite: 218 passed, 1 skipped, 2
+  pre-existing failures in ignition/tests/test_s1_vdb.py (T2 track,
+  unrelated — confirmed via git log/status).
+- Still open: the actual root cause of the original 8/8 failure is
+  unknown until the batch is retried with the fixed diagnostics —
+  queued behind run-002 per the one-container rule. See TASK_QUEUE.md
+  T1-ML for the resolution note.
