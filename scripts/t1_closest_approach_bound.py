@@ -105,26 +105,61 @@ def eta_pfa_material(profile, gap_nm: float, material: str) -> float:
     return float(np.sum(dy * vals) / profile.lod / E_flat(material, gap_nm))
 
 
-def check_rows(path: Path) -> int:
-    rows = json.load(open(path))["corrugated_rows"]
-    bad = []
-    n = 0
-    worst = (0.0, "")
-    for r in rows:
+def abs_ceiling(material: str, s_floor_nm: float = 5.0) -> float:
+    """|E/A| ceiling in ABSOLUTE terms -- INDEPENDENT of the mean gap d.
+
+    s_min >= s_floor and |E_flat,m| decreases with gap, so every family
+    ceiling collapses to |E_flat,m(s_floor)| no matter which mean gap is
+    chosen. Raising d inflates eta only by weakening its denominator, it
+    does not buy more negative energy.
+    """
+    return E_flat(material, s_floor_nm)
+
+
+def _iter_measured():
+    """(label, material, gap_nm, hod, eta) over EVERY measured row we hold:
+    the canonical sweep rows plus every successful CMA-ES eval."""
+    canon = json.loads(
+        (ROOT / "data/t1_surrogate/canonical-rows.json").read_text())
+    for r in canon["corrugated_rows"]:
         if not r.get("eta") or not r.get("hod"):
             continue
         if r.get("qc_status") not in ("ok", "QC_FLAG"):
             continue
+        yield (r["run_id"], r["material"], float(r["gap_nm"]),
+               float(r["hod"]), float(r["eta"]))
+    for run in ("run-001", "run-002"):
+        path = ROOT / "data/t1_cmaes" / run / "evals.jsonl"
+        if not path.exists():
+            continue
+        for ln in path.read_text().splitlines():
+            if not ln.strip():
+                continue
+            rec = json.loads(ln)
+            if "meta" in rec or rec.get("status") not in ("ok", "QC_FLAG"):
+                continue
+            params = rec.get("params") or {}
+            if "hod" not in params or "eta" not in rec:
+                continue
+            # CMA-ES coordinate is fixed: Au, 50 nm mean gap, lam/d = 1
+            yield (f"{run}:{rec.get('config_hash')}", "Au", 50.0,
+                   float(params["hod"]), float(rec["eta"]))
+
+
+def check_rows() -> int:
+    """G-CA gate over every measured row (sweeps + CMA-ES evals)."""
+    bad, n, worst = [], 0, (0.0, "")
+    for label, mat, d, hod, eta in _iter_measured():
         try:
-            emax = eta_max(r["gap_nm"], r["hod"], r["material"])
+            emax = eta_max(d, hod, mat)
         except ValueError:
             continue
-        frac = r["eta"] / emax
+        frac = eta / emax
         n += 1
         if frac > worst[0]:
-            worst = (frac, r["run_id"])
+            worst = (frac, label)
         if frac > 1.0:
-            bad.append((r["run_id"], r["eta"], emax))
+            bad.append((label, eta, emax))
     print(f"G-CA gate: {n} rows checked, {len(bad)} above the ceiling")
     print(f"  worst    : {worst[1]} at {worst[0]:.1%} of eta_max")
     for rid, e, m in bad:
@@ -138,7 +173,7 @@ def main() -> int:
                     help="gate data/t1_surrogate/canonical-rows.json")
     args = ap.parse_args()
     if args.check:
-        return check_rows(ROOT / "data" / "t1_surrogate" / "canonical-rows.json")
+        return check_rows()
 
     print("rho_m(s) = |E_flat,m(s)| / |E_PEC(s)|")
     print(f"{'s nm':>8} {'Au':>8} {'Si':>8} {'SiO2':>8}")
@@ -153,13 +188,21 @@ def main() -> int:
               f"{eta_max(d, 2 * (1 - 5.0 / d), 'Si'):9.1f} "
               f"{eta_max(d, 2 * (1 - 5.0 / d), 'SiO2'):9.1f}")
 
+    print("\nABSOLUTE ceiling |E_flat,m(5 nm)| -- independent of the mean gap d:")
+    for m in ("Au", "Si", "SiO2"):
+        print(f"  {m:>5}: {abs_ceiling(m):.4e} J/m2  "
+              f"({abs_ceiling(m) / abs(pec(5e-9)):.4f} of PEC)")
+    print(f"  {'PEC':>5}: {abs(pec(5e-9)):.4e} J/m2  "
+          "(any passive nonmagnetic material)")
+
     hod = 1.79415427644803
     print(f"\nCMA-ES run-001 champion: d=50 nm, hod={hod}, Au")
     print(f"  s_min   = {s_min_nm(50.0, hod):.6f} nm")
     print(f"  eta_max = {eta_max(50.0, hod, 'Au'):.3f}")
     for eta in (84.541, 76.564):
         print(f"  eta={eta:7.3f} -> {eta / eta_max(50.0, hod, 'Au'):.1%} of ceiling")
-    return 0
+    print()
+    return check_rows()
 
 
 if __name__ == "__main__":

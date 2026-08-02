@@ -12,6 +12,9 @@ data/*
 !data/t1_surrogate/
 # ...and CMA-ES run logs/analysis (small JSONL, versioned provenance)
 !data/t1_cmaes/
+# ...and agent research reports (small markdown, versioned provenance —
+# they are cited by docs/ and supersede each other, so history matters)
+!data/research/
 # ...and the Gamma x rsf ridge sweep (small JSON, Task AB deliverable)
 !data/t2_search/
 data/t2_search/*
