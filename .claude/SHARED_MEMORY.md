@@ -1552,3 +1552,41 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   unknown until the batch is retried with the fixed diagnostics —
   queued behind run-002 per the one-container rule. See TASK_QUEUE.md
   T1-ML for the resolution note.
+
+## 2026-08-03 — HMM/EMT literature hunt (CPU-only, no Docker): NEGATIVE
+- Corrected citation (confirmed): Hu, Wu, Ge & Huang, "Conditions of
+  effective medium theory in calculating Casimir force between
+  hyperbolic metamaterials", *J. Appl. Phys.* **134**, 093102 (**2023**,
+  not 2024), DOI 10.1063/5.0168064. Affil: Northwestern Polytechnical
+  Univ. + Shandong Inst. of Advanced Technology + Xinyang Normal Univ.
+- ACCESS: **closed access, no OA copy anywhere.** Verified via Unpaywall
+  (`is_oa:false`, `oa_locations:[]`) and OpenAlex (`best_oa_location:
+  null`). No arXiv preprint (author-level arXiv search on Xiaohu Wu
+  returns only 2512.09455, a different paper). Not on ResearchGate,
+  scholar.archive.org, or any repository. pubs.aip.org returns 403.
+  Only 2 citing works in OpenAlex; the one that is OA (Nanophotonics
+  13, 2983 (2024), PMC11501208) cites it in the reference list only,
+  with no substantive discussion. **Full text unobtainable without
+  purchase/ILL.**
+- What is quotable from the abstract: exact method = transfer-matrix
+  (TMM); EMT is accurate for the Casimir force **only when gap ≳ 100×
+  the unit-cell period**; error concentrates in the hyperbolic band;
+  filling-ratio dependence examined. NO enhancement-vs-Au number, no
+  sign/direction of the EMT error, no material list in the abstract.
+- **DELIVERABLE (docs/t1-material-levers-plan.md §3 pending slot):
+  NO paper reports a quantitative Au/SiO₂ HMM/multilayer Casimir
+  enhancement versus a same-gap bulk-Au baseline. The slot cannot be
+  filled from the literature — it does not exist.** Every HMM
+  enhancement number found uses a different baseline (ordinary
+  dielectric, bulk SiC, bare hBN, or perfect-conductor F₀). Details in
+  the agent report text relayed to Mike; do not quote a vs-Au multiple.
+- Corollary for T1-ML design: SCUFF-EM/BEM is NOT required for the
+  *vertical* (flat-stack) EMT-breakdown question — TMM/Lifshitz is
+  exact for planar 1-D stacks. The 2026-07-23 report's "full
+  microscopic BEM calc needed" framing is wrong for flat stacks;
+  it only holds once lateral structure is added. Consistent with the
+  §3 recommendation to not spend container time on it.
+- Firewall: the only source in this space claiming a large (10-100x)
+  Au/Ag metamaterial Casimir enhancement is the TechRxiv preprint
+  already F1-rejected on 2026-07-23. All peer-reviewed sources found
+  are clean (no vacuum-energy-extraction or propulsion framing).
