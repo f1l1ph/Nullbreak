@@ -7,7 +7,9 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-03 (Si ε(iξ) now primary-sourced — Franta 2017 +
+**Last updated:** 2026-08-03 (T1-28: arbitrary-N flat-stack TMM — vertical
+Au/SiO₂ multilayers CLOSED, the supremum over all layer schedules is bulk Au
+itself. Si ε(iξ) now primary-sourced — Franta 2017 +
 Henke 1993, KK-transformed; §6b caveat 1 CLOSED and the Si lever went *up*
 2.1%. Also 2026-08-03: reflection-plane systematic on the ceiling table:
 −8%/+9%, and it does *not* cancel in η. 2026-08-02: theorist — η ceiling is
@@ -58,7 +60,23 @@ reporting absolute |E/A|. And **material, not shape, is binding**: shape
 ≤1.99×, material 33× (Au is 16.7× below PEC at 5 nm). This is a
 first-principles argument for weighting **T1-ML** over further trapezoid
 search — with the μ≠1 caveat attached, which cuts both ways (the theorem
-neither forbids nor protects a magnetic metamaterial).
+neither forbids nor protects a magnetic metamaterial). **But see the T1-28
+entry below: the *vertical* half of that hope is now closed negative.**
+
+**Vertical multilayers are closed — the supremum IS bulk Au (T1-28,
+2026-08-03).** `scripts/lifshitz_multilayer.py` gained an arbitrary-N
+flat-stack TMM recursion (`lifshitz_nlayer_E_per_A`), pinned against the
+1-layer and bare-substrate limits. Sweeping the whole `[Au(t)/SiO₂(10 nm)]×N`
+family instead of sampling it: the ratio to bulk Au rises **monotonically to
+1 from below** as the top Au layer thickens — 0.873 → 0.984 → 1.00002 at
+t = 2/10/100 nm at a 5 nm gap (0.776 → 0.938 → 1.00002 at 50 nm), converged
+by ~5 periods. **No vertical Au/SiO₂ layer schedule beats bulk Au; the best
+it can do is stop diluting.** Tighter than the §3 envelope corollary's
+×1.025 cap and consistent with it, and it needed no SCUFF-EM row. T1-ML's
+*lateral*-contrast question is untouched and still open — that is a
+different experiment. Write-up:
+`docs/t1-material-levers-plan.md` §3, diary
+`2026-08-03-nlayer-tmm-vertical-closed`.
 
 **Systematic on those ceiling numbers: −8%/+9% (2026-08-03).** Spatial
 dispersion (Feibelman) is modelled as a rigid ±0.1 nm shift of each
