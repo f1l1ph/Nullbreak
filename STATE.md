@@ -7,9 +7,12 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-02 (Theorist: η ceiling is now a THEOREM;
-`eta_pfa` found materially confounded. CPU-only, NO Docker — run-002
-still owns the container, untouched, ~27 h in at write-up).
+**Last updated:** 2026-08-03 (Si ε(iξ) now primary-sourced — Franta 2017 +
+Henke 1993, KK-transformed; §6b caveat 1 CLOSED and the Si lever went *up*
+2.1%. Also 2026-08-03: reflection-plane systematic on the ceiling table:
+−8%/+9%, and it does *not* cancel in η. 2026-08-02: theorist — η ceiling is
+now a THEOREM; `eta_pfa` found materially confounded. All CPU-only, NO
+Docker — run-002 still owns the container, untouched).
 
 **HEADLINE — the G-CA bound.** The corrugation enhancement obeys a
 rigorous *closest-approach* ceiling: **`eta ≤ eta_max = |E_flat,m(s_min)|
@@ -46,7 +49,8 @@ the current one is at **5.146143 nm** — worth 197 vs 158 in eta_max.)
 
 **Strategically the biggest item: the absolute ceiling is INDEPENDENT of
 the mean gap d.** Since `s_min ≥ 5 nm`, every family ceiling collapses to
-`|E_flat,m(5 nm)|` = **2.073e-4 J/m² (Au)**, 2.317e-4 (Si), 5.509e-5
+`|E_flat,m(5 nm)|` = **2.073e-4 J/m² (Au)**, 2.366e-4 (Si, updated
+2026-08-03), 5.509e-5
 (SiO₂), vs 3.467e-3 (PEC, any passive nonmagnetic material). So **η is a
 partly illusory objective** — raising `d` inflates it by weakening its
 own denominator, not by producing more negative energy; keep dual-
@@ -55,6 +59,45 @@ reporting absolute |E/A|. And **material, not shape, is binding**: shape
 first-principles argument for weighting **T1-ML** over further trapezoid
 search — with the μ≠1 caveat attached, which cuts both ways (the theorem
 neither forbids nor protects a magnetic metamaterial).
+
+**Systematic on those ceiling numbers: −8%/+9% (2026-08-03).** Spatial
+dispersion (Feibelman) is modelled as a rigid ±0.1 nm shift of each
+surface's reflection plane — exactly a gap relabelling `s → s ± 0.2 nm`,
+which at the 5 nm floor is a 4% gap error. Au ceiling → **[1.91, 2.26]e-4
+J/m²**; ±0.3 nm gives [1.63, 2.71]e-4. CPU-only,
+`scripts/t1_reflection_plane_systematic.py`, output in
+`data/artifacts/`, method + tables in `docs/t1-material-levers-plan.md`
+§5.1. **The `η` ratio does NOT cancel it** (the effect scales as
+`2·shift/s`, and the champion's numerator is at 5.15 nm vs its
+denominator at 50 nm): `η_max` = 158.3 → [147.6, 170.4], so **"≤1.99×
+from shape" is really 1.75–2.02×**. Survives as a qualitative claim,
+do not quote to three figures. Direction unresolved — Au spills in at
+some frequencies and out at others, so the band is two-sided.
+
+**Si ε(iξ) is now primary-sourced; the Si lever went UP 2.1% (2026-08-03).**
+`lifshitz_ref.eps_si` was SCUFF's `SiliconSlabs` example model, which
+saturates at **1.035** instead of 1 as ξ→∞ (f-sum-rule violation) and was
+being used 4.5× above its single resonance at the closest-approach frequency
+`ξ_c = c/2s_min ≈ 3e16 rad/s`. Replaced by a 4-oscillator Ninham–Parsegian
+fit (max error 0.03%) to the **Kramers–Kronig transform of primary measured
+optical data**: Franta et al., *Appl. Surf. Sci.* **421**, 405 (2017) for
+0.004–40 eV plus Henke et al., *ADNDT* **54**, 181 (1993) above. Validated
+on four independent physical constraints — f-sum rule (n_eff → 14.20 vs
+Z = 14), c-Si valence plasmon (16.60 vs 16.7 eV), KK closure on ε(0)
+(11.6855 vs 11.6832, 0.02%), and the independent Palik-based
+Klimchitskaya–Mostepanenko approximation (2.1% where that one is valid).
+**ε_Si(i·3e16) = 1.609, not 1.536 — the old model was 4.5% LOW there.**
+Consequences: Si ceiling at 5 nm **2.3655e-4** (+2.1%), bulk Si/Au at 5 nm
+**×1.141** (was 1.118), Si(10nm)/Au both plates **×1.156**,
+`eta_max(50,·,Si)` **279.9** (was 271.4, a looser gate), Si/Au at 50 nm
+**0.686** (was 0.693), envelope cap **×1.304** (was 1.275). §6b caveat 1
+CLOSED. Old model kept as `eps_si_legacy` for reproduction.
+`docs/t1-si-dielectric-reference.md`, `scripts/t1_si_eps_ixi.py --validate`,
+`foundry/tests/test_si_dielectric.py` (9/9). **Method warning: §6b's own
+one-parameter sensitivity patch (`epsf→1`, predicted −1.35%) got the SIGN
+wrong — a single-parameter patch is not a model-risk estimate.** `eps_au`
+and `eps_sio2` have NOT been audited to this standard; SiO₂'s UV oscillator
+sits right at ξ_c.
 
 **`eta_pfa` is materially confounded — do not trust "PFA breakdown"
 claims.** `Profile.eta_pfa()` uses PEC `d³/(d−z)³` scaling while η is

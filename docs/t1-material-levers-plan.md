@@ -23,12 +23,28 @@ gain more than **1.99×** over the current champion (η=84.541 at 50.3% of
 ceiling is *independent of the mean gap* and collapses to
 `|E_flat,m(s_floor=5nm)|`:
 
-| material | absolute ceiling at the 5 nm fab floor | fraction of PEC |
-|---|---|---|
-| Au | 2.0728e-4 J/m² | 0.0598 |
-| Si | 2.3173e-4 J/m² | 0.0668 |
-| SiO₂ | 5.5094e-5 J/m² | 0.0159 |
-| *any passive nonmagnetic material* (PEC) | 3.4672e-3 J/m² | 1 |
+| material | absolute ceiling at the 5 nm fab floor | fraction of PEC | reflection-plane systematic ±0.1 / ±0.3 nm † |
+|---|---|---|---|
+| Au | 2.0728e-4 J/m² | 0.0598 | −7.9%/+8.9% · −21.2%/+30.6% |
+| Si | 2.3655e-4 J/m² ‡ | 0.0682 ‡ | −8.2%/+9.3% · −22.0%/+32.0% |
+| SiO₂ | 5.5094e-5 J/m² | 0.0159 | −8.4%/+9.6% · −22.6%/+33.0% |
+| *any passive nonmagnetic material* (PEC) | 3.4672e-3 J/m² | 1 | −11.1%/+13.0% · −28.8%/+46.7% |
+
+† Two-sided systematic from a rigid displacement of each surface's
+reflection plane (spatial-dispersion proxy) — see **§5.1**, computed by
+`scripts/t1_reflection_plane_systematic.py`. It is a *systematic on the
+ceiling*, not a lever: it moves the target, it does not let a design beat
+it. The ceiling values themselves are unchanged (direct quadrature agrees
+with the interpolated `E_flat` in `t1_closest_approach_bound.py` to
+<0.02%).
+
+‡ **Updated 2026-08-03** (was 2.3173e-4 / 0.0668). The Si rows are recomputed
+on the primary-source ε(iξ) that closes §6b caveat 1 — a KK transform of
+Franta et al. (2017) + Henke et al. (1993) optical data, replacing the SCUFF
+`SiliconSlabs` example model. **`docs/t1-si-dielectric-reference.md`.** Au,
+SiO₂ and PEC rows are untouched. Si's ceiling moved **+2.1 %**, i.e. the Si
+lever got *bigger*; the reflection-plane systematics are ratios and are
+unchanged to the quoted precision.
 
 Champion measured `|E/A| = 1.0419e-4 J/m²` = 50.3% of the Au ceiling. Shape
 is nearly exhausted. This plan asks the question the theorist report leaves
@@ -305,6 +321,74 @@ container.
 over-claiming its size from a paper only abstract-read. *Firewall:* clean —
 this makes the problem harder, the F3-safe direction.
 
+### 5.1 Result of that experiment — the systematic band (2026-08-03)
+
+Run: `python scripts/t1_reflection_plane_systematic.py --json`, CPU-only,
+~18 s, no Docker, no SCUFF-EM. Output committed at
+`data/artifacts/t1_reflection_plane_systematic.json`. Built on the
+validated `lifshitz_ref.py` quadrature; `shift = 0` reproduces it bit-for-bit.
+
+**Method and its one exact simplification.** Each surface's reflection
+plane is displaced rigidly and frequency-independently by `shift` (positive
+= into the bulk, both surfaces, so `s_eff = s + 2·shift`). At imaginary
+frequency this multiplies each `r` by `exp(−2κ·shift)` on **both** TM and
+TE, so the whole effect collapses *exactly* onto a gap relabelling
+`s → s + 2·shift` — with the material factor `ρ_m` re-evaluated at `s_eff`,
+which is why the band is not the naive PEC `(s/s_eff)³`. The script computes
+it both ways and gates on their agreement (worst relative deviation 4.7e-16);
+that gate is what caught a factor-of-2 error in the round-trip phase during
+development. Negative shifts require the plane factor carried in the
+exponent, not multiplied onto `r` — `exp(+2κ·shift)` overflows at the top of
+the κ grid.
+
+**`|E_flat,Au(s)|` (J/m²) and ratio to unshifted:**
+
+| s (nm) | shift 0 | +0.1 | −0.1 | +0.3 | −0.3 |
+|---|---|---|---|---|---|
+| 3 | 5.9774e-4 | 0.876 | 1.152 | 0.687 | 1.580 |
+| 5 | 2.0729e-4 | 0.921 | 1.089 | 0.788 | 1.306 |
+| 10 | 4.7457e-5 | 0.958 | 1.045 | 0.881 | 1.143 |
+| 25 | 6.2034e-6 | 0.982 | 1.018 | 0.947 | 1.057 |
+| 50 | 1.2325e-6 | 0.991 | 1.010 | 0.972 | 1.029 |
+
+The response scales as `2·shift/s` — negligible at 50 nm (±1% for ±0.1 nm),
+severe at 3 nm (−31%/+58% for ±0.3 nm). **The systematic is concentrated
+exactly where T1's ceiling lives**, because the ceiling is defined at the
+5 nm floor.
+
+**Recommended reporting.** Quote **±0.1 nm (≈1 Å) as the working band and
+±0.3 nm as the pessimistic bracket**: 1 Å is already at the Thomas–Fermi
+scale, and 3 Å is a deliberately generous upper bracket, not an estimate.
+So the Au ceiling should be carried as **2.07e-4 J/m² −7.9%/+8.9%**, i.e.
+**[1.91, 2.26]e-4 J/m²**, widening to [1.63, 2.71]e-4 at ±0.3 nm.
+
+**The finding that changes something: the ratio does *not* protect `η`.**
+The expectation going in was that `η_max = |E(s_min)|/|E(d)|` would be
+robust, since numerator and denominator shift together. It is not — the
+response goes as `2·shift/s`, and the champion's numerator sits at 5.15 nm
+while its denominator sits at 50 nm, so the numerator moves ~10× more:
+
+| shift (nm) | 0 | +0.1 | −0.1 | +0.3 | −0.3 |
+|---|---|---|---|---|---|
+| `η_max` | 158.35 | 147.58 | 170.41 | 129.24 | 199.36 |
+| headroom vs measured η=84.541 | 1.87× | 1.75× | 2.02× | 1.53× | 2.36× |
+
+The `η_max` band is **86% as wide** as the absolute-ceiling band, not a
+small fraction of it. So the theorist report's **"≤1.99× remains from
+shape" carries a ±7–8% systematic (±0.1 nm), 1.75–2.02×** — it survives as
+a statement ("shape is nearly exhausted") but should not be quoted to three
+figures. Caveat in the other direction: the measured η=84.541 would itself
+move under the same physics (its local gaps span 5.1–95 nm), and that
+correlated shift is **not** quantified here, so the headroom column is an
+upper bound on the systematic rather than a confidence interval.
+
+**What this does and does not change.** It does not touch §1's ranking:
+every entry there is a *multiple* of the Au ceiling, and the ceiling moving
+±8% moves all of them together. It does not rescue any lever — ×1.09 on the
+ceiling against a 30-order-of-magnitude gap is still noise. It does put a
+number on the plan's "unquantified systematic" language, and it retires the
+hope that η being a ratio made it immune.
+
 ---
 
 ## 6. Other candidates
@@ -335,30 +419,51 @@ already fully accounted for by G-CA, with no separate mechanism.
 
 ### 6b. Si (or Si-capped Au) at the closest-approach point — real, small, in-palette
 
-Si's absolute ceiling at 5 nm (2.3173e-4 J/m²) already exceeds Au's by
-**11.8%**, because at ξ≈3e16 rad/s Au is nearly transparent (ε_Au≈1.18)
-while Si's interband oscillator is still active. Flat symmetric TMM at a
-5 nm gap **[CPU-A]**: bulk Si = ×1.118 vs bulk Au; a 10 nm Si cap on Au =
-**×1.133**; a `Si5/Au2 ×6` stack = ×1.132 (layering buys ~1.5% over bulk Si,
-all under the ×1.275 envelope cap from §3). Direction reverses with gap: at
-50 nm bulk Si is only ×0.693 of Au — the lever is specifically about *what
-material sits at the closest-approach surface*, exactly where G-CA says all
-the energy lives.
+Si's absolute ceiling at 5 nm (**2.3655e-4 J/m²**) already exceeds Au's by
+**14.1%**, because at ξ≈3e16 rad/s Au is nearly transparent (ε_Au≈1.21)
+while Si's interband oscillator is still active (ε_Si≈1.61). Flat symmetric
+TMM at a 5 nm gap **[CPU-A]**: bulk Si = **×1.141** vs bulk Au; a 10 nm Si cap
+on Au (both plates) = **×1.156**; a `Si5/Au2 ×6` stack = **×1.154** (layering
+buys ~1.3% over bulk Si, all under the envelope cap from §3 — ×1.304 on this
+ε, see `docs/t1-envelope-corollary-review.md` F3). Direction reverses with
+gap: at 50 nm bulk Si is only **×0.686** of Au — the lever is specifically
+about *what material sits at the closest-approach surface*, exactly where
+G-CA says all the energy lives.
 
-**Two caveats.** (1) The repo's `eps_si` (SCUFF `SiliconSlabs` example
-model) doesn't tend to 1 as ξ→∞; correcting `epsf→1` costs 1.35% at 5 nm
-**[CPU-A]** — the model is being used above its fitted range at ξ_c≈3e16,
-model risk comparable to the effect size, needs a better-sourced Si ε(iξ)
-before this is trusted. (2) A flat-5-nm ratio doesn't transfer to a
-corrugated d=50 nm geometry — must be measured.
+**Caveat 1 — CLOSED 2026-08-03, and it moved the lever UP.** The repo's
+`eps_si` was SCUFF's `SiliconSlabs` example model, which saturates at 1.035
+instead of 1 and was being used 4.5× above its single resonance at ξ_c≈3e16.
+It is replaced by a 4-oscillator fit to the Kramers–Kronig transform of
+primary measured optical data — Franta et al., *Appl. Surf. Sci.* **421**, 405
+(2017) below 40 eV, Henke et al., *ADNDT* **54**, 181 (1993) above — validated
+against the f-sum rule (n_eff → 14.20 vs Z = 14), the c-Si valence plasmon
+(16.60 vs 16.7 eV), ε(0) = 11.686 vs 11.7, and the independent Palik-based
+Klimchitskaya–Mostepanenko approximation (agrees to 2.1% where that one is
+valid). Source, method and the full validation battery:
+**`docs/t1-si-dielectric-reference.md`**; code `scripts/t1_si_eps_ixi.py`,
+tests `foundry/tests/test_si_dielectric.py`.
+
+*This paragraph's own estimate was wrong in sign.* It guessed the fix by
+patching `epsf→1` and found −1.35%; the correctly sourced ε is **+2.1%** at
+5 nm, because that patch deletes the constant floor without restoring the
+UV/VUV oscillator strength the single-oscillator form was standing in for
+(ε_Si(i·3e16) = 1.609, not 1.536). Every ×-figure above is the updated one.
+Residual model risk at ξ_c is now the ~2% inter-source spread, small against
+the ×1.14 effect. **Lesson, generalisable: a one-parameter patch is not a
+model-risk estimate — it is direction-unreliable.**
+
+**Caveat 2 (open).** A flat-5-nm ratio doesn't transfer to a corrugated
+d=50 nm geometry — must be measured.
 
 **Experiment.** Two-row batch, champion geometry verbatim from
 `winner_g8.json`, material the only changed variable — `champion_Si` and
 `flat_Si` at ny16, 50 nm gap, GL-8 ξ with the MIN-GAP rule, CC BZI (style of
-`scripts/t1_pec_limit.py`). Gates: G-CA (`eta ≤ eta_max(50,hod,"Si")=271.4`),
-the envelope cap `|E/A| ≤ 2.6429e-4 J/m²`, plus a QC row
-`E_flat,Si/E_flat,Au` at 50 nm = 0.693±10% **[CPU-A]** as free insurance on
-the material path. Pre-register `|E/A|_Si/|E/A|_Au` before running;
+`scripts/t1_pec_limit.py`). Gates (all restated on the 2026-08-03 ε): G-CA
+(`eta ≤ eta_max(50,hod,"Si")=279.9`, was 271.4 — a *looser* gate, so no
+already-passing row is put at risk), the envelope cap
+`|E/A| ≤ 2.7022e-4 J/m²` (was 2.6429e-4), plus a QC row
+`E_flat,Si/E_flat,Au` at 50 nm = **0.686±10%** (was 0.693) **[CPU-A]** as free
+insurance on the material path. Pre-register `|E/A|_Si/|E/A|_Au` before running;
 predicted 0.7–1.15, wide band because the two ends of the profile favour
 different materials. Cost ~1 container-day, same class as T1-26.
 
@@ -461,10 +566,12 @@ tracks, with §8b as the priority once the mop-up items are queued.
   s∈{3,5,10,25,50} nm with the surface plane shifted ±0.1/±0.3 nm, report
   the induced spread as a systematic on the ceiling table. Small script,
   commits directly.
-- Source a better Si ε(iξ) (§6b caveat 1) — current `SiliconSlabs` example
-  model doesn't tend to 1 as ξ→∞; needs a primary reference (Ordal-class
-  handbook or a validated Palik/Green–Keevers fit) before the Si lever is
-  trusted at ξ_c≈3e16.
+- ~~Source a better Si ε(iξ) (§6b caveat 1)~~ **DONE 2026-08-03.** Primary
+  reference is Franta et al., *Appl. Surf. Sci.* **421**, 405 (2017) +
+  Henke et al., *ADNDT* **54**, 181 (1993), KK-transformed and validated
+  against four independent physical constraints; ε→1 as ξ→∞ by construction.
+  `docs/t1-si-dielectric-reference.md`, `scripts/t1_si_eps_ixi.py`. The Si
+  lever moved **+2.1%** (up, not down) — §6b restated throughout.
 - Dispatch a literature-miner pass specifically to fill the PENDING slot in
   §3: does any paper report a quantitative Au/SiO₂ HMM enhancement *versus
   same-gap bulk Au* (not versus plain dielectric)? Given the rigorous
