@@ -67,10 +67,15 @@ MATERIAL_BLOCKS = {
     Eps(w) = 1 - wp^2/(w*(w+i*gamma));
 ENDMATERIAL""",
     "Si": """MATERIAL SILICON
-    epsf = 1.035;      # eps_infinity (SCUFF SiliconSlabs example model)
-    eps0 = 11.87;
-    wp = 6.6e15;       # rad/s (raw SI, as in the upstream example)
-    Eps(w) = epsf + (eps0-epsf)/(1-(w/wp)^2);
+    # 4-oscillator Ninham-Parsegian fit to the KK transform of primary optical
+    # data (Franta 2017 + Henke 1993); eps -> 1 as w -> inf, unlike the
+    # superseded SCUFF SiliconSlabs example model (which saturated at 1.035).
+    # See scripts/t1_si_eps_ixi.py, docs/t1-si-dielectric-reference.md.
+    c1 = 7.24669;      w1 = 5.58631e15;   # rad/s (raw SI)
+    c2 = 3.25951;      w2 = 9.11400e15;
+    c3 = 0.159546;     w3 = 2.73281e16;
+    c4 = 0.0179006;    w4 = 2.35820e17;
+    Eps(w) = 1 + c1/(1-(w/w1)^2) + c2/(1-(w/w2)^2) + c3/(1-(w/w3)^2) + c4/(1-(w/w4)^2);
 ENDMATERIAL""",
     "SiO2": """MATERIAL SILICA
     cIR = 1.703;       # two-oscillator SiO2: eps(0)=3.80

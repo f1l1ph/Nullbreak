@@ -15,6 +15,9 @@ data/*
 # ...and agent research reports (small markdown, versioned provenance —
 # they are cited by docs/ and supersede each other, so history matters)
 !data/research/
+# ...and primary optical-constant tables (176 KB total; they are the
+# provenance for lifshitz_ref.eps_si, so they must be reproducible offline)
+!data/materials/
 # ...and the Gamma x rsf ridge sweep (small JSON, Task AB deliverable)
 !data/t2_search/
 data/t2_search/*

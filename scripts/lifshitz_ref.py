@@ -22,7 +22,28 @@ def eps_au(xi):
     return 1 + wp**2 / (xi * (xi + g))
 
 
+# Si: 4-oscillator Ninham-Parsegian fit to the Kramers-Kronig transform of
+# primary measured optical data — Franta et al., Appl. Surf. Sci. 421, 405
+# (2017) for 0.004-40 eV plus Henke et al., ADNDT 54, 181 (1993) above 40 eV.
+# Derivation, validation battery and provenance: scripts/t1_si_eps_ixi.py and
+# docs/t1-si-dielectric-reference.md. Unlike the superseded SCUFF
+# `SiliconSlabs` model below, this tends to 1 as xi -> inf (f-sum rule), which
+# matters at the closest-approach frequency xi_c = c/(2 s_min) ~ 3e16 rad/s.
+SI_C = (7.24669, 3.25951, 0.159546, 0.0179006)
+SI_W = (5.58631e15, 9.11400e15, 2.73281e16, 2.35820e17)   # rad/s
+
+
 def eps_si(xi):
+    xi = np.asarray(xi, dtype=float)
+    out = np.ones_like(xi)
+    for c, w in zip(SI_C, SI_W):
+        out = out + c / (1 + (xi / w)**2)
+    return out
+
+
+def eps_si_legacy(xi):
+    """SUPERSEDED 2026-08-03: SCUFF `SiliconSlabs` example model. Saturates at
+    1.035 instead of 1; kept only to reproduce pre-2026-08-03 Si numbers."""
     return 1.035 + (11.87 - 1.035) / (1 + (xi / 6.6e15)**2)
 
 
