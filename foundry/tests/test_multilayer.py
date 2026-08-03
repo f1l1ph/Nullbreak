@@ -16,7 +16,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "foundry" / "src"))
 
 from lifshitz_ref import EPS, lifshitz_E_per_A               # noqa: E402
-from lifshitz_multilayer import lifshitz_coated_E_per_A      # noqa: E402
+from lifshitz_multilayer import (                             # noqa: E402
+    lifshitz_coated_E_per_A, lifshitz_nlayer_E_per_A)
 import run_multilayer_batch as ml                            # noqa: E402
 
 
@@ -43,6 +44,65 @@ def test_coated_monotone_in_thickness():
                                     t * 1e-9) for t in (5, 10, 20, 35)]
     assert all(vals[i + 1] < vals[i] for i in range(len(vals) - 1))
     assert vals[-1] > lifshitz_E_per_A(d, EPS["Au"])     # never beats bulk
+
+
+def test_nlayer_zero_layers_matches_bare_substrate():
+    """Zero layers must reduce to the plain two-half-space result.
+
+    Checked twice. (a) Symmetric: same material as upper half-space and
+    substrate, against the independent trapezoid quadrature in lifshitz_ref
+    — cross-module, so the tolerance is the cross-family one (cf.
+    test_nlayer_uniform_stack_matches_bulk). (b) Asymmetric, which is the
+    case (a) cannot reach: Au upper over a Si substrate, against the coated
+    path with the coating set to the substrate material (r_coat,sub = 0, so
+    it is the bare substrate for any thickness). Same quadrature family, so
+    that one is exact.
+    """
+    d = 50e-9
+    e_sym = lifshitz_nlayer_E_per_A(d, EPS["Si"], [], EPS["Si"])
+    assert e_sym == pytest.approx(lifshitz_E_per_A(d, EPS["Si"]), rel=1e-3)
+
+    e_asym = lifshitz_nlayer_E_per_A(d, EPS["Au"], [], EPS["Si"])
+    assert e_asym == pytest.approx(
+        lifshitz_coated_E_per_A(d, EPS["Au"], EPS["Si"], EPS["Si"], 7e-9),
+        rel=1e-9)
+
+
+def test_nlayer_one_layer_matches_coated():
+    d = 50e-9
+    for coat, sub, t_nm in (("Au", "Si", 10), ("Si", "Au", 35)):
+        e_n = lifshitz_nlayer_E_per_A(
+            d, EPS["Au"], [(EPS[coat], t_nm * 1e-9)], EPS[sub])
+        e_coated = lifshitz_coated_E_per_A(
+            d, EPS["Au"], EPS[coat], EPS[sub], t_nm * 1e-9)
+        assert e_n == pytest.approx(e_coated, rel=1e-9)
+
+
+def test_nlayer_uniform_stack_matches_bulk():
+    # every layer the same material as the upper half-space -> whole stack
+    # is indistinguishable from bulk upper material, any layer count/split
+    d = 50e-9
+    bulk = lifshitz_E_per_A(d, EPS["Au"])
+    layers = [(EPS["Au"], 15e-9), (EPS["Au"], 20e-9), (EPS["Au"], 15e-9)]
+    e = lifshitz_nlayer_E_per_A(d, EPS["Au"], layers, EPS["Au"])
+    assert e == pytest.approx(bulk, rel=1e-3)
+
+
+def test_nlayer_periodic_stack_never_beats_bulk_and_converges():
+    # Au/SiO2 periodic stack on an Au substrate: closes the T1-ML "vertical
+    # multilayer" question (docs/t1-material-levers-plan.md Month-1 CPU
+    # item) -- must never exceed bulk Au density and must converge with
+    # period count (envelope corollary already caps this at x1.025).
+    d = 5e-9
+    bulk = lifshitz_E_per_A(d, EPS["Au"])
+    ratios = []
+    for n_periods in (1, 2, 5, 10):
+        layers = [(EPS["Au"], 10e-9), (EPS["SiO2"], 10e-9)] * n_periods
+        e = lifshitz_nlayer_E_per_A(d, EPS["Au"], layers, EPS["Au"])
+        assert e > bulk                      # weaker (less negative) than bulk Au
+        ratios.append(e / bulk)
+    assert all(0.9 < r < 1.0 for r in ratios)
+    assert abs(ratios[-1] - ratios[-2]) < 1e-3          # converged by N=10
 
 
 def test_scuffgeo_layered_structure():

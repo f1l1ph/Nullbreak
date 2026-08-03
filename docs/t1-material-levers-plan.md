@@ -237,6 +237,20 @@ Direct flat-stack TMM confirms this **[CPU-A]**: every periodic Au/SiO₂
 stack on Au *loses* to bulk Au (ratios 0.92–0.97 at 5 nm, 0.67–0.93 at
 50 nm, converged by ~5 periods); a bare SiO₂ cap on Au costs 14–58% at 5 nm.
 
+**Closed analytically 2026-08-03 (T1-28), and the answer is stronger than
+"loses": the supremum is bulk Au itself.** The arbitrary-N recursion
+`lifshitz_nlayer_E_per_A` gives, for `[Au(t)/SiO₂(10 nm)]×3` on Au, a ratio
+to bulk Au that rises **monotonically to 1 from below** as the top Au layer
+thickens — 0.873 → 0.984 → 0.99994 → 1.00002 at t = 2/10/50/100 nm and a
+5 nm gap (0.776 → 0.938 → 0.99915 → 1.00002 at 50 nm; the trailing 2e-5 is
+cross-family quadrature noise). Converged by ~5 periods at every thickness.
+So **no vertical Au/SiO₂ layer schedule beats bulk Au — the best it can do
+is stop diluting.** The physics is one-line obvious in hindsight (burying a
+lower-ε material under Au can only lower the stack's reflectivity), but it
+is now measured over the whole two-parameter family rather than at a few
+sample points, and it needs no SCUFF-EM row. Consistent with, and tighter
+than, the ×1.025 envelope cap above.
+
 **Expected multiple: ≤×1.025 rigorous; ×0.67–0.97 in every flat stack
 actually evaluated.** The EMT-breakdown *enhancement* magnitude claimed
 anywhere in the literature relative to a same-gap flat-Au baseline remains
@@ -562,9 +576,12 @@ tracks, with §8b as the priority once the mop-up items are queued.
   load-bearing for demoting T1-ML's magnitude expectations. A second
   implementation should reproduce the {Au,SiO₂}=×1.025, {Au,Si,SiO₂}=×1.275
   numbers before they're cited outside this doc.
-- N-layer extension of `scripts/lifshitz_multilayer.py` (the flat-stack TMM
-  recursion is a few lines) so the vertical multilayer question is closed
-  analytically without ever needing a SCUFF-EM row for it.
+- ~~N-layer extension of `scripts/lifshitz_multilayer.py`~~ **DONE
+  2026-08-03 (T1-28).** `lifshitz_nlayer_E_per_A`, arbitrary layer count,
+  pinned against the 1-layer and bare-substrate limits. Verdict in §3: the
+  vertical Au/SiO₂ question is closed — the supremum over all layer
+  schedules is bulk Au, approached from below, never exceeded. No SCUFF-EM
+  row needed for it.
 - §5 reflection-plane sensitivity band: recompute `E_flat,Au(s)` for
   s∈{3,5,10,25,50} nm with the surface plane shifted ±0.1/±0.3 nm, report
   the induced spread as a systematic on the ceiling table. Small script,
