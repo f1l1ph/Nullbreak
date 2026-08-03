@@ -145,6 +145,18 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   subject, no push without asking.
 
 ## Lessons Learned
+- **`pytest foundry/tests/` LAUNCHES A SCUFF-EM DOCKER CONTAINER.**
+  `test_r1_scuff.py::test_scuff_vs_analytic_parallel_plates` is
+  `@pytest.mark.slow` but is NOT deselected by default, and
+  `_docker_available()` succeeds without sudo (`/usr/local/bin/docker` is a
+  sudo wrapper). The bare suite therefore takes ~21 min and burns a core.
+  **While a container job owns the box (one-container rule), always run
+  `pytest foundry/tests/ -q -m "not slow"`** — 5 s, 70 tests, 1 deselected.
+  Worse: `timeout N pytest ...` kills pytest but NOT the container it
+  spawned — the container reparents to systemd and runs on unattended.
+  Check `docker ps` after any interrupted test run and stop strays *by
+  container ID*. (Burned 2026-08-03 on a 2-core box: an orphaned R1
+  container competed with run-002's in-flight eval for ~18 min.)
 - scuff-cas3D has capital D, not scuff-cas3d
 - SCUFF-EM needs ldconfig after make install in Docker
 - SCUFF-EM configure needs --without-hdf5 if HDF5 headers missing
