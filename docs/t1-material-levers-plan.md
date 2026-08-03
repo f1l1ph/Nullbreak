@@ -26,7 +26,7 @@ ceiling is *independent of the mean gap* and collapses to
 | material | absolute ceiling at the 5 nm fab floor | fraction of PEC | reflection-plane systematic ±0.1 / ±0.3 nm † |
 |---|---|---|---|
 | Au | 2.0728e-4 J/m² | 0.0598 | −7.9%/+8.9% · −21.2%/+30.6% |
-| Si | 2.3655e-4 J/m² ‡ | 0.0682 ‡ | −8.2%/+9.3% · −22.0%/+32.0% |
+| Si | 2.3655e-4 J/m² ‡ | 0.0682 ‡ | −8.3%/+9.4% · −22.1%/+32.2% ‡ |
 | SiO₂ | 5.5094e-5 J/m² | 0.0159 | −8.4%/+9.6% · −22.6%/+33.0% |
 | *any passive nonmagnetic material* (PEC) | 3.4672e-3 J/m² | 1 | −11.1%/+13.0% · −28.8%/+46.7% |
 
@@ -43,8 +43,11 @@ on the primary-source ε(iξ) that closes §6b caveat 1 — a KK transform of
 Franta et al. (2017) + Henke et al. (1993) optical data, replacing the SCUFF
 `SiliconSlabs` example model. **`docs/t1-si-dielectric-reference.md`.** Au,
 SiO₂ and PEC rows are untouched. Si's ceiling moved **+2.1 %**, i.e. the Si
-lever got *bigger*; the reflection-plane systematics are ratios and are
-unchanged to the quoted precision.
+lever got *bigger*. The reflection-plane systematics are ratios, so they
+barely move — but they *do* move in the last quoted digit (was
+−8.2%/+9.3% · −22.0%/+32.0%), and the regenerated
+`data/artifacts/t1_reflection_plane_systematic.json` carries the new Si
+values; every other entry in that artifact is bit-identical.
 
 Champion measured `|E/A| = 1.0419e-4 J/m²` = 50.3% of the Au ceiling. Shape
 is nearly exhausted. This plan asks the question the theorist report leaves

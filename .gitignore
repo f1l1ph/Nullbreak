@@ -15,6 +15,9 @@ data/*
 # ...and agent research reports (small markdown, versioned provenance —
 # they are cited by docs/ and supersede each other, so history matters)
 !data/research/
+# ...and small analysis artifacts cited by docs/ (JSON, tens of KB) — the
+# numbers of record in the ceiling tables live here
+!data/artifacts/
 # ...and primary optical-constant tables (176 KB total; they are the
 # provenance for lifshitz_ref.eps_si, so they must be reproducible offline)
 !data/materials/
