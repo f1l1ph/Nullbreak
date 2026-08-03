@@ -74,9 +74,12 @@ already-validated `scripts/lifshitz_ref.py` quadrature and
 **not committed, no container, not SCUFF-EM-verified.** Same evidence class
 as `docs/t1-al-amendment-proposal.md` §2–3: planning inputs, not results.
 None of them may be quoted as a measured number without a logged run ID and
-a committed script. `literature_miner/2026-08-02_report.md` does not exist
-yet (checked); the one number gated on it (§2, EMT-breakdown enhancement
-magnitude) is marked **PENDING**, not guessed.
+a committed script. `literature_miner/2026-08-02_report.md` **has since
+landed** (2026-08-03), and the one number gated on it (§2, EMT-breakdown
+enhancement magnitude) is resolved in §3: the answer is that no such number
+exists in the literature — every published HMM enhancement figure uses a
+non-Au baseline. It was marked **PENDING** rather than guessed while the
+report was outstanding, which is why it could be filled cleanly.
 
 ---
 
@@ -85,8 +88,8 @@ magnitude) is marked **PENDING**, not guessed.
 | # | lever | G-CA status | expected multiple vs Au 2.0728e-4 J/m² | firewall |
 |---|---|---|---|---|
 | 5a | lower the fab floor `s_floor` | inside; changes the ceiling itself | **×6.6 at 2 nm, ×2.9 at 3 nm** [CPU-A] | clean |
-| 5b | Si / Si-capped-Au at the closest-approach point | inside; new envelope corollary | **×1.13 measured-analytic, ×1.275 rigorous cap** [CPU-A] | clean |
-| 2 | multilayer Au/SiO₂ stacks, EMT breakdown | inside, fully | **≤×1.025 rigorous; ×0.67–0.97 in flat TMM** [CPU-A] | clean |
+| 5b | Si / Si-capped-Au at the closest-approach point | inside; new envelope corollary | **×1.14 measured-analytic, ×1.304 rigorous cap** [CPU-A] (§6b, on the 2026-08-03 primary ε_Si) | clean |
+| 2 | multilayer Au/SiO₂ stacks, EMT breakdown | inside, fully | **≤×1.025 rigorous; ×0.67–1.00 in flat TMM — supremum IS bulk Au** [CPU-A] (T1-28) | clean |
 | 4 | nonlocal / spatial dispersion | violates hypothesis (vii) | **×0.9–1.0 (a correction, not a lever)**, ORDER-UNKNOWN | clean |
 | 1 | μ-engineered magnetic metamaterial | VOID (hypothesis iii) | **×1.0001 realistic; ×16.2 only at μ→∞** [CPU-A] | F1-adjacent, manageable |
 | 3 | gain media | VOID (passivity) | **REJECTED — no number assigned** | **F1/F3 violation** |
@@ -252,11 +255,34 @@ sample points, and it needs no SCUFF-EM row. Consistent with, and tighter
 than, the ×1.025 envelope cap above.
 
 **Expected multiple: ≤×1.025 rigorous; ×0.67–0.97 in every flat stack
-actually evaluated.** The EMT-breakdown *enhancement* magnitude claimed
-anywhere in the literature relative to a same-gap flat-Au baseline remains
-**PENDING** — the JAP paper is about EMT *accuracy*, not enhancement over
-Au, and `literature_miner/2026-08-02_report.md` does not exist yet. **Do not
-quote a number for this slot until that report lands.**
+actually evaluated.** The slot below this line was **PENDING** until
+`literature_miner/2026-08-02_report.md` landed; it is now **filled, and the
+answer is that there is no number** (§1b/§1d of that report, wording applied
+here by this file's owner 2026-08-03 as the report requested):
+
+> **No paper reports an Au/SiO₂ HMM Casimir enhancement against a same-gap
+> bulk-Au baseline; every published HMM enhancement figure uses a dielectric,
+> bulk-SiC, bare-hBN, or perfect-conductor baseline.**
+
+Every apparent large-enhancement claim in this space is a baseline mismatch,
+and most are additionally outside the {Au, SiO₂} palette: Song *PRA* 95,
+023814 (2017) vs *dielectrics*; the *Nanotechnology* 33, 245001 (2022) ~4×
+vs bulk **SiC** in a nonequilibrium rotating geometry; *Nanomaterials* 12
+(2022) at 0.145 F₀ vs **PEC** — i.e. far *below* the PEC ceiling, not above
+Au; *Sci. Rep.* 10, 16515 (2020) qualitative and running *against* HMM;
+Song *Opt. Express* 26, 34461 (2018) **wrong sign** (repulsive = less
+negative energy). **Zero** claims were found that would need adjudicating
+against the ×1.025 envelope corollary — nothing in the literature challenges
+it. The closest quantitative anchor inside our materials, Esquivel-Sirvent &
+Schatz (arXiv:1103.6267, Au inclusions in an SiO₂ matrix), sizes the whole
+**EMT-ambiguity effect at tens of percent, not orders of magnitude** (~8% at
+f=0.015 to ~62% at f=0.25, always as a reduction η<1 vs perfect conductors)
+— consistent with the ×0.67–0.97 TMM numbers above and with a ≤×1.025 cap.
+Its baseline is PEC, so it does not fill the slot either.
+
+The JAP paper remains about EMT *accuracy*, not enhancement over Au, and is
+dated **2023, not 2024** (`literature_miner/2026-07-23_report.md` §3
+citation, corrected by the 2026-08-02 report §3).
 
 **Is EMT-breakdown the same experiment as T1-ML? No.** T1-ML
 (`scripts/run_multilayer_batch.py`) tests *lateral* contrast — one etched
@@ -592,11 +618,15 @@ tracks, with §8b as the priority once the mop-up items are queued.
   against four independent physical constraints; ε→1 as ξ→∞ by construction.
   `docs/t1-si-dielectric-reference.md`, `scripts/t1_si_eps_ixi.py`. The Si
   lever moved **+2.1%** (up, not down) — §6b restated throughout.
-- Dispatch a literature-miner pass specifically to fill the PENDING slot in
-  §3: does any paper report a quantitative Au/SiO₂ HMM enhancement *versus
-  same-gap bulk Au* (not versus plain dielectric)? Given the rigorous
-  ≤2.5% cap already established, the honest expectation is "no" or "small,"
-  but the slot should be filled with evidence, not left open indefinitely.
+- ~~Dispatch a literature-miner pass to fill the PENDING slot in §3~~
+  **DONE — `literature_miner/2026-08-02_report.md`, answer NEGATIVE.** No
+  paper reports an Au/SiO₂ HMM enhancement versus same-gap bulk Au; every
+  published figure uses a dielectric, bulk-SiC, bare-hBN or PEC baseline,
+  and zero claims need adjudicating against the ×1.025 cap. The bullet's own
+  prior ("the honest expectation is 'no' or 'small'") was right. Wording
+  applied to §3 on 2026-08-03. **This closes the lead rather than feeding
+  it** — it stops T1-ML being mis-scoped as a magnitude search, which
+  together with T1-28 leaves T1-ML as a lateral-contrast test only.
 
 **Once run-002 writes `summary.json` (est. 2026-08-05/06) and the container
 window opens:**
@@ -695,7 +725,9 @@ being reported as anything but a bug candidate. F1–F4 apply throughout.
 - Repo: `data/research/agent_reports/theorist/2026-08-02_report.md`;
   `docs/t1-weyl-casimir-literature.md` §§3, 4d, 5; `docs/t1-al-amendment-
   proposal.md`; `docs/s2-benchmark.md` §7; `data/research/agent_reports/
-  literature_miner/2026-07-23_report.md` §§3, 5; `scripts/
+  literature_miner/2026-07-23_report.md` §§3, 5 and
+  `literature_miner/2026-08-02_report.md` §§1b, 1d, 3 (the HMM/EMT
+  negative that fills §3's last open slot); `scripts/
   t1_closest_approach_bound.py`; `scripts/lifshitz_ref.py`; `scripts/
   lifshitz_multilayer.py`; `scripts/run_multilayer_batch.py`; `scripts/
   run_t1_sweep.py` (`MATERIAL_BLOCKS` — `Eps(w)` only, no `Mu(w)`).
@@ -707,7 +739,9 @@ being reported as anything but a bug candidate. F1–F4 apply throughout.
   search") is undercut by the §3 envelope corollary — T1-ML is now a
   plumbing/lateral-contrast test, not a magnitude lever; (ii)
   `literature_miner/2026-07-23_report.md` §3 dates the HMM/EMT paper as
-  2024 — it is 2023; (iii) the μ-lever's small-Δ *suppression* result
+  2024 — it is 2023 (**retracted by that miner itself** in
+  `literature_miner/2026-08-02_report.md` §3, along with a method claim
+  from the same earlier report); (iii) the μ-lever's small-Δ *suppression* result
   reads against the natural interpretation of theorist §1.7's "cuts both
   ways" caveat as an open opportunity — it's open, but the physics leans
   against us, not neutral.
