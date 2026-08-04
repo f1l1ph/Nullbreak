@@ -7,7 +7,11 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-03 (T1-28: arbitrary-N flat-stack TMM — vertical
+**Last updated:** 2026-08-03 (**μ≠1 escape hatch CLOSED** — the G-CA void
+is reachable only by *intrinsically* magnetic constituents, and a
+metamaterial built from nonmagnetic ones is microscopically μ=1 and stays
+bounded. §3 envelope corollary INDEPENDENTLY REVIEWED and confirmed.
+T1-28: arbitrary-N flat-stack TMM — vertical
 Au/SiO₂ multilayers CLOSED, the supremum over all layer schedules is bulk Au
 itself. Si ε(iξ) now primary-sourced — Franta 2017 +
 Henke 1993, KK-transformed; §6b caveat 1 CLOSED and the Si lever went *up*
@@ -27,7 +31,10 @@ operator-monotone in χ) + Weyl monotonicity on the isospectral positive
 Hypotheses: T=0, local isotropic passive, **μ = 1**, two-body
 interaction, same material both sides. **VOID for μ≠1 or gain media**
 (the magnetic term is a negative operator after Wick rotation — Boyer
-repulsion). Asymptotically **saturated** (Emig 2003 Eq. 41), so the
+repulsion) — **but hypothesis (iii) binds the CONSTITUENTS, not the
+effective medium, so the void needs an intrinsically magnetic material;
+see the μ≠1 entry below, which closes that hatch.**
+Asymptotically **saturated** (Emig 2003 Eq. 41), so the
 functional form cannot be improved. NB the Kenneth–Klich *2006* /
 Bachas *2007* attraction theorems require a **mirror-symmetric** pair
 and do **not** apply here — do not cite them for monotonicity.
@@ -59,9 +66,81 @@ own denominator, not by producing more negative energy; keep dual-
 reporting absolute |E/A|. And **material, not shape, is binding**: shape
 ≤1.99×, material 33× (Au is 16.7× below PEC at 5 nm). This is a
 first-principles argument for weighting **T1-ML** over further trapezoid
-search — with the μ≠1 caveat attached, which cuts both ways (the theorem
-neither forbids nor protects a magnetic metamaterial). **But see the T1-28
-entry below: the *vertical* half of that hope is now closed negative.**
+search. ~~with the μ≠1 caveat attached, which cuts both ways (the theorem
+neither forbids nor protects a magnetic metamaterial)~~ — **superseded
+2026-08-03: the theorem DOES protect every metamaterial buildable from the
+palette; see the μ≠1 entry below. And see the T1-28
+entry: the *vertical* half of that hope is now closed negative.**
+
+**The μ≠1 escape hatch is CLOSED (2026-08-03).**
+`data/research/agent_reports/theorist/2026-08-03-mu-neq1.md`. Question: can
+a passive magnetic metamaterial beat `|E_flat,Au(5 nm)|` through the G-CA
+void? **No**, on three layers, and the third is the load-bearing one.
+(1) **Proposition M1** — for *flat* magnetodielectric pairs a weaker bound
+survives the void with no T-operator at all: passivity alone gives
+`|r_p| ≤ 1` (both coefficients are `(a−b)/(a+b)` with `a,b>0`), so **any**
+`(ε_A,μ_A,ε_B,μ_B)`, symmetric or not, obeys `|E/A| ≤ |E_PEC(s)|`. Verified
+over 5401 configs, max 0.998. So the void costs the *material-specific*
+ceiling, not the universal one — the hole is ×16.7 wide, worth having
+asked. (2) **Frequency** — at 5 nm the integral is dominated by
+`ξ_c = c/2s = 3.0e16 rad/s ≈ 19.7 eV`; every demonstrated magnetic material
+gives `μ(iξ_c)−1 ≤ 1.1e-7`, worth **×1.0001**. SRR magnetism saturates
+below `ω_p(Au) = 1.37e16` (kinetic inductance, Zhou 2005) and `ξ_c` is
+**2.19× above that** — the wrong side of a hard wall. A ferromagnet with
+μ(0)~1e5 does *worse* than a THz metamaterial with μ(0)=2: the KK tail is
+`(ω₀/ξ_c)²` and only cares where the strength sits. (3) **Structural, the
+headline** — *a metamaterial built from nonmagnetic constituents is
+microscopically μ=1.* Effective magnetism is a homogenization artifact; the
+exact Maxwell problem has μ=1 pointwise, and G-CA's Steps 2/5 never assumed
+homogeneity. **So any patterned Au/Si/SiO₂ structure is capped at
+2.7022e-4 J/m² whatever effective μ it exhibits**, and EMT is invalid at a
+5 nm gap anyway (needs period ≲0.05 nm; smallest buildable cell is *larger
+than the gap*). **Boyer is repulsion-only** — needs asymmetry, gives E>0
+(wrong sign for T1, +3.0e-3 J/m² measured), so it is a hazard to design
+against, not a lever; `ε=μ` is the *worst* case (0.218 of PEC, impedance
+matching). **Two corrections to `docs/t1-material-levers-plan.md` §2**
+(that file not edited — another session owned it): its μ table reproduces
+to 4 decimals but its *mechanism* is misattributed — at 5 nm both channels
+lose at O(Δ) and TE is degraded *first* (`r_TE` −0.0127 → 0 → positive),
+not gained at O(Δ²); the doc applies a non-retarded `κ₁→κ` limit that does
+not hold at 5 nm. Break-even is **Δ=0.16 at 5 nm and 86.8 at 50 nm**, not
+"0.3–0.5". Also **the helpful sign is μ<1, not μ>1** (μ=0.5 → ×1.80 at
+5 nm and ×1.27 at 50 nm, monotone, no crossover) — unavailable (probably
+excluded by passivity; a perfect diamagnet is a superconductor, whose
+Meissner response is ~meV, absent at 20 eV), recorded so nobody re-opens
+this from the wrong side. **T1-ML priority unchanged**; recommend
+**cancelling** the §2 `Mu(w)` batch outright, not deferring it —
+`MATERIAL_BLOCKS` stays `Eps(w)`-only. **Open gap, stated**: structured
+μ≠1 bodies are bounded by nothing proven (M1 is flat-only); §4 of the
+report makes that moot for T1 but does not close it in general.
+
+**§3 envelope corollary INDEPENDENTLY REVIEWED — confirmed (2026-08-03).**
+`docs/t1-envelope-corollary-review.md` + `scripts/t1_envelope_review.py`
+(`--check` CI mode, ~3.5 min). Both ratios reproduce on three
+implementations (`lifshitz_ref` trapezoid, `lifshitz_multilayer` GL, and a
+fresh both-plates N-layer TMM; 8/8 pins ≤0.002%): **{Au,SiO₂} ×1.0249,
+{Au,Si,SiO₂} ×1.2750** vs the doc's ×1.025/×1.275, dev 0.001%/0.000%.
+Derivation checked against theorist Steps 2/4/5 — valid, and the reason is
+cleaner than the doc states: the envelope does not *drop* hypothesis (vi)
+"same material both bodies", it **restores** it (the comparison config is
+`ε_env|vacuum|ε_env`, symmetric). 3321-config falsification attempt found
+no violation; worst 88.7%, and the {Au,SiO₂} ceiling is **97.6% saturated
+by plain bulk Au** — a real constraint, not a loose one. Findings:
+**(F1, load-bearing) the corollary is about a PAIR — both bodies must be
+palette-composed. T1-26 pairs a PEC plate with a palette plate, so its
+`|E/A|` will sit far above 2.70e-4 and that is CORRECT** (applicable
+ceiling there is PEC, 3.4672e-3); do not gate a PEC row against an
+envelope cap. (F2) the ceiling is provably *unattainable* — `ε_env` has a
+corner where the max switches material, so it is not a Stieltjes transform
+and no passive material realizes it; best realizable stack ×1.156.
+(F3) SiO₂ never enters the full envelope (`ε_Si ≥ ε_SiO₂` everywhere), so
+×1.275 was a pure Au/Si number and is **superseded by the same-day Si
+model → ×1.304 / 2.7022e-4**. (F4) "at most 2.5% headroom" is
+**ceiling-to-ceiling, not headroom over the champion** — the champion is at
+49.0% of the {Au,SiO₂} ceiling, so ×2.04 over it is still permitted; the
+T1-ML demotion is correct as *"multilayering buys no material prefactor"*,
+not as *"a multilayer can gain at most 2.5%"*. Diary
+`2026-08-03-envelope-corollary-review`.
 
 **Vertical multilayers are closed — the supremum IS bulk Au (T1-28,
 2026-08-03).** `scripts/lifshitz_multilayer.py` gained an arbitrary-N
