@@ -7,7 +7,10 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-03 (**μ≠1 escape hatch CLOSED** — the G-CA void
+**Last updated:** 2026-08-05 (**T1-ML LATERAL contrast CLOSED at buildable/
+meshable scales, CPU-only — recommend CANCELLING the lateral Docker batch.**
+See the lateral-contrast entry below. Prior 2026-08-03 headline: **μ≠1
+escape hatch CLOSED** — the G-CA void
 is reachable only by *intrinsically* magnetic constituents, and a
 metamaterial built from nonmagnetic ones is microscopically μ=1 and stays
 bounded. §3 envelope corollary INDEPENDENTLY REVIEWED and confirmed.
@@ -71,6 +74,40 @@ neither forbids nor protects a magnetic metamaterial)~~ — **superseded
 2026-08-03: the theorem DOES protect every metamaterial buildable from the
 palette; see the μ≠1 entry below. And see the T1-28
 entry: the *vertical* half of that hope is now closed negative.**
+
+**T1-ML lateral contrast CLOSED at buildable/meshable scales (2026-08-05,
+CPU-only).** `docs/t1-lateral-contrast-design.md` (frozen prereg + verdict)
++ `scripts/t1_lateral_contrast_bounds.py --check` (~4 min, PASS; new
+standing CI candidate). Question: does in-plane Au/Si/SiO₂ patterning (the
+open half of T1-ML after T1-28 closed vertical) beat the best homogeneous
+plate? **Three-layer answer, all CPU: (1) lateral is NOT a G-CA void — the
+§3 envelope corollary is arrangement-agnostic** (its Step-2 domination
+`χ_Ω ≤ χ_env·1_H` is pointwise in space; no homogenization step exists to
+invalidate; same constituents-not-effective-medium logic that closed μ≠1),
+so every lateral pattern is capped by `|E_flat,env(s_min)|` — per-gap caps
+over bulk Au: ×1.30/×1.22/×1.10/×1.033 at 5/10/25/50 nm (full palette),
+×1.025/×1.013/×1.002/×1.0001 for {Au,SiO₂}. **(2) Both physical limits say
+lateral DILUTES**: the large-period additive limit's supremum is a convex-
+combination argument → best bulk material (cross pairs never beat the
+better parent; measured at 8 gaps); the small-period EMT limit (Wiener
+arithmetic mixture = rigorous upper bracket) beats best bulk by at most
+**+5.7% at d=10 nm** (f_Au≈0.18 — a percolating-metal approximation to the
+envelope corner), collapsing to +0.06%/+0.00% at 25/50 nm, and **+0.00% at
+every gap for Au/SiO₂** (optimum is always pure Au). Bulk Si-vs-Au
+crossover: **d\* = 12.60 nm**. **(3) The buildability pincer**: EMT needs
+Λ ≤ d/100 (Hu 2023) = 0.05–0.5 nm; the 5 nm feature floor forces
+Λ ≥ 10 nm — sub-atomic vs buildable, the exact μ≠1-hatch collision, and
+worst precisely where the EMT window pays (d<15 nm, unmeshable anyway).
+Remaining unknown: the intermediate-Λ correlation-term sign — bounded at
+meshable gaps below the 0.2–8% protocol class, the 10% G8 tolerance, AND
+the ±8–9% reflection-plane systematic, so **the instrument cannot resolve
+it. Recommendation: CANCEL the lateral batch; descope any T1-ML retry to
+the 3-row G2-ML plumbing subset only if multi-region plumbing is ever
+needed (none queued), after the diagnostic-swallowing bug fix.**
+Predictions frozen anyway (P1–P5, sign-first; P1's falsifier is a (B2)
+violation = solver bug by the F3 convention). Verdict: lateral joins
+vertical — the supremum over palette compositions at buildable scales is
+the best bulk material. Diary `2026-08-05-lateral-contrast-closed`.
 
 **The μ≠1 escape hatch is CLOSED (2026-08-03).**
 `data/research/agent_reports/theorist/2026-08-03-mu-neq1.md`. Question: can
@@ -151,9 +188,10 @@ family instead of sampling it: the ratio to bulk Au rises **monotonically to
 t = 2/10/100 nm at a 5 nm gap (0.776 → 0.938 → 1.00002 at 50 nm), converged
 by ~5 periods. **No vertical Au/SiO₂ layer schedule beats bulk Au; the best
 it can do is stop diluting.** Tighter than the §3 envelope corollary's
-×1.025 cap and consistent with it, and it needed no SCUFF-EM row. T1-ML's
+×1.025 cap and consistent with it, and it needed no SCUFF-EM row. ~~T1-ML's
 *lateral*-contrast question is untouched and still open — that is a
-different experiment. Write-up:
+different experiment.~~ **Superseded 2026-08-05: the lateral question is
+now also closed, CPU-only — see the lateral-contrast entry above.** Write-up:
 `docs/t1-material-levers-plan.md` §3, diary
 `2026-08-03-nlayer-tmm-vertical-closed`.
 
