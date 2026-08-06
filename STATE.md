@@ -7,7 +7,14 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-06 (**N3/Q-4 nonlocal floor DONE, CPU-only: the
+**Last updated:** 2026-08-06 late (**Ir PROMOTION AUDIT DONE, CPU-only —
+Ir is now AUDIT-GRADE: "beats corrected Au" is source-robust for
+s ≥ 10 nm (both spines, up to ×1.095); at the 5 nm floor the verdict is
+parity-or-better, ×1.045 central, band [×0.994, ×1.231]. Ir ENTERS the
+palette envelope ({Au,Ir} env = ×1.068 at 5 nm), and on corrected Au
+**Si/SiO₂ drop OUT of the envelope entirely** — the old Si lever and the
+×1.304 cap were stale-Drude-Au artifacts. See the Ir-audit entry below.**
+Prior same-day: **N3/Q-4 nonlocal floor DONE, CPU-only: the
 s^-2.2 growth does NOT saturate above 1 nm — the 5 nm floor is FAB, not
 physics; a 1 nm physics floor (tunneling) is worth ×21–32. Validation gate
 vs the ±8–9% reflection-plane band PASSED. See the N3 entry below.** Same
@@ -16,6 +23,35 @@ every gap 5–50 nm — ×1.044 at the 5 nm floor, ×1.09 at 25 nm; Al overtakes
 Ir above ~30 nm (×1.135 at 50 nm); all seven other candidates LOSE. See the
 Q-2 entry below.** Prior 2026-08-05 headline: T1-ML LATERAL contrast
 CLOSED — see below.)
+
+**Ir promotion audit — AUDIT-GRADE (2026-08-06 late, CPU-only, ~4 min).**
+`data/research/agent_reports/literature_miner/2026-08-06-ir-promotion-audit.md`
++ `scripts/t1_ir_eps_ixi.py` (`--validate` 19/19 gates green / `--fit` /
+`--table`, SCUFF `MATERIAL IRIDIUM` block generator) +
+`foundry/tests/test_ir_dielectric.py` (6 pass, 1.3 s) + 3 new Ir data
+files. Task-A-style: **two independent spines** (A: Schmitt-MS + Hass +
+Windt; B: Schmitt-ALD + Hass-40C — independent over the ξ_c-critical
+10–25 eV band), closed-form Drude+4-osc fit (max err 0.48%; oscillators
+at 0.68/2.7/14/73 eV — Ir's 5d shell is PARTIALLY FILLED, interband
+starts immediately, which is WHY it beats Au), f-sum deficit localized
+to film density (0.867 raw; sum-rule-closure variant = upper bracket),
+real-axis KK closure 0.5%, film-γ systematic one-sided +4–6%.
+**Sharpened claim: (i) s ≥ 10 nm "Ir > corrected Au" is SOURCE-ROBUST
+(spine B still ×1.028–1.073); (ii) at 5 nm: ×1.045 central, band
+[×0.994, ×1.231] — parity-or-better, hinges on Windt-vs-Hass 10–25 eV
+(no modern bulk-density Ir ε₂ exists there; literature watch item).
+Candidate ceiling row: |E_flat,Ir(5 nm)| = 4.129e-4 [3.93, 4.87]e-4 J/m²
+= ×1.99 [1.90, 2.35] over the Drude-Au record; {Au,Ir} envelope
+4.220e-4 (×2.04). (iii) Ir dominates the envelope on ξ ∈ [8.5e14,
+2.21e16] rad/s; on corrected Au, ε_Si/ε_env ≤ 0.997 everywhere → the
+§6b Si-batch premise and the ×1.304 envelope cap are STALE pending
+Task-A's commit — cleanups belong to the ceiling-table owner.** V9
+anchors are class-level only (no published Ir Hamaker/ρ_E exists —
+first-of-kind; the one structural downgrade vs the Au audit). Certified
+record ceiling REMAINS Drude-Au 2.073e-4 until Task-A lands. Palette
+ruling (add Ir to `MATERIAL_BLOCKS`) is Filip's, same class as the Al
+amendment — but Ir has no native oxide. Diary
+`2026-08-06-ir-promotion-audit`.
 
 **Q-2 — high-ω_p conductor screen at ξ_c (2026-08-06, CPU-only, ~3 min).**
 `data/research/agent_reports/literature_miner/2026-08-06-materials-screen.md`
