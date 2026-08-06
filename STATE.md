@@ -7,11 +7,15 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-06 (**Q-2 material screen DONE, CPU-only:
-IRIDIUM beats corrected Au at every gap 5–50 nm — ×1.044 at the 5 nm
-floor, ×1.09 at 25 nm; Al overtakes Ir above ~30 nm (×1.135 at 50 nm);
-all seven other candidates LOSE. See the Q-2 entry below.** Prior
-2026-08-05 headline: T1-ML LATERAL contrast CLOSED — see below.)
+**Last updated:** 2026-08-06 (**N3/Q-4 nonlocal floor DONE, CPU-only: the
+s^-2.2 growth does NOT saturate above 1 nm — the 5 nm floor is FAB, not
+physics; a 1 nm physics floor (tunneling) is worth ×21–32. Validation gate
+vs the ±8–9% reflection-plane band PASSED. See the N3 entry below.** Same
+day: **Q-2 material screen DONE, CPU-only: IRIDIUM beats corrected Au at
+every gap 5–50 nm — ×1.044 at the 5 nm floor, ×1.09 at 25 nm; Al overtakes
+Ir above ~30 nm (×1.135 at 50 nm); all seven other candidates LOSE. See the
+Q-2 entry below.** Prior 2026-08-05 headline: T1-ML LATERAL contrast
+CLOSED — see below.)
 
 **Q-2 — high-ω_p conductor screen at ξ_c (2026-08-06, CPU-only, ~3 min).**
 `data/research/agent_reports/literature_miner/2026-08-06-materials-screen.md`
@@ -41,6 +45,42 @@ the pending Al amendment. DEPENDENCY: the screen imports Task-A's
 session at this commit — screen numbers move with Task-A's audit if it
 revises. TASK_QUEUE not edited (owned by the concurrent Q-4 session);
 Mike should flip Q-2 → DONE. Diary `2026-08-06-q2-materials-screen`.
+
+**N3/Q-4 — nonlocal Lifshitz floor to 1 nm (2026-08-06, CPU-only).**
+`data/research/agent_reports/theorist/2026-08-06-nonlocal-floor.md` +
+`scripts/t1_nonlocal_floor.py` (`--check` gate, ~30 s, standing-CI
+candidate) + SRM machinery in `scripts/lifshitz_ref.py` (`srm_r_coeffs`,
+`lifshitz_E_per_A_srm`; closed-form Kliewer–Fuchs specular-reflection
+model + hydrodynamic Drude, β=√(3/5)v_F; β=0 collapses to local Fresnel
+bit-exactly; closed form pinned vs direct q_z quadrature to 8e-5) +
+`data/artifacts/t1_nonlocal_floor.json` + 5 fast tests (suite 218 green).
+**Question: is the 5 nm floor physics or fab? Answer: FAB.** §N3's
+falsifier (saturation onset ≥4 nm ⇒ floor is physics) is REFUTED: the
+nonlocal correction is −6.4% at 4 nm, −22% at 1 nm, running exponent
+still 1.79 at 1 nm (local 2.02; local 5–50 nm = 2.200, reproducing
+STATE's s^-2.2 exactly); the model's saturation knee sits at ~0.1–0.3 nm
+= the screening length β/ω_p = 0.079 nm, two orders below the ~1 nm
+tunneling edge, which is the real physics floor. **Sharpest number: the
+whole SRM correction ≡ a rigid reflection-plane recession of +0.064
+nm/surface, gap-independent 10→1 nm** — one-line rule for any table:
+s → s + 0.128 nm. **Validation gate PASS**: recomputed rigid ±0.1 nm
+band at 5 nm = [0.9211, 1.0891] (−7.9%/+8.9%), matches the committed
+systematic JSON to 1e-6, and SRM (−5.2%, shift 0.064 ∈ [0, 0.1]) lands
+inside it. **Floor-lowering gains vs Au/5 nm ceiling 2.073e-4: ×3.8/×5.8/
+×21 (SRM) at 2.5/2/1 nm — ×32 at 1 nm on the KK model** (with the Task-A
+primary-source Au ε the nonlocal correction SHRINKS ~6×, to −0.8% at
+5 nm: interband screening; the more realistic the ε, the safer the local
+extrapolation). Caveats: HDM has no spill-out (its shift can only recede
+— one-sided model evidence; the two-sided ±0.1 nm band stays the honest
+systematic), no tunneling (<~1 nm), no granularity (~0.3 nm). §N3's
+"×4–15 [est]" verified as ×5.8–21 computed. `lifshitz_multilayer.py`
+deliberately NOT extended (scoping ruling: vertical stacks CLOSED per
+T1-28, no consumer; substitution is mechanical if ever needed). Whether
+fab can follow the floor down is Filip's question — 2.5 nm half-pitch
+exists on production roadmaps. Diary `2026-08-06-n3-nonlocal-floor`.
+
+**Prior 2026-08-05 header (superseded 2026-08-06): T1-ML LATERAL contrast
+CLOSED at buildable/**
 meshable scales, CPU-only — recommend CANCELLING the lateral Docker batch.**
 See the lateral-contrast entry below. Prior 2026-08-03 headline: **μ≠1
 escape hatch CLOSED** — the G-CA void
