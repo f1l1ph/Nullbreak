@@ -20,6 +20,15 @@ parity-or-better, ×1.045 central, band [×0.994, ×1.231]. Ir ENTERS the
 palette envelope ({Au,Ir} env = ×1.068 at 5 nm), and on corrected Au
 **Si/SiO₂ drop OUT of the envelope entirely** — the old Si lever and the
 ×1.304 cap were stale-Drude-Au artifacts. See the Ir-audit entry below.**
+Also 2026-08-06: **N5/Q-3 DRIVEN
+REDISTRIBUTION DONE, CPU-only — structural YES, lossless only: a driven
+cavity's Floquet vacuum CAN hold time-averaged local ρ(x₀) below the
+static Casimir baseline (the FHR loophole is real, first computation),
+but the magnitude verdict is NEGATIVE for T1 — O(δ₀²) dressing, ~600–2400×
+weaker than statically inserting the same material, and any loss (tested
+to Q≈1600) buries it: the hold time is the cavity's coherence time, not
+forever. Squeezing axis closed by theorem (Floquet vacuum is the exact
+Gaussian optimum). F3 CLEAN. See the N5 entry below.**
 Prior same-day: **N3/Q-4 nonlocal floor DONE, CPU-only: the
 s^-2.2 growth does NOT saturate above 1 nm — the 5 nm floor is FAB, not
 physics; a 1 nm physics floor (tunneling) is worth ×21–32. Validation gate
@@ -29,6 +38,40 @@ every gap 5–50 nm — ×1.044 at the 5 nm floor, ×1.09 at 25 nm; Al overtakes
 Ir above ~30 nm (×1.135 at 50 nm); all seven other candidates LOSE. See the
 Q-2 entry below.** Prior 2026-08-05 headline: T1-ML LATERAL contrast
 CLOSED — see below.)
+
+**N5/Q-3 — driven-cavity redistribution: structural YES (lossless only),
+no T1 lever (2026-08-06, CPU-only).**
+`data/research/agent_reports/theorist/2026-08-06-driven-redistribution.md`
++ `scripts/t1_driven_redistribution.py` (exact Gaussian/Floquet covariance
+engine, QuTiP Fock cross-validated to 5e-10, DCE growth-rate anchor to
+2.5e-5) + `surrogate/tests/test_n5_driven_redistribution.py` (11 fast) +
+`data/artifacts/n5/`. **Theorem T1 (undriven): the infinite-time average
+of local ρ is Σ N_n·w_n with w_n > 0 — NO prepared state (however
+squeezed) sustains sub-baseline local density; transients repay within
+~L/c (measured at ~2/3 of the Flanagan 1+1D QI bound). Theorem T2
+(driven): the Floquet vacuum is the exact optimum over Gaussian states —
+"optimize squeezing" is closed analytically.** Driven lossless: sustained
+dip REAL — broadband (no resonance tuning), quasi-static-limited,
+clean δ₀², peaks in the slab's near-field skirt and depresses the ENTIRE
+material-free far field uniformly; best measured −6.8e-4 ħc/L² = 0.5% of
+the Casimir baseline (π/24) at δ₀=0.2/w=0.05L; global energy UP (exact
+invariant ∫ρ=⟨:H₀:⟩≥0 — redistribution, not creation). Matched STATIC
+slab is ~600–2400× deeper (static O(δ) vs driven O(δ₀²)/120) → **the
+strongest dynamical route is closed quantitatively; N1-class material
+levers stay the only magnitude axis.** Loss: for ANY κ>0 tested (to
+Q≈1600) the t→∞ steady state is drive-heated (E ≈ 2× Floquet-vacuum,
+κ-independent — non-commuting limits) and the dip is buried → the hold
+time is the COHERENCE time ~Q cycles (input for N6: decoherence budget,
+not QI). F3: worldline-QI hard gate (undriven) PASSES; the driven
+sustained dip crosses the Minkowski-form Flanagan bound only at
+σ ≳ 15 L/c — cross-background comparison, same status as static Casimir
+itself, not a violation. Two numerical pathologies caught by the hard
+gates and excluded (marginal Floquet points at commensurate ω_d with
+unphysical eigen-pairing; RK45 symplectic noise ~1e-5 masquerading as
+far-field dips — quantitative rows are DOP853/rtol 1e-12,
+N/M/tolerance-converged; scan_kappa0.jsonl rows with |ρ|<3e-5 are
+superseded by rescan_accurate.jsonl). Diary
+`2026-08-06-driven-redistribution`.
 
 **N3b/Q-7 — tunneling floor: growth dies at 0.4–0.7 nm; robust max ×30
 (2026-08-06 late, CPU-only).**

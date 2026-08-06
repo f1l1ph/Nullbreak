@@ -1,0 +1,98 @@
+{
+  "qs_wd0.1074": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -7.590038027800814e-05,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.010438922651317285,
+    "E_total": 0.006928617905693159
+  },
+  "qs_wd0.2074": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -7.502014403459119e-05,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.010424963082858767,
+    "E_total": 0.006949341733844788
+  },
+  "qs_wd0.3074": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -7.358600215676538e-05,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.010401612205162907,
+    "E_total": 0.00698355993450955
+  },
+  "d0_0.3": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -0.0001665524562435446,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.02352502372261252,
+    "E_total": 0.015882707554982712
+  },
+  "d0_0.4": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -0.0002987233697621474,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.042131634912294005,
+    "E_total": 0.028675018778054825
+  },
+  "geom_xc0.5_w0.08": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -0.0004887972251546159,
+    "x_at_min_outside": 0.2575,
+    "rho_min_all": -0.0005131036685373203,
+    "E_total": 0.006322152512883422
+  },
+  "geom_xc0.2_w0.05": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -0.0006758250905775597,
+    "x_at_min_outside": 0.35250000000000004,
+    "rho_min_all": -0.004925235856339145,
+    "E_total": 0.00391595025115723
+  },
+  "geom_xc0.2_w0.12": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -9.010541209278971e-05,
+    "x_at_min_outside": 0.9375,
+    "rho_min_all": -0.01717996852593368,
+    "E_total": 0.010766961764017082
+  },
+  "champ_k0.05": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": 0.006881444814226109,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.0034528958608830117,
+    "E_total": 0.013940331863642465
+  },
+  "champ_k0.157": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": 0.006878268751894475,
+    "x_at_min_outside": 0.9375,
+    "rho_min_all": -0.0034219308863157826,
+    "E_total": 0.013939627430009727
+  },
+  "champion_profile_samples": {
+    "0.443": -7.358600215676538e-05,
+    "0.5": -4.843956945652393e-05,
+    "0.6": -5.231811154626147e-05,
+    "0.7": -5.240483610562461e-05,
+    "0.8": -5.2405032850242475e-05,
+    "0.9": -5.24050332501341e-05
+  },
+  "champion_N56": {
+    "valid": true,
+    "stable": true,
+    "rho_min_outside": -7.367363816913441e-05,
+    "x_at_min_outside": 0.4425,
+    "rho_min_all": -0.010401699840721708,
+    "E_total": 0.006983472298838734
+  }
+}

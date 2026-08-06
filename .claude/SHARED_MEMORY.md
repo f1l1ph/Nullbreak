@@ -1640,3 +1640,28 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - Report data/research/agent_reports/theorist/2026-08-06-tunneling-floor.md;
   `t1_nonlocal_floor.py --tunneling`; artifact t1_tunneling_floor.json;
   7 fast tests. Q-7 flipped DONE in TASK_QUEUE.
+
+## 2026-08-06 — Q-3/N5 driven redistribution DONE (Fable, CPU-only)
+- **Structural YES, lossless only: the FHR redistribution loophole is real
+  (first computation).** A cavity with a sub-resonantly modulated dielectric
+  slab settles into a Floquet vacuum holding time-averaged local rho(x0)
+  BELOW the static Casimir baseline across the entire material-free region —
+  indefinitely, global energy up (redistribution, not creation; exact
+  invariant checked). Broadband, no resonance tuning, clean delta0^2.
+- **Magnitude verdict NEGATIVE for T1**: best sustained dip −6.8e-4 hbar c/L²
+  = 0.5% of the Casimir baseline; a STATIC slab of the same contrast is
+  ~600–2400× deeper. Strongest dynamical route now closed quantitatively.
+- **Two theorems**: (T1) undriven, NO state sustains sub-baseline local
+  density (time-avg = sum N_n w_n, w_n>0) — squeezing is transient-only;
+  (T2) the Floquet vacuum is the exact optimum over Gaussian states.
+- **Loss kills the hold**: every damped steady state (to Q≈1600) is
+  drive-heated, kappa-independent (non-commuting limits t→inf vs kappa→0).
+  Hold time = coherence time ~Q drive cycles → N6 must carry a DECOHERENCE
+  budget, not just QI arithmetic.
+- F3 CLEAN. Two numerical traps (marginal Floquet points on commensurate
+  drive grids; RK45 symplectic noise ~1e-5 mimicking far-field dips) caught
+  by the pre-declared hard gates (physicality + E>=0), excluded; final
+  numbers DOP853/rtol 1e-12, converged 0.1–1%.
+- Report data/research/agent_reports/theorist/2026-08-06-driven-redistribution.md;
+  scripts/t1_driven_redistribution.py; 11 fast tests; data/artifacts/n5/.
+  Q-3 flipped DONE in TASK_QUEUE; STATE + diary updated.
