@@ -1602,3 +1602,22 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   Au/Ag metamaterial Casimir enhancement is the TechRxiv preprint
   already F1-rejected on 2026-07-23. All peer-reviewed sources found
   are clean (no vacuum-energy-extraction or propulsion framing).
+
+## 2026-08-06 — Q-4/N3 nonlocal Lifshitz floor DONE (Fable, CPU-only)
+- **Verdict: the 5 nm floor is FAB, not physics.** SRM + hydrodynamic-Drude
+  (closed-form, in `lifshitz_ref.py`) says the |E_flat,Au(s)| growth does NOT
+  saturate above 1 nm: −5.2% at 5 nm, −22% at 1 nm, knee at ~0.1–0.3 nm
+  (screening length β/ω_p = 0.079 nm). Physics floor = tunneling ~1 nm,
+  worth ×21 (Drude) / ×32 (KK model) over the 5 nm ceiling.
+- Whole correction ≡ rigid plane recession +0.064 nm/surface, gap-independent
+  10→1 nm; one-line rule for any table: s → s + 0.128 nm.
+- Validation gate vs the ±8–9% reflection-plane band: PASS (band reproduced
+  to 1e-6; SRM inside at 0.64× the inner edge).
+- With Task-A KK Au ε the correction shrinks ~6× — realism makes local
+  extrapolation safer. HDM caveat: no spill-out → one-sided; ±band stays.
+- Report `data/research/agent_reports/theorist/2026-08-06-nonlocal-floor.md`;
+  CI candidate `scripts/t1_nonlocal_floor.py --check` (~30 s). Commit fedfd35.
+  Suite 218 green. Also flipped Q-2 → DONE in TASK_QUEUE per its STATE note.
+- **For Mike → Filip:** the fab question is now live and quantified — does
+  our fab path have any road below 5 nm? 2.5 nm half-pitch exists on
+  production litho roadmaps; 2.5 nm is worth ×3.8–4.7, 1 nm is worth ×21–32.
