@@ -7,7 +7,40 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-05 (**T1-ML LATERAL contrast CLOSED at buildable/
+**Last updated:** 2026-08-06 (**Q-2 material screen DONE, CPU-only:
+IRIDIUM beats corrected Au at every gap 5–50 nm — ×1.044 at the 5 nm
+floor, ×1.09 at 25 nm; Al overtakes Ir above ~30 nm (×1.135 at 50 nm);
+all seven other candidates LOSE. See the Q-2 entry below.** Prior
+2026-08-05 headline: T1-ML LATERAL contrast CLOSED — see below.)
+
+**Q-2 — high-ω_p conductor screen at ξ_c (2026-08-06, CPU-only, ~3 min).**
+`data/research/agent_reports/literature_miner/2026-08-06-materials-screen.md`
++ `scripts/t1_material_screen.py` (gated; all gates pass for all 9
+materials) + `data/materials/{al,be,diamond,ir,pt,rh,tin,w,zrn}/` (primary
+data, provenance per dir) + `data/artifacts/t1_material_screen.json`.
+Screened Be/Rh/TiN/ZrN/W/Ir/Pt/diamond/Al via the Task-A KK pipeline
+against **corrected Au** (`eps_au_fit`). **Headline: Ir 4.128e-4 J/m² at
+5 nm = ×1.044 over corrected Au (3.952e-4), ×1.99 over the Drude-Au
+record ceiling 2.073e-4, 11.9% of PEC** — best material on 5–25 nm; Al
+best at 35–50 nm (Ir/Al crossover between 25 and 35 nm); W −7%, Rh −6%,
+Pt −12%, Be −23%, TiN −25%, diamond −35% (theorist N1's single-oscillator
+diamond guess was 30% high), ZrN −35% [SCREEN-EST — **no primary
+wide-range ZrN data exists anywhere**, documented gap]. Be ω_p
+primary-check PASS (18.45 eV from density / 18.8±0.1 EELS / Rakić 18.51)
+— and Be still loses; the lit-scan §5.1 lead closes negative for Be, the
+winner is Ir. Ir margin (4.4% at 5 nm) is inside the ±8–9%
+reflection-plane band → status: **lead to promote, not certified beat**;
+two known error directions (Ir f-sum deficit 0.867, Windt film density)
+both bias Ir LOW. **Evidence class: SCREEN-GRADE** — no number enters a
+ceiling table before a Task-A-style promotion audit (second spine =
+Weaver/Palik Ir; closed-form fit; anchors). Fab note: Ir is a standard
+sputter/ALD film with NO native oxide — the failure mode that kills Al's
+bigger 50 nm win. Palette policy (add Ir?) is Filip's call, same class as
+the pending Al amendment. DEPENDENCY: the screen imports Task-A's
+`t1_kk_core.py`/`t1_au_eps_ixi.py`, in-flight/uncommitted by a concurrent
+session at this commit — screen numbers move with Task-A's audit if it
+revises. TASK_QUEUE not edited (owned by the concurrent Q-4 session);
+Mike should flip Q-2 → DONE. Diary `2026-08-06-q2-materials-screen`.
 meshable scales, CPU-only — recommend CANCELLING the lateral Docker batch.**
 See the lateral-contrast entry below. Prior 2026-08-03 headline: **μ≠1
 escape hatch CLOSED** — the G-CA void
