@@ -16,6 +16,15 @@ Prompt: Implement N5 — read §N5 of data/research/agent_reports/theorist/2026-
 Filip 2026-08-06 "do crazy stuff" push. Drops the self-imposed 5 nm fab floor — the ×4–15 lever [est]. Where does the s^-2.2 growth actually die? Hydrodynamic/nonlocal reflection coefficients, 5nm→1nm. Must reproduce the ±8–9% reflection-plane band at 5nm or one of the two is wrong.
 Prompt: Implement N3 — read §N3 of data/research/agent_reports/theorist/2026-08-05-new-physics.md first. Add hydrodynamic-corrected (nonlocal, specular-reflection-model / d-parameter) reflection coefficients to the Lifshitz stack (scripts/lifshitz_ref.py, lifshitz_multilayer.py). Compute |E_flat,Au(s)| for s∈{5,4,3,2,1.5,1} nm; find where the s^-2.2 growth saturates. Validation gate: reproduce the ±8–9% rigid-shift band from scripts/t1_reflection_plane_systematic.py at 5 nm. Save report to data/research/agent_reports/theorist/2026-08-06-nonlocal-floor.md. Commit. CPU-only, no Docker.
 
+### Task Q-5 — N2: periodic-stack volumetric optimum [STATUS: DISPATCHED — 2026-08-06, Mike manual, nullbreak-physics]
+Q-1's recommended successor. u = |E_flat(s)|/(s+t) over periodic Au/vacuum stacks via lifshitz_nlayer_E_per_A; find t* at s∈{5,10,25,50}nm or monotone verdict; volumetric number of record (J/m³ + kg/m³).
+
+### Task Q-6 — Ir promotion audit [STATUS: DISPATCHED — 2026-08-06, Mike manual, nullbreak-literature]
+Q-2 follow-up: Task-A-style promotion of Ir (first palette material beating corrected Au: ×1.044@5nm, ×1.094@25nm) — second independent spine, closed-form fit, source-systematic band, f-sum closure; decide whether Ir enters the palette envelope.
+
+### Task Q-7 — N3b: tunneling floor — pin the TRUE physics floor [STATUS: DONE 2026-08-06 — VERDICT: growth dies at s\*≈0.4–0.7 nm (model bracket); honest max realizable gain ×30 at s≈0.7 nm (maximin, inside the ×21–32 [est] window); below ~0.25 nm = adhesion crossover, unusable. Report: data/research/agent_reports/theorist/2026-08-06-tunneling-floor.md]
+Q-4 follow-up: add electron-tunneling gap-shorting to the SRM nonlocal model; find where growth dies in [0.3,1.5]nm; max realizable gain vs 5nm ceiling (expect ×21–32 [est] window).
+
 
 ### Task T1-14 — L1a CMA-ES run-001 [STATUS: DONE — completed its max_evals=60 budget ~2026-07-28 02:xxZ]
 Final: 118 raw rows / 79 unique configs (config_hash dedup), 14 failed (10 timeouts/errors + geometry rejects), 7 cache re-logs. Champion n=60, η=76.564 (hod=1.7942/f=0.4073/alpha=88.73°/r=5.372nm), config_hash db34a8f080b2850f. See T1-14b for the verify result.

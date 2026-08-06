@@ -1621,3 +1621,22 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - **For Mike → Filip:** the fab question is now live and quantified — does
   our fab path have any road below 5 nm? 2.5 nm half-pitch exists on
   production litho roadmaps; 2.5 nm is worth ×3.8–4.7, 1 nm is worth ×21–32.
+
+## 2026-08-06 late — Q-7/N3b tunneling floor DONE (Fable, CPU-only)
+- **TRUE physics floor pinned: s* ≈ 0.4–0.7 nm** — tunneling gap-shorting
+  (QCM junction medium × N3 SRM surfaces) is what finally kills the
+  |E_flat,Au(s)| growth; nonlocality never does. In [0.3, 1.5] nm the growth
+  keeps full strength down to 0.85 nm in every model variant.
+- **Honest max realizable gain vs the 5 nm ceiling: ×30 at s ≈ 0.7 nm**
+  (worst-variant/maximin, tunneling charged) — inside the ×21–32 [est]
+  window. Optimistic variants allow ×86 at 0.4 nm but that's 1.4 atomic
+  diameters — not certified. KK baseline: ×67 at 0.7 nm (Task-A status).
+- Below ~0.25 nm the model exits into the metallic-adhesion crossover
+  (junction self-attraction; anchor 2γ_Au ≈ 3 J/m² — chemistry, closed gap,
+  unusable for T1). Granularity corroborates: 0.7 nm ≈ 2.4 Au diameters.
+- Floor ladder end-to-end: 5 nm (fab) → 2.5 (litho roadmap, ×3.8–4.7) → 1
+  (×21–32) → 0.7 (TRUE floor, ×30) → adhesion wall. Nothing buildable today
+  is touched (<1.2% at s ≥ 1 nm); all committed ceilings stand.
+- Report data/research/agent_reports/theorist/2026-08-06-tunneling-floor.md;
+  `t1_nonlocal_floor.py --tunneling`; artifact t1_tunneling_floor.json;
+  7 fast tests. Q-7 flipped DONE in TASK_QUEUE.

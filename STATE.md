@@ -7,7 +7,13 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-06 late (**Ir PROMOTION AUDIT DONE, CPU-only —
+**Last updated:** 2026-08-06 late (**N3b/Q-7 TUNNELING FLOOR DONE, CPU-only —
+the TRUE physics floor is s\* ≈ 0.4–0.7 nm, where tunneling gap-shorting
+finally kills the growth (nonlocality never does); honest max realizable
+gain vs the 5 nm ceiling: ×30 at s ≈ 0.7 nm on worst-variant accounting —
+inside the ×21–32 [est] window. Below ~0.25 nm the model exits into the
+metallic-adhesion crossover (2γ_Au ≈ 3 J/m², chemistry, not gap energy).
+See the N3b entry below.** Also 2026-08-06 late: **Ir PROMOTION AUDIT DONE, CPU-only —
 Ir is now AUDIT-GRADE: "beats corrected Au" is source-robust for
 s ≥ 10 nm (both spines, up to ×1.095); at the 5 nm floor the verdict is
 parity-or-better, ×1.045 central, band [×0.994, ×1.231]. Ir ENTERS the
@@ -23,6 +29,39 @@ every gap 5–50 nm — ×1.044 at the 5 nm floor, ×1.09 at 25 nm; Al overtakes
 Ir above ~30 nm (×1.135 at 50 nm); all seven other candidates LOSE. See the
 Q-2 entry below.** Prior 2026-08-05 headline: T1-ML LATERAL contrast
 CLOSED — see below.)
+
+**N3b/Q-7 — tunneling floor: growth dies at 0.4–0.7 nm; robust max ×30
+(2026-08-06 late, CPU-only).**
+`data/research/agent_reports/theorist/2026-08-06-tunneling-floor.md` +
+tunneling gap-shorting channel in `scripts/t1_nonlocal_floor.py`
+(`--tunneling`; committed `--check` gate untouched) +
+`data/artifacts/t1_tunneling_floor.json` + 2 new fast tests (7 in the
+nonlocal file; suite green). Model: QCM junction medium (Esteban et al.
+2012) × the N3 SRM surfaces — Drude gap plasma with WKB transmission
+τ = e^(−2κ_t s), κ_t = √(2m_e·5.1 eV)/ħ = 1.157e10 m⁻¹; two
+conductance-matched parametrizations (conductance = pessimistic, density
+= optimistic) + midgap-τ aggressive bracket; τ=0 collapses to the SRM
+path bit-exactly, τ=1 (contact) kills E to 1e-24 — both pinned by tests.
+**Findings: (1) in [0.3, 1.5] nm the growth keeps full strength down to
+0.85 nm in every variant — tunneling, like nonlocality, cannot short the
+ξ ~ c/2s UV modes that carry the T=0 energy until the gap is nearly
+closed; (2) growth DIES at s\* = 0.38 nm (primary conductance/WKB,
+E_peak = 1.78e-2 J/m², ×86) / 0.73 nm (aggressive, ×30); optimistic
+variant never dies above validity — honest bracket s\* ≈ 0.4–0.7 nm;
+(3) image-force barrier lowering (W_eff→2 eV) pushes the knee OUT toward
+0.55–0.65 nm, narrowing the bracket toward its upper end; (4) the
+worst-variant (maximin) gain curve peaks at ×30 at s ≈ 0.7 nm (×21 at
+1 nm, collapses to ×14 at 0.5 nm) — the number of record for "what the
+floor lever is ultimately worth"; KK baseline: ×67 at 0.7 nm vs its own
+5 nm ceiling [carries Task-A audit status]; (5) below ~0.25 nm every
+suppression curve turns back up — junction self-attraction = the
+adhesion crossover (anchor 2γ_Au ≈ 2.4–3.0 J/m², 130× the largest clean
+fluctuation peak, but closed-gap chemistry, unusable for T1); granularity
+corroborates (0.7 nm ≈ 2.4 Au atomic diameters, 0.4 ≈ 1.4). Floor ladder
+now end-to-end: 5 nm (fab, self-imposed) → 2.5 (litho roadmap, ×3.8–4.7)
+→ 1 (×21–32) → 0.7 (TRUE floor, ×30) → adhesion wall. Neither correction
+touches anything buildable today (<1.2% at s ≥ 1 nm) — all committed
+ceilings stand.** Diary `2026-08-06-n3b-tunneling-floor`.
 
 **Ir promotion audit — AUDIT-GRADE (2026-08-06 late, CPU-only, ~4 min).**
 `data/research/agent_reports/literature_miner/2026-08-06-ir-promotion-audit.md`

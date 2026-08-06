@@ -105,6 +105,106 @@ def E_srm_kk(s_nm: float, beta: float = BETA_AU) -> float:
                                     beta=beta, eps_b_fn=eps_b_kk))
 
 
+# --- Electron tunneling: gap-shorting correction (the TRUE physics floor) --
+# Model class: the quantum-corrected model of plasmonics (Esteban, Nordlander
+# & Aizpurua, Nat. Commun. 3, 825 (2012)) applied to the Lifshitz gap — the
+# vacuum barrier acquires a free-carrier response from electrons that tunnel
+# across it, represented as a homogeneous Drude "junction medium"
+#
+#     eps_gap(i xi, s) = 1 + wp^2 * tau(s) / (xi (xi + gamma_t))
+#
+# with tau(s) the barrier transmission. Primary: tau = exp(-2 kappa_t s),
+# the WKB transmission through a rectangular barrier of height W (the Au
+# work function), kappa_t = sqrt(2 m_e W)/hbar (Simmons, JAP 34, 1793
+# (1963)). Aggressive bracket: tau = exp(-kappa_t s), the midgap density of
+# the two overlapping evanescent tails (more shorting, earlier saturation).
+# tau -> 1 as s -> 0 recovers a metal-filled gap (E -> 0: contact), which is
+# the model's honest failure mode — real contact is metallic cohesion at
+# -2*gamma_Au ~ -3 J/m^2, chemistry this fluctuation model cannot see.
+#
+# The medium combines with the SRM surfaces in the impedance language: the
+# metal's z_p and kappa_1 are ambient-independent surface properties
+# (recovered exactly from srm_r_coeffs' vacuum r's), and
+#
+#     r_TM = (kappa3/eps3 - z_p)/(kappa3/eps3 + z_p),
+#     r_TE = (kappa3 - kappa1)/(kappa3 + kappa1),   propagator e^{-2 kappa3 s}
+#
+# with kappa3 = sqrt(k^2 + eps3 xi^2/c^2). eps3 = 1 collapses to the
+# vacuum-gap SRM path bit-exactly (pinned by test).
+M_E, E_CH, HBAR_SI = 9.109e-31, 1.602e-19, 1.0546e-34
+W_AU_EV = 5.10                       # Au work function, eV
+
+
+def kappa_tunnel(W_eV: float = W_AU_EV) -> float:
+    """WKB decay constant sqrt(2 m W)/hbar, 1/m."""
+    return np.sqrt(2.0 * M_E * W_eV * E_CH) / HBAR_SI
+
+
+def tau_tunnel(s_m: float, W_eV: float = W_AU_EV, mode: str = "wkb") -> float:
+    """Barrier transmission: 'wkb' = exp(-2 kappa s) (primary),
+    'midgap' = exp(-kappa s) (aggressive upper bracket)."""
+    kt = kappa_tunnel(W_eV)
+    return float(np.exp(-(2.0 if mode == "wkb" else 1.0) * kt * s_m))
+
+
+def lifshitz_E_per_A_srm_gap(d: float, tau: float, wp=WP_DRUDE, g=G_DRUDE,
+                             beta=BETA_AU, eps_b_fn=None, gamma_t=G_DRUDE,
+                             variant: str = "conductance") -> float:
+    """|E|/A (J/m^2, returned negative) for two identical SRM half-spaces
+    separated by the tunneling Drude junction medium with transmission tau.
+
+    Two standard parametrizations, both with the same DC conductance
+    sigma_DC = eps0 wp^2 tau / gamma_t and both recovering the plate metal
+    at tau=1 (contact, E -> 0) and vacuum at tau=0:
+      'conductance' — QCM-faithful: full carrier density, barrier acts as
+        resistance, eps3 = 1 + wp^2/(xi (xi + gamma_t/tau)). Its diffusive
+        1/xi tail extends up to gamma_t/tau, so it shorts the mid-xi band
+        hardest — the pessimistic (max-suppression) member.
+      'density' — reduced density, metallic scattering:
+        eps3 = 1 + wp^2 tau/(xi (xi + gamma_t)) — the optimistic member.
+    """
+    def integrand(logxi, logk):
+        xi, k = np.exp(logxi), np.exp(logk)
+        rTM_v, rTE_v = srm_r_coeffs(xi, k, wp=wp, g=g, beta=beta,
+                                    eps_b_fn=eps_b_fn)
+        k0 = xi / C
+        kap = np.sqrt(k**2 + k0**2)
+        zp = kap * (1.0 - rTM_v) / (1.0 + rTM_v)      # ambient-independent
+        kap1 = kap * (1.0 - rTE_v) / (1.0 + rTE_v)
+        if tau == 0.0:
+            e3 = 1.0
+        elif variant == "conductance":
+            e3 = 1.0 + wp**2 / (xi * (xi + gamma_t / tau))
+        else:
+            e3 = 1.0 + wp**2 * tau / (xi * (xi + gamma_t))
+        kap3 = np.sqrt(k**2 + e3 * k0**2)
+        rTM = (kap3 / e3 - zp) / (kap3 / e3 + zp)
+        rTE = (kap3 - kap1) / (kap3 + kap1)
+        x = np.exp(-2 * kap3 * d)
+        return (np.log1p(-rTM**2 * x) + np.log1p(-rTE**2 * x)) * k * k * xi
+
+    lx = np.linspace(np.log(1e11), np.log(1e19), 400)
+    lk = np.linspace(np.log(1e4), np.log(1e12), 400)
+    XX, KK = np.meshgrid(lx, lk, indexing="ij")
+    from scipy import integrate as _int
+    inner = _int.trapezoid(integrand(XX, KK), lk, axis=1)
+    from lifshitz_ref import HBAR
+    return HBAR / (4 * np.pi**2) * _int.trapezoid(inner, lx)
+
+
+def E_srm_tun(s_nm: float, W_eV: float = W_AU_EV, mode: str = "wkb",
+              variant: str = "conductance", kk: bool = False,
+              gamma_t: float = G_DRUDE) -> float:
+    """|E| with SRM + tunneling junction medium, Drude or KK baseline."""
+    tau = tau_tunnel(s_nm * 1e-9, W_eV, mode)
+    if kk:
+        return abs(lifshitz_E_per_A_srm_gap(s_nm * 1e-9, tau, wp=WP_KK,
+                                            g=G_KK, eps_b_fn=eps_b_kk,
+                                            gamma_t=gamma_t, variant=variant))
+    return abs(lifshitz_E_per_A_srm_gap(s_nm * 1e-9, tau, gamma_t=gamma_t,
+                                        variant=variant))
+
+
 def equivalent_shift_nm(s_nm: float, e_nonlocal: float) -> float:
     """Per-surface rigid shift delta with E_local(s + 2*delta) = e_nonlocal.
 
@@ -193,13 +293,152 @@ def validation_gate(verbose: bool = True) -> dict:
             "inside_band": bool(inside), "pass": bool(ok)}
 
 
+GAPS_TUN = [1.5, 1.25, 1.0, 0.85, 0.7, 0.6, 0.5, 0.45, 0.4, 0.35,
+            0.3, 0.25, 0.2, 0.15, 0.1]
+OUT_TUN = ROOT / "data" / "artifacts" / "t1_tunneling_floor.json"
+TWO_GAMMA_AU = (2.4, 3.0)   # 2*surface energy of Au, J/m^2 (DFT..poly-exp)
+
+
+def _knee(gaps: np.ndarray, e: np.ndarray, cross: np.ndarray):
+    """(s_peak, E_peak) where growth dies: the maximum of |E(s)| over rows
+    not flagged as adhesion-crossover, refined by a parabola in log-log;
+    None if |E| is still rising at the smallest clean gap."""
+    ok = ~cross
+    g, ee = gaps[ok], e[ok]
+    i = int(np.argmax(ee))
+    if i == len(ee) - 1:            # still rising at the clean end
+        return None, None
+    if i == 0:
+        return float(g[0]), float(ee[0])
+    x, y = np.log(g[i - 1:i + 2]), np.log(ee[i - 1:i + 2])
+    a, b, c = np.polyfit(x, y, 2)
+    xv = -b / (2 * a)
+    return float(np.exp(xv)), float(np.exp(a * xv**2 + b * xv + c))
+
+
+def tunneling_analysis(write_json: bool = True) -> dict:
+    """N3b: SRM + tunneling gap-shorting — pin the true physics floor."""
+    gaps = np.array(GAPS_TUN)
+    base5 = E_local(S_FLOOR_NM)
+    e_srm = np.array([E_srm(s) for s in gaps])
+
+    variants = {
+        "cond_wkb": dict(mode="wkb", variant="conductance"),
+        "dens_wkb": dict(mode="wkb", variant="density"),
+        "cond_mid": dict(mode="midgap", variant="conductance"),
+    }
+    curves, out_v = {}, {}
+    for name, kw in variants.items():
+        e = np.array([E_srm_tun(s, **kw) for s in gaps])
+        supp = e / e_srm
+        # adhesion-crossover flag: once the suppression curve has passed its
+        # minimum (junction self-attraction dominating), the fluctuation
+        # model is out of validity — exclude from knee/peak logic
+        imin = int(np.argmin(supp))
+        cross = np.arange(len(gaps)) > imin
+        p = running_exponent(gaps, e)
+        s_peak, e_peak = _knee(gaps, e, cross)
+        curves[name] = (e, supp, p, cross)
+        out_v[name] = {"E": e.tolist(), "suppression": supp.tolist(),
+                       "p": p.tolist(),
+                       "crossover_below_nm": float(gaps[imin]),
+                       "s_peak_nm": s_peak, "E_peak": e_peak,
+                       "gain_peak": (e_peak / base5) if e_peak else None}
+
+    print("\n=== N3b: |E_flat,Au(s)| with SRM + tunneling gap-shorting "
+          "(Drude baseline; supp = ratio to SRM-only) ===")
+    hdr = (f"{'s_nm':>6} {'E_SRM':>11}"
+           + "".join(f"{n + ' supp':>15}{'p':>7}" for n in variants))
+    print(hdr)
+    for i, s in enumerate(gaps):
+        row = f"{s:6.2f} {e_srm[i]:11.4e}"
+        for name in variants:
+            e, supp, p, cross = curves[name]
+            tag = "*" if cross[i] else " "
+            row += f"{supp[i]:14.4f}{tag}{p[i]:7.2f}"
+        print(row)
+    print("  (* = adhesion-crossover regime: junction self-attraction "
+          "dominates, fluctuation model invalid)")
+
+    for name, v in out_v.items():
+        if v["s_peak_nm"]:
+            print(f"  {name}: growth DIES at s* = {v['s_peak_nm']:.2f} nm, "
+                  f"E_peak = {v['E_peak']:.3e} J/m^2 = "
+                  f"x{v['gain_peak']:.0f} vs the 5 nm ceiling")
+        else:
+            print(f"  {name}: growth does NOT die above the crossover "
+                  f"({v['crossover_below_nm']:g} nm)")
+
+    # barrier-height sensitivity (image-force lowering -> W_eff < 5.1 eV)
+    print("\n=== barrier sensitivity, conductance/WKB (supp at s) ===")
+    wsens = {}
+    print(f"{'s_nm':>6}" + "".join(f"{f'W={w} eV':>12}" for w in (5.1, 3.5, 2.0)))
+    for s in [0.7, 0.5, 0.4, 0.3]:
+        row = {f"{w:g}": E_srm_tun(s, W_eV=w) / E_srm(s) for w in (5.1, 3.5, 2.0)}
+        wsens[f"{s:g}"] = row
+        print(f"{s:6.2f}" + "".join(f"{row[f'{w:g}']:12.4f}" for w in (5.1, 3.5, 2.0)))
+    print("  (lower barrier -> knee moves OUT toward ~0.5-0.65 nm; "
+          "kappa scales as sqrt(W))")
+
+    # KK baseline spot-check
+    e5kk = E_local_kk(S_FLOOR_NM)
+    print("\n=== KK baseline, conductance/WKB ===")
+    kkrows = {}
+    for s in [1.0, 0.7, 0.5, 0.4, 0.3]:
+        e = E_srm_tun(s, kk=True)
+        kkrows[f"{s:g}"] = {"E": e, "gain_vs_kk5nm": e / e5kk}
+        print(f"  s={s:4} nm: E = {e:.4e} J/m^2, x{e / e5kk:.1f} vs KK 5 nm "
+              f"ceiling ({e5kk:.4e})")
+
+    # certifiable-tier gains (tunneling charged, every variant)
+    print("\n=== gains vs the 5 nm ceiling with tunneling charged ===")
+    tiers = {}
+    for s in [1.5, 1.0, 0.7, 0.5]:
+        i = list(gaps).index(s)
+        worst = min(curves[n][0][i] for n in variants)
+        tiers[f"{s:g}"] = worst / base5
+        print(f"  s={s:4} nm: worst-variant gain x{worst / base5:.1f}")
+
+    emax = max(v["E_peak"] for v in out_v.values() if v["E_peak"])
+    print(f"\nadhesion anchor: peak fluctuation |E| = {emax:.2e} J/m^2 = "
+          f"{emax / TWO_GAMMA_AU[1] * 100:.1f}% of 2*gamma_Au "
+          f"(~{TWO_GAMMA_AU[0]}-{TWO_GAMMA_AU[1]} J/m^2) — contact cohesion "
+          f"dwarfs the Casimir channel but is chemistry, not gap energy")
+
+    result = {
+        "spec": "TASK_QUEUE Q-7 / N3b tunneling floor",
+        "model": "QCM-style Drude junction medium (Esteban et al. 2012) x "
+                 "SRM surfaces; tau_wkb=exp(-2 kappa s), kappa=sqrt(2mW)/hbar",
+        "kappa_t_per_m": kappa_tunnel(), "W_eV": W_AU_EV,
+        "gaps_nm": gaps.tolist(), "E_srm_only": e_srm.tolist(),
+        "variants": out_v, "barrier_sensitivity": wsens,
+        "kk_conductance_wkb": kkrows, "worst_variant_gains": tiers,
+        "two_gamma_au_J_per_m2": TWO_GAMMA_AU,
+    }
+    if write_json:
+        OUT_TUN.parent.mkdir(parents=True, exist_ok=True)
+        OUT_TUN.write_text(json.dumps(result, indent=2) + "\n")
+        print(f"\nwrote {OUT_TUN}")
+    return result
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
                     help="self-checks + validation gate only (fast)")
+    ap.add_argument("--tunneling", action="store_true",
+                    help="N3b tunneling-floor analysis (writes "
+                         f"{OUT_TUN})")
     ap.add_argument("--json", nargs="?", const=str(OUT_DEFAULT), default=None,
                     metavar="PATH", help=f"write JSON (default {OUT_DEFAULT})")
     args = ap.parse_args()
+
+    if args.tunneling:
+        ok = self_checks()
+        if not ok:
+            raise SystemExit("self-checks FAILED")
+        tunneling_analysis()
+        return 0
 
     ok = self_checks()
     gate = validation_gate()
