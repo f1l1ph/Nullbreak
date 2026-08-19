@@ -8,6 +8,7 @@ direct q_z quadrature, passivity, the weakening sign (no spill-out in the
 hydrodynamic model), and the 5 nm validation-gate window against the
 reflection-plane systematic band.
 """
+import subprocess
 import sys
 from pathlib import Path
 
@@ -89,3 +90,16 @@ def test_srm_5nm_inside_rigid_shift_band():
     lo = abs(lifshitz_E_per_A(5.2e-9, eps_au)) / base
     ratio = abs(lifshitz_E_per_A_srm(5e-9)) / base
     assert lo < ratio < 1.0
+
+
+def test_check_gate_exits_zero():
+    """Standing-CI wiring (Q-10): the script's own --check gate — self-checks
+    plus the validation gate against the committed systematic JSON — must
+    exit 0. Exercises the real CLI so a regression in the committed band,
+    the SRM closed form, or the gate plumbing itself fails the fast suite."""
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "t1_nonlocal_floor.py"),
+         "--check"],
+        capture_output=True, text=True, timeout=300)
+    assert proc.returncode == 0, (
+        f"--check gate FAILED\nstdout:\n{proc.stdout}\nstderr:\n{proc.stderr}")
