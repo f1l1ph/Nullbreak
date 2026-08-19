@@ -7,6 +7,19 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC COMMAND 3 DONE EARLY (2026-08-19, CPU-only) — strategic decision memo
+for the 2026-09-02 gate:**
+`data/research/agent_reports/coordinator/2026-09-02-strategic-memo.md` (new
+coordinator/ report dir). Restates the record, computes nothing new: position
+12.15–15.24 orders from ship (N8), T2 parked on ADR-003 + QI ~1e70 (not
+closed — P1 demand-side alignment is the named unrun computation), ceiling
+declaration premature before P1 + M-03 (09-15) + M-04 (09-30), three decision
+branches (lever found / wall proven / byproduct pivot). Recommendation: hold
+course through M-04, run P1 first; reject VC Path B as posed, defer Path C,
+Path A bounded-only. NO decision — `decisions/2026-09-02-vc-strategic-pivot.md`
+is Filip's to write. `diary/_index.md` dirty/owned elsewhere → diary
+`2026-08-19-strategic-memo` written but not indexed.
+
 **LEVER ROADMAP — every door out of the static wall priced; no supply-side
 lever closes ≥1 order (2026-08-19, CPU-only, no Docker, no solver runs).**
 `data/research/agent_reports/theorist/2026-08-26-lever-roadmap.md` (VC COMMAND
