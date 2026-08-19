@@ -78,6 +78,7 @@ from scipy.linalg import eig, sqrtm, solve_discrete_lyapunov
 
 REPO = Path(__file__).resolve().parents[1]
 OUTDIR = REPO / "data" / "artifacts" / "n5"
+OUTDIR6 = REPO / "data" / "artifacts" / "n6"
 
 # ----------------------------------------------------------------------
 # Cavity
@@ -112,11 +113,23 @@ class Drive:
     x_c: float = 0.2             # slab centre
     w: float = 0.08              # slab Gaussian width
     Omega_c: float = 10.0 * pi   # UV rolloff of the modulation coupling
-    kappa: float = 0.0           # uniform cavity damping rate
+    kappa: float = 0.0           # cavity damping rate of mode 1 (T = 0 bath)
+    kappa_exp: float = 0.0       # kappa_n = kappa * (omega_n/omega_1)^kappa_exp
 
 
 def slab_g(xs: np.ndarray, drv: Drive) -> np.ndarray:
     return np.exp(-((xs - drv.x_c) ** 2) / (2.0 * drv.w ** 2))
+
+
+def damping_shape(cav: Cavity, drv: Drive) -> np.ndarray:
+    """kappa_n / kappa over the 2N quadratures (x_1..x_N, p_1..p_N).
+
+    kappa_exp = 0 -> uniform loss (all modes leak at the same rate, the N5
+    convention).  kappa_exp = 1 -> "ohmic" Q-constant loss (kappa_n ~ omega_n),
+    the other physically natural mirror-transmission scaling.
+    """
+    s = (cav.omega / cav.omega[0]) ** drv.kappa_exp
+    return np.concatenate([s, s])
 
 
 def build_K(cav: Cavity, drv: Drive, nx: int = 4001) -> np.ndarray:
@@ -150,7 +163,7 @@ def drift(t: float, cav: Cavity, drv: Drive, K: np.ndarray) -> np.ndarray:
     M[:N, N:] = A
     M[N:, :N] = -np.diag(cav.omega)
     if drv.kappa:
-        M -= 0.5 * drv.kappa * np.eye(2 * N)
+        M -= 0.5 * drv.kappa * np.diag(damping_shape(cav, drv))
     return M
 
 
@@ -163,7 +176,14 @@ def floquet_period(cav: Cavity, drv: Drive, K: np.ndarray, M_samples: int = 32,
     """
     N2 = 2 * cav.N
     Td = 2.0 * pi / drv.wd
-    D = 0.5 * drv.kappa * np.eye(N2) if drv.kappa else None
+    # The diffusion matrix is D = kappa/2 * diag(shape); at small kappa its
+    # entries are O(kappa) and scipy's per-component error control (atol +
+    # rtol*|y|) then delivers only ~atol ABSOLUTE accuracy on C.  Because
+    # rho = Tr(Q(V - I/2)) is a difference of two O(1e3) numbers, that error
+    # is amplified catastrophically once C is accumulated over ~1/(kappa T)
+    # periods.  So integrate the SCALED inhomogeneity Chat = C/kappa (entries
+    # O(T)) and rescale at the end: relative accuracy ~rtol at every kappa.
+    D = 0.5 * np.diag(damping_shape(cav, drv)) if drv.kappa else None
 
     def rhs(t, y):
         M = drift(t, cav, drv, K)
@@ -188,7 +208,7 @@ def floquet_period(cav: Cavity, drv: Drive, K: np.ndarray, M_samples: int = 32,
     if not sol.success:
         raise RuntimeError(f"Floquet integration failed: {sol.message}")
     Phis = [sol.y[: N2 * N2, i].reshape(N2, N2) for i in range(sol.y.shape[1])]
-    Cs = ([sol.y[N2 * N2:, i].reshape(N2, N2) for i in range(sol.y.shape[1])]
+    Cs = ([drv.kappa * sol.y[N2 * N2:, i].reshape(N2, N2) for i in range(sol.y.shape[1])]
           if D is not None else [np.zeros((N2, N2))] * len(Phis))
     Phi_T, C_T = Phis[-1], Cs[-1]
     mu = np.linalg.eigvals(Phi_T)
@@ -814,6 +834,459 @@ def exp_optimize(args) -> None:
     print(json.dumps(best, indent=2))
 
 
+# ======================================================================
+# N6 — coherence budget (Q-8, 2026-08-06)
+#
+# Question (N5 report §8, first bullet): starting from the LOSSLESS Floquet
+# vacuum, how many drive periods does the sustained sub-baseline dip survive
+# contact with a T = 0 Markovian bath, as a function of Q?
+#
+# The N5 kappa > 0 result only read off the t -> inf steady state.  Here the
+# transient is resolved exactly.  Two structural facts make it closed-form:
+#
+#   (i) rho is AFFINE in V, and the one-period map is affine:
+#       V_{n+1} = Phi V_n Phi^T + C.  Hence
+#       V_n = Phi^n V_F (Phi^n)^T + C_n,  C_n = sum_{k<n} Phi^k C (Phi^k)^T.
+#  (ii) for uniform loss Phi = e^{-kappa T/2} Phi_0 with Phi_0 the LOSSLESS
+#       period map, and Phi_0 V_F Phi_0^T = V_F exactly, so
+#       Phi^n V_F (Phi^n)^T = e^{-kappa n T} V_F  —  the coherent dip decays
+#       as a pure exponential and the ONLY other term is bath-fed.
+#
+# C_n is summed in closed form in the eigenbasis of Phi_0 (geometric series),
+# which avoids accumulating propagator error over ~1/(kappa T) periods.  That
+# accumulation is not academic: iterating the map naively returns a NEGATIVE
+# drive-heated steady state below kappa*T_d ~ 1e-5 (see the report's methods
+# section) — i.e. a spurious "the dip survives forever at high Q".
+# ======================================================================
+
+def outside_mask_n6(xs: np.ndarray, drv: Drive,
+                    margin_sigmas: float = 3.0) -> np.ndarray:
+    """Observation region for the N6 rows: outside the slab AND at least two
+    modulation-bandwidth lengths from either mirror.
+
+    N5's `outside_mask` uses a FIXED 0.06 wall guard.  That is fine at the
+    default geometry (the dip minimum sits at x = 0.44) but for a narrow slab
+    it lets the reported minimum migrate to x ~ 0.08, i.e. inside the
+    near-wall zone whose structure is set entirely by the modulation cutoff
+    Omega_c: there rho and even the SIGN of the drive-heated floor swing by
+    an order of magnitude under a +-20% change of Omega_c.  Those rows are
+    cutoff artifacts, not physics.  The resolution length of a drive with UV
+    rolloff Omega_c is l_c = pi/Omega_c; require 2 l_c of clearance.
+    """
+    lc = 2.0 * pi / drv.Omega_c
+    return ((np.abs(xs - drv.x_c) > margin_sigmas * drv.w)
+            & (xs > lc) & (xs < 1.0 - lc))
+
+
+def pick_probe(cav: Cavity, drv: Drive, K: np.ndarray,
+               xs: np.ndarray | None = None) -> tuple[float, float, dict]:
+    """Deepest sustained (lossless) dip inside the N6 observation region."""
+    if xs is None:
+        xs = np.linspace(0.02, 0.98, 385)
+    row = run_point(cav, replace(drv, kappa=0.0), xs, K=K)
+    if not row["stable"]:
+        raise RuntimeError("lossless Floquet point unstable")
+    m = outside_mask_n6(xs, drv)
+    prof = row["_profile"]
+    return (float(xs[m][prof[m].argmin()]), float(prof[m].min()),
+            {k: v for k, v in row.items() if not k.startswith("_")})
+
+
+def rho_point_form(cav: Cavity, x0: float) -> np.ndarray:
+    """Q with rho(x0; V) = Tr(Q V) - Tr(Q)/2  (rho_profile written as a form)."""
+    N = cav.N
+    w = cav.omega
+    u = (np.sqrt(w)[:, None] * cav.f(np.array([x0])))[:, 0]
+    v = (cav.fp(np.array([x0])) / np.sqrt(w)[:, None])[:, 0]
+    Q = np.zeros((2 * N, 2 * N))
+    Q[:N, :N] = 0.5 * np.outer(v, v)
+    Q[N:, N:] = 0.5 * np.outer(u, u)
+    return Q
+
+
+def period_avg_form(fl: dict, Q: np.ndarray) -> tuple[np.ndarray, float]:
+    """(G, c) such that the period-average of rho(x0) starting from V equals
+    Tr(G V) + c.  Exact: rho is affine and the intra-period maps are affine."""
+    M = len(fl["Phis"])
+    G = sum(P.T @ Q @ P for P in fl["Phis"]) / M
+    c = float(sum(np.trace(Q @ Cj) for Cj in fl["Cs"]) / M - 0.5 * np.trace(Q))
+    return G, c
+
+
+def regularized_spectrum(Phi0: np.ndarray, tol: float = 1e-8) -> dict:
+    """Eigen-decomposition of the LOSSLESS period map with the multipliers
+    projected onto the unit circle.
+
+    Justification: for a stable symplectic Floquet map the multipliers lie on
+    the unit circle exactly and come in reciprocal (here complex-conjugate)
+    pairs; LAPACK returns exact conjugate pairs for a real matrix, so after
+    normalization lam_a * lam_abar = 1 EXACTLY.  Those are precisely the
+    resonant denominators 1 - e^{-kappa T} lam_a lam_b of the geometric sum,
+    which carry the whole drive-heated steady state and are amplified by
+    1/(kappa T).  Using raw numerical multipliers there (residual |lam| error
+    ~2e-10) destroys rho at kappa*T <~ 1e-4.  Gated, not assumed.
+    """
+    lam, U = eig(Phi0)
+    dev = float(np.max(np.abs(np.abs(lam) - 1.0)))
+    if dev > tol:
+        raise RuntimeError(f"multipliers off the unit circle by {dev:.2e} "
+                           "(marginal/unstable Floquet point) — refusing")
+    lam_n = lam / np.abs(lam)
+    Uinv = np.linalg.inv(U)
+    cond = float(np.linalg.cond(U))
+    if cond > 1e3:
+        raise RuntimeError(f"near-defective period map (cond U = {cond:.2e})")
+    Phi_reg = np.real(U @ np.diag(lam_n) @ Uinv)
+    return {"lam": lam_n, "U": U, "Uinv": Uinv, "cond_U": cond,
+            "mult_dev": dev, "Phi_reg": Phi_reg,
+            "reg_shift": float(np.max(np.abs(Phi_reg - Phi0)))}
+
+
+class DampedFloquetEvolution:
+    """Exact closed-form V(n) for the damped driven cavity started in the
+    LOSSLESS Floquet vacuum.  Uniform loss only (kappa_exp = 0)."""
+
+    def __init__(self, cav: Cavity, drv: Drive, K: np.ndarray,
+                 M_samples: int = 32):
+        if drv.kappa_exp != 0.0:
+            raise ValueError("closed form assumes uniform loss (kappa_exp=0)")
+        if drv.kappa <= 0.0:
+            raise ValueError("kappa must be > 0")
+        self.cav, self.drv = cav, drv
+        drv0 = replace(drv, kappa=0.0)
+        self.fl0 = floquet_period(cav, drv0, K, M_samples=M_samples)
+        if not self.fl0["stable"]:
+            raise RuntimeError("lossless Floquet point unstable")
+        self.VF = floquet_invariant_state(self.fl0, cav.N)
+        self.spec = regularized_spectrum(self.fl0["Phi_T"])
+        self.fl = floquet_period(cav, drv, K, M_samples=M_samples)
+        self.Td = self.fl["Td"]
+        self.kTd = drv.kappa * self.Td
+        # geometric-sum kernel  1/(1 - z_ab),  z_ab = e^{-kappa T} lam_a lam_b
+        lam = self.spec["lam"]
+        self.z = np.exp(-self.kTd) * np.outer(lam, lam)
+        self.Cp = self.spec["Uinv"] @ self.fl["C_T"] @ self.spec["Uinv"].T
+
+    def V(self, n: int) -> np.ndarray:
+        """Covariance at the START of drive period n+1 (n periods elapsed)."""
+        Cn = self.spec["U"] @ (self.Cp * (1.0 - self.z ** n) / (1.0 - self.z)) \
+            @ self.spec["U"].T
+        return np.exp(-self.kTd * n) * self.VF + np.real(Cn)
+
+    def V_steady(self) -> np.ndarray:
+        Cinf = self.spec["U"] @ (self.Cp / (1.0 - self.z)) @ self.spec["U"].T
+        return np.real(Cinf)
+
+
+def coherence_curve(ev: DampedFloquetEvolution, G: np.ndarray, c: float,
+                    ns: np.ndarray) -> np.ndarray:
+    """Period-averaged rho(x0) over drive period n+1, for each n in ns."""
+    return np.array([float(np.trace(G @ ev.V(int(n))) + c) for n in ns])
+
+
+def crossover_period(ev: DampedFloquetEvolution, G: np.ndarray, c: float,
+                     n_max: int = 1 << 30) -> int:
+    """Largest integer n_hold such that the period-average over EVERY drive
+    period up to n_hold stays below the static Casimir baseline (rho < 0).
+    Bisection is valid because the curve is monotone (verified per row)."""
+    f = lambda n: float(np.trace(G @ ev.V(int(n))) + c)
+    if f(0) >= 0.0:
+        return 0
+    lo, hi = 0, 1
+    while f(hi) < 0.0:
+        lo, hi = hi, hi * 2
+        if hi > n_max:
+            return -1                 # never buried: flagged by the caller
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        (lo, hi) = (mid, hi) if f(mid) < 0.0 else (lo, mid)
+    return lo + 1
+
+
+def coherence_row(cav: Cavity, drv: Drive, K: np.ndarray, x0: float,
+                  M_samples: int = 32, n_curve: int = 24) -> dict:
+    """One (drive, kappa) point: dip, drive-heated floor, hold time, gates."""
+    ev = DampedFloquetEvolution(cav, drv, K, M_samples=M_samples)
+    Q = rho_point_form(cav, x0)
+    G0, c0 = period_avg_form(ev.fl0, Q)           # lossless forms
+    G, c = period_avg_form(ev.fl, Q)              # damped forms
+    rho_F = float(np.trace(G0 @ ev.VF) + c0)      # sustained dip, kappa = 0
+    Vss = ev.V_steady()
+    rho_ss = float(np.trace(G @ Vss) + c)         # drive-heated floor
+    r = -rho_F / rho_ss if rho_ss > 0 else float("nan")
+    n_hold = crossover_period(ev, G, c) if rho_F < 0 else 0
+    n_pred = np.log1p(r) / ev.kTd + 0.5 if r > 0 else float("nan")
+    # hard gates: physicality + exact energy invariant, sampled along the run
+    n_top = max(2, 2 * max(n_hold, 1)) if n_hold > 0 else int(20 / ev.kTd)
+    ns = np.unique(np.round(np.geomspace(1, n_top, n_curve)).astype(int))
+    minEig, Emin = 1e9, 1e9
+    for n in ns:
+        Vn = ev.V(int(n))
+        minEig = min(minEig, check_physical(Vn, cav.N))
+        Emin = min(Emin, total_energy(cav, period_averaged_V(ev.fl, Vn)))
+    minEig = min(minEig, check_physical(Vss, cav.N), check_physical(ev.VF, cav.N))
+    Emin = min(Emin, total_energy(cav, Vss),
+               total_energy(cav, period_averaged_V(ev.fl0, ev.VF)))
+    curve = coherence_curve(ev, G, c, ns)
+    # negative-energy-time budget actually delivered at x0 (units hbar/L)
+    budget = float(rho_ss / drv.kappa * (r - np.log1p(r))) if r > 0 else 0.0
+    return {
+        "delta0": drv.delta0, "wd_over_w1": drv.wd / pi, "x_c": drv.x_c,
+        "w": drv.w, "kappa": drv.kappa, "kappa_exp": drv.kappa_exp,
+        "Q1": pi / drv.kappa, "Qd": drv.wd / drv.kappa, "x0": x0,
+        "kappa_Td": ev.kTd, "rho_F": rho_F, "rho_ss": rho_ss, "r": r,
+        "n_hold": int(n_hold), "n_pred": float(n_pred),
+        "t_hold_over_L_c": float(n_hold * ev.Td),
+        "budget_hbar_over_L": budget,
+        "phys_minEig": float(minEig), "E_min": float(Emin),
+        "valid": bool(minEig >= -1e-6 and Emin >= -1e-8),
+        "heated_floor_negative": bool(rho_ss <= 0.0),
+        "mult_dev": ev.spec["mult_dev"], "cond_U": ev.spec["cond_U"],
+        "reg_shift": ev.spec["reg_shift"],
+        "curve_n": ns.tolist(), "curve_rho": curve.tolist(),
+    }
+
+
+def dressed_bath_check(cav: Cavity, drv: Drive, K: np.ndarray,
+                       M_samples: int = 16) -> dict:
+    """Diagnostic: replace the BARE-vacuum bath D = kappa/2 I by a bath in
+    equilibrium with the DRESSED (Floquet) vacuum, D(t) = kappa V_F(t).  Then
+    V_F is an exact steady state and the dip never decays — proving the whole
+    coherence budget is about WHICH vacuum the bath sits in, not about loss
+    per se.  (No such bath exists for a real cavity: nothing modulates the
+    field outside it.)"""
+    drv0 = replace(drv, kappa=0.0)
+    fl0 = floquet_period(cav, drv0, K, M_samples=M_samples)
+    VF = floquet_invariant_state(fl0, cav.N)
+    N2 = 2 * cav.N
+    Td = 2.0 * pi / drv.wd
+
+    # integrate Phi_0 and C together: V_F(t) = Phi_0(t) V_F Phi_0(t)^T
+    def rhs2(t, y):
+        M0 = drift(t, cav, drv0, K)
+        Mk = drift(t, cav, drv, K)
+        P0 = y[: N2 * N2].reshape(N2, N2)
+        C = y[N2 * N2:].reshape(N2, N2)
+        VFt = P0 @ VF @ P0.T
+        return np.concatenate([(M0 @ P0).ravel(),
+                               (Mk @ C + C @ Mk.T + drv.kappa * VFt).ravel()])
+
+    y0 = np.concatenate([np.eye(N2).ravel(), np.zeros(N2 * N2)])
+    sol = solve_ivp(rhs2, (0.0, Td), y0, t_eval=[Td], rtol=1e-12, atol=1e-14,
+                    max_step=min(Td, 2 * pi / cav.omega[-1]) / 8.0, method="DOP853")
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    C_T = sol.y[N2 * N2:, -1].reshape(N2, N2)
+    Phi_k = np.exp(-0.5 * drv.kappa * Td) * fl0["Phi_T"]
+    resid = float(np.max(np.abs(Phi_k @ VF @ Phi_k.T + C_T - VF)))
+    return {"kappa": drv.kappa, "invariance_residual": resid,
+            "scale": float(np.max(np.abs(VF)))}
+
+
+def exp_coherence(args) -> None:
+    """N6 main scan: hold time vs Q at fixed drive, plus the r-scan over drive
+    parameters and the loss-model robustness rows."""
+    cav = Cavity(N=args.N)
+    base = Drive(delta0=args.delta0, wd=args.wd_over_w1 * pi)
+    K = build_K(cav, base)
+    xs = np.linspace(0.02, 0.98, 385)
+
+    # locate the deepest sustained dip in the N6 observation region (kappa = 0)
+    x0, rho_dip, row0 = pick_probe(cav, base, K, xs)
+    print(f"lossless dip {rho_dip:.4e} at x0 = {x0:.4f}", flush=True)
+
+    rep = {"config": {"N": cav.N, "delta0": base.delta0,
+                      "wd_over_w1": base.wd / pi, "x_c": base.x_c, "w": base.w,
+                      "Omega_c_over_w1": base.Omega_c / pi, "x0": x0},
+           "lossless": row0}
+
+    # ---- Q scan -------------------------------------------------------
+    rows = []
+    for Q1 in args.Q1:
+        drv = replace(base, kappa=pi / Q1)
+        t0 = time.time()
+        row = coherence_row(cav, drv, K, x0, M_samples=args.M)
+        row["wall_s"] = round(time.time() - t0, 1)
+        rows.append(row)
+        print(f"Q1={Q1:>10.4g} kTd={row['kappa_Td']:.2e} rho_F={row['rho_F']:+.4e} "
+              f"rho_ss={row['rho_ss']:+.4e} r={row['r']:.5f} n_hold={row['n_hold']:>7d} "
+              f"n_pred={row['n_pred']:.2f} valid={row['valid']} "
+              f"({row['wall_s']}s)", flush=True)
+    rep["q_scan"] = rows
+
+    # ---- cross-validation: naive map iteration vs the closed form ------
+    Qxv = args.Q1[min(1, len(args.Q1) - 1)]
+    drv = replace(base, kappa=pi / Qxv)
+    ev = DampedFloquetEvolution(cav, drv, K, M_samples=args.M)
+    Q = rho_point_form(cav, x0)
+    G, c = period_avg_form(ev.fl, Q)
+    V = ev.VF.copy()
+    naive = []
+    for n in range(40):
+        naive.append(float(np.trace(G @ V) + c))
+        V = ev.fl["Phi_T"] @ V @ ev.fl["Phi_T"].T + ev.fl["C_T"]
+    closed = coherence_curve(ev, G, c, np.arange(40))
+    xv = float(np.max(np.abs(np.array(naive) - closed)))
+    rep["xvalidate_naive_vs_closed"] = {"Q1": Qxv, "max_abs_dev": xv,
+                                        "n_periods": 40}
+    print(f"cross-check (40 periods, Q1={Qxv:g}): closed form vs direct "
+          f"iteration max dev {xv:.2e}", flush=True)
+
+    # ---- dressed-bath diagnostic --------------------------------------
+    rep["dressed_bath"] = dressed_bath_check(cav, replace(base, kappa=1e-3), K)
+    print(f"dressed-bath invariance residual "
+          f"{rep['dressed_bath']['invariance_residual']:.2e}", flush=True)
+
+    # ---- ohmic loss robustness (kappa_n ~ omega_n), direct solve -------
+    ohm = []
+    for Q1 in args.Q1[:2]:
+        drv = replace(base, kappa=pi / Q1, kappa_exp=1.0)
+        fl = floquet_period(cav, drv, K, M_samples=args.M)
+        Vss = periodic_steady_state(fl)
+        G, c = period_avg_form(fl, Q)
+        rss = float(np.trace(G @ Vss) + c)
+        ohm.append({"Q1": Q1, "rho_ss": rss, "r": -rows[0]["rho_F"] / rss,
+                    "phys_minEig": check_physical(Vss, cav.N),
+                    "E": total_energy(cav, period_averaged_V(fl, Vss))})
+        print(f"ohmic Q1={Q1:g}: rho_ss={rss:+.4e} r={ohm[-1]['r']:.5f}", flush=True)
+    rep["ohmic"] = ohm
+
+    OUTDIR6.mkdir(parents=True, exist_ok=True)
+    (OUTDIR6 / "coherence_scan.json").write_text(json.dumps(rep, indent=2))
+    print(f"-> {OUTDIR6/'coherence_scan.json'}")
+
+
+def exp_rscan(args) -> None:
+    """Is r = |rho_F| / rho_ss (the coherence-budget prefactor) improvable?
+    Scan drive depth, drive frequency and slab geometry at a fixed kappa."""
+    Q1 = args.Q1
+    out = []
+    configs = []
+    for d0 in (0.05, 0.1, 0.2, 0.3):
+        configs.append(dict(delta0=d0, wd=0.3074 * pi, x_c=0.2, w=0.08))
+    for wr in (0.107, 0.507, 0.807):
+        configs.append(dict(delta0=0.2, wd=wr * pi, x_c=0.2, w=0.08))
+    for wslab in (0.04, 0.05, 0.06, 0.12):
+        configs.append(dict(delta0=0.2, wd=0.3074 * pi, x_c=0.2, w=wslab))
+    configs.append(dict(delta0=0.2, wd=0.3074 * pi, x_c=0.5, w=0.08))
+    # modulation-bandwidth brackets (Omega_c is a hardware parameter, not a
+    # convergence knob) at the default and at the narrow-slab champion
+    for wslab in (0.08, 0.05, 0.04):
+        for oc in (8.0, 12.0):
+            configs.append(dict(delta0=0.2, wd=0.3074 * pi, x_c=0.2, w=wslab,
+                                Omega_c=oc * pi))
+    configs.append(dict(delta0=0.2, wd=0.3074 * pi, x_c=0.2, w=0.05, _N=56))
+    xs = np.linspace(0.02, 0.98, 385)
+    for cfg in configs:
+        cfg = dict(cfg)
+        cav = Cavity(N=int(cfg.pop("_N", args.N)))
+        base = Drive(**cfg)
+        K = build_K(cav, base)
+        try:
+            x0, _, row0 = pick_probe(cav, base, K, xs)
+        except RuntimeError as e:
+            print("skipped:", cfg, e, flush=True)
+            continue
+        drv = replace(base, kappa=pi / Q1)
+        row = coherence_row(cav, drv, K, x0, M_samples=args.M)
+        row["x_at_min_outside"] = x0
+        row["N"] = cav.N
+        row["Omega_c_over_w1"] = base.Omega_c / pi
+        out.append(row)
+        print(f"d0={cfg['delta0']:.2f} wd={cfg['wd']/pi:.4f} x_c={cfg['x_c']:.2f} "
+              f"w={cfg['w']:.3f} Oc={base.Omega_c/pi:.0f} N={cav.N} | "
+              f"rho_F={row['rho_F']:+.4e} rho_ss={row['rho_ss']:+.4e} "
+              f"r={row['r']:.5f} n_hold={row['n_hold']} valid={row['valid']}", flush=True)
+    OUTDIR6.mkdir(parents=True, exist_ok=True)
+    (OUTDIR6 / "rscan.json").write_text(json.dumps(out, indent=2))
+    print(f"-> {OUTDIR6/'rscan.json'}")
+
+
+def exp_ocbracket(args) -> None:
+    """Modulation-bandwidth (Omega_c) bracket at a FIXED observation point.
+
+    In `rscan` the probe is re-chosen per row as the deepest dip in the
+    guarded region, so an Omega_c change moves the probe as well as the
+    physics.  This isolates the bandwidth effect."""
+    out = []
+    for w, x0 in ((0.08, 0.4425), (0.05, 0.3525)):
+        for oc in args.Omega_c:
+            cav = Cavity(N=args.N)
+            base = Drive(delta0=args.delta0, wd=args.wd_over_w1 * pi,
+                         x_c=0.2, w=w, Omega_c=oc * pi)
+            K = build_K(cav, base)
+            drv = replace(base, kappa=pi / args.Q1)
+            row = coherence_row(cav, drv, K, x0, M_samples=args.M)
+            row.pop("curve_n"), row.pop("curve_rho")
+            row["Omega_c_over_w1"] = oc
+            out.append(row)
+            print(f"w={w} Omega_c={oc:g}w1 x0={x0}: rho_F={row['rho_F']:+.4e} "
+                  f"rho_ss={row['rho_ss']:+.4e} r={row['r']:.5f} "
+                  f"n_hold={row['n_hold']} valid={row['valid']}", flush=True)
+    OUTDIR6.mkdir(parents=True, exist_ok=True)
+    (OUTDIR6 / "omega_c_bracket.json").write_text(json.dumps(out, indent=2))
+    print(f"-> {OUTDIR6/'omega_c_bracket.json'}")
+
+
+def exp_cohqi(args) -> None:
+    """F3 gate on the time-resolved damped trajectory: instantaneous
+    rho(x0, t) from the Floquet vacuum through the crossover, smeared against
+    the optimal 1+1D Flanagan worldline bound."""
+    cav = Cavity(N=args.N)
+    base = Drive(delta0=args.delta0, wd=args.wd_over_w1 * pi, x_c=args.x_c,
+                 w=args.w)
+    K = build_K(cav, base)
+    xs = np.linspace(0.02, 0.98, 385)
+    x0, rho_dip, row0 = pick_probe(cav, base, K, xs)
+    rep = {"x0": x0, "delta0": base.delta0, "wd_over_w1": base.wd / pi,
+           "x_c": base.x_c, "w": base.w, "rho_F": rho_dip,
+           "sigma_star_flanagan": float(np.sqrt(-1.0 / (24 * pi * rho_dip))),
+           "scans": []}
+    x_probe = np.array([x0, 0.6, 0.75, 0.9])
+    for Q1 in args.Q1:
+        for M in args.M:
+            drv = replace(base, kappa=pi / Q1)
+            ev = DampedFloquetEvolution(cav, drv, K, M_samples=M)
+            Q = rho_point_form(cav, x0)
+            G, c = period_avg_form(ev.fl, Q)
+            n_hold = crossover_period(ev, G, c)
+            # always run well past the hold so the smearing kernels also see
+            # the drive-heated positive tail that follows it
+            n_run = int(max(64, min(250, 6 * n_hold)))
+            ts, rho_t = [], []
+            for n in range(n_run):
+                Vn = ev.V(n)
+                for j, (Pj, Cj) in enumerate(zip(ev.fl["Phis"], ev.fl["Cs"])):
+                    Vt = Pj @ Vn @ Pj.T + Cj
+                    rho_t.append(rho_profile(cav, Vt, x_probe))
+                    ts.append((n + (j + 1) / M) * ev.Td)
+            ts = np.array(ts)
+            rho_t = np.array(rho_t)
+            sig = np.array([0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0,
+                            50.0])
+            scan = qi_scan(ts, rho_t, sig)
+            worst_ratio = max(
+                [(-g["worst_smeared"]) / (-g["bound"]) for g in scan] or [0.0])
+            rep["scans"].append({
+                "Q1": Q1, "M": M, "n_hold": n_hold, "n_run": n_run,
+                "dt": float(ts[1] - ts[0]),
+                "inst_rho_min": float(rho_t.min()),
+                "period_avg_min": float(min(coherence_curve(
+                    ev, G, c, np.arange(min(n_run, 200))))),
+                "flanagan_scan": scan,
+                "worst_over_bound": worst_ratio,
+                "sigma_cross": next((g["sigma"] for g in scan if not g["ok"]),
+                                    None),
+            })
+            print(f"Q1={Q1:g} M={M}: n_hold={n_hold} inst_min={rho_t.min():.3e} "
+                  f"worst/bound={worst_ratio:.3f} "
+                  f"sigma_cross={rep['scans'][-1]['sigma_cross']}", flush=True)
+    OUTDIR6.mkdir(parents=True, exist_ok=True)
+    fn = OUTDIR6 / f"coherence_qi_{args.tag}.json"
+    fn.write_text(json.dumps(rep, indent=2))
+    print(f"-> {fn}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -845,9 +1318,42 @@ def main() -> None:
     p.add_argument("--maxiter", type=int, default=25)
     p.add_argument("--workers", type=int, default=4)
 
+    p = sub.add_parser("coherence", help="N6: hold time vs Q (Q-8)")
+    p.add_argument("--N", type=int, default=40)
+    p.add_argument("--M", type=int, default=32)
+    p.add_argument("--delta0", type=float, default=0.2)
+    p.add_argument("--wd-over-w1", type=float, default=0.3074)
+    p.add_argument("--Q1", type=float, nargs="+",
+                   default=[1.6e3, 6e3, 2e4, 6e4, 2e5, 6e5, 2e6, 6e6, 2e7])
+
+    p = sub.add_parser("rscan", help="N6: is the prefactor r improvable?")
+    p.add_argument("--N", type=int, default=40)
+    p.add_argument("--M", type=int, default=32)
+    p.add_argument("--Q1", type=float, default=2e5)
+
+    p = sub.add_parser("ocbracket", help="N6: Omega_c bracket at fixed probe")
+    p.add_argument("--N", type=int, default=40)
+    p.add_argument("--M", type=int, default=32)
+    p.add_argument("--delta0", type=float, default=0.2)
+    p.add_argument("--wd-over-w1", type=float, default=0.3074)
+    p.add_argument("--Q1", type=float, default=2e5)
+    p.add_argument("--Omega-c", type=float, nargs="+", default=[8.0, 10.0, 12.0])
+
+    p = sub.add_parser("cohqi", help="N6: F3 worldline-QI gate, damped run")
+    p.add_argument("--N", type=int, default=40)
+    p.add_argument("--M", type=int, nargs="+", default=[128, 256])
+    p.add_argument("--delta0", type=float, default=0.2)
+    p.add_argument("--wd-over-w1", type=float, default=0.3074)
+    p.add_argument("--x-c", type=float, default=0.2)
+    p.add_argument("--w", type=float, default=0.08)
+    p.add_argument("--tag", type=str, default="default")
+    p.add_argument("--Q1", type=float, nargs="+", default=[2e3, 2e4, 2e5])
+
     args = ap.parse_args()
     {"validate": exp_validate, "scan": exp_scan, "deep": exp_deep,
-     "qi": exp_qi, "freewindow": exp_freewindow, "optimize": exp_optimize}[args.cmd](args)
+     "qi": exp_qi, "freewindow": exp_freewindow, "optimize": exp_optimize,
+     "coherence": exp_coherence, "rscan": exp_rscan,
+     "ocbracket": exp_ocbracket, "cohqi": exp_cohqi}[args.cmd](args)
 
 
 if __name__ == "__main__":

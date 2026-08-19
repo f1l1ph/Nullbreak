@@ -7,7 +7,14 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-06 late (**N3b/Q-7 TUNNELING FLOOR DONE, CPU-only —
+**Last updated:** 2026-08-06 late (**N6/Q-8 COHERENCE BUDGET DONE, CPU-only —
+the driven sub-baseline dip is buried at t_hold = ln(1+r)/κ, i.e.
+n_hold = ln(1+r)·Q_d/2π drive periods with r = |ρ_F|/ρ_ss; at N5's geometry
+r = 0.0107, so the hold is ~1% of the coherence time, NOT ~1 coherence time —
+N5's "~Q cycles" was ~94× optimistic. Law verified over four decades of Q to
+≤1 drive period. One F3-class bug caught (a κ→0-divergent NEGATIVE
+drive-heated floor from naive map accumulation) and fixed. F3 CLEAN. See the
+N6 entry below.** Also 2026-08-06 late: **N3b/Q-7 TUNNELING FLOOR DONE, CPU-only —
 the TRUE physics floor is s\* ≈ 0.4–0.7 nm, where tunneling gap-shorting
 finally kills the growth (nonlocality never does); honest max realizable
 gain vs the 5 nm ceiling: ×30 at s ≈ 0.7 nm on worst-variant accounting —
@@ -38,6 +45,55 @@ every gap 5–50 nm — ×1.044 at the 5 nm floor, ×1.09 at 25 nm; Al overtakes
 Ir above ~30 nm (×1.135 at 50 nm); all seven other candidates LOSE. See the
 Q-2 entry below.** Prior 2026-08-05 headline: T1-ML LATERAL contrast
 CLOSED — see below.)
+
+**N6/Q-8 — driven-cavity COHERENCE BUDGET: hold-time law found
+(2026-08-06 late, CPU-only).**
+`data/research/agent_reports/theorist/2026-08-06-coherence-budget.md` + N6
+block in `scripts/t1_driven_redistribution.py` (`coherence` / `rscan` /
+`ocbracket` / `cohqi`; closed-form damped Floquet evolution — exponential
+decay of the coherent dip plus a geometric-series bath term, no accumulation)
++ `surrogate/tests/test_n6_coherence_budget.py` (18 fast) +
+`data/artifacts/n6/`. Answers N5's §8 open question. **Law:
+ρ̄(t) = ρ_ss + (ρ_F − ρ_ss)e^(−κt) ⇒ t_hold = ln(1+r)/κ,
+n_hold = ln(1+r)·Q_d/(2π), r = |ρ_F|/ρ_ss.** Verified over four decades
+(Q₁ = ω₁/κ from 1.6e3 to 2e7): every row within 1 drive period of the law,
+single-exponential residual ≤0.1% of |ρ_F|, all physicality + E≥0 gates
+green. **At N5's geometry r = 0.0107 → the dip survives 1.07% of the
+coherence time (n_hold = 5.20e-4·Q₁) — N5's "hold ≈ Q cycles" was ~94×
+optimistic; Q₁ = 1921·n to survive n drive periods, so Q₁=1600 ⇒ n_hold = 1,
+which is exactly why N5 saw "any loss buries it".** r is EXACTLY
+δ₀-independent (ρ_F and ρ_ss are both clean O(δ₀²) — coherence cannot be
+bought with drive power), weakly ω_d-dependent, strongly geometry-dependent
+(sharper slab ⇒ deeper dip AND longer hold), but **±20% on the modulation
+bandwidth Ω_c moves r by ×25 → the LAW is the deliverable, r is a per-device
+number** (measured 0.0016–1.22; nothing held longer than the naive coherence
+time 1/κ, which needs r > e−1 = 1.72). Loss model irrelevant (ohmic
+κ_n ∝ ω_n moves r 0.4%); a bath equilibrated with the DRESSED (Floquet)
+vacuum leaves the dip exactly invariant (residual 1.4e-10) — the heating is
+entirely "which vacuum the bath is in", and no such bath exists outside a real
+cavity. T2 input (report §7): negative-energy-time budget
+B ≈ ρ_F²/(2κρ_ss), linear in Q, quadratic in δ₀ — vs the SAME material sitting
+there statically, which gives an unbounded budget 600–2400× deeper. T1:
+nothing (~1e-18 s hold at a nm gap). **F3 CLEAN** — applicable gates
+(physicality, ∫ρdx = ⟨:H₀:⟩ ≥ 0, and N5's Theorem T2: the bath can only RAISE
+the period-averaged density, never deepen the dip) all pass; the
+Minkowski-form Flanagan crossings are cross-background (the static Casimir
+baseline itself crosses that bound at σ = 1/π = 0.318 L/c, before either).
+**One F3-class bug caught and fixed**: naive iteration of the damped period
+map (or `solve_discrete_lyapunov`) returns a NEGATIVE, κ→0-divergent
+drive-heated floor below κT_d ≈ 1e-5 — reads as "above Q ≈ 1e6 the lossy
+steady state itself sits below the Casimir baseline forever, deeper the better
+the cavity"; root cause is cancellation (‖Q‖ ~ 1.3e3 vs ρ ~ 1e-3, and the
+resonant conjugate-pair denominators amplify the propagator's 2e-10 symplectic
+residual by 1/(κT_d)); fixed by projecting the Floquet multipliers onto the
+unit circle + closed-form geometric sum. Second artifact excluded: N5's fixed
+0.06 wall guard lets a narrow-slab probe migrate into the modulation-cutoff
+zone (x₀ = 0.08, where the SIGN of ρ_ss is set by Ω_c) — replaced by a
+bandwidth-aware guard. **Correction to N5 §5**: the Minkowski-form crossing is
+at σ ≈ 1 L/c at the near-skirt probe (instantaneous ρ is O(δ₀), ~600× the
+period-average), not σ ≈ 15 — N5's figure was a far-field probe and is
+reproduced here to 0.7%. Fast suite 141 passed; the 11 N5 tests pass unchanged
+against the modified engine. Diary `2026-08-06-n6-coherence-budget`.
 
 **N5/Q-3 — driven-cavity redistribution: structural YES (lossless only),
 no T1 lever (2026-08-06, CPU-only).**
