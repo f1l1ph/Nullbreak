@@ -7,6 +7,48 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**LEVER ROADMAP — every door out of the static wall priced; no supply-side
+lever closes ≥1 order (2026-08-19, CPU-only, no Docker, no solver runs).**
+`data/research/agent_reports/theorist/2026-08-26-lever-roadmap.md` (VC COMMAND
+1, `data/vc/commands/2026-08-19-roadmap.md`, due 2026-08-26). Synthesis over
+N2/N3/N3b/N4/N5/N6/N8 + G-CA/envelope/μ≠1/lateral closures + `docs/qi-analysis.md`.
+**Verdict: this is M-04's SECOND branch — the static wall holds. Ranked: P1
+PURSUE demand-side alignment (N7's unrun full-T_μν question + the original N6
+sampling question; ~2 CPU sessions; 0 supply orders but the only computation
+left that can change the mission arithmetic); P2 PURSUE reflection-plane
+metrology (Feibelman d-parameters for Ir — ±0.4 orders on the headline, a
+SYSTEMATIC not a lever); P3 cheap literature watch (modern bulk-density Ir ε₂
+10–25 eV; 2–4 ML film ε(iξ)); P4–P7 CLOSE — driven/dynamic (N5 §4.2 magnitude,
+N6 §0 duration), metamaterial stacks (T1-28 / lateral / μ≠1 / N4 grouping),
+nonlocal-resonant-many-body (N3 recession is a PENALTY; G-CA; N4 ≤0.11 %),
+vacuum-engineered states (N5 T1/T2); P8 exotic = OPEN but UNFINANCED, four
+doors named (passivity→F1, staticity→QI, locality→no material, demand→T2).**
+Four new closed-form results (all reproduced in §10, no run ID — arithmetic,
+not solver): **(1) the QI wall priced at mission durations — ρ = −700 kg/m³ is
+Ford–Roman-legal only for τ ≤ 4.93e-21 s (cτ = 1.48 pm); at τ = 1 m/c the QI
+ceiling is 3.0e-28 J/m³ = 47.3 orders below target vs static's 12.6, so going
+dynamic is a PENALTY of ~34.7 orders, and static PEC at 0.7 nm already sits at
+×1.44 of the QI ceiling for its own light-crossing time; (2) material and gap
+levers ANTI-CORRELATE — Ir is 11.9 % of PEC at 5 nm but 2.2 % at 0.7 nm
+(ξ_c 19.7→140.9 eV); the PEC headroom at the floor is ×45.5/area, ×71
+volumetric (1.85 orders) and needs n_e ≥ 1.44e31 m⁻³ = 24× solid electron
+density → closed by atomic physics; (3) N5 Theorem T2 UPGRADED to global
+optimality — ⟨:T₀₀:⟩ depends on the state only through its first two moments
+and every admissible covariance is Gaussian-realizable, so non-Gaussian /
+entangled preparations are closed too; (4) "30 orders" now has a traceable
+anchor on the DEMAND side — N8's floor is 33.2 orders below the repo's own
+computed metric-wall demand 2.2105e40 J/m³ (`docs/qi-analysis.md`), which is
+the re-sourcing recommended to the ceiling-table owner.** Corrections owed to
+`data/vc/2026-08-19-update.md`, both UPWARD: "13.7 orders, all static levers
+stacked" → **12.64 certified** (N8); "remaining static headroom ~1.3 orders" →
+**2.6 orders already banked + ~0.4 realistic remaining** against a 1.85-order
+unreachable cap. Also standing: the certified floor is a COMPONENT, not a net —
+the stack's own Ir outweighs its negative energy by 13.8 orders (N8 §8.2).
+**VC's own one-pager `data/vc/2026-08-26-roadmap.md` is STILL OWED** (this
+report is its technical basis). No frozen doc edited; `diary/_index.md`
+dirty/owned elsewhere → diary written but not indexed. Diary
+`2026-08-19-lever-roadmap`.
+
 **N8 — Ir volumetric floor: number of record (2026-08-19, CPU-only,
 concurrent session).**
 `data/research/agent_reports/theorist/2026-08-06-floor-volumetric.md`
