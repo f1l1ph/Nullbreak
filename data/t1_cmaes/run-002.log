@@ -1,0 +1,2 @@
+best: eta=62.2497 params={'hod': 1.7997376323973915, 'f': 0.35547620612144887, 'alpha_deg': 89.39659455566465, 'r_nm': 6.918773530486419} E/A=-7.6720e-05 J/m^2 u=-1.5344e+03 J/m^3
+NOT a result until --verify-winner passes the G8 ladder
