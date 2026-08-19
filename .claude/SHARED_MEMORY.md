@@ -1713,3 +1713,22 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   141 passed; the 11 N5 tests pass unchanged. Q-8 flipped DONE in TASK_QUEUE;
   STATE + diary (2026-08-06-n6-coherence-budget) updated. Commit 98b3ac4.
   No Docker touched, no push.
+
+## 2026-08-19 — Q-10 CI wiring DONE (Fable, CPU-only)
+- `scripts/t1_nonlocal_floor.py --check` (N3/N3b gate) is now standing CI:
+  `test_check_gate_exits_zero` in foundry/tests/test_nonlocal_lifshitz.py
+  runs the real CLI via subprocess, asserts exit 0. Measured 1.4 s (the
+  "~30 s" estimate was conservative) — unmarked/fast, survives
+  `-m "not slow"`.
+- Ruling on the brief's citation: tunneling report §5.4 is about the
+  `--tunneling` internal asserts (already pinned by fast tests, per the
+  report itself); the actual standing-CI candidate is N3's `--check`.
+  Executed on the consistent intent. No docs/CI or workflows exist — the
+  pytest fast suite IS the standing CI.
+- Fast suite 259 passed, 21 deselected. Commit e55f01d (test) + diary
+  2026-08-19-q10-ci-check-wired. Q-10 flipped DONE in TASK_QUEUE; STATE
+  header updated — those shared files left UNCOMMITTED deliberately: the
+  concurrent Q-9 session's edits (incl. its Ir code) are still uncommitted
+  in the tree, and committing shared files would sweep them up mid-flight.
+  Next housekeeping commit should fold them in together.
+- No Docker touched, no push.
