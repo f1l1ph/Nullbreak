@@ -1665,3 +1665,51 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - Report data/research/agent_reports/theorist/2026-08-06-driven-redistribution.md;
   scripts/t1_driven_redistribution.py; 11 fast tests; data/artifacts/n5/.
   Q-3 flipped DONE in TASK_QUEUE; STATE + diary updated.
+
+## 2026-08-06 late — Q-8/N6 coherence budget DONE (CPU-only)
+- Answers N5's §8 open question with a LAW, verified over four decades of Q:
+  `rho_bar(t) = rho_ss + (rho_F − rho_ss) e^(−kappa t)` ⇒
+  **t_hold = ln(1+r)/kappa, n_hold = ln(1+r)·Q_d/(2π), r = |rho_F|/rho_ss.**
+  Q₁ = 1.6e3 … 2e7: every row within 1 drive period; exponential-model
+  residual ≤0.1% of |rho_F|; physicality + E≥0 gates green everywhere.
+- **MIKE RELAY (the correction to N5): at N5's geometry r = 0.0107, so the
+  dip survives ~1% of the coherence time, not ~1 coherence time. N5's "hold
+  ≈ Q drive cycles" was ~94× optimistic there.** n_hold = 5.20e-4·Q₁; you
+  need Q₁ = 1921·n to survive n drive periods. Q₁=1600 ⇒ n_hold = 1 — which
+  is exactly why N5 saw "any loss buries it".
+- r is EXACTLY delta0-independent (both rho_F and rho_ss are clean O(δ₀²) —
+  **coherence cannot be bought with drive power**), weakly ω_d-dependent,
+  strongly geometry-dependent (sharper slab ⇒ deeper dip AND longer hold).
+  BUT ±20% on the modulation bandwidth Ω_c moves r by ×25 → **relay the LAW,
+  not the number**; r is per-device (measured range 0.0016–1.22). Nothing
+  held longer than the naive coherence time 1/kappa (needs r > e−1 = 1.72).
+- Loss model does not matter (ohmic κ_n∝ω_n moves r 0.4%). A bath
+  equilibrated with the DRESSED (Floquet) vacuum leaves the dip exactly
+  invariant → the heating is entirely "which vacuum the bath is in", and no
+  such bath exists outside a real cavity.
+- T2 input (report §7): budget B ≈ rho_F²/(2·kappa·rho_ss), linear in Q,
+  quadratic in drive depth. Framing line for any relay: **a driven cavity
+  gives a finite Q-linear negative-energy-time budget; the same material
+  sitting there statically gives an unbounded one, 600–2400× deeper.**
+  T1: unchanged, nothing (~1e-18 s hold at a nm gap).
+- **F3 CLEAN, and one F3-class BUG caught**: naive iteration of the damped
+  period map (or `solve_discrete_lyapunov`) returns a NEGATIVE, κ→0-divergent
+  drive-heated floor below κT_d ≈ 1e-5 — i.e. "above Q≈1e6 the lossy steady
+  state itself sits below the Casimir baseline forever, deeper the better the
+  cavity". Cancellation artifact (‖Q‖~1.3e3 vs ρ~1e-3; resonant conjugate-pair
+  denominators amplify the 2e-10 symplectic residual by 1/(κT_d)). Fixed by
+  unit-circle regularization of the Floquet multipliers + closed-form
+  geometric sum. **Standing lesson: tolerance alone does not survive 1/(κT)
+  compositions — enforce the conserved structure spectrally.**
+- Also corrects N5 §5: the Minkowski-form Flanagan crossing is at σ ≈ 1 L/c
+  at the near-skirt probe (instantaneous ρ is O(δ₀), ~600× the period
+  average), not σ ≈ 15 — N5's number was a far-field probe and is reproduced
+  here to 0.7%. Status unchanged (cross-background; the static Casimir
+  baseline itself crosses that bound at σ = 1/π = 0.318 L/c).
+- Report data/research/agent_reports/theorist/2026-08-06-coherence-budget.md;
+  N6 block in scripts/t1_driven_redistribution.py (`coherence`/`rscan`/
+  `ocbracket`/`cohqi`); 18 fast tests in
+  surrogate/tests/test_n6_coherence_budget.py; data/artifacts/n6/. Fast suite
+  141 passed; the 11 N5 tests pass unchanged. Q-8 flipped DONE in TASK_QUEUE;
+  STATE + diary (2026-08-06-n6-coherence-budget) updated. Commit 98b3ac4.
+  No Docker touched, no push.
