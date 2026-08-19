@@ -8,6 +8,7 @@
 # descends into an ignored directory, so !-negations inside would be dead.
 data/*
 !data/.gitkeep
+!data/milestones.md
 # ...except surrogate training data (small JSONL, versioned provenance)
 !data/t1_surrogate/
 # ...and CMA-ES run logs/analysis (small JSONL, versioned provenance)
