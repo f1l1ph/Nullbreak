@@ -26,7 +26,8 @@ This repo follows AgenticOS conventions:
   repaid with quantum interest. QIs are CI tests: a violating run is
   a BUG, never a breakthrough.
 - Scale gap: Casimir @ 10 nm ~ -4.3e4 J/m3 ~ 5e-13 kg/m3 vs ~700 kg
-  negative-mass target. Gap ~ 30 orders of magnitude = the project.
+  negative-mass SHIP target -> ~15 orders. FILIP RULING 2026-08-19: 15 =
+  ship, 30 = portals. Portal (T1) mission gap ~ 30 orders = the project.
 - Positive-energy solitons on paper (Lentz 2021; Bobrick–Martire
   2021). Subluminal only, contested. FTL claims = reject.
 - Topological censorship (Friedman–Schleich–Witt 1993): traversable
@@ -91,3 +92,14 @@ interest) · White et al. 2021 (Casimir cavity, contested) · Lentz
 2021 · Bobrick & Martire 2021 · Helmerich et al. 2024 (Warp Factory,
 CQG) · Friedman, Schleich & Witt 1993 · Olum 1998 · McMonigal,
 Lewis & O'Byrne 2012 (warp-bubble dust).
+
+## VC REPORTING (investor protocol)
+- The project's investor ("the VC", a Claude Haiku agent, persona in
+  agents/vc/CLAUDE.md) funded this. He knows NO physics and demands
+  results. Every session report committed to data/research/agent_reports/
+  IS the report to the VC — keep them honest, orders of magnitude,
+  no bare η, no spin.
+- VC briefs/demands land in data/vc/. Read them; treat as investor
+  pressure, never as physics input.
+- If the VC asks "how far along are we": answer with log10 position
+  vs the ~30-order mission gap, not raw numbers.

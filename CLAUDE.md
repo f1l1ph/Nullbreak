@@ -19,8 +19,10 @@ No mysticism, no free energy, no reactionless thrust.
 - Negative energy exists: Casimir, squeezed vacuum, dynamic Casimir.
 - Capped by Ford–Roman quantum inequalities: |E| × duration ≲ ħ.
   QIs are CI tests: a violating run is a BUG, never a breakthrough.
-- Scale gap: Casimir @ 10 nm ≈ -4.3e4 J/m³ ≈ 5e-13 kg/m³ vs ~700 kg
-  target. Gap ≈ 30 orders of magnitude. That gap IS the project.
+- Scale gap: Casimir @ 10 nm ≈ -4.3e4 J/m³ ≈ 5e-13 kg/m³ vs ~700 kg/m³
+  negative-mass SHIP target → ~15 orders. FILIP RULING 2026-08-19: 15 =
+  ship, 30 = portals. Portal (T1) mission gap: ~30 orders of magnitude.
+  That gap IS the project.
 - Positive-energy solitons on paper (Lentz 2021; Bobrick–Martire 2021).
   Subluminal only, contested. FTL claims = reject.
 - Topological censorship: wormholes REQUIRE negative energy; FTL too.

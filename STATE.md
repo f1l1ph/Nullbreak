@@ -7,7 +7,58 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
-**Last updated:** 2026-08-06 late (**N6/Q-8 COHERENCE BUDGET DONE, CPU-only —
+**N8 — Ir volumetric floor: number of record (2026-08-19, CPU-only,
+concurrent session).**
+`data/research/agent_reports/theorist/2026-08-06-floor-volumetric.md`
+(N-series naming; run date 2026-08-19) + `scripts/t1_floor_volumetric.py`
+(`--check` 11 pins PASS) + `foundry/tests/test_n8_floor_volumetric.py`
+(10 fast + 2 slow) + `data/artifacts/n8/`. Commit `45d0f42`.
+u(s,t) = |E_add|/(s+t), Ir/vacuum periodic stack, SRM + tunneling
+corrected. **Numbers of record: buildable (s=t=5 nm) 3.615e4 J/m³ =
+4.02e-13 kg/m³ (15.24 orders below 700 kg/m³); litho (2.5 nm) 3.31e5;
+physics floor (0.7 nm, worst-variant) 1.456e7 J/m³ = 1.62e-10 kg/m³
+(12.64 orders; worst-on-worst band 12.15–13.00 — the ±0.1 nm
+reflection-plane systematic dominates, −54%/+142%, not the Ir band).**
+Key findings: (1) the floor lever is **×403 volumetrically** (u ∝
+s^−3.02; per-area ×64 for Ir), not N3b's ×30 — the period shrinks with
+the gap; (2) **N3b's s\* = 0.38–0.73 nm tunneling death bracket does NOT
+transfer to Ir** (W = 5.27 eV, Michaelson 1977; worst-variant |E| never
+turns over above 0.2 nm) — Ir's 0.7 nm floor stands on granularity +
+adhesion instead (2γ_Ir ≈ 5.2–6.2 J/m², ~2× Au → jump-to-contact is
+WORSE); (3) N2's t\* ≈ 0.5s is Drude-Au-specific — Ir wants 0.60s→0.74s
+(5→0.7 nm), Ir/Au volumetric edge grows ×2.04→×2.26; (4) Ir nonlocal
+plane recession is +0.003 nm/surface (vs Au 0.064) — ≤2.6% anywhere;
+(5) N2's per-period E_add is exact, cross-talk ADDS 1.5–3.3% — no
+correction owed; (6) F3-class trap: the τ=1 kill-pin fails for any ε
+with interband background under a free-carrier-only junction medium
+(N3b's version was exact only for Drude Au). **Bookkeeping flag for
+Filip: CLAUDE.md's "30 orders" gap doesn't follow from its own anchors —
+4.3e4 J/m³ vs 700 kg/m³ is 15.2 orders in either unit (CLAUDE.md not
+edited). **RESOLVED 2026-08-19 (Filip): the anchors measure the SHIP gap
+(~15 orders; buildable 15.24, certified floor 12.6–13.0); 30 orders is
+the PORTAL (T1) mission gap. CLAUDE.md/AGENTS.md updated per ruling.** Script carries bit-identical Ir constants + pin P0 vs the
+uncommitted Q-9 `EPS["Ir"]` (guards a clean checkout). `diary/_index.md`
+dirty/owned elsewhere — N8 diary written but not indexed. Diary
+`2026-08-19-n8-floor-volumetric`.
+
+**Last updated:** 2026-08-19 (**Q-10 CI WIRING DONE, CPU-only — the N3/N3b
+gate `scripts/t1_nonlocal_floor.py --check` is now standing CI:
+`test_check_gate_exits_zero` in `foundry/tests/test_nonlocal_lifshitz.py`
+runs the real CLI via subprocess and fails the fast suite on a non-zero
+exit (~1.4 s; gate = self-checks + committed ±0.1 nm band match + SRM
+inside the band). No separate docs/CI exists — the fast suite IS the
+standing CI. Fast suite 259 passed, 21 deselected. Commit e55f01d.**
+Same day, concurrent session: **Q-9 IR PALETTE ENTRY DONE, CPU-only — per
+Filip's palette ruling, Ir is now FIRST-CLASS alongside Au/Si/SiO₂ in all
+three material registries: `MATERIAL_BLOCKS`/`MATERIAL_NAMES`
+(run_t1_sweep.py, verbatim `scuff_material_block()` output), `EPS`
+(lifshitz_ref.py, reproduces the audit's 4.129e-4 J/m² @5 nm to 4 s.f.),
+`EPS_IXI` (run_t1_sphereplate.py — sync hazard closed: it gates on
+MATERIAL_BLOCKS but indexes its own dict). 3 pin tests added. Sweep
+`MATERIALS` default list and the Au-Drude blocks deliberately untouched —
+registration ≠ scheduling, and Task-A Au is still uncommitted/in-flight, so
+the certified record ceiling REMAINS Drude-Au 2.073e-4. See the Q-9 entry
+below.** Prior header 2026-08-06 late: **N6/Q-8 COHERENCE BUDGET DONE, CPU-only —
 the driven sub-baseline dip is buried at t_hold = ln(1+r)/κ, i.e.
 n_hold = ln(1+r)·Q_d/2π drive periods with r = |ρ_F|/ρ_ss; at N5's geometry
 r = 0.0107, so the hold is ~1% of the coherence time, NOT ~1 coherence time —
