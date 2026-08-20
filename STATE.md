@@ -7,6 +7,20 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC COMMAND 6 DONE (2026-08-20, CPU-only, no Docker) — buildability one-pager
+(the "STILL OWED" founders/board page):** `data/vc/2026-08-26-buildability-onepager.md`.
+Two audiences (investor / founders-board), nothing new computed. States: 15.24 orders
+(5 nm Ir stack) is the number of record for anything external; 12.64 (0.7 nm = 2.58 Ir
+atomic diameters, floor set by granularity + adhesion per N8) is a physics ceiling, not a
+device — quote with band 12.15–13.00 / realistic 12.9–13.0; 2.5 nm stretch = 14.28 [calc]
+(~1 order, the remaining 1.6 orders are atoms); container vs cargo from N8 §8.2 — plate
+rest-mass / |ρ*| = 16.45 orders at 5 nm, 13.77 at 0.7 nm, net always positive; M-06
+(2027-06-30 spec ≥5 nm) / M-07 (2028-12-31 measured device) already ~2× compressed and
+gated behind M-03/M-04/M-05 — sequential learning, money buys parallel runs not fewer
+cycles; corrects the brief's "fab roadmap says 2030" (M-08 = internal target, never quoted)
+and the "84 % / 101 %" framing (orders are multiplicative). Diary
+`2026-08-20-buildability-onepager` (`diary/_index.md` dirty/owned elsewhere, not indexed).
+
 **VC COMMAND 5 DONE (2026-08-20, CPU-only, no Docker) — T2 demand-side scope
 one-pager:** `data/vc/2026-08-26-t2-scope.md`. SCOPE/FEASIBILITY ONLY — authorizes
 nothing; ADR-003 (general T2 parked) + ADR-004 (narrow S1-A/B/C, container-gated)
