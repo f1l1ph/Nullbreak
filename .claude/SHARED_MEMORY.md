@@ -1732,3 +1732,86 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   in the tree, and committing shared files would sweep them up mid-flight.
   Next housekeeping commit should fold them in together.
 - No Docker touched, no push.
+
+## 2026-08-19 — N8 volumetric number of record DONE (Fable, CPU-only, no Docker)
+- Chains N2 (u = |E_add|/(s+t), exact two-sided periodic TMM) + N3 (nonlocal
+  SRM as a rigid reflection-plane shift) + N3b (QCM tunneling junction medium,
+  now filling EVERY gap of the stack, exact rather than a multiplicative
+  factor) onto the audit-grade **Ir** eps. Report
+  `data/research/agent_reports/theorist/2026-08-06-floor-volumetric.md`
+  (N-series date, run 2026-08-19); `scripts/t1_floor_volumetric.py`
+  (`--check` = 11 pins, PASS, ~10 s); `foundry/tests/test_n8_floor_volumetric.py`
+  (10 fast + 2 slow); `data/artifacts/n8/`. Commit 499fc71.
+- **THREE NUMBERS OF RECORD (Ir/vacuum periodic stack):**
+  (a) buildable, s = 5 nm gap / t = 5 nm film (min feature on both):
+      **3.615e4 J/m3 = 4.02e-13 kg/m3, 15.24 orders below 700 kg/m3**;
+  (b) 2.5 nm litho roadmap, t* = 1.63 nm: **3.312e5 J/m3 = 3.69e-12**, 14.28;
+  (c) **0.7 nm physics floor, worst-variant tunneling, t* = 0.52 nm:
+      1.456e7 J/m3 = 1.62e-10 kg/m3, 12.64 orders** — range 12.15-13.00
+      (dominated by the +-0.1 nm/surface reflection plane: -54%/+142% at that
+      gap; the Ir source band x[0.94, 1.25] is secondary).
+- **MIKE RELAY GUARDS:** (1) the floor lever is **x403 volumetrically**
+  (u* ~ s^-3.02), NOT the x30 N3b priced per-area — the period shrinks with
+  the gap; (2) the buildable point is **0.83x STATE's own legacy "Casimir @
+  10 nm = -4.3e4 J/m3" anchor**, because that anchor is PEC mirrors with ZERO
+  plate volume — materials+geometry have not beaten it, only the gap does;
+  (3) do NOT relay rho* as a warp-metric source: the stack's own iridium
+  outweighs its negative Casimir density by **13.8-16.5 orders**, so this is
+  a supply-side ceiling measurement; (4) STATE/CLAUDE.md's "gap ~ 30 orders"
+  does not follow from its own anchor pair (4.3e4 J/m3 vs 700 kg/m3 = 15.2
+  orders in either unit; N2 already re-derived 15.52) — bookkeeping item for
+  the ceiling-table owner, NOT edited here.
+- Corrections to earlier N-series results (both material-specific, both
+  favourable): **N3b's s* = 0.38-0.73 nm tunneling-death bracket does NOT
+  transfer to Ir** — on Ir's eps + W = 5.27 eV (Michaelson 1977, read from
+  source) + the gamma_t bracket the worst-variant |E(s)| never turns over
+  above 0.2 nm (flattest p = 0.95 at 0.45 nm); for Ir the 0.7 nm floor stands
+  on granularity (2.58 Ir atomic diameters) and adhesion (2 gamma_Ir ~
+  5.2-6.2 J/m2, ~2x the Au anchor), not tunneling. And **N2's t* ~ 0.5 s rule
+  is Drude-Au-specific**: Ir wants t*/s = 0.60 (5 nm) rising to 0.74
+  (0.7 nm). Ir's nonlocal plane recession is +0.003 nm/surface vs Drude Au's
+  +0.064 (17-20x smaller — interband screening; N3 saw 6x for KK-Au).
+- Also: the brief's "N2 treats periods as independent gaps" premise is wrong
+  — N2's E_add is the exact periodic per-period energy, and cross-talk
+  through the film *adds* 1.5-3.3% of binding at t*. No correction owed.
+- **F3 clean** (static T=0 Casimir throughout; envelope + monotone-suppression
+  + contact pins green) and one F3-class trap recorded: the naive "tau=1 kills
+  the energy" pin FAILS (0.269) for any eps with an interband background if
+  the junction medium is free-carrier-only — model-scope artifact, not
+  residual binding. N3b's version was exact only because Drude Au has no
+  bound part; anyone extending `--tunneling` to KK-Au or Ir must not read
+  that residue as physics.
+- Housekeeping: committed ONLY my own new files. `STATE.md`,
+  `.claude/TASK_QUEUE.md`, `diary/_index.md` were already dirty from
+  concurrent sessions and were left untouched (this SHARED_MEMORY entry is
+  likewise left UNCOMMITTED for the next housekeeping commit). The script
+  deliberately carries its own bit-identical copy of the Ir eps constants
+  (P0 pins it against `lifshitz_ref.EPS["Ir"]` when present) so it does not
+  hard-depend on Q-9's still-uncommitted registry edit. Fast suite
+  foundry/tests 98 passed / 3 deselected; surrogate/tests 57 passed.
+  No Docker, no SCUFF, no push.
+
+## 2026-08-20 — Q-15 / VC-CMD4 lever-roadmap audit DONE (Fable, CPU-only, no Docker)
+- Report: `data/research/agent_reports/literature_miner/2026-08-22-lever-roadmap-audit.md`.
+- Independent re-derivation of every CLOSED verdict in the 2026-08-26 lever
+  roadmap from primary reports (N3/N4/N5/N6/N8, μ≠1, Ir audit, qi-analysis,
+  STATE theorem entries). N8 pins re-run 11/11 PASS; every [N#]/[calc]
+  number reproduces (12.64 / 15.24 / band 12.15–13.00; Ir/PEC 0.1191→0.0220;
+  47.3 orders at τ = 1 m/c; 24× n_e; 33.2 orders to lentz demand).
+- Verdict: all four CLOSED levers CLOSED-verified; NOTHING REOPENS. Two
+  sub-claims disputed on wording only: "nonlocality sign against us" is
+  HDM-conditioned (N3 §6.1 one-sided; sign undetermined, inside ±0.1 nm
+  band); "−34.7-order dynamic penalty" compares what dynamics can ADD with
+  what static SUPPLIES (dynamics = static + ~1e-35). Also: relay the floor as
+  "central 12.64, band 12.15–13.00, realistic 12.9–13.0 with N8's one-sided
+  systematics charged" rather than "certified"; stacked-layer theorem is the
+  envelope corollary + N4 grouping (T1-28 numerical); envelope cap at 0.7 nm
+  is [est]; N5 T1 extends to degenerate spectra (3-D/EM).
+- P1 sanity-checked SOUND as a decision gate. PEC stress diag(ρ,−ρ,−ρ,3ρ):
+  NEC 4|ρ| along the normal, 0 in-plane → component factor ∈ [0,4].
+  Reword "only axis with orders-scale room" → "only axis not yet computed".
+- Lesson: the roadmap was honest; the audit's corrections are all wording /
+  attribution. The one that matters for relay is "certified" → "central +
+  band + one-sided".
+- Diary `2026-08-20-lever-roadmap-audit` (not indexed — `_index.md` owned
+  elsewhere). STATE.md header added. Q-15 marked DONE.

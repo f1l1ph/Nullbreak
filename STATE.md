@@ -7,6 +7,32 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC COMMAND 4 DONE (2026-08-20, CPU-only) — independent audit of the lever
+roadmap:** `data/research/agent_reports/literature_miner/2026-08-22-lever-roadmap-audit.md`.
+Every CLOSED verdict re-derived from its primary report (N3/N4/N5/N6/N8,
+μ≠1, Ir audit, qi-analysis, STATE theorem entries); N8 pins re-run 11/11
+PASS; all `[N#]`/`[calc]` numbers reproduce (12.64 / 15.24 / 12.15–13.00;
+Ir/PEC 0.1191→0.0220; A = 3.718e-62; 47.3 orders at τ = 1 m/c; 24× n_e;
+33.2 orders to lentz demand). **Verdict: stacked layers, nonlocal/many-body,
+dynamic Casimir, vacuum-engineered states — all CLOSED-verified; NOTHING
+REOPENS.** Two sub-claims CLOSED-disputed on wording only: (i) "nonlocality
+sign is against us" is HDM-conditioned (N3 §6.1: one-sided; spill-out can
+strengthen) — sign undetermined, inside the ±0.1 nm band, use P2 language;
+(ii) "−34.7-order penalty for going dynamic" compares what dynamics can ADD
+(≤3e-28 J/m³) with what static SUPPLIES — dynamics = static + ~1e-35, not
+worse; the ×1.44 is the identity 32π⁴/2160. Also for the record: "certified
+12.64" → relay as central 12.64 / band 12.15–13.00 / realistic 12.9–13.0
+once N8's own one-sided systematics (film-ε upper bound, −46 % image force)
+are charged; stacked-layer theorem = envelope corollary + N4 grouping (T1-28
+is numerical); envelope cap at 0.7 nm is nowhere computed ([est]); N5
+static/driven is 66× at the best driven point (600–2400× is default
+geometry; ≥5 orders at realistic δ₀); N5 T1 extends to degenerate spectra
+(3-D/EM). P1 sanity-checked SOUND as a decision gate — PEC stress
+diag(ρ,−ρ,−ρ,3ρ) ⇒ NEC 4|ρ| along the normal, 0 in-plane (factor ∈ [0,4]);
+"only axis with orders-scale room" → "only axis not yet computed". Diary
+`2026-08-20-lever-roadmap-audit` (written, `_index.md` owned elsewhere).
+
+
 **VC COMMAND 3 DONE EARLY (2026-08-19, CPU-only) — strategic decision memo
 for the 2026-09-02 gate:**
 `data/research/agent_reports/coordinator/2026-09-02-strategic-memo.md` (new
