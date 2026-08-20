@@ -7,6 +7,22 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC COMMAND 5 DONE (2026-08-20, CPU-only, no Docker) — T2 demand-side scope
+one-pager:** `data/vc/2026-08-26-t2-scope.md`. SCOPE/FEASIBILITY ONLY — authorizes
+nothing; ADR-003 (general T2 parked) + ADR-004 (narrow S1-A/B/C, container-gated)
+unchanged. Prices every campaign: P1-T1 full stress tensor + P1-T2 demand-vs-ceiling
+on existing data = ~2 CPU sessions (landable by 08-27, verdict by 09-02); S1-A
+~1–2 h Octave (320 evals), S1-B ~8–11 h Octave (anchors → pilot → 4-V_min + ladders),
+S1-C3 ~2–4 h [est.], S1-D ~1 CPU session; total ~3 CPU sessions + ~12–17 container-h,
+sliceable; Octave windows compete with queued T1 Docker (T1-ML, T1-26, M-03 SCUFF
+09-15) — run-002 finished 2026-08-06, ownership lapsed. Success gates restated from
+s1-vdb-design §5 (F1 ≤5 %, F2 1e-3/≤10 %, F3 ≤10 % both shells, F4 QI report
+mandatory, F6 grid-measured payload), S1-A fit verdicts, roadmap falsifier (demand
+within ~12 orders of N8 floor at own τ); component alignment ≤ factor 4 stated as a
+factor. Plan C = wall proven both sides → Q-14 "wall proven" / M-04 second branch.
+Corrected the brief: portals need negative energy by theorem; the demand question is
+the ship. Diary `2026-08-20-t2-scope` (`diary/_index.md` dirty/owned elsewhere).
+
 **VC COMMAND 4 DONE (2026-08-20, CPU-only) — independent audit of the lever
 roadmap:** `data/research/agent_reports/literature_miner/2026-08-22-lever-roadmap-audit.md`.
 Every CLOSED verdict re-derived from its primary report (N3/N4/N5/N6/N8,
