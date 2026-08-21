@@ -7,6 +7,26 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**T1-26 DONE — PEC-limit rerun VOID per its own P4 gate (2026-08-21, ~4.2 h
+container):** ran clean end-to-end but qc_flat_ratio = 2.4346 vs frozen 2.813
+±10% (−13.5%) → prereg says PEC material path wrong, **P1–P3 discarded**.
+Diagnostic values only: eta_PEC = 185.1, g_PEC = 0.681 (< 1, and between the two
+competing predictions 0.3–0.5 / 1.70 — the "cannot come back ambiguous" claim
+assumed a clean P4); champion row scuff_warnings = 187 (T1-24 corner pathology
+present at ny16 in the PEC branch; flat = 0), actual corr panels 936 vs 492 est
+(PEC OBJECT branch ≠ dielectric mesh path — "only material changed" unverified).
+ρ_Au(50 nm) = 0.35544 re-reproduced (frozen reference is sound; the −13.5% is a
+real SCUFF-vs-Lifshitz discrepancy, implied ρ_meas = 0.4107). **Ruling: G-PFA
+gate STAYS on `Profile.eta_pfa()` — no switch to `eta_pfa_material`; the
+2026-07-23 screening attribution is NOT restored either.** Prereg untouched.
+Grading: `data/t1_cmaes/run-001/pec_limit_grading.md`; artifacts
+`pec_limit.json`/`.log`. Container now FREE (T1-ML retry / M-03 next in line).
+Follow-up proposed (T1-28, CPU-first): localize the −13.5% via sweep-001 legacy
+PEC controls + analytic PEC plate check before another container slot. Diary
+`2026-08-21-t1-26-pec-limit` (`diary/_index.md` dirty/owned elsewhere, not
+indexed). Queue edit uncommitted (TASK_QUEUE.md carries another session's T1-ML
+edit).
+
 **VC COMMAND 6 DONE (2026-08-20, CPU-only, no Docker) — buildability one-pager
 (the "STILL OWED" founders/board page):** `data/vc/2026-08-26-buildability-onepager.md`.
 Two audiences (investor / founders-board), nothing new computed. States: 15.24 orders

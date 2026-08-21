@@ -1,0 +1,162 @@
+{
+  "prereg": {
+    "eta_pfa_pec": 271.921,
+    "eta_pfa_mat_au": 49.722,
+    "eta_au_ny16": 84.541,
+    "g_au_bundled": 0.3109,
+    "predicted_diffraction_factor": 1.7,
+    "predicted_g_pec": 1.7,
+    "predicted_g_pec_ci": [
+      1.3,
+      2.2
+    ],
+    "predicted_eta_pec": 462.3,
+    "predicted_eta_pec_ci": [
+      353.5,
+      598.2
+    ],
+    "falsifier": "g_pec < 1.0 refutes the dispersion-dominates reading and restores the 2026-07-23 diffractive-screening attribution",
+    "qc_flat_ratio_expected": 2.813,
+    "qc_flat_ratio_tol": 0.1,
+    "flat_au_ny16_energy": -0.3710409790605803
+  },
+  "material": "PEC",
+  "gap_nm": 50.0,
+  "lod": 1.0,
+  "ny": 16,
+  "elems_per_r": 4,
+  "params": {
+    "hod": 1.79415427644803,
+    "f": 0.4073392126256632,
+    "alpha_deg": 88.7254760043042,
+    "r_nm": 5.371571770592348
+  },
+  "started": "2026-08-20T21:28:46+00:00",
+  "rows": {
+    "flat_pec": {
+      "energy_cell": -0.9033396005416788,
+      "xi_top_frac": 8.308605300658026e-05,
+      "wall_s": 371.2,
+      "panels": {
+        "corr": 192,
+        "flat": 192
+      },
+      "peak_rss_gb": null,
+      "scuff_warnings": 0,
+      "mesh_meta": {
+        "profile": {
+          "kind": "sinusoid",
+          "name": "sin-hod0",
+          "lod": 1.0,
+          "hod": 0.0,
+          "params": {
+            "hod": 0.0
+          }
+        },
+        "path": "legacy",
+        "ny": 16,
+        "nwave": 2,
+        "nx": 3,
+        "elems_per_r": 4,
+        "n_pts": 33,
+        "n_elem_corr": 32,
+        "panels_corr_est": 192,
+        "panels_flat": 192,
+        "panels_total_est": 384,
+        "panel_cap_total": 720,
+        "within_budget": true,
+        "cost_est_s": 3800.0
+      },
+      "protocol": {
+        "nwave": 2,
+        "ny_per_lam": 16,
+        "nx": 3,
+        "lx_um": 0.1,
+        "bzi": 7,
+        "n_xi": 8,
+        "xi_max": 120.0,
+        "image": "nullbreak/scuffem:latest",
+        "mesher": "profile_mesh-v1",
+        "profile": {
+          "kind": "sinusoid",
+          "name": "sin-hod0",
+          "lod": 1.0,
+          "hod": 0.0,
+          "params": {
+            "hod": 0.0
+          }
+        }
+      }
+    },
+    "champion_pec": {
+      "energy_cell": -167.22960561910867,
+      "xi_top_frac": 1.591991995361875e-05,
+      "wall_s": 14684.3,
+      "panels": {
+        "corr": 936,
+        "flat": 192
+      },
+      "peak_rss_gb": null,
+      "scuff_warnings": 187,
+      "mesh_meta": {
+        "profile": {
+          "kind": "trapezoid",
+          "name": "trap-hod1.79415-f0.407339-a88.7255-r5.37157",
+          "lod": 1.0,
+          "hod": 1.7941542764,
+          "params": {
+            "hod": 1.7941542764,
+            "f": 0.4073392126,
+            "alpha_deg": 88.7254760043,
+            "r_nm": 5.3715717706,
+            "gap_nm": 50.0
+          }
+        },
+        "path": "spline",
+        "ny": 16,
+        "nwave": 2,
+        "nx": 3,
+        "elems_per_r": 4,
+        "n_pts": 83,
+        "n_elem_corr": 82,
+        "panels_corr_est": 492,
+        "panels_flat": 192,
+        "panels_total_est": 684,
+        "panel_cap_total": 720,
+        "within_budget": true,
+        "cost_est_s": 12056.8
+      },
+      "protocol": {
+        "nwave": 2,
+        "ny_per_lam": 16,
+        "nx": 3,
+        "lx_um": 0.1,
+        "bzi": 7,
+        "n_xi": 8,
+        "xi_max": 1165.9217197164992,
+        "image": "nullbreak/scuffem:latest",
+        "mesher": "profile_mesh-v1",
+        "profile": {
+          "kind": "trapezoid",
+          "name": "trap-hod1.79415-f0.407339-a88.7255-r5.37157",
+          "lod": 1.0,
+          "hod": 1.7941542764,
+          "params": {
+            "hod": 1.7941542764,
+            "f": 0.4073392126,
+            "alpha_deg": 88.7254760043,
+            "r_nm": 5.3715717706,
+            "gap_nm": 50.0
+          }
+        }
+      }
+    }
+  },
+  "eta_pec": 185.1237403063378,
+  "g_pec": 0.6807997186915972,
+  "qc_flat_ratio": 2.4346087131097978,
+  "qc_flat_ratio_pass": false,
+  "prereg_hit": false,
+  "prereg_direction_hit": false,
+  "finished": "2026-08-21T01:39:42+00:00"
+}

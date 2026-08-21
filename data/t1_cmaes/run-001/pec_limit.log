@@ -1,0 +1,6 @@
+flat_pec: energy_cell=-0.9033396 wall_s=371.2 panels={'corr': 192, 'flat': 192}
+champion_pec: energy_cell=-167.22961 wall_s=14684.3 panels={'corr': 936, 'flat': 192}
+
+eta_PEC = 185.124   g_PEC = 0.6808  (predicted 1.7 [1.3, 2.2])
+QC flat ratio 2.435 vs 2.813 -> FAIL
+prereg CI hit: False; direction (g>1) hit: False
