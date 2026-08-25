@@ -1,0 +1,52 @@
+{
+  "d_nm": 50.0,
+  "lattice_period_um": 0.09999999999999999,
+  "measured": {
+    "t126_pec_over_analytic": 0.8237,
+    "t126_au_over_lifshitz": 0.9519,
+    "t126_qc_flat_ratio": 2.4346,
+    "sweep001_pec_rel_err_bzi9_nxi10": 0.02714
+  },
+  "dense_pec_vs_analytic": 1.0000007231219812,
+  "rho_au_dense": 0.35547107247061177,
+  "xi_gl": {
+    "GL8": {
+      "pec_over_exact": 1.0003301088938026,
+      "au_over_exact": 1.0050570514991886,
+      "pec_au_ratio": 2.799939680921911
+    },
+    "GL10": {
+      "pec_over_exact": 1.0000644654969448,
+      "au_over_exact": 1.00317317199996,
+      "pec_au_ratio": 2.8044528087959506
+    },
+    "GL16": {
+      "pec_over_exact": 0.9999694325527588,
+      "au_over_exact": 1.0014592367772135,
+      "pec_au_ratio": 2.8089855011021396
+    }
+  },
+  "bz": {
+    "2D_CC9_sweep001": {
+      "pec_over_exact": 1.0342974092758503,
+      "au_over_exact": 1.0541071681173972
+    },
+    "2D_CC7": {
+      "pec_over_exact": 1.0838364405992316,
+      "au_over_exact": 1.1389294079719903
+    },
+    "1D_CC7_t126": {
+      "pec_over_exact": 1.0266977469341658,
+      "au_over_exact": 1.047029439592704
+    },
+    "1D_CC9": {
+      "pec_over_exact": 1.011691139437339,
+      "au_over_exact": 1.0198160655609634
+    }
+  },
+  "strip_edge_residual": {
+    "PEC": 0.8022809073650549,
+    "Au": 0.9091434911040233
+  },
+  "verdict": "xi GL-8 innocent (<1%, cancels in ratio); 2D-CC9 explains sweep-001's +2.7%; after removing the 1D-CC7 folding factor the T1-26 flat rows are short by the strip_edge_residual factors -- the finite 2d-wide free-edge strip declared by run_t1_sweep2.scuffgeo()'s single-vector lattice. Geometry convention, not a SCUFF PEC-path bug."
+}

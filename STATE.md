@@ -7,6 +7,28 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-19/T1-28 DONE (2026-08-25, CPU-only) — the T1-26 PEC −13.5% is a
+STRIP-LATTICE ARTIFACT, not a SCUFF PEC-path bug:** `run_t1_sweep2.scuffgeo()`
+declares one lattice vector → every sweep-2+ row is an x-periodic, finite
+2d-wide free-edge strip in y (legacy sweep-001 template is 2D-periodic and its
+PEC controls hit analytic at +2.714%, scale-invariant 10↔500 nm). T1-26 flat
+decomposition: ξ GL-8 innocent (<1%); 1D-CC7 BZ +2.7%/+4.7% (PEC/Au); residual
+strip-edge deficit −19.8%/−9.1% at d/W = 0.5 → 2.8134×0.9806×0.8825 = 2.435 =
+measured. 2D-CC9 model independently reproduces sweep-001 (+3.4% predicted).
+Frozen 2.813 stays (correct for infinite plates — fix the geometry, not the
+reference); T1-26 remains VOID as graded; G-PFA ruling unchanged. Within-
+protocol eta ratios cancel the strip (canonical dataset consistent); absolute
+J/m² from sweep-2+ energy_cell carries −5…−20% material-dependent strip
+systematics (theory-side absolutes N8 etc. unaffected). **M-03 prereg MUST:
+declare a 2D lattice; grade its flat QC control with a BZ-order-corrected band
+(CC-9 overcounts +3.4% PEC/+5.4% Au) or BZIOrder 9→11→13 trend; keep GL-8 ξ and
+the scuff_warnings gate.** Report
+`data/research/agent_reports/simulationist/2026-08-25-t1-28-pec-localize.md`;
+model `scripts/t1_pec_quadrature_check.py` → artifact
+`data/artifacts/t1_pec_quadrature_check.json`. Diary
+`2026-08-25-t1-28-pec-localize` (`diary/_index.md` dirty/owned elsewhere, not
+indexed).
+
 **T1-26 DONE — PEC-limit rerun VOID per its own P4 gate (2026-08-21, ~4.2 h
 container):** ran clean end-to-end but qc_flat_ratio = 2.4346 vs frozen 2.813
 ±10% (−13.5%) → prereg says PEC material path wrong, **P1–P3 discarded**.
