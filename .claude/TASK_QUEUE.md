@@ -137,7 +137,17 @@ container-free window after the chain. CPU/design/literature work runs NOW in pa
 edit; S1-C3 in particular is still genuinely PENDING, not stale. See STATE.md/
 SHARED_MEMORY.md 2026-07-19 through 2026-07-23 entries for the fuller history.)
 
-### Task S1-A — Violation-free boundary harness [STATUS: BUILT 2026-07-18, campaign PENDING window]
+### Task S1-A — Violation-free boundary harness [STATUS: FIRST CAMPAIGN DONE 2026-08-25 — BOUNDED, no zero-violation candidate; report data/research/agent_reports/simulationist/2026-08-25-s1a-boundary-hunt.md]
+First campaign ran (Mike/Hermes wave, container): warp_shell_poly/Gamma_p + warp_shell_tov/Mshell_t,
+8-pt ladders x 2 seeds x 20 evals, 16/16 OK per family, zero verify_required. VERDICT: floors pinned
+~40 orders above zero everywhere (TOV 4.19e40 best, monotone↓, 0.28 ord; POLY 1.43e40 best at Γ≈2.2,
+U-shaped, 0.32 ord). No lever approaches zero — pre-registered bounded-floor outcome; existence-proof
+branch NOT triggered. Harness bug found+fixed this run: fitters normalized lever but not floor (~1e40
+data blew fit bounds / maxfev) -> scale-robust fitters + degenerate-fit verdict guard (CI wider than
+1.5x floor span => INCONCLUSIVE, never CONSISTENT_WITH_ZERO). 39 fast tests green. Real cost note:
+~45 s/eval (~7x the ~6 s plan estimate) => ~8 h/family wall; plan estimates should be re-baselined.
+Combined with S1-C3 (F&H falsified) + R3 (Lentz violated): every known route to a zero-violation
+soliton closed or bounded on our pipeline.
 scripts/t2_boundary_map.py + ignition/tests/test_boundary_map.py (39 tests; full fast
 suite 172 green, independently re-verified). Continuation over any family.bounds lever
 (Mshell_t/Gamma_p/lambda_an/...), small CMA-ES per lever point, JSONL resume per
@@ -212,7 +222,17 @@ self-destructs: relief operator = the collider-constrained non-metricity operato
 Derivation numerically verified (fsolve vs closed-form h², fluid contraction exact).
 NOT committed — main session reviews.
 
-### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: BLOCKED — needs Octave window; behind T1 chain (run-002) per container discipline; flip to PENDING at the first container-free window]
+### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: IMPL DONE 2026-08-25 — claim falsified on CPU; container confirmation PENDING Octave window]
+Built by Mike (Hermes) wave: fell_heisenberg family (legacy template, analytic-gradient shift,
+m=n=1 spherical limit — the paper's m,n are unspecified), 11 fast tests (128 fast suite green),
+R3-style slow container test (test_r3_fell_heisenberg, not run — S1-A holds the box), report
+data/research/agent_reports/simulationist/2026-08-25-s1c3-fell-heisenberg-scrutiny.md.
+CPU-provable falsification: integral identity ∫[(∇²φ)²−tr(H²)] = 0 for any smooth irrotational
+flat-slice shift ⇒ total Eulerian energy exactly zero ⇒ PSD ρ_E impossible; m=n=1 transcription
+of Eq.(11) has sign-changing ρ_E (−1.9e47 kg/m³ cusp, +3.7e43 shell); paper admits full WEC
+violated in compact regions (§3.2), SEC/DEC violated. Headline numbers not reproducible (m,n
+unspecified). Commit 864af55. PENDING: run test_r3_fell_heisenberg.py at the first container-free
+window for WF confirmation (FALSIFICATION expected: NEC/WEC violated, not shrinking under refinement).
 Needs Octave window — queues behind the T1 chain with the S1-A campaign (2026-07-31).
 "Positive Energy Warp Drive from Hidden Geometric Structures" (CQG 2021,
 arXiv:2104.06488, superluminal claim) — reproduce in Warp Factory with the same

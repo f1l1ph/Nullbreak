@@ -423,9 +423,18 @@ def _fit_exp_asymptote(lam, floor):
     lam_scale = float(np.max(np.abs(lam))) or 1.0
     lam_n = lam / lam_scale
     span = float(max(floor.max() - floor.min(), 1e-12))
-    p0 = [float(floor.min()), span, 1.0]
+    # The floor can live at wildly different magnitudes across families
+    # (~1e2 for a marginal floor up to ~1e40 here), so normalize BOTH the
+    # lever AND the floor before fitting: the physical sign constraints are
+    # a >= 0, c > 0, and the numeric bounds must actually contain the data.
+    floor_scale = float(np.max(np.abs(floor))) or 1.0
+    floor_n = floor / floor_scale
+    span_n = span / floor_scale
+    p0 = [float(floor_n.min()), span_n, 1.0]
     # Bounds only encode the physical sign constraints (a >= 0: a floor
     # magnitude can't be negative; c > 0: a genuine DECAY, not growth).
+    # Fit on the dimensionless (floor_n, lam_n) pair so the numeric bounds
+    # are always large relative to the data regardless of physical scale.
     with warnings.catch_warnings():
         # Benign trust-region-reflective solver chatter when the box
         # bounds are hit while exploring (e.g. a poorly-fitting model on
@@ -434,11 +443,14 @@ def _fit_exp_asymptote(lam, floor):
         warnings.simplefilter("ignore", category=RuntimeWarning)
         warnings.simplefilter("ignore", category=optimize.OptimizeWarning)
         popt_n, pcov_n = optimize.curve_fit(
-            model, lam_n, floor, p0=p0,
+            model, lam_n, floor_n, p0=p0,
             bounds=([0.0, -1e12, 1e-9], [1e12, 1e12, 1e9]),
             maxfev=40000, x_scale="jac",
         )
-    scale_vec = np.array([1.0, 1.0, 1.0 / lam_scale])
+    # rescale back to physical units: a' = a*floor_scale, b' = b*floor_scale,
+    # c' = c/lam_scale (the model is linear in a,b and the decay constant
+    # lives on the (normalized) lever axis).
+    scale_vec = np.array([floor_scale, floor_scale, 1.0 / lam_scale])
     popt = popt_n * scale_vec
     pcov = pcov_n * np.outer(scale_vec, scale_vec)
     return _fit_stats(model, lam, floor, popt, pcov, asymptote_idx=0)
@@ -454,19 +466,37 @@ def _fit_power_to_zero(lam, floor):
     if mask.sum() < 3:
         raise ValueError("power-law fit needs >=3 points with lever>0 and floor>0")
     lm, fm = lam[mask], floor[mask]
-    p0 = [float(fm[0] * lm[0]), -1.0]
+    # Normalize both axes before fitting (levers span kg to dimensionless,
+    # floors can be ~1e40 here): the exponent b is scale-invariant, and a is
+    # rescaled back to physical units afterwards. Keeps curve_fit inside a
+    # numerically healthy region (the previous failure was maxfev exhaustion
+    # on raw ~1e40 data, not a physics statement).
+    l_scale = float(np.max(np.abs(lm))) or 1.0
+    f_scale = float(np.max(np.abs(fm))) or 1.0
+    lm_n, fm_n = lm / l_scale, fm / f_scale
+    p0 = [float(fm_n[0] / lm_n[0] ** -1.0), -1.0]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=RuntimeWarning)
         warnings.simplefilter("ignore", category=optimize.OptimizeWarning)
-        popt, pcov = optimize.curve_fit(
-            model, lm, fm, p0=p0,
+        popt_n, pcov_n = optimize.curve_fit(
+            model, lm_n, fm_n, p0=p0,
             bounds=([1e-300, -10.0], [1e300, -1e-3]),
-            maxfev=40000,
+            maxfev=400000,
         )
+    # a_physical = a_norm * f_scale / l_scale**b  (since floor = a l^b and we
+    # fitted floor/f_scale = a_norm (l/l_scale)^b).
+    a_n, b = popt_n
+    cov = pcov_n
+    # Jacobian of (a,b) -> (a_phys, b): da_phys/da_n = f_scale * l_scale**(-b),
+    # db/db = 1; the cross terms are O(b * a_phys/l_scale) and dropped (b is
+    # the physically interesting parameter; its CI is what the verdict uses).
+    jac = np.array([[f_scale * l_scale ** (-b), 0.0], [0.0, 1.0]])
+    popt = np.array([a_n * f_scale * l_scale ** (-b), b])
+    pcov = jac @ cov @ jac.T
     return _fit_stats(model, lm, fm, popt, pcov, asymptote_idx=None)
 
 
-def _floor_verdict(fits: dict, all_zero: bool):
+def _floor_verdict(fits: dict, all_zero: bool, floor_span: float = None):
     """Primary call is the CI on the exponential model's asymptote 'a' —
     that model NESTS both hypotheses (a>0 significant = bounded; a not
     excluded from 0 = consistent with zero), so it is the right object to
@@ -476,6 +506,14 @@ def _floor_verdict(fits: dict, all_zero: bool):
     each other even when neither departs meaningfully from zero). The
     power-law-to-zero fit is reported as SECONDARY supporting context in
     the detail string (its own AICc), never as an override.
+
+    floor_span (max-min of measured floors, optional): when the fitted
+    asymptote's 95% CI is WIDER than the measured data span, the model
+    cannot resolve the asymptote at all — "CI includes zero" is then a
+    degenerate-fit artifact (the data barely moves), NOT evidence the
+    floor tends to zero. Such runs are INCONCLUSIVE, never
+    CONSISTENT_WITH_ZERO (which is reserved for a real existence
+    CANDIDATE that then triggers the F3 verify ladder).
     """
     if all_zero:
         return ("VERIFY_REQUIRED_ALL_ZERO",
@@ -509,6 +547,23 @@ def _floor_verdict(fits: dict, all_zero: bool):
                 f"asymptote CI is unresolved (a={a:.4g}, CI [{lo}, {hi}]) — "
                 "too few/too clustered lever points to bound the fit "
                 f"(dof={exp_fit['dof']}); widen the schedule or add points."
+                + context)
+
+    # Degenerate-fit guard: if the fitted asymptote's 95% CI is wide relative
+    # to the measured data span, the model cannot localize the asymptote at
+    # all — "CI includes zero" is then a fit artifact (the data barely moves
+    # the fit), NOT evidence the floor tends to zero. A resolvable fit pins
+    # the asymptote well inside the range the data itself covers (CI width
+    # < ~1.5x span); an uninformative fit spans more. Such runs are
+    # INCONCLUSIVE, never CONSISTENT_WITH_ZERO (reserved for a real
+    # existence candidate that then triggers the F3 verify ladder).
+    if floor_span is not None and floor_span > 0 and (hi - lo) > 1.5 * floor_span:
+        return ("INCONCLUSIVE",
+                f"asymptote CI [{lo:.3g}, {hi:.3g}] is wider than ~1.5x the "
+                f"measured floor span ({floor_span:.3g}) — the exponential "
+                "model cannot localize the asymptote on this data (the lever "
+                "barely moves the floor). Not evidence of decay-to-zero; raw "
+                "floor magnitudes are the primary result."
                 + context)
 
     if lo > 0.0:
@@ -572,7 +627,9 @@ def analyze_boundary(out_dir) -> dict:
     else:
         fits["power_to_zero"] = {"error": "all floors are zero"}
 
-    verdict, detail = _floor_verdict(fits, all_zero)
+    verdict, detail = _floor_verdict(
+        fits, all_zero,
+        floor_span=float(floor.max() - floor.min()))
 
     report = {
         "source": str(points_path),

@@ -1,0 +1,23 @@
+=== [S1-A] TOV/Mshell Tue Aug 25 09:41:18 AM UTC 2026 ===
+wrote data/t2_search/boundary/tov_mshell/points.jsonl and summary.json (16 points)
+EXIT=0
+=== [S1-A] POLY/Gamma Tue Aug 25 12:55:27 PM UTC 2026 ===
+wrote data/t2_search/boundary/poly_gamma/points.jsonl and summary.json (16 points)
+EXIT=0
+=== [S1-A] ANALYZE TOV/Mshell ===
+family=warp_shell_tov lever=Mshell_t n_points=8
+lever values: [1e+25, 2.131663116533844e+25, 4.543987642390781e+25, 9.686250859270007e+25, 2.0647823694199963e+26, 4.401420420561964e+26, 9.382345570870821e+26, 2e+27]
+floors:       [7.950698766258198e+40, 7.918163090849184e+40, 7.84945518067061e+40, 7.701193240179046e+40, 7.397044230904287e+40, 7.030710942315694e+40, 5.79839302357886e+40, 4.191240994320834e+40]
+  exp_asymptote: FAILED (ValueError: Initial guess is outside of provided bounds)
+  power_to_zero: FAILED (RuntimeError: Optimal parameters not found: The maximum number of function evaluations is exceeded.)
+VERDICT: INCONCLUSIVE
+  exponential-asymptote model did not converge: ValueError: Initial guess is outside of provided bounds
+=== [S1-A] ANALYZE POLY/Gamma ===
+family=warp_shell_poly lever=Gamma_p n_points=8
+lever values: [1.5, 1.828520481306713, 2.228991433705423, 2.71717099279172, 3.3122685410214365, 4.037700577897068, 4.922012136045827, 6.0]
+floors:       [2.6780228963997367e+40, 1.5383380408786671e+40, 1.4311871710843797e+40, 1.6597421123964613e+40, 2.0720619924139738e+40, 2.3699984234090173e+40, 2.741146312186292e+40, 2.9632818622491886e+40]
+  exp_asymptote: FAILED (ValueError: Initial guess is outside of provided bounds)
+  power_to_zero: FAILED (RuntimeError: Optimal parameters not found: The maximum number of function evaluations is exceeded.)
+VERDICT: INCONCLUSIVE
+  exponential-asymptote model did not converge: ValueError: Initial guess is outside of provided bounds
+=== [S1-A] ALL DONE Tue Aug 25 05:54:29 PM UTC 2026 ===
