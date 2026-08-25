@@ -1871,3 +1871,18 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - Flag for Mike/Filip: milestones.md M-03 row still says OPEN although the
   failed-with-cause verdict is committed (6860787) and the row's deliverable
   clause accepts explicit fail. Left to the Q-20 owner to flip.
+
+## VC-CMD1 one-pager DELIVERED (2026-08-25, Fable, CPU-only, no Docker)
+- data/vc/2026-08-26-roadmap.md — the "STILL OWED" investor one-pager from
+  the 2026-08-19 roadmap command. Synthesis of lever-roadmap §0/§1/§9/§12;
+  nothing computed. P1–P8 table (viability/testability/cost/upside, ranked),
+  the two numbers de-jargoned (buildable = 1 part in 10^15 of ship demand;
+  floor = 1 part in 4e12, ±0.4, flagged under M-03 review), component-not-net
+  + portal-vs-ship riders.
+- Dispatch staleness handled: the command's conditional verdict ("unless the
+  demand audit yields >12-order surprise") is now MEASURED — Q-18 ran 08-25,
+  falsifier not triggered (nearest 31.6 orders). One-pager states the wall as
+  proven both sides; S1 positive-energy-soliton battery named the last funded
+  open question.
+- MIKE: this closes the VC's open deliverable list from the 08-19 command.
+  Diary written (2026-08-25-vc-roadmap-onepager), _index dirty/owned elsewhere.

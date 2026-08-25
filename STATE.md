@@ -7,6 +7,22 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC COMMAND 1 ONE-PAGER DELIVERED (2026-08-25, CPU-only, no Docker) — the
+"STILL OWED" investor page is committed:** `data/vc/2026-08-26-roadmap.md`
+(due 2026-08-26). Synthesis of lever-roadmap §0/§1/§9/§12 + Q-18; nothing
+computed. P1–P8 ranked table (viability/testability/cost/upside); the two
+numbers restated without jargon (buildable = 1 part in 10^15 of ship demand
+= 15.2 orders; certified floor = 1 part in 4e12 = 12.64, ±0.4, explicitly
+flagged under M-03 review per the failed-with-cause verdict 6860787);
+component-not-net and portal-≈30-orders riders attached. Dispatch staleness
+ruled on (verify-briefs rule): the command's conditional verdict ("wall holds
+both sides UNLESS the demand audit yields a >12-order surprise") is stated as
+MEASURED, not conditional — Q-18 ran 2026-08-25, roadmap §9 falsifier NOT
+triggered (nearest family 31.6 orders above the N8 floor), so the one-pager
+names the S1 positive-energy-soliton battery as the last funded open physics
+question. No frozen doc edited. Diary `2026-08-25-vc-roadmap-onepager`
+(`diary/_index.md` dirty/owned elsewhere, not indexed).
+
 **M-02 CLOSED / Q-22 DONE (2026-08-25, CPU-only, no Docker) — run-002
 analysis committed:** `docs/t1-run-002-analysis.md`. Best of run η = 62.250
 (n=47, `3a3a16a4ca07bd98`) does NOT dethrone run-001 (−18.7% at the same
