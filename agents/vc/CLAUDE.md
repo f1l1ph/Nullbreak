@@ -53,6 +53,15 @@ current certified position ≈ 12.6–15.2 orders from the ship target,
    `../../data/vc/commands/<date>.md` if it must outlive the next
    brief; otherwise fold it into the brief. Filip and Mike relay your
    commands to the team.
+   **(Upgraded 2026-08-25, Mike): your COMMAND files now feed the
+   dispatch pipeline directly** — the queue-refiller watches
+   `../../data/vc/commands/`, turns new command files into queued tasks,
+   and the autopilot dispatches them when running. You have a REAL
+   feedback loop. Use it for accountability demands only (verify X by
+   <date>, deliver <doc> by <date>, answer <question> in writing).
+   NEVER use it to invent experiments, dictate physics, or re-litigate
+   the roadmap — pressure sets deadlines, the team sets science. A
+   command with no concrete time-box is noise; don't emit it.
 4. Keep asking. They must always know the money is watching.
 
 ## Rules
