@@ -1886,3 +1886,60 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   open question.
 - MIKE: this closes the VC's open deliverable list from the 08-19 command.
   Diary written (2026-08-25-vc-roadmap-onepager), _index dirty/owned elsewhere.
+
+## P2 Feibelman-d-parameters-for-Ir DONE (2026-08-25, Fable, CPU-only, no Docker)
+- Report data/research/agent_reports/theorist/2026-08-25-feibelman-ir.md;
+  script scripts/t1_feibelman_ir.py (11 pins PASS, --check ~4 s, --all ~60 s);
+  artifact data/artifacts/t1_feibelman_ir.json.
+- LITERATURE VERDICT: **no Feibelman d-parameters exist for Ir, or for any 5d
+  transition metal.** Inventory: jellium (Al/Na), Ag/Au/Cu x (111)/(100)
+  (Optica 8, 710 (2021)), one Au-air MEASUREMENT (PNAS 2025 /
+  arXiv:2409.16616), Na+Ag only in the Casimir paper (Zhang & Ding PRL 134,
+  146901 (2025)). The 2025 Roadmap on Nonlocality (arXiv:2503.00519, read in
+  full, 169 pp) has a Feibelman chapter and mentions iridium ZERO times.
+  Filed RIG-P2 (TD-DFT with explicit 5d electrons) — error-bar job, not a
+  lever. Optica's figshare numeric dataset is 403 from this host — retrieving
+  it elsewhere is the cheap partial upgrade.
+- WHAT WAS DERIVED INSTEAD (this is the deliverable): the retarded
+  d-parameter Fresnel coefficients (Goncalves, Nat. Commun. 11, 366 (2020),
+  Eq. 1) reduce at first order to a closed pole-free local plane shift
+  delta_TM = [eps k^2 d_perp + kappa_m^2 d_par]/[k^2(eps+1)+eps(xi/c)^2],
+  delta_TE = d_par. Two pins: (i) d_perp = d_par = delta reproduces the repo's
+  rigid shift EXACTLY (3.8e-16) => convention pinned, repo `shift` = -d_perp;
+  (ii) charge-neutral surfaces have d_par = 0, so TE stops responding and TM
+  carries only weight eps/(eps+1) — flat x0.82. KK requirement
+  d_perp(i xi -> inf) = 0 (which a rigid shift violates) costs a further x0.35
+  at the floor (xi_c = 141 eV vs Ir hbar*w_p = 8.97 eV).
+- NUMBERS: at +-1 Angstrom of surface uncertainty the flat-pair band at
+  0.7 nm goes -40.4%/+98.7% (rigid) -> **-14.9%/+25.2%** (d-par, dispersive).
+  Equivalent rigid shift **0.029 nm**, not 0.1. Floor bracket
+  **12.25-13.01 -> 12.53-12.74 orders** (+-0.38 -> **+-0.11**); worst-on-worst
+  with the Ir source band **12.15-13.00 -> 12.44-12.77**.
+- **CENTRAL NUMBER OF RECORD UNCHANGED: 1.456e7 J/m^3 = 12.64 orders.** The
+  sign argument (spill-in for bound-screened, high-work-function metals; Ir
+  has eps_b(0)=76, W=5.27 eV) makes the band ONE-SIDED DOWNWARD, so the floor
+  re-centres ~0.10 orders WORSE if a central z0 = -1 A is ever adopted.
+- MIKE RELAY GUARD: do NOT relay "the plane band shrank" as good news for
+  supply. It is an error-bar tightening whose favoured direction is
+  PESSIMISTIC. The +25% enhancement half is the literature-DISfavoured half
+  for Ir. P2 was pre-registered as a systematic worth <= +-0.4 orders and it
+  came in at +-0.11. No lever, no headline change.
+- Consequence for the error budget: the reflection plane is **no longer the
+  dominant systematic at the floor**. Ir eps source band (+-0.13 orders) and
+  image-force barrier lowering (+0.27, one-sided down) now match or exceed it.
+- FLAG FOR THE FLOOR-TABLE OWNER (N8 doc is frozen, not edited): N8's
+  published +141.9% upper edge at 0.7 nm holds the tunneling suppression FIXED
+  while shrinking the effective gap to 0.5 nm; re-charging tunneling at s_eff
+  gives +82.5%. Lower edge barely moves. Also N8 §4(c)'s "[6.7e6, 3.5e7] =
+  12.31-13.00" evaluates to 12.25-12.97 (§0's 12.15-13.00 is correct).
+- LESSON (worth keeping): the as-published rational d-parameter Fresnel form
+  has a SPURIOUS POLE at q|d_perp| ~ 1, which a 0.7 nm gap reaches at 1-3 A.
+  Symptom is +1e9% energies, cause is leaving the gradient expansion's own
+  validity domain — not a code bug. Use the equivalent-shift exponentiated
+  form (bounded, |r|<=1, exact in the rigid limit). Also: passivity for
+  d-parameters is Im(w*d_perp*[[1/eps]]) >= 0, NOT Im d_perp >= 0 — assuming
+  the latter would have "proved" that every metal ENHANCES Casimir at
+  imaginary frequency (an F3-class trap avoided by reading Eq. 4a).
+- Diary 2026-08-25-p2-feibelman-ir. STATE.md prepended; diary/_index.md
+  dirty/owned elsewhere, not indexed. No frozen doc, TASK_QUEUE or existing
+  STATE entry edited. No Docker touched.

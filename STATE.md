@@ -7,6 +7,49 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P2 DONE (2026-08-25, CPU-only, no Docker) — the reflection-plane systematic
+on the 12.64-order floor is re-derived from Feibelman d-parameters and is
+3.5× NARROWER than the rigid proxy, with the enhancement half
+literature-disfavoured for Ir.** Report
+`data/research/agent_reports/theorist/2026-08-25-feibelman-ir.md`; script
+`scripts/t1_feibelman_ir.py` (11 pins, PASS, ~4 s); artifact
+`data/artifacts/t1_feibelman_ir.json`. **Literature verdict: NO Feibelman
+d-parameters exist for Ir — none for any 5d transition metal.** The published
+inventory is jellium (Al/Na), Ag/Au/Cu × (111)/(100) (Optica 8, 710 (2021)),
+one Au–air measurement (PNAS 2025 / arXiv:2409.16616), and Na+Ag only in the
+Casimir-specific paper (Zhang & Ding, PRL 134, 146901 (2025)); the 2025
+Roadmap on Nonlocality (arXiv:2503.00519, read in full) has a Feibelman
+chapter and mentions iridium **zero** times. Filed as RIG-P2 (TD-DFT with
+explicit 5d electrons) — an error-bar job, not a lever. **What was derived
+instead:** expanding the retarded d-parameter Fresnel coefficients (Gonçalves,
+Nat. Commun. 11, 366 (2020), Eq. 1) gives a closed pole-free local plane
+shift `δ_TM = [ε k² d⊥ + κ_m² d∥]/[k²(ε+1)+ε(ξ/c)²]`, `δ_TE = d∥`. Two pins
+follow: (i) `d⊥ = d∥ = δ` reproduces the repo's rigid shift EXACTLY (3.8e-16),
+pinning the convention `repo shift = −d⊥`; (ii) a charge-neutral surface has
+`d∥ = 0`, so TE stops responding and TM is weighted by `ε/(ε+1)` — a flat
+×0.82 haircut. Adding the KK requirement `d⊥(iξ→∞)=0` (rigid shifts violate
+it) costs a further ×0.35 at the floor, where `ξ_c = 141 eV` is 15.7× Ir's
+`ħω_p = 8.97 eV`. **Numbers:** for ±1 Å of surface uncertainty the flat-pair
+band at 0.7 nm goes −40.4%/+98.7% (rigid) → **−14.9%/+25.2%** (d-par,
+dispersive); equivalent rigid shift **0.029 nm** not 0.1 nm; the floor bracket
+goes **12.25–13.01 → 12.53–12.74 orders**, i.e. ±0.38 → **±0.11 orders**, and
+worst-on-worst with the Ir source band **12.15–13.00 → 12.44–12.77**.
+**Central number of record UNCHANGED: 1.456e7 J/m³ = 12.64 orders** — and the
+sign argument (spill-in for bound-screened, high-W metals; Ir has ε_b(0)=76,
+W=5.27 eV) makes the band one-sided DOWNWARD, so if anything the floor
+re-centres ~0.10 orders WORSE. The plane is **no longer the dominant
+systematic at the floor**; the Ir ε source band (±0.13) and image-force
+barrier lowering (+0.27, one-sided) now match or exceed it. Two incidental
+findings: N8's published `+141.9%` upper edge holds tunneling fixed while
+shrinking the gap — recharging it at `s_eff` gives `+82.5%` (flagged for the
+floor-table owner, frozen doc not edited); and the as-published rational
+d-parameter Fresnel form has a spurious pole at `q|d⊥| ≈ 1` that a 0.7 nm gap
+reaches, so no d-parameter formulation is comfortably inside its own validity
+at the floor. F1–F4 clean (static T=0 Casimir; the |E|-increasing branch is
+the disfavoured one and is not relayed as a lever). Diary
+`2026-08-25-p2-feibelman-ir` (`diary/_index.md` dirty/owned elsewhere, not
+indexed).
+
 **VC COMMAND 1 ONE-PAGER DELIVERED (2026-08-25, CPU-only, no Docker) — the
 "STILL OWED" investor page is committed:** `data/vc/2026-08-26-roadmap.md`
 (due 2026-08-26). Synthesis of lever-roadmap §0/§1/§9/§12 + Q-18; nothing
