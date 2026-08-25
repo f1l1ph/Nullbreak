@@ -1815,3 +1815,28 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   band + one-sided".
 - Diary `2026-08-20-lever-roadmap-audit` (not indexed — `_index.md` owned
   elsewhere). STATE.md header added. Q-15 marked DONE.
+
+## Q-18 (FABLE): T2 demand-side P1 — DONE 2026-08-25 (wall proven both sides)
+
+- Report `data/research/agent_reports/theorist/2026-08-27-t2-demand-side.md`;
+  scripts `t1_stress_tensor.py` (11/11 gates) + `t2_demand_vs_ceiling.py`;
+  artifacts `data/t2_demand/` (now git-negated).
+- P1-T1: first p_z/p_par on the record. Anisotropy η = p_z/ρ̄ = 2.05–2.27
+  (flat Ir pair) / 2.37–2.48 (N8 stack gaps), NOT PEC's 3 (vdW–retarded
+  crossover; η = −dln|E|/dln s). Best NEC supply |ρ+p_z| = (1+η)|ρ̄| =
+  1.21e8 J/m³ (pair 0.7 nm) → alignment worth +0.48–0.71 orders, the
+  pre-registered "factor, not orders".
+- P1-T2: all six on-disk family entries sit 68.5–75.3 orders above the
+  Ford–Roman ceiling at their own τ₀ = Δ/(vc) and 31.6–33.2 above the N8
+  floor. Frozen anchors reproduce exactly. Ceiling meets N8 floor at
+  τ = 7.1e-18 s (cτ = 2.13 nm) — static supply already QI-saturated.
+  Binding NEC demand is momentum-flux-dominated (27–61× T00); static
+  Casimir supplies T0i = 0 → like-for-like accounting WIDENS the gap ~0.5
+  orders. Casimir supplies least of what T2 needs most.
+- RELAY TO FILIP: VC's one question answered — negative-energy warp is
+  closed on BOTH sides (supply theorem + measured demand); roadmap §9
+  falsifier untripped (nearest family 31.6 orders vs ~12 trigger). Portals
+  stay closed by theorem. The ONLY open T2 branch: zero-violation
+  positive-energy solitons (S1-A/B/C3, Octave-gated, M-04 09-30). This is
+  the scope page's plan-C branch, entered with proof — input for Filip's
+  09-02 decision (Q-14).

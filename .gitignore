@@ -26,6 +26,9 @@ data/*
 !data/t2_search/
 data/t2_search/*
 !data/t2_search/poly_gamma_rsf/
+# ...and the Q-18 demand-side deliverables (two small JSONs + the
+# demand-vs-ceiling plot cited by the 2026-08-27 theorist report)
+!data/t2_demand/
 
 # Python
 __pycache__/

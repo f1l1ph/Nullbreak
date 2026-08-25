@@ -7,6 +7,32 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-18 DONE (2026-08-25, CPU-only, no Docker) — T2 demand-side P1: the wall
+is now measured on BOTH sides; negative-energy warp closed, positive-energy
+solitons the only open branch.** Report
+`data/research/agent_reports/theorist/2026-08-27-t2-demand-side.md`; scripts
+`scripts/t1_stress_tensor.py` (11/11 gates) + `scripts/t2_demand_vs_ceiling.py`;
+artifacts `data/t2_demand/` (newly git-negated in .gitignore). **P1-T1 (first
+p_z/p_∥ ever on the record):** anisotropy η = p_z/ρ̄ = 2.05–2.27 (flat Ir
+pair) / 2.37–2.48 (N8 stack gaps) — below PEC's 3 (vdW–retarded crossover;
+identity η = −dln|E|/dln s). Best-aligned NEC supply |ρ+p_z| = (1+η)|ρ̄| =
+1.21e8 J/m³ (pair @0.7 nm) / 8.18e7 per cell (floor stack): +0.48–0.71
+orders — the pre-registered "factor, not orders". **P1-T2:** every T2 family
+on disk is 68.5–75.3 orders above the Ford–Roman ceiling at its own
+τ₀ = Δ/(vc) and 31.6–33.2 orders above the N8 supply floor (frozen anchors
+reproduce exactly: lentz +70.4/33.2, alc +73.4, ship τ-legal 4.93e-21 s).
+Ceiling meets the N8 floor at τ = 7.1e-18 s (cτ = 2.13 nm): static supply is
+already QI-saturated; no τ window exists anywhere. Component alignment
+closed: T2's binding NEC deficit is momentum-flux-dominated (|NEC|/|T00| =
+27–61×), static Casimir supplies T⁰ⁱ = 0, so like-for-like NEC accounting
+WIDENS the gap ~0.5 orders — Casimir supplies least of what T2 needs most.
+Roadmap §9 falsifier ("within ~12 orders of the floor at own τ") NOT
+triggered — nearest family 31.6. This is the scope page's plan-C "wall
+proven" branch, entered with proof — decision input for Q-14 (09-02) and
+M-04 (09-30). S1-A/B/C3 (zero-violation soliton tests) remain the only open
+T2 computations. Diary `2026-08-25-q18-t2-demand-side` (`diary/_index.md`
+owned elsewhere at edit time, not indexed).
+
 **Q-19/T1-28 DONE (2026-08-25, CPU-only) — the T1-26 PEC −13.5% is a
 STRIP-LATTICE ARTIFACT, not a SCUFF PEC-path bug:** `run_t1_sweep2.scuffgeo()`
 declares one lattice vector → every sweep-2+ row is an x-periodic, finite
