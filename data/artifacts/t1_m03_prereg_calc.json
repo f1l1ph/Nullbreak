@@ -1,0 +1,66 @@
+{
+  "t_star_nm": 0.5202843282806653,
+  "mesh_residual": 0.993077443681717,
+  "protocol": "2D lattice L=2*gap, MESH_N=4, BZI CC-9, GL-10 xi",
+  "rows": {
+    "flat_pec_0p7": {
+      "material": "PEC",
+      "gap_nm": 0.7,
+      "t_nm": null,
+      "E_ref_J_m2": -1.2635552994384296,
+      "cc9_factor": 1.0388517407424447,
+      "predicted_scuff_over_ref": 1.0316602310608087,
+      "predicted_ci": [
+        0.9284942079547279,
+        1.1348262541668896
+      ]
+    },
+    "flat_au_50": {
+      "material": "Au",
+      "gap_nm": 50.0,
+      "t_nm": null,
+      "E_ref_J_m2": -1.2324868975207962e-06,
+      "cc9_factor": 1.0679364509889957,
+      "predicted_scuff_over_ref": 1.0605436007626772,
+      "predicted_ci": [
+        0.9544892406864095,
+        1.166597960838945
+      ]
+    },
+    "flat_ir_0p7": {
+      "material": "Ir",
+      "gap_nm": 0.7,
+      "t_nm": null,
+      "E_ref_J_m2": -0.027771267879641483,
+      "cc9_factor": 0.9664923458220458,
+      "predicted_scuff_over_ref": 0.9598017481269032,
+      "predicted_ci": [
+        0.8638215733142129,
+        1.0557819229395937
+      ]
+    },
+    "film_ir_0p7": {
+      "material": "Ir",
+      "gap_nm": 0.7,
+      "t_nm": 0.5202843282806653,
+      "E_ref_J_m2": -0.01883971215666415,
+      "cc9_factor": 0.9835228668333265,
+      "predicted_scuff_over_ref": 0.9767143743973536,
+      "predicted_ci": [
+        0.8790429369576183,
+        1.074385811837089
+      ]
+    }
+  },
+  "sanity": {
+    "pec_0p7_ref_over_analytic": 1.000003981471279,
+    "rho_au_50": 0.35547223072044787,
+    "cc9_pec_scale_invariance_vs_t128_50nm": 1.0044007935245525
+  },
+  "phi_tmm": 0.6783886223097194,
+  "phi_predicted_scuff": 0.6903424797158356,
+  "phi_ci": [
+    0.6213082317442521,
+    0.7593767276874193
+  ]
+}
