@@ -7,6 +7,32 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-25 DONE / P3 LITERATURE WATCH LIVE (2026-08-25, CPU-only, no Docker) —
+scan 001 is ALL CLEAR: zero REOPENS-LEVER hits, all three roadmap §9
+falsifiers un-fired, no number of record moves.** Four-area 2024–2026 scan
+(4 parallel researcher subagents): (1) still NO bulk-density Ir ε₂ in
+10–25 eV and NO Feibelman d-parameters for any 5d metal — ir-promotion-audit
+and P2 verdicts independently reconfirmed; (2) thin-film: Altunin 2025
+(Molecules 30, 4794, OA) shows Pt films are discontinuous islands below the
+~1 nm percolation threshold — class-level evidence the N8 2.35-ML Ir film is
+sub-percolation, sharpening the one-sided-down film systematic (no number
+change); (3) QEI: τ⁻⁴ stands unchallenged — ~18 papers reviewed, all bound
+different observables (DSNEC/QNEC/detector-heat) or strengthen unbounded
+sectors (Fliss et al. 2412.10618 large-N); (4) warp: Lentz now TRIPLY
+refuted (Celmaster & Rubin arXiv:2511.18251 joins Helmerich 2024 + our R3);
+best published reduction (Rodal GRG 2026, 1.6–3.4 orders) is FTL =
+auto-reject and 65–73 orders short of the falsifier anyway. Five owner flags
+(no escalations), incl.: WarpShell-vs-Fuchs-2405.02709 tension (boundary-
+localized violations per arXiv:2605.25417 — S1 owner, needs a WF run) and an
+Eulerian-frame caution for the T2 pipeline (frame-robust checks find ~72%
+more WEC violation, arXiv:2602.18023). Report
+`data/research/agent_reports/coordinator/2026-08-25-literature-watch.md`
+(+ raw logs `litwatch-001/`); protocol frozen `docs/lit-watch-protocol.md`;
+recurrence = queue entry Q-25M, next scan due 2026-09-25 (Mike flips
+SCHEDULED→PENDING on the date; session cron can't hold a month). F1–F4
+clean. Diary `2026-08-25-literature-watch` (`diary/_index.md` dirty/owned
+elsewhere, not indexed).
+
 **P2 DONE (2026-08-25, CPU-only, no Docker) — the reflection-plane systematic
 on the 12.64-order floor is re-derived from Feibelman d-parameters and is
 3.5× NARROWER than the rigid proxy, with the enhancement half

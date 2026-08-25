@@ -1943,3 +1943,34 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
 - Diary 2026-08-25-p2-feibelman-ir. STATE.md prepended; diary/_index.md
   dirty/owned elsewhere, not indexed. No frozen doc, TASK_QUEUE or existing
   STATE entry edited. No Docker touched.
+
+## 2026-08-25 — Q-25 P3 literature watch: stood up + scan 001 ALL CLEAR (Fable, CPU-only)
+- First execution of the roadmap §9 P3 standing literature watch. 4 parallel
+  researcher subagents (Ir optics / thin-film Casimir / QEI / warp-soliton,
+  2024–2026 window). Report:
+  data/research/agent_reports/coordinator/2026-08-25-literature-watch.md
+  (+ raw search logs in litwatch-001/). Protocol frozen:
+  docs/lit-watch-protocol.md. Queue: Q-25 -> DONE.
+- VERDICT: zero REOPENS-LEVER hits; all three roadmap falsifiers un-fired;
+  no number of record moves. Reconfirmed independently: still NO bulk-density
+  Ir eps2 in 10-25 eV, still NO Feibelman d-parameters for any 5d metal.
+  Lentz positive-energy claim now TRIPLY refuted (Celmaster & Rubin
+  arXiv:2511.18251 joins Helmerich 2024 + our R3). tau^-4 QI scaling
+  unchallenged. Best warp "improvement" found (Rodal, GRG 2026) is FTL =
+  auto-reject and 65-73 orders short of the falsifier anyway.
+- 5 flags for verdict owners (in report §6, no escalations): REELS-2018 Ir
+  dataset pointer (audit owner); Pt sub-1nm percolation = N8 film may not be
+  a continuum (floor owner, one-sided-down, no number change); WarpShell-vs-
+  Fuchs-2405.02709 tension (S1 owner, needs a WF container run); Eulerian-
+  frame EC checks miss ~72% of violations per arXiv:2602.18023 (T2 pipeline
+  housekeeping; warpax is a JAX tooling lead); 3 re-checks queued for scan 002.
+- **MIKE ACTION (recurrence):** queue entry **Q-25M** is [STATUS: SCHEDULED —
+  next due 2026-09-25]. Put a MONTHLY reminder on your calendar: on/after the
+  25th each month, flip Q-25M to PENDING so the autopilot dispatches it (do
+  NOT flip early — the dispatcher has no date awareness). Claude Code's
+  in-session cron cannot hold a monthly schedule (session-bound, 7-day cap),
+  so this queue entry + your calendar IS the mechanism.
+- MIKE RELAY (one line for Filip): "P3 literature watch is live (monthly,
+  ~1 h). First scan: all clear — nobody has published anything that reopens
+  a closed lever, moves the 12.64 floor, or dents the QI wall; Lentz is now
+  refuted three ways. Next scan 09-25."
