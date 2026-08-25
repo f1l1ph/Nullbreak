@@ -1853,3 +1853,21 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   08-25 negative; offered M-03 as next milestone — already failed). Brief
   follows the frozen record. MIKE: relay the odds table as-is; do NOT relay
   "51% of the portal exponent" without its twin "~10^-15 of the energy".
+
+## M-02 CLOSED (2026-08-25, Q-22, CPU-only, no Docker)
+- Deliverable committed: docs/t1-run-002-analysis.md (due 08-31, closed 6 days
+  early). M-02 -> DONE on data/milestones.md; Q-22 -> DONE. Commit 75e4547.
+- Verdict: run-002 best eta=62.250 does NOT dethrone run-001 (eta=76.564,
+  -18.7% same ny8 tier). Independent seed converged to the SAME basin
+  (hod->1.8, alpha->89 deg) and stalled 15 evals before budget end ->
+  trapezoid-L1a family CONVERGED; no more CMA-ES restarts pay here.
+- Champion re-verify satisfied on record (ny8/ny16 ladder 07-28, G8 FAIL
+  10.42% adjudicated non-blocking T1-23; ny32 infeasible T1-24). No fresh
+  container slot requested. Number of record: eta_ny16=84.541, PROVISIONAL —
+  MIKE: any external quote of 84.5 must carry the provisional tag.
+- Gates green: G-CA 200/200 rows (now includes run-002), stability STABLE,
+  0 resume artifacts. Container was busy (ecstatic_hodgkin, other session);
+  one-container rule honored, no Docker touched.
+- Flag for Mike/Filip: milestones.md M-03 row still says OPEN although the
+  failed-with-cause verdict is committed (6860787) and the row's deliverable
+  clause accepts explicit fail. Left to the Q-20 owner to flip.
