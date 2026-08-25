@@ -64,11 +64,19 @@ ROWS = [  # name, material, gap_nm, film(bool), mesh_n, timeout_s, aborting_qc
 
 
 def strip_comments(block: str) -> str:
-    """Remove ALL '#' comments from a MATERIAL block (T1-ML root cause)."""
+    """Sanitize a MATERIAL block for scuff's parser: remove ALL '#' comments
+    AND put one ';'-statement per line (the Ir block packs two assignments
+    per line -> 'junk at end of line'; T1-ML/M-03 root causes)."""
     lines = []
     for ln in block.splitlines():
-        core = ln.split("#", 1)[0].rstrip()
-        if core.strip():
+        core = ln.split("#", 1)[0].strip()
+        if not core:
+            continue
+        if ";" in core:
+            for stmt in core.split(";"):
+                if stmt.strip():
+                    lines.append("    " + stmt.strip() + ";")
+        else:
             lines.append(core)
     return "\n".join(lines)
 
@@ -271,6 +279,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--go", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep rows already in the output JSON, run the rest")
     args = ap.parse_args()
     if args.dry_run or not args.go:
         return dry_run()
@@ -284,8 +294,13 @@ def main() -> int:
     result = {"prereg": "docs/t1-m03-scuff-prereg.md", "t_star_nm": T_STAR_NM,
               "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     rows, aborted = {}, None
+    if args.resume and OUT.exists():
+        rows = json.loads(OUT.read_text()).get("rows", {})
+        print(f"resume: keeping {sorted(rows)}", flush=True)
     try:
         for name, mat, gap, film, mesh_n, timeout, aborting in ROWS:
+            if name in rows:
+                continue
             r = run_row(name, mat, gap, film, mesh_n, timeout)
             rows[name] = r
             result.update({"rows": rows, "grades": grade(rows)})
