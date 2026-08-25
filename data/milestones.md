@@ -9,7 +9,7 @@ Dates are UTC.
 
 | ID | Deadline | Milestone | Deliverable / verdict | Status |
 |---|---|---|---|---|
-| M-01 | 2026-08-26 | VC brief #1 | data/vc brief: run-002 status, next milestone, honest % to feasibility in 12 months | OPEN |
+| M-01 | 2026-08-26 | VC brief #1 | data/vc brief: run-002 status, next milestone, honest % to feasibility in 12 months — `data/vc/2026-08-26-m01-feasibility.md` | DONE |
 | M-02 | 2026-08-31 | Run-002 analysis | champion re-verified, trajectory report committed, gates green | OPEN |
 | M-03 | 2026-09-15 | N8 3D SCUFF check | 0.7 nm Ir floor geometry verified in scuff-cas3D (or explicit fail with cause) | OPEN |
 | M-04 | 2026-09-30 | LEVER VERDICT | >=1 candidate mechanism with >=1 order of certified headroom beyond the 0.7 nm floor, OR an explicit proof the static wall holds and the lever must be dynamic/exotic | OPEN |

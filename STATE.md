@@ -7,6 +7,20 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**M-01 CLOSED / Q-21 DONE (2026-08-25, CPU-only, no Docker) — the M-01 VC
+feasibility brief is committed:** `data/vc/2026-08-26-m01-feasibility.md`
+(due 2026-08-26); M-01 → DONE on `data/milestones.md`. Synthesis only, nothing
+computed. Run-002: complete (64 evals), best −19% vs run-001 champion, number of
+record unchanged, independent-seed convergence to the same basin. Next milestone
+= **M-04 (09-30)** — M-03 resolved early 2026-08-25 as explicit FAIL with cause
+(Q-20: Ir rows at 0.7 nm not reproducible in scuff-cas3D; certified 12.64 under
+review, buildable 15.24 not implicated). Odds stated for 12 months: portal <1%,
+M-05 ~5%, net negative mass ~0% (component-not-net), S1 soliton branch priced
+~90%, ceiling+M-06-spec path ~85%. Dispatch-prompt staleness corrected against
+this file (P1 no longer unrun — Q-18; M-03 no longer open). Diary
+`2026-08-25-m01-feasibility-brief` (`diary/_index.md` owned elsewhere, not
+indexed).
+
 **Q-18 DONE (2026-08-25, CPU-only, no Docker) — T2 demand-side P1: the wall
 is now measured on BOTH sides; negative-energy warp closed, positive-energy
 solitons the only open branch.** Report

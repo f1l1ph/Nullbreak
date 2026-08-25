@@ -1840,3 +1840,16 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   positive-energy solitons (S1-A/B/C3, Octave-gated, M-04 09-30). This is
   the scope page's plan-C branch, entered with proof — input for Filip's
   09-02 decision (Q-14).
+
+## M-01 CLOSED (2026-08-25, Q-21, CPU-only)
+- Deliverable committed: data/vc/2026-08-26-m01-feasibility.md (due 08-26).
+  M-01 → DONE on data/milestones.md; Q-21 → DONE in TASK_QUEUE.md.
+- Brief contents: run-002 complete/converged, no new record; next milestone
+  = M-04 (09-30) since M-03 failed-with-cause early (Q-20, 08-25 — certified
+  12.64 under review, buildable 15.24 not implicated); honest 12-month odds:
+  portal <1%, M-05 ~5%, net negative mass ~0% (component-not-net), S1 branch
+  priced ~90%, ceiling-defense + M-06 spec ~85%.
+- Dispatch prompt was stale twice vs STATE.md (claimed P1 unrun — Q-18 ran it
+  08-25 negative; offered M-03 as next milestone — already failed). Brief
+  follows the frozen record. MIKE: relay the odds table as-is; do NOT relay
+  "51% of the portal exponent" without its twin "~10^-15 of the energy".
