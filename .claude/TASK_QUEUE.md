@@ -287,7 +287,18 @@ Prompt: Close milestone M-01 (due 2026-08-26). Read STATE.md, data/milestones.md
 Milestone M-02 (data/milestones.md, due 2026-08-31): "Run-002 analysis: champion re-verified, trajectory report committed, gates green." run-002 finished 2026-08-06 (data/t1_cmaes/run-002/evals.jsonl + summary.json exist); docs/t1-run-002-design.md is the PRE-registration, no committed trajectory/analysis report yet; run-002's best (eta=62.25) was never G8-verified and did not dethrone the champion. Close the milestone.
 Prompt: Close milestone M-02 (due 2026-08-31). Read data/t1_cmaes/run-002/ (evals.jsonl, summary.json, es_state_meta.json) and docs/t1-run-002-design.md. Write docs/t1-run-002-analysis.md: full trajectory (evals by iteration, best-eta history, convergence signal vs run-001), verdict on whether run-002's best dethrones run-001 champion (eta=76.564, config db34a8f080b2850f), and the G8-verify status + whether the champion re-verification (T1-14b precedent: ny8/ny16 ladder, dev<10% gate) is needed or already satisfied. If a fresh verify needs a container slot, note it explicitly and gate it (one-container rule) — do NOT run Docker; this task is CPU-only analysis. State "gates green" or list exactly what is red. Mark M-02 DONE in data/milestones.md ONLY if the committed analysis exists and gates are green (or flag precisely). Mark Q-22 DONE. Commit. CPU-only, no Docker.
 
-### Task Q-20 — M-03: N8 3D SCUFF floor check (0.7 nm Ir floor geometry in scuff-cas3D) [STATUS: RUNNING 2026-08-25 — P3/P4/P5 FAILING vs pre-reg CI; session nullbreak]
+### Task Q-20 — M-03: N8 3D SCUFF floor check (0.7 nm Ir floor geometry in scuff-cas3D) [STATUS: FAILED 2026-08-25 — P3/P4/P5 miss pre-reg CI; the 0.7nm Ir floor is not reproducible in scuff-cas3D]
+Milestone M-03, deadline 2026-09-15. VERDICT: FAIL with cause.
+FINAL (data/artifacts/m03/t1_m03_scuff.json + t1_m03_scuff.log):
+R1 flat PEC 0.7nm 1.0271 (P1 PASS, pred 1.0317±10%); R2 flat Au 50nm 1.0660 (P2 PASS, pred 1.0605);
+R3 flat Ir 0.7nm 0.6185 (P3 FAIL, pred 0.9598±10%); R4 Ir films t* n4 3.9971 (P4 FAIL, pred 0.9767±10%);
+R5 Ir films n6 3.8230 (P4-fail-consistent); P5 phi=R4/R3 = 4.384 vs pred 0.6903±10% (FAIL, 6.3x off — load-bearing);
+mesh_drift R5/R4 = 0.956 (P6 PASS — geometry mesh-converged, ruling out resolution artifact).
+Controls pass (PEC/Au) => SCUFF pipeline sound; Ir rows fail => Ir dispersion representation in SCUFF at
+the 0.7nm floor gap, OR the finite-t film multi-region geometry, is wrong. IMPLICATION: the certified
+12.64-order floor anchor (N8) is not reproducible in scuff-cas3D and is under review. This does NOT reopen
+a supply lever; it means the certified floor is suspect (overestimate or SCUFF-representation error) — a
+correction to the record, not a path forward. Escalate to Filip with options per milestone board rule.
 Milestone M-03, deadline 2026-09-15 (data/milestones.md): "0.7 nm Ir floor geometry verified in scuff-cas3D (or explicit fail with cause)." Critical path to M-04 (2026-09-30 lever verdict).
 IN-PROGRESS RESULT (t1_m03_scuff.py --go --resume, json data/artifacts/m03/t1_m03_scuff.json):
 R1 flat PEC 0.7nm ratio 1.0271 (P1 PASS, pred 1.0317±10%); R2 flat Au 50nm 1.0660 (P2 PASS, pred 1.0605);
