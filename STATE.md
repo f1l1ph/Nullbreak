@@ -7,6 +7,26 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**M-02 CLOSED / Q-22 DONE (2026-08-25, CPU-only, no Docker) — run-002
+analysis committed:** `docs/t1-run-002-analysis.md`. Best of run η = 62.250
+(n=47, `3a3a16a4ca07bd98`) does NOT dethrone run-001 (−18.7% at the same
+ny8 tier); independent seed 2 converged to the same hod→1.8/α→89°/small-r
+basin and stalled 15 unique evals before budget exhaustion → trapezoid-L1a
+is CONVERGED at ny8, no further restarts. Champion re-verification
+SATISFIED on the existing record (ny8/ny16 ladder 2026-07-28: dev 10.42%
+G8 FAIL, adjudicated non-blocking by T1-23; ny32 INFEASIBLE per T1-24) —
+no fresh container slot requested; run-002's best never G8-verified and
+doesn't need it (dominated). Gates re-run: G-CA `--check` 200 rows
+(run-002 now covered) 0 violations, worst 83.4%; stability STABLE; 0
+resume/cache artifacts. Number of record unchanged: η_ny16 = 84.541,
+provisional. Prereg grading: P3 PASS (62.25 ∈ [35,70]), P2 holds (10.9%),
+P1 direction-only (geom errors 16.1%→6.25%, band [2,5]% missed high, all
+residuals r=5.0 tangency not f-floor), P4 5.22 d vs 4.7–5.0 (timeouts ran
+the 6 h ceiling). M-02 → DONE on the board; Q-22 → DONE. Flag: board's
+M-03 row still reads OPEN despite the committed FAILED verdict (6860787) —
+left to the Q-20 owner. Diary `2026-08-25-m02-run002-analysis`
+(`diary/_index.md` owned elsewhere, not indexed).
+
 **M-01 CLOSED / Q-21 DONE (2026-08-25, CPU-only, no Docker) — the M-01 VC
 feasibility brief is committed:** `data/vc/2026-08-26-m01-feasibility.md`
 (due 2026-08-26); M-01 → DONE on `data/milestones.md`. Synthesis only, nothing

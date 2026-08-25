@@ -10,7 +10,7 @@ Dates are UTC.
 | ID | Deadline | Milestone | Deliverable / verdict | Status |
 |---|---|---|---|---|
 | M-01 | 2026-08-26 | VC brief #1 | data/vc brief: run-002 status, next milestone, honest % to feasibility in 12 months — `data/vc/2026-08-26-m01-feasibility.md` | DONE |
-| M-02 | 2026-08-31 | Run-002 analysis | champion re-verified, trajectory report committed, gates green | OPEN |
+| M-02 | 2026-08-31 | Run-002 analysis | `docs/t1-run-002-analysis.md` — best η=62.25 (−18.7%, no dethrone; same basin, independent seed), re-verify satisfied on record (G8 ladder ny8/ny16 done 07-28, T1-23 ruling holds, ny32 infeasible per T1-24 — no fresh container run warranted), gates green (G-CA 200/200, stability STABLE; sole flag: champion's own G8 dev 10.42% adjudicated non-blocking, η_ny16=84.541 stays provisional) | DONE |
 | M-03 | 2026-09-15 | N8 3D SCUFF check | 0.7 nm Ir floor geometry verified in scuff-cas3D (or explicit fail with cause) | OPEN |
 | M-04 | 2026-09-30 | LEVER VERDICT | >=1 candidate mechanism with >=1 order of certified headroom beyond the 0.7 nm floor, OR an explicit proof the static wall holds and the lever must be dynamic/exotic | OPEN |
 | M-05 | 2026-12-31 | First order closed | certified number of record >=1 order below the current floor | OPEN |
