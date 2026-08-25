@@ -374,8 +374,18 @@ buy=iv12.*g01+iv22.*sb1+iv23.*sb2;
 buz=iv13.*g01+iv23.*sb1+iv33.*sb2;
 % payload = co-moving (rides at >= 95% bubble velocity, transverse <= 5%)
 % AND quiet (|T00| <= 1e-3 max: cargo space, not neck/wall interior).
-comov = (bux <= -0.95*v) & (abs(buy) <= 0.05*v) & (abs(buz) <= 0.05*v);
-quiet = abs(T00) <= 1e-3 * max(abs(T00(:)));
+% NaN-guard: a NaN in T00 (e.g. at a sharp neck where det(gamma) -> 0 and the
+% Einstein tensor FD blows up) would make max(abs(T00)) = NaN -> quiet all
+% False -> payload_cells = 0 for the WHOLE eval. That is a solver artifact,
+% not a physics statement; treat NaN cells as non-quiet and exclude them
+% explicitly so a single pathological cell cannot zero the payload count.
+tnan = isnan(T00);
+tmax = max(abs(T00(~tnan)));           % ignore NaN cells for the scale
+if isempty(tmax) || tmax == 0
+    tmax = 1;                          % fully-degenerate slice: no quiet cells
+end
+comov = (bux <= -0.95*v) & (abs(buy) <= 0.05*v) & (abs(buz) <= 0.05*v) & ~tnan;
+quiet = (abs(T00) <= 1e-3 * tmax) & ~tnan;
 pay = comov & quiet;
 out.payload_cells = sum(pay(:));
 out.payload_volume_proper = sum(sqg(pay)) * dV;
