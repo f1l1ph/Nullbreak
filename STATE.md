@@ -7,6 +7,39 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-26 DONE (2026-08-25, CPU-only, no Docker) — S1-A continuation pilot
+PRE-REGISTERED: walk the TOV mass lever past its search box to the
+compactness wall.** `docs/s1-a-continuation-pilot.md`. Verify-briefs
+correction: the dispatch recommended Gamma_p/Mshell_t, but those are the
+two levers campaign 1 (simulationist 2026-08-25-s1a-boundary-hunt) already
+walked — both BOUNDED, ≤0.32-order response, floors 1.43e40/4.19e40 J/m³.
+Raw `points.jsonl` re-read shows the real open direction: the best floors
+sit with **Mshell_p pinned at its 3.6e27 kg registered bound** (Rthick at
+its bound too; tov family same pattern, floor still falling at its 2e27
+ladder top) — the strongest S1-A lever was terminated by the search box,
+not physics. Pilot (frozen prereg): lever Mshell_p in `warp_shell_poly`
+(Γ stays free — tests whether the TOV-mass and EOS-softening levers STACK),
+schedule 3.6e27→8e27 kg ×1.221 geometric (5 pts; 2–5 are harness-supported
+extrapolation points, family bounds NOT edited), seeds 1,2, budget 20,
+popsize 4 — 200 evals ≈ 2.5–3 h container, protocol/harness byte-unchanged,
+`--dry-run` validated (zero Docker). Pre-computed wall [calc]: Buchdahl
+M ≈ 5.99e26·R₂ kg ⇒ TOV-solve failures expected in pts 3–5; that onset IS
+the measurement (physics edge, not a bug — error-class ledger required).
+Prereg expectations: extension gain ≤ 0.5 orders, floor ≥ 5e39 J/m³,
+verdict BOUNDED/INCONCLUSIVE; escalation threshold made well-posed (the
+brief's "12 orders of zero" is dimensionless-ill-posed) as **floor ≤
+1.5e19 J/m³ = 12 orders above the N8 supply floor** (roadmap §9 anchor);
+any `verify_required` point → F3 verify ladder before escalation; winner
+gets a domain-40 ≤10% check (box-45 lesson). lambda_an excluded on
+evidence (dead NEC-floor knob per Tasks W/AC; the brief's "global scale"
+reason actually describes the exact-λ rescale of s1-vdb-design §1.3,
+excluded by construction). LAUNCH NOT PERFORMED — separate container-gated
+dispatch; harness self-refuses on live T1 pidfiles. Queue Q-26 → DONE
+(queue's only prior uncommitted edit was the dispatcher's own
+PENDING→DISPATCHED for this task). F1–F4 clean (design-only; no solver
+runs). Diary `2026-08-25-s1a-continuation-design` (`diary/_index.md`
+dirty/owned elsewhere, not indexed).
+
 **Q-25 DONE / P3 LITERATURE WATCH LIVE (2026-08-25, CPU-only, no Docker) —
 scan 001 is ALL CLEAR: zero REOPENS-LEVER hits, all three roadmap §9
 falsifiers un-fired, no number of record moves.** Four-area 2024–2026 scan
