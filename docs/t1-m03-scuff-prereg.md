@@ -104,3 +104,49 @@ own pidfile `data/t1_surrogate/t1-m03.pid`. Failure logs preserved to
 `data/t1_surrogate/m03-failures/` (T1-ML pattern). Output (incremental,
 after every row): `data/artifacts/m03/t1_m03_scuff.json`. Est ≈ 0.5–3 h
 total; disk footprint trivial (<10 MB); sequential rows only (2-core box).
+
+---
+
+## 6. AMENDMENT v2 — frozen 2026-08-25, after grading R1–R5 (v1 predictions above UNCHANGED)
+
+R1/R2 passed. R3/R4 failed their v1 CIs; post-hoc diagnosis (recorded in the
+M-03 report before this amendment was frozen):
+
+- **R3 (0.6185 vs pred 0.9598)**: v1 prediction DERIVATION BUG — the frozen
+  centers omitted the GL-10 ξ-grid factor (it cancels inside the CC-9 model
+  but not in measured/dense-ref). At gap 0.7 nm, ξ_max = 6/gap = 189·ω_p(Ir):
+  GL-10's lowest node sits above ω_p and under-resolves the metallic region;
+  computed factor 0.6293. Reconstruction 0.6293×0.9665×0.99308 = 0.604 vs
+  0.6185 measured (+2.4%): **SCUFF's Ir bulk physics is consistent**; the v1
+  number was graded against a wrong center. (R1/R2 unaffected: factors
+  1.0003/1.0038.)
+- **R4 (3.997 vs pred 0.9767)**: real geometry defect — the measurement
+  matches the **materials-inverted stack** Ir∞|vac t\*|Ir 0.7|vac t\*|Ir∞
+  (additive estimate −8.22e-2 vs −7.53e-2 measured; every alternative ≥16%
+  off). The film REGIONS assignment in the 4-surface scuffgeo is inverted.
+
+### v2 protocol changes
+
+1. ξ grid → **GL-32** on [0, 6/gap_um] (factors: Ir bulk 1.0035, film 1.0023).
+2. Film REGIONS order set by an **A/B diagnostic at a benign scale** (Au
+   films t = 25 nm, gap 50 nm, GL-10 fine there): variant A = current
+   (`REGIONS LowerFilm Below` / `UpperFilm Above`), variant B = outer
+   surfaces vacuum-first. Prediction for the CORRECT variant:
+   **1.0620** [0.9558, 1.1682] (E_ref = −1.160394e-6 J/m², TMM). The wrong
+   variant is expected near the inverted-stack value (~2× |E_ref|,
+   two 25 nm Au–Au gaps). Decision rule: the variant inside the CI wins;
+   both inside or both outside → M-03 film check fails with cause.
+
+### v2 frozen predictions (rows `--set v2`, winner variant)
+
+| # | row | center | CI | note |
+|---|---|---|---|---|
+| P3′ | flat_ir_0p7_gl32 E/E_ref | **0.9631** | [0.8668, 1.0594] | E_ref = −2.777127e-2 |
+| P4′ | film_ir_0p7_n4_gl32 E/E_ref | **0.9790** | [0.8811, 1.0768] | E_ref = −1.883971e-2 |
+| P5′ | φ = film/bulk (gl32 rows) | **0.6903** | [0.6213, 0.7594] | unchanged from v1 |
+| P6′ | mesh drift n6/n4 (gl32) | 1.000 | [0.90, 1.10] | unchanged |
+
+Verdict mapping unchanged (§4) with P3′–P6′ in place of P3–P6; the A/B
+diagnostic must pick a unique winner first. v1's P3/P4 grades stand as
+FAILED-as-frozen (cause: prereg derivation bug / geometry defect) — this
+amendment does not retro-grade them.

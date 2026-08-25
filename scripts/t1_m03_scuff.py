@@ -52,15 +52,45 @@ PREREG = {
     "film_ir_0p7_n6": {"E_ref": -1.883971e-2, "pred": 0.9767, "ci": None},
     "phi": {"pred": 0.6903, "ci": [0.6213, 0.7594]},
     "mesh_drift_ci": [0.90, 1.10],
+    # A/B diagnostic (Au film t=25nm, gap 50nm; E_ref TMM dense):
+    "ab_film_variant_A": {"E_ref": -1.160394e-6, "pred": 1.0620,
+                          "ci": [0.9558, 1.1682]},
+    "ab_film_variant_B": {"E_ref": -1.160394e-6, "pred": 1.0620,
+                          "ci": [0.9558, 1.1682]},
+    # v2 amendment (GL-32 xi; docs/t1-m03-scuff-prereg.md section 6):
+    "flat_ir_0p7_gl32": {"E_ref": -2.777127e-2, "pred": 0.9631,
+                         "ci": [0.8668, 1.0594]},
+    "film_ir_0p7_n4_gl32": {"E_ref": -1.883971e-2, "pred": 0.9790,
+                            "ci": [0.8811, 1.0768]},
+    "film_ir_0p7_n6_gl32": {"E_ref": -1.883971e-2, "pred": 0.9790, "ci": None},
 }
 
-ROWS = [  # name, material, gap_nm, film(bool), mesh_n, timeout_s, aborting_qc
-    ("flat_pec_0p7", "PEC", 0.7, False, 4, 3600, True),
-    ("flat_au_50", "Au", 50.0, False, 4, 3600, True),
-    ("flat_ir_0p7", "Ir", 0.7, False, 4, 3600, False),
-    ("film_ir_0p7_n4", "Ir", 0.7, True, 4, 7200, False),
-    ("film_ir_0p7_n6", "Ir", 0.7, True, 6, 14400, False),
-]
+# name, material, gap_nm, film, mesh_n, timeout_s, aborting_qc, opts
+ROW_SETS = {
+    "v1": [
+        ("flat_pec_0p7", "PEC", 0.7, False, 4, 3600, True, {}),
+        ("flat_au_50", "Au", 50.0, False, 4, 3600, True, {}),
+        ("flat_ir_0p7", "Ir", 0.7, False, 4, 3600, False, {}),
+        ("film_ir_0p7_n4", "Ir", 0.7, True, 4, 7200, False, {}),
+        ("film_ir_0p7_n6", "Ir", 0.7, True, 6, 14400, False, {}),
+    ],
+    # REGIONS-order diagnostic at a benign scale (Au films t=25nm, gap 50nm):
+    # exactly one variant should land at pred 1.0620; the other is the
+    # materials-inverted stack (expected ~2x: two 25nm Au-Au gaps).
+    "ab": [
+        ("ab_film_variant_A", "Au", 50.0, True, 4, 3600, False,
+         {"variant": "A", "film_t_nm": 25.0}),
+        ("ab_film_variant_B", "Au", 50.0, True, 4, 3600, False,
+         {"variant": "B", "film_t_nm": 25.0}),
+    ],
+    # v2 (prereg amendment, GL-32 xi): variant filled from the A/B winner
+    "v2": [
+        ("flat_ir_0p7_gl32", "Ir", 0.7, False, 4, 10800, False, {"xi_n": 32}),
+        ("film_ir_0p7_n4_gl32", "Ir", 0.7, True, 4, 21600, False, {"xi_n": 32}),
+        ("film_ir_0p7_n6_gl32", "Ir", 0.7, True, 6, 43200, False, {"xi_n": 32}),
+    ],
+}
+ROWS = ROW_SETS["v1"]
 
 
 def strip_comments(block: str) -> str:
@@ -82,7 +112,7 @@ def strip_comments(block: str) -> str:
 
 
 def scuffgeo(material: str, period_um: float, gap_um: float,
-             film_t_um: float | None) -> str:
+             film_t_um: float | None, variant: str = "A") -> str:
     lattice = (f"LATTICE\n\tVECTOR {period_um!r} 0.0\n"
                f"\tVECTOR 0.0 {period_um!r}\nENDLATTICE\n")
     if material == "PEC":
@@ -116,7 +146,7 @@ REGION UpperFilm MATERIAL {name}
 REGION Above     MATERIAL Vacuum
 SURFACE LowerBottom
 \tMESHFILE plate.msh
-\tREGIONS LowerFilm Below
+\tREGIONS {'LowerFilm Below' if variant == 'A' else 'Below LowerFilm'}
 \tDISPLACED 0 0 {-float(film_t_um)!r}
 ENDOBJECT
 SURFACE LowerTop
@@ -130,7 +160,7 @@ SURFACE UpperBottom
 ENDOBJECT
 SURFACE UpperTop
 \tMESHFILE plate.msh
-\tREGIONS UpperFilm Above
+\tREGIONS {'UpperFilm Above' if variant == 'A' else 'Above UpperFilm'}
 \tDISPLACED 0 0 {float(gap_um + film_t_um)!r}
 ENDOBJECT
 """
@@ -151,12 +181,13 @@ def save_failure_log(wd: Path, name: str) -> Path:
     return dst
 
 
-def run_row(name, material, gap_nm, film, mesh_n, timeout):
+def run_row(name, material, gap_nm, film, mesh_n, timeout,
+            xi_n=N_XI, variant="A", film_t_nm=T_STAR_NM):
     gap_um = gap_nm / 1000.0
     period_um = 2.0 * gap_um
-    film_t_um = T_STAR_NM / 1000.0 if film else None
+    film_t_um = film_t_nm / 1000.0 if film else None
     xi_max = 6.0 / gap_um
-    nodes, w = np.polynomial.legendre.leggauss(N_XI)
+    nodes, w = np.polynomial.legendre.leggauss(xi_n)
     xi = 0.5 * xi_max * (nodes + 1.0)
     w = 0.5 * xi_max * w
 
@@ -167,7 +198,7 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout):
         wd = Path(td)
         (wd / "plate.geo").write_text(geo)
         (wd / "plates.scuffgeo").write_text(
-            scuffgeo(material, period_um, gap_um, film_t_um))
+            scuffgeo(material, period_um, gap_um, film_t_um, variant))
         (wd / "xi.dat").write_text("\n".join(f"{x:.10e}" for x in xi) + "\n")
         inner = (
             "set -e; "
@@ -201,8 +232,8 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout):
             if ln.strip() and not ln.startswith("#"):
                 p = ln.split()
                 integrand[float(p[1])] = float(p[2])
-    if len(integrand) != N_XI:
-        raise RuntimeError(f"{name}: expected {N_XI} xi points, got "
+    if len(integrand) != xi_n:
+        raise RuntimeError(f"{name}: expected {xi_n} xi points, got "
                            f"{len(integrand)}")
     vals = []
     for x in xi:
@@ -219,20 +250,23 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout):
             "peak_rss_gb": round(int(mrss.group(1)) / 1e6, 3) if mrss else None,
             "wall_s": round(time.monotonic() - t0, 1),
             "protocol": {"period_um": period_um, "mesh_n": mesh_n,
-                         "bzi_order": BZI_ORDER, "n_xi": N_XI,
+                         "bzi_order": BZI_ORDER, "n_xi": xi_n,
+                         "regions_variant": variant,
                          "xi_max": xi_max, "film_t_um": film_t_um,
                          "lattice": "2D", "image": SCUFF_IMAGE}}
 
 
-def dry_run() -> int:
+def dry_run(rows_spec) -> int:
     print("M-03 rows (2D lattice, comment-stripped MATERIAL blocks):")
-    for name, mat, gap, film, mesh_n, timeout, ab in ROWS:
+    for name, mat, gap, film, mesh_n, timeout, ab, opts in rows_spec:
         p = PREREG[name]
         geo = scuffgeo(mat, 2.0 * gap / 1000.0, gap / 1000.0,
-                       T_STAR_NM / 1000.0 if film else None)
+                       opts.get("film_t_nm", T_STAR_NM) / 1000.0 if film
+                       else None, opts.get("variant", "A"))
         n_surf = geo.count("SURFACE ") + geo.count("OBJECT ") // 1
         print(f"  {name:<15} {mat:<3} gap={gap}nm mesh_n={mesh_n} "
               f"timeout={timeout}s abort_qc={ab} pred={p['pred']} ci={p['ci']} "
+              f"opts={opts} "
               f"surfaces/objects={geo.count('MESHFILE')} "
               f"lattice_vectors={geo.count('VECTOR')}")
         assert geo.count("VECTOR") == 2, "2D lattice required (T1-28)"
@@ -261,17 +295,22 @@ def grade(rows: dict) -> dict:
                               bool(p["ci"][0] <= ratio <= p["ci"][1])),
                    "g3_ok": bool(rows[name]["xi_top_frac"] < 1e-3),
                    "warnings": rows[name]["scuff_warnings"]}
-    if "film_ir_0p7_n4" in rows and "flat_ir_0p7" in rows:
-        phi = (rows["film_ir_0p7_n4"]["energy_per_area_J_m2"]
-               / rows["flat_ir_0p7"]["energy_per_area_J_m2"])
-        lo, hi = PREREG["phi"]["ci"]
-        g["phi"] = {"value": phi, "pred": PREREG["phi"]["pred"],
-                    "ci_hit": bool(lo <= phi <= hi)}
-    if "film_ir_0p7_n6" in rows and "film_ir_0p7_n4" in rows:
-        drift = (rows["film_ir_0p7_n6"]["energy_per_area_J_m2"]
-                 / rows["film_ir_0p7_n4"]["energy_per_area_J_m2"])
-        lo, hi = PREREG["mesh_drift_ci"]
-        g["mesh_drift"] = {"value": drift, "ci_hit": bool(lo <= drift <= hi)}
+    for tag, num, den in (("phi", "film_ir_0p7_n4", "flat_ir_0p7"),
+                          ("phi_gl32", "film_ir_0p7_n4_gl32", "flat_ir_0p7_gl32")):
+        if num in rows and den in rows:
+            phi = (rows[num]["energy_per_area_J_m2"]
+                   / rows[den]["energy_per_area_J_m2"])
+            lo, hi = PREREG["phi"]["ci"]
+            g[tag] = {"value": phi, "pred": PREREG["phi"]["pred"],
+                      "ci_hit": bool(lo <= phi <= hi)}
+    for tag, num, den in (("mesh_drift", "film_ir_0p7_n6", "film_ir_0p7_n4"),
+                          ("mesh_drift_gl32", "film_ir_0p7_n6_gl32",
+                           "film_ir_0p7_n4_gl32")):
+        if num in rows and den in rows:
+            drift = (rows[num]["energy_per_area_J_m2"]
+                     / rows[den]["energy_per_area_J_m2"])
+            lo, hi = PREREG["mesh_drift_ci"]
+            g[tag] = {"value": drift, "ci_hit": bool(lo <= drift <= hi)}
     return g
 
 
@@ -281,9 +320,18 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--resume", action="store_true",
                     help="keep rows already in the output JSON, run the rest")
+    ap.add_argument("--set", default="v1", choices=sorted(ROW_SETS),
+                    help="row set to run")
+    ap.add_argument("--variant", default=None, choices=["A", "B"],
+                    help="film REGIONS variant override (v2 rows)")
     args = ap.parse_args()
+    rows_spec = ROW_SETS[args.set]
+    if args.variant:
+        rows_spec = [(n, m, gp, f, mn, to, ab,
+                      {**o, **({"variant": args.variant} if f else {})})
+                     for n, m, gp, f, mn, to, ab, o in rows_spec]
     if args.dry_run or not args.go:
-        return dry_run()
+        return dry_run(rows_spec)
 
     busy = container_busy()
     if busy:
@@ -298,10 +346,10 @@ def main() -> int:
         rows = json.loads(OUT.read_text()).get("rows", {})
         print(f"resume: keeping {sorted(rows)}", flush=True)
     try:
-        for name, mat, gap, film, mesh_n, timeout, aborting in ROWS:
+        for name, mat, gap, film, mesh_n, timeout, aborting, opts in rows_spec:
             if name in rows:
                 continue
-            r = run_row(name, mat, gap, film, mesh_n, timeout)
+            r = run_row(name, mat, gap, film, mesh_n, timeout, **opts)
             rows[name] = r
             result.update({"rows": rows, "grades": grade(rows)})
             OUT.write_text(json.dumps(result, indent=2) + "\n")
