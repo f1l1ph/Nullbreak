@@ -20,7 +20,8 @@ from ignition.metrics.families import FAMILIES, evaluate_family
 
 EXPECTED_FAMILIES = {"gen_alcubierre", "warp_shell", "warp_shell_tov",
                      "warp_shell_poly", "warp_shell_aniso", "lentz_smoothed",
-                     "modified_time", "natario", "vdb_pocket"}
+                     "modified_time", "natario", "vdb_pocket",
+                     "fell_heisenberg"}
 
 ALL_FAMILIES = sorted(FAMILIES.values(), key=lambda f: f.name)
 
