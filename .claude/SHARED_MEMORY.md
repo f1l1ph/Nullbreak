@@ -636,8 +636,33 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - Report data/research/agent_reports/literature_miner/2026-08-26-ir-percolation-crosscheck.md;
   script scripts/t1_ir_percolation_floor.py (--check pins); commit 009a9ad.
 
+## 2026-08-26 — Q-34 interdigitated topology priced & CLOSED (Fable, CPU-only)
+- The last unpriced void in the static bound structure (N4 §2b: 3-D
+  interlocking Ir/vacuum geometry that escapes the envelope corollary's
+  separating-plane premise) is now priced: realizable ceiling +0.061 orders
+  over the 12.64 floor; even self-contradictory zero-volume bulk-opaque
+  walls cap at +0.469 (< the 0.5 escalation bar). Floor-scale cell is
+  unmeshable with numbers (~15k panels, LU = the whole box's RAM,
+  O(1e3-1e4) container-hours). Both Q-34 closure branches fire → void
+  CLOSED, no funding escalation, no container run.
+- Key structural fact: interlocking walls are LATERAL features (≥5 nm fab
+  rule) while planar films are VERTICAL (t* = 0.52 nm) — interdigitation is
+  dominated at every buildable scale.
+- MIKE relay: "Checked the one remaining loophole in our 'stacking is
+  optimal' proof — a 3-D interlocking comb/pin geometry. Even granting it
+  every disputed factor at physically impossible generosity it gains at
+  most ~3x (0.5 orders) over the current floor, realistically ~1.15x, and
+  simulating it would cost thousands of container-hours. Loophole closed;
+  the 12.64 floor stands; nothing to fund." Do NOT relay +0.469 as
+  available headroom — it requires walls that are simultaneously
+  zero-volume and infinitely opaque (impossible by construction).
+- Study docs/n4-interdigitated-design-study.md; script
+  scripts/t1_interdigitated_ceiling.py (--check 6 pins); artifact
+  data/artifacts/q34/. Dispatch's "N4 §7" citation was garbled (no §7
+  exists) — verify-briefs correction in doc §0.
+
 ---
-Last updated: 2026-08-26 by Fable (Q-33 M-03 corrected design; Q-32 queued)
+Last updated: 2026-08-26 by Fable (Q-34 interdigitated void closed)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

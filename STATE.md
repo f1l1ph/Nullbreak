@@ -7,6 +7,48 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-34 DONE (2026-08-26, CPU-only, no Docker) — N4 §2b INTERDIGITATED 3-D
+TOPOLOGY PRICED AND CLOSED: the last unpriced void in the static bound
+structure is worth +0.061 orders realizable (< 0.3 close bar) and at most
++0.469 even for self-contradictory zero-volume bulk-opaque walls (< 0.5
+escalation bar); floor-scale cell UNMESHABLE with numbers. No funding
+escalation; 12.64 floor unchanged.** Study
+`docs/n4-interdigitated-design-study.md`; script
+`scripts/t1_interdigitated_ceiling.py` (`--check` 6 pins PASS ~4 s, incl.
+record reproduction u(0.7, 0.5201) = 1.4559e7 to 1.9e-7); artifact
+`data/artifacts/q34/interdigitated_ceiling.json`. Ceiling = Σ_pair ×
+|E_pair^max| × X_beyond, every factor granted at an unreachable supremum:
+stereology packing Σ ≤ 1/(s+t_wall) (planar SATURATES it; pin-lattice
+optimum 1/(2s) = 0.714/nm < planar 0.820/nm; comb/gyroid at or below —
+pinned P5), per-facet energy granted at the corrected BULK-Ir pair
+2.6094e-2 J/m² (cond_mid/au_anchor; real walls are translucent,
+φ_film(t\*) = 0.6808, pinned < 1 at every t), X_beyond = 1.15 covering the
+measured beyond-PFA excess (+7–14% sweep-002/005, +12.4% sphere anchor) and
+N4's three-body term (≤ +0.11% attractive branch) with margin — ×2.0
+sensitivity still only +0.301. Structural finding worth keeping:
+**interlocking walls are LATERAL features (≥ 5 nm fab rule) while planar
+films are VERTICAL (t\* = 0.52 nm) — interdigitation is dominated at every
+buildable scale (fab-scale ceiling 4.73e4 vs buildable 3.615e4, ×1.31
+inside the allowance), and the realizable floor-scale ceiling collapses to
+the planar optimum × the non-additivity allowance.** Meshability (second
+closure branch): pin cell ≈ 15k panels (T1-26 corrugated ny16 = 936 × ny),
+LU 16B·N² ≈ 3.6 GB = the whole box, O(N³) ≈ 4000× a corrugated row, 2-D BZ
+CC-11…13 required (non-separable, no 1-D reduction) → O(1e3–1e4)
+container-h; T1-24's ny32-infeasible corner ruling applies a fortiori; no
+PEC rescale rescue (Ir dispersive). Verify-briefs corrections on record:
+the dispatch's "N4 §7 upside estimate" doesn't exist (N4 ends at §6; no
+upside number existed anywhere — this study supplies it); the "13.2/13.0
+orders" grading is VC score-direction (translated: escalate iff ≥ 0.5
+orders DEEPER than 12.64, i.e. u ≥ 4.60e7); "alternating offset layers" is
+planar-separable — already inside the N4 §2 grouping theorem, not in the
+void. Lever-roadmap §9 falsifier stays as written (frozen doc untouched);
+mechanical caveat recorded one-sided in our favor (cantilevered 3-ML
+fingers make the 0.7 nm adhesion floor OPTIMISTIC for this topology).
+F1–F4 clean (static T = 0; ceilings close a lever, nothing relayed as
+achievable |E|; no solver runs). Queue Q-34 → DONE. Diary
+`2026-08-26-q34-interdigitated` (`diary/_index.md` dirty/owned elsewhere,
+not indexed).
+
 **Q-33 DONE / Q-32 QUEUED (2026-08-26, CPU-only, no Docker) — M-03 CORRECTED
 RE-RUN DESIGNED & PRE-REGISTERED; container launch gated to the 2026-09-06
 window (after S1-C3 + S1-B, Q-29 one-container schedule).** Design FROZEN

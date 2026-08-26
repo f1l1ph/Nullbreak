@@ -1,0 +1,68 @@
+{
+  "task": "Q-34",
+  "s_floor_nm": 0.7,
+  "t_star_nm": 0.5201,
+  "u_record": 14559002.741273789,
+  "e_add_record": -0.01776343924462815,
+  "variant_record": "cond_mid/au_anchor",
+  "e_bulk_corr": 0.026093731133881994,
+  "variant_bulk": "cond_mid/au_anchor",
+  "srm_delta_nm": 0.0031266475792717094,
+  "e_bulk_local": 0.027775018425711926,
+  "phi_film": 0.6807550500726518,
+  "x_beyond": 1.15,
+  "e_bulk_corr_5nm": 0.0004115431005122432,
+  "rows": [
+    {
+      "name": "n8_planar_floor",
+      "u_j_m3": 14559002.741273789,
+      "orders_below": 12.635629669231733,
+      "d_orders_vs_n8": 0.0,
+      "note": "number of record, 12.64 orders"
+    },
+    {
+      "name": "realizable_ceiling",
+      "u_j_m3": 16742853.152464855,
+      "orders_below": 12.574931828878121,
+      "d_orders_vs_n8": 0.06069784035361165,
+      "note": "sup over t of Sigma(s,t) x |E_wall(t)|: walls priced with their own translucency -> collapses to the planar optimum x X_beyond"
+    },
+    {
+      "name": "wall_3ml_bulk_opaque",
+      "u_j_m3": 21982119.115056984,
+      "orders_below": 12.456691740179053,
+      "d_orders_vs_n8": 0.1789379290526786,
+      "note": "3-ML (0.665 nm) continuity-floor walls GRANTED bulk opacity (phi_film misses by 0.68x)"
+    },
+    {
+      "name": "formal_ceiling_t0",
+      "u_j_m3": 42868272.57709184,
+      "orders_below": 12.166625313536356,
+      "d_orders_vs_n8": 0.4690043556953767,
+      "note": "zero-volume walls granted bulk opacity: self-contradictory idealization, absolute cap of the class on the record path"
+    },
+    {
+      "name": "formal_ceiling_t0_local",
+      "u_j_m3": 45630387.41366959,
+      "orders_below": 12.139507140979143,
+      "d_orders_vs_n8": 0.4961225282525903,
+      "note": "same, LOCAL Lifshitz (no SRM/tunneling charged) -- convention mismatch vs the 12.64 record, shown for sensitivity only"
+    },
+    {
+      "name": "realizable_ceiling_X2",
+      "u_j_m3": 29118005.482547577,
+      "orders_below": 12.334599673567752,
+      "d_orders_vs_n8": 0.3010299956639812,
+      "note": "sensitivity: beyond-planar allowance doubled to x2.0"
+    },
+    {
+      "name": "fab_scale_ceiling",
+      "u_j_m3": 47327.456558907965,
+      "orders_below": 15.123648131512516,
+      "d_orders_vs_n8": -2.4880184622807837,
+      "note": "5 nm lateral rule: interlocking walls are LATERAL features (w >= 5 nm) vs planar films t* = 0.52 nm -> ceiling at s = w = 5"
+    }
+  ],
+  "sigma_pin_opt_per_nm": 0.7142857142857143,
+  "sigma_planar_record_per_nm": 0.8196049504139006
+}
