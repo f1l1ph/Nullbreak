@@ -1,0 +1,463 @@
+{
+ "spec": "TASK_QUEUE Q-31 \u2014 Altunin 2025 film-percolation cross-check on the N8 volumetric floor",
+ "run_date": "2026-08-26",
+ "model": {
+  "path": "N8 record path: u_of(s, t, tun='worst', srm=True) from scripts/t1_floor_volumetric.py",
+  "M_periods": 24,
+  "n_quad": 64,
+  "d_monolayer_ir_nm": 0.2217,
+  "u_star_record_J_m3": 14559000.0,
+  "orders_record": 12.636
+ },
+ "ladder_provenance": [
+  {
+   "t_nm": 1.0,
+   "tag": "pt_sputter_percolation",
+   "label": "Pt sputtered RT percolation threshold (transfer to Ir)",
+   "source": "Altunin et al., Molecules 30(24), 4794 (2025), DOI 10.3390/molecules30244794 (OA). 4-probe R(t); lit. band 0.83-1.3 nm.",
+   "status": "ANALOGUE (Pt->Ir, method-matched sputtering; speculative lower edge of an Ir sputter threshold)"
+  },
+  {
+   "t_nm": 2.0,
+   "tag": "pt_sputter_near_continuity",
+   "label": "Pt sputtered near-continuity (95% coverage)",
+   "source": "Altunin et al. 2025, Sec. 2.3.1: 95% coverage, rho = 142.8 uOhm-cm at ~2.0 nm.",
+   "status": "ANALOGUE (upper edge of the sputter-analogy bracket)"
+  },
+  {
+   "t_nm": 3.1,
+   "tag": "ir_ald_percolation_onset",
+   "label": "Ir ALD percolation onset (lower edge, Schmitt)",
+   "source": "Schmitt et al., Coatings 11(2), 173 (2021), DOI 10.3390/coatings11020173 (OA): percolation between 75 and 100 cycles = 3.1-5.2 nm, 58-67% bulk density.",
+   "status": "MEASURED, Ir-specific (ALD growth)"
+  },
+  {
+   "t_nm": 5.2,
+   "tag": "ir_ald_closed",
+   "label": "Ir ALD closed layer / best measured MTC",
+   "source": "Schmitt et al. 2021 upper edge (3.1-5.2 nm; ~5 nm closed on a Ta2O5 seed) and Han et al., Small 21(48), 2504724 (2025), DOI 10.1002/smll.202504724 (OA), best-of-four MTC = 5.2 nm (Ir4, O3/500 sccm).",
+   "status": "MEASURED, Ir-specific (ALD growth), two independent papers"
+  },
+  {
+   "t_nm": 12.1,
+   "tag": "ir_ald_worst_process",
+   "label": "Ir ALD worst measured process variant (upper edge of the band)",
+   "source": "Han et al., Small 21(48), 2504724 (2025), Fig. 2e: MTC = 12.1 nm for Ir1 (O2, 100 sccm, 8 s feed). The 5.2-12.1 nm spread across four variants is real process dependence, not error bars.",
+   "status": "MEASURED, Ir-specific (ALD growth); pessimistic edge"
+  }
+ ],
+ "check_pass": true,
+ "ladder": {
+  "record": {
+   "s_nm": 0.7,
+   "t_star_nm": 0.5201,
+   "u_J_m3": 14559002.741273789,
+   "orders": 12.635629669231733,
+   "t_star_in_ML": 2.34596301308074
+  },
+  "n8_continuity_floor": {
+   "t_nm": 0.6651,
+   "u_J_m3": 14319026.534769924,
+   "orders": 12.642847803155506
+  },
+  "rows": [
+   {
+    "t_perc_nm": 1.0,
+    "tag": "pt_sputter_percolation",
+    "label": "Pt sputtered RT percolation threshold (transfer to Ir)",
+    "source": "Altunin et al., Molecules 30(24), 4794 (2025), DOI 10.3390/molecules30244794 (OA). 4-probe R(t); lit. band 0.83-1.3 nm.",
+    "status": "ANALOGUE (Pt->Ir, method-matched sputtering; speculative lower edge of an Ir sputter threshold)",
+    "t_perc_in_ML": 4.510599909788001,
+    "u_at_record_gap": 12963351.414867895,
+    "orders_at_record_gap": 12.686044002848172,
+    "d_orders_at_record_gap": 0.05004400284817301,
+    "u_ratio_to_record": 0.890401055981511,
+    "s_constrained_opt_nm": 0.7,
+    "u_constrained_opt": 12963351.414867895,
+    "orders_constrained_opt": 12.686044002848172,
+    "s_perc_nm": 1.4705740842561017,
+    "t_star_at_s_perc": 1.0030465762270615,
+    "u_at_s_perc": 1665923.6545112596,
+    "orders_at_s_perc": 13.577106202239444,
+    "d_orders_at_s_perc": 0.9411062022394443,
+    "s_scan": [
+     {
+      "s_nm": 0.7,
+      "t_nm": 1.0,
+      "u_J_m3": 12963351.414867895,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 0.85,
+      "t_nm": 1.0,
+      "u_J_m3": 8018834.647086849,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.0,
+      "t_nm": 1.0,
+      "u_J_m3": 5143275.343564118,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.3,
+      "t_nm": 1.0,
+      "u_J_m3": 2410366.285334507,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.8,
+      "t_nm": 1.2108151876229694,
+      "u_J_m3": 902392.334107716,
+      "constraint_binds": false
+     },
+     {
+      "s_nm": 2.5,
+      "t_nm": 1.6345146164663802,
+      "u_J_m3": 331218.5284750613,
+      "constraint_binds": false
+     },
+     {
+      "s_nm": 3.5,
+      "t_nm": 2.2022774406090293,
+      "u_J_m3": 117606.25675030943,
+      "constraint_binds": false
+     },
+     {
+      "s_nm": 5.0,
+      "t_nm": 2.984313381182178,
+      "u_J_m3": 38793.633994153184,
+      "constraint_binds": false
+     }
+    ],
+    "wall_s": 278.4493749141693
+   },
+   {
+    "t_perc_nm": 2.0,
+    "tag": "pt_sputter_near_continuity",
+    "label": "Pt sputtered near-continuity (95% coverage)",
+    "source": "Altunin et al. 2025, Sec. 2.3.1: 95% coverage, rho = 142.8 uOhm-cm at ~2.0 nm.",
+    "status": "ANALOGUE (upper edge of the sputter-analogy bracket)",
+    "t_perc_in_ML": 9.021199819576003,
+    "u_at_record_gap": 9138810.29404598,
+    "orders_at_record_gap": 12.837871634823632,
+    "d_orders_at_record_gap": 0.20187163482363246,
+    "u_ratio_to_record": 0.6277085358420924,
+    "s_constrained_opt_nm": 0.7,
+    "u_constrained_opt": 9138810.29404598,
+    "orders_constrained_opt": 12.837871634823632,
+    "s_perc_nm": 3.136047720562014,
+    "t_star_at_s_perc": 2.0001414605800347,
+    "u_at_s_perc": 165060.44186267036,
+    "orders_at_s_perc": 14.58111829366844,
+    "d_orders_at_s_perc": 1.9451182936684415,
+    "s_scan": [
+     {
+      "s_nm": 0.7,
+      "t_nm": 2.0,
+      "u_J_m3": 9138810.29404598,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 0.85,
+      "t_nm": 2.0,
+      "u_J_m3": 5949084.359259987,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.0,
+      "t_nm": 2.0,
+      "u_J_m3": 4005881.3957724934,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.3,
+      "t_nm": 2.0,
+      "u_J_m3": 2043003.1439600429,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.8,
+      "t_nm": 2.0,
+      "u_J_m3": 844648.9344304462,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 2.5,
+      "t_nm": 2.0,
+      "u_J_m3": 327695.0205344369,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 3.5,
+      "t_nm": 2.2022774406090293,
+      "u_J_m3": 117606.25675030943,
+      "constraint_binds": false
+     },
+     {
+      "s_nm": 5.0,
+      "t_nm": 2.984313381182178,
+      "u_J_m3": 38793.633994153184,
+      "constraint_binds": false
+     }
+    ],
+    "wall_s": 117.32104158401489
+   },
+   {
+    "t_perc_nm": 3.1,
+    "tag": "ir_ald_percolation_onset",
+    "label": "Ir ALD percolation onset (lower edge, Schmitt)",
+    "source": "Schmitt et al., Coatings 11(2), 173 (2021), DOI 10.3390/coatings11020173 (OA): percolation between 75 and 100 cycles = 3.1-5.2 nm, 58-67% bulk density.",
+    "status": "MEASURED, Ir-specific (ALD growth)",
+    "t_perc_in_ML": 13.982859720342805,
+    "u_at_record_gap": 6702610.216721098,
+    "orders_at_record_gap": 12.972517332851563,
+    "d_orders_at_record_gap": 0.3365173328515638,
+    "u_ratio_to_record": 0.4603756408204836,
+    "s_constrained_opt_nm": 0.7,
+    "u_constrained_opt": 6702610.216721098,
+    "orders_constrained_opt": 12.972517332851563,
+    "s_perc_nm": 5.234991751764635,
+    "t_star_at_s_perc": 3.1008599631225255,
+    "u_at_s_perc": 33599.185636795824,
+    "orders_at_s_perc": 15.272432545771908,
+    "d_orders_at_s_perc": 2.6364325457719087,
+    "s_scan": [
+     {
+      "s_nm": 0.7,
+      "t_nm": 3.1,
+      "u_J_m3": 6702610.216721098,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 0.85,
+      "t_nm": 3.1,
+      "u_J_m3": 4465563.575105053,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.0,
+      "t_nm": 3.1,
+      "u_J_m3": 3076023.1372236945,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.3,
+      "t_nm": 3.1,
+      "u_J_m3": 1636032.9353660648,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.8,
+      "t_nm": 3.1,
+      "u_J_m3": 717882.3547375019,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 2.5,
+      "t_nm": 3.1,
+      "u_J_m3": 297402.5886178946,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 3.5,
+      "t_nm": 3.1,
+      "u_J_m3": 114031.94497810761,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 5.0,
+      "t_nm": 3.1,
+      "u_J_m3": 38778.985099082216,
+      "constraint_binds": true
+     }
+    ],
+    "wall_s": 151.23205137252808
+   },
+   {
+    "t_perc_nm": 5.2,
+    "tag": "ir_ald_closed",
+    "label": "Ir ALD closed layer / best measured MTC",
+    "source": "Schmitt et al. 2021 upper edge (3.1-5.2 nm; ~5 nm closed on a Ta2O5 seed) and Han et al., Small 21(48), 2504724 (2025), DOI 10.1002/smll.202504724 (OA), best-of-four MTC = 5.2 nm (Ir4, O3/500 sccm).",
+    "status": "MEASURED, Ir-specific (ALD growth), two independent papers",
+    "t_perc_in_ML": 23.45511953089761,
+    "u_at_record_gap": 4388808.7310250215,
+    "orders_at_record_gap": 13.156414642799055,
+    "d_orders_at_record_gap": 0.5204146427990555,
+    "u_ratio_to_record": 0.3014498183026675,
+    "s_constrained_opt_nm": 0.7,
+    "u_constrained_opt": 4388808.7310250215,
+    "orders_constrained_opt": 13.156414642799055,
+    "s_perc_nm": 10.115395505226141,
+    "t_star_at_s_perc": 5.199755677069343,
+    "u_at_s_perc": 4164.95126651759,
+    "orders_at_s_perc": 16.17915137288212,
+    "d_orders_at_s_perc": 3.5431513728821216,
+    "s_scan": [
+     {
+      "s_nm": 0.7,
+      "t_nm": 5.2,
+      "u_J_m3": 4388808.7310250215,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 0.85,
+      "t_nm": 5.2,
+      "u_J_m3": 2978214.770645465,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.0,
+      "t_nm": 5.2,
+      "u_J_m3": 2089300.995232265,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.3,
+      "t_nm": 5.2,
+      "u_J_m3": 1150795.0301977382,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.8,
+      "t_nm": 5.2,
+      "u_J_m3": 532396.0302021836,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 2.5,
+      "t_nm": 5.2,
+      "u_J_m3": 235003.22312714614,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 3.5,
+      "t_nm": 5.2,
+      "u_J_m3": 96921.92200802019,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 5.0,
+      "t_nm": 5.2,
+      "u_J_m3": 35746.76494268493,
+      "constraint_binds": true
+     }
+    ],
+    "wall_s": 149.31591510772705
+   },
+   {
+    "t_perc_nm": 12.1,
+    "tag": "ir_ald_worst_process",
+    "label": "Ir ALD worst measured process variant (upper edge of the band)",
+    "source": "Han et al., Small 21(48), 2504724 (2025), Fig. 2e: MTC = 12.1 nm for Ir1 (O2, 100 sccm, 8 s feed). The 5.2-12.1 nm spread across four variants is real process dependence, not error bars.",
+    "status": "MEASURED, Ir-specific (ALD growth); pessimistic edge",
+    "t_perc_in_ML": 54.57825890843482,
+    "u_at_record_gap": 2037071.9503702102,
+    "orders_at_record_gap": 13.489754928275774,
+    "d_orders_at_record_gap": 0.8537549282757748,
+    "u_ratio_to_record": 0.13991837123536277,
+    "s_constrained_opt_nm": 0.7,
+    "u_constrained_opt": 2037071.9503702102,
+    "orders_constrained_opt": 13.489754928275774,
+    "s_perc_nm": 36.931070221486166,
+    "t_star_at_s_perc": 12.099529057887523,
+    "u_at_s_perc": 58.74254020197849,
+    "orders_at_s_perc": 18.029808574262123,
+    "d_orders_at_s_perc": 5.393808574262124,
+    "s_scan": [
+     {
+      "s_nm": 0.7,
+      "t_nm": 12.1,
+      "u_J_m3": 2037071.9503702102,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 0.85,
+      "t_nm": 12.1,
+      "u_J_m3": 1404208.3553425053,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.0,
+      "t_nm": 12.1,
+      "u_J_m3": 1000651.8376163344,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.3,
+      "t_nm": 12.1,
+      "u_J_m3": 568358.2964837506,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 1.8,
+      "t_nm": 12.1,
+      "u_J_m3": 276089.8159494767,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 2.5,
+      "t_nm": 12.1,
+      "u_J_m3": 129796.20567955854,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 3.5,
+      "t_nm": 12.1,
+      "u_J_m3": 57981.459319558286,
+      "constraint_binds": true
+     },
+     {
+      "s_nm": 5.0,
+      "t_nm": 12.1,
+      "u_J_m3": 23642.468879490298,
+      "constraint_binds": true
+     }
+    ],
+    "wall_s": 193.31669688224792
+   }
+  ]
+ },
+ "buildable": {
+  "u_record_path": 36146.91387733077,
+  "orders_record_path": 15.240690072676806,
+  "fab_min_feature_nm": 5.0,
+  "rungs": [
+   {
+    "t_perc_nm": 1.0,
+    "binds": false,
+    "u_J_m3": 36146.91387733077,
+    "orders": 15.240690072676806,
+    "d_orders": 0.0
+   },
+   {
+    "t_perc_nm": 2.0,
+    "binds": false,
+    "u_J_m3": 36146.91387733077,
+    "orders": 15.240690072676806,
+    "d_orders": 0.0
+   },
+   {
+    "t_perc_nm": 3.1,
+    "binds": false,
+    "u_J_m3": 36146.91387733077,
+    "orders": 15.240690072676806,
+    "d_orders": 0.0
+   },
+   {
+    "t_perc_nm": 5.2,
+    "binds": true,
+    "u_J_m3": 35746.76494268493,
+    "orders": 15.245524552471272,
+    "d_orders": 0.004834479794466162
+   },
+   {
+    "t_perc_nm": 12.1,
+    "binds": true,
+    "u_J_m3": 23642.468879490298,
+    "orders": 15.42506847099058,
+    "d_orders": 0.18437839831377367
+   }
+  ]
+ }
+}
