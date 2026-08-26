@@ -7,6 +7,39 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-27 DONE (2026-08-26, ~8.1 h Octave container, one-container rule held) —
+S1-A CONTINUATION PILOT RAN: the mass axis is BOUNDED at the compactness
+wall; the strongest S1-A lever is now physics-terminated, not
+box-terminated.** Report
+`data/research/agent_reports/simulationist/2026-08-26-s1a-continuation.md`;
+raw data `data/t2_search/boundary/poly_mshell_ext/` (local, gitignored per
+convention). Launched with the prereg's frozen command (verify-briefs: the
+dispatch's `--bounds [3.6e27,8e27] --points 5` paraphrase is not the prereg
+CLI). **Floors (best-of-seeds): 1.3638e40 J/m³ AT the 3.6e27 kg registered
+bound (G1 PASS vs campaign-1 1.43e40), then monotonically WORSE —
+2.18e40 → 2.81e40 → 1.87e41 — and total TOV-solve failure at 8e27 kg
+(both seeds `all_failed`).** Failure class is the measurement: 15×
+`findK: no bracket` (`metricGet_PolyWarpShell>solveStruct`, onset 5.371e27,
+majority 6.55e27) — inside the pre-computed Buchdahl/causal-Γ window
+7.0–7.8e27 kg (prereg §3). Extension gain: **zero orders**; global S1-A
+floor stands at 1.36e40 J/m³ ≈ 33.0 orders above the N8 supply floor.
+Fitter INCONCLUSIVE (the lever rises; asymptote CI unbounded) → verdict of
+record **BOUNDED** per F-A3's raw-magnitude rule. **P4 MISS = the finding:
+winner Γ migrates 2.26→2.61→3.04→3.43 with mass — the TOV-mass and
+EOS-softening levers TRADE OFF (compactness–EOS coupling), they do not
+stack.** F-A1 NOT triggered (min floor ~21 orders above the 1.5e19
+existence-proof line); F-A2 `verify_required` false on all 10 runs; F-A4
+PASS (best extension winner re-evaluated at domain 40 m / Ns 33, dx
+matched: −0.39% ≤ 10%, `fa4_domain40.json`). Ledger extras: 17 per-eval
+timeouts at high compactness blew the wall clock to 8.1 h vs the 2.5–3 h
+estimate (scheduling note); 2 harness `TypeError` on null `nec_min`
+(PENALTY-scored, non-blocking — guard flagged for harness owner). S1-A
+mass axis closed BOTH directions; Rthick still box-pinned but ~0.2-order
+class; recommended next: S1-B per program order. F1–F4 clean (static
+semiclassical bound-mapping; no propulsion/FTL claim; no escalation).
+Queue Q-27 → DONE. Diary `2026-08-26-s1a-continuation-pilot`
+(`diary/_index.md` dirty/owned elsewhere, not indexed).
+
 **Q-26 DONE (2026-08-25, CPU-only, no Docker) — S1-A continuation pilot
 PRE-REGISTERED: walk the TOV mass lever past its search box to the
 compactness wall.** `docs/s1-a-continuation-pilot.md`. Verify-briefs
