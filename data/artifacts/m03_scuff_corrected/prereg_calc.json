@@ -1,0 +1,70 @@
+{
+  "protocol": {
+    "gap_near_nm": 0.7,
+    "gap_far_nm": 7.0,
+    "t_star_nm": 0.5202843282806653,
+    "period_um_fixed": 0.0014,
+    "xi_rule": "GL-32 on [0, 6/gap_near_um], BOTH gaps",
+    "bzi": "CC-9 (trend rows CC-11/CC-13)",
+    "mesh_residual": 0.993077443681717
+  },
+  "references": {
+    "E_ref_flat_J_m2": -0.02777127,
+    "E_ref_film_interaction_J_m2": -0.01883971,
+    "E_self_slab_J_m2": -0.05061750029712894,
+    "E_ref_film_corrected_J_m2": -0.12007471059425788,
+    "E_int_far_J_m2": -4.429519002390699e-05,
+    "dE_ref_J_m2": -0.018795414809976093,
+    "far_gap_residual_share": 0.002351160926782153
+  },
+  "model_totals_J_m2": {
+    "flat_gl32_cc9": -0.028421056204414336,
+    "film_near_gl32_cc9": -0.11814340607666635,
+    "film_far_gl32_cc9": -0.10072075433810966,
+    "flat_gl32_cc11": -0.027921428915423412,
+    "flat_gl32_cc13": -0.027779601698968776
+  },
+  "predictions": {
+    "P1_flat_over_ref": {
+      "center": 1.0163,
+      "ci": [
+        0.9147,
+        1.1179
+      ]
+    },
+    "P2_film_over_corrected_ref": {
+      "center": 0.9771,
+      "ci": [
+        0.8794,
+        1.0748
+      ]
+    },
+    "P3_delta_over_dE_ref": {
+      "center": 0.9205,
+      "ci": [
+        0.8285,
+        1.0126
+      ]
+    },
+    "P4_phi_delta_over_flat": {
+      "center": 0.613,
+      "ci": [
+        0.5517,
+        0.6743
+      ],
+      "phi_tmm": 0.6768
+    },
+    "P5_mesh_drift_n6_n4": {
+      "center": 1.0,
+      "ci": [
+        0.9,
+        1.1
+      ]
+    },
+    "P6_bz_trend": {
+      "cc11_over_cc9": 0.9824,
+      "cc13_over_cc9": 0.9774,
+      "note": "informational, non-blocking"
+    }
+  }
+}

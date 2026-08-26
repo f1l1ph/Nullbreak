@@ -595,6 +595,28 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-26 — Q-33 M-03 corrected design DONE / Q-32 QUEUED (Fable, CPU-only)
+- The corrected M-03 floor-cell SCUFF run is designed, pre-registered and
+  armed: docs/t1-m03-scuff-corrected-design.md (FROZEN), calc
+  scripts/t1_m03_corrected_calc.py (7 pins PASS, reproduces the Q-28
+  forecast bit-exactly), runner `t1_m03_scuff.py --set v3`. NOT launched —
+  the runner itself refuses before 2026-09-06 (S1-C3 08-27 + S1-B through
+  09-05 own the container, Q-29) and while any data/t1_surrogate/*.pid is
+  live. Dispatch command sits in the Q-32 queue entry. ~8 h, one slice.
+- Both Q-28 fixes as independent routes: corrected reference (+2·E_self)
+  AND a gap-differenced observable (0.7 vs 7.0 nm, same period/mesh/ξ grid
+  → self terms cancel exactly). Frozen centers: flat 1.0163, film 0.9771,
+  ΔE 0.9205, φ 0.6130, BZ trend 0.9824/0.9774. Decision rule frozen: both
+  film routes must pass; a lone miss attributes to its pre-named suspect.
+- MIKE relay: "The re-run that can clear the 12.64 floor's 'under review'
+  flag is fully prepped and pre-registered; it launches itself-safe after
+  the S1 campaigns finish (~Sep 6) and takes one ~8 h container slice.
+  Pass → M-03 closes and the floor is 3D-verified; fail → the floor is
+  demoted and Filip gets options. Predictions are frozen NOW, before the
+  run — the v1 lesson applied."
+- Flag: data/artifacts/m03/ (Q-20's v1 measurement) is still untracked —
+  Q-20 owner should commit it; Q-28 and this prereg cite those numbers.
+
 ## 2026-08-26 — Q-31 Ir film percolation cross-check DONE (Fable, CPU-only)
 - Altunin 2025 flag priced: every measured percolation threshold (Pt sputtered
   1.0 nm; Ir ALD 3.1–12.1 nm — Schmitt 2021 Coatings 11,173 + Han 2025 Small
@@ -615,7 +637,7 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   script scripts/t1_ir_percolation_floor.py (--check pins); commit 009a9ad.
 
 ---
-Last updated: 2026-08-26 by Fable (Q-31 Ir percolation cross-check)
+Last updated: 2026-08-26 by Fable (Q-33 M-03 corrected design; Q-32 queued)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

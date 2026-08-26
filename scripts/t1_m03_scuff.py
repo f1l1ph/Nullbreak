@@ -63,7 +63,32 @@ PREREG = {
     "film_ir_0p7_n4_gl32": {"E_ref": -1.883971e-2, "pred": 0.9790,
                             "ci": [0.8811, 1.0768]},
     "film_ir_0p7_n6_gl32": {"E_ref": -1.883971e-2, "pred": 0.9790, "ci": None},
+    # v3 corrected set (Q-33, docs/t1-m03-scuff-corrected-design.md; frozen
+    # from scripts/t1_m03_corrected_calc.py ->
+    # data/artifacts/m03_scuff_corrected/prereg_calc.json). GL-32 xi. Film
+    # rows graded against the SCUFF-reference-state energy E_int + 2*E_self
+    # (FIX 1); the far row exists so delta_v3 = E(0.7) - E(7.0) cancels the
+    # self terms exactly (FIX 2) and phi becomes directly measurable.
+    "flat_ir_0p7_v3": {"E_ref": -2.777127e-2, "pred": 1.0163,
+                       "ci": [0.9147, 1.1179]},
+    "film_ir_0p7_n4_v3": {"E_ref": -1.2007471e-1, "pred": 0.9771,
+                          "ci": [0.8794, 1.0748]},
+    "film_ir_far7_n4_v3": {"E_ref": -1.0127930e-1, "pred": 0.9876,
+                           "ci": None},
+    "film_ir_0p7_n6_v3": {"E_ref": -1.2007471e-1, "pred": 0.9771, "ci": None},
+    "flat_ir_0p7_v3_cc11": {"E_ref": -2.777127e-2, "pred": 0.9984,
+                            "ci": None},
+    "flat_ir_0p7_v3_cc13": {"E_ref": -2.777127e-2, "pred": 0.9933,
+                            "ci": None},
+    "delta_v3": {"dE_ref": -1.8795415e-2, "pred": 0.9205,
+                 "ci": [0.8285, 1.0126]},
+    "phi_v3": {"pred": 0.6130, "ci": [0.5517, 0.6743], "phi_tmm": 0.6768},
+    "bz_trend_v3": {"cc11_over_cc9": 0.9824, "cc13_over_cc9": 0.9774},
 }
+
+# v3 dispatch window (Q-29 schedule): S1-C3 2026-08-27 + S1-B through
+# 2026-09-05 own the container; Q-32's queue ruling is "after both complete".
+V3_NOT_BEFORE = "2026-09-06"
 
 # name, material, gap_nm, film, mesh_n, timeout_s, aborting_qc, opts
 ROW_SETS = {
@@ -89,7 +114,24 @@ ROW_SETS = {
         ("film_ir_0p7_n4_gl32", "Ir", 0.7, True, 4, 21600, False, {"xi_n": 32}),
         ("film_ir_0p7_n6_gl32", "Ir", 0.7, True, 6, 43200, False, {"xi_n": 32}),
     ],
+    # v3 (Q-32/Q-33 corrected run): GL-32 everywhere; far film row shares the
+    # NEAR row's period (L = 1.4 nm) and xi grid so self terms cancel in the
+    # difference; flat row aborts the set if outside its CI; CC-11/13 trend
+    # rows are informational (largest surviving systematic, Q-19/Q-28 rank 3).
+    "v3": [
+        ("flat_ir_0p7_v3", "Ir", 0.7, False, 4, 10800, True, {"xi_n": 32}),
+        ("film_ir_far7_n4_v3", "Ir", 7.0, True, 4, 21600, False,
+         {"xi_n": 32, "period_um": 0.0014, "xi_max": 6.0 / 0.0007}),
+        ("film_ir_0p7_n4_v3", "Ir", 0.7, True, 4, 21600, False, {"xi_n": 32}),
+        ("film_ir_0p7_n6_v3", "Ir", 0.7, True, 6, 43200, False, {"xi_n": 32}),
+        ("flat_ir_0p7_v3_cc11", "Ir", 0.7, False, 4, 21600, False,
+         {"xi_n": 32, "bzi_order": 11}),
+        ("flat_ir_0p7_v3_cc13", "Ir", 0.7, False, 4, 21600, False,
+         {"xi_n": 32, "bzi_order": 13}),
+    ],
 }
+OUT_BY_SET = {"v3": REPO / "data" / "artifacts" / "m03_scuff_corrected"
+                     / "t1_m03_scuff_v3.json"}
 ROWS = ROW_SETS["v1"]
 
 
@@ -166,6 +208,20 @@ ENDOBJECT
 """
 
 
+def any_live_pidfile():
+    """Stricter than container_busy(): ANY live pid in data/t1_surrogate/
+    (the S1/Octave harness pidfiles don't match container_busy's cmdline
+    patterns; the v3 window opens only after S1-C3 + S1-B, Q-29)."""
+    for p in sorted(PIDFILE.parent.glob("*.pid")):
+        try:
+            pid = int(p.read_text().strip())
+            if pid != os.getpid() and Path(f"/proc/{pid}").exists():
+                return p.name, pid
+        except (FileNotFoundError, ValueError):
+            continue
+    return None
+
+
 def save_failure_log(wd: Path, name: str) -> Path:
     txt = ""
     for f in ("log", "scuff.stdout"):
@@ -182,11 +238,16 @@ def save_failure_log(wd: Path, name: str) -> Path:
 
 
 def run_row(name, material, gap_nm, film, mesh_n, timeout,
-            xi_n=N_XI, variant="A", film_t_nm=T_STAR_NM):
+            xi_n=N_XI, variant="A", film_t_nm=T_STAR_NM,
+            period_um=None, xi_max=None, bzi_order=None):
     gap_um = gap_nm / 1000.0
-    period_um = 2.0 * gap_um
+    if period_um is None:
+        period_um = 2.0 * gap_um
     film_t_um = film_t_nm / 1000.0 if film else None
-    xi_max = 6.0 / gap_um
+    if xi_max is None:
+        xi_max = 6.0 / gap_um
+    if bzi_order is None:
+        bzi_order = BZI_ORDER
     nodes, w = np.polynomial.legendre.leggauss(xi_n)
     xi = 0.5 * xi_max * (nodes + 1.0)
     w = 0.5 * xi_max * w
@@ -205,7 +266,7 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout,
             "gmsh -2 plate.geo -format msh2 -o plate.msh >>log 2>&1; "
             "TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; "
             "$TV scuff-cas3D --geometry plates.scuffgeo --Energy "
-            f"--XiFile xi.dat --BZIMethod CC --BZIOrder {BZI_ORDER} "
+            f"--XiFile xi.dat --BZIMethod CC --BZIOrder {bzi_order} "
             "--FileBase run >>log 2>&1")
         cid = wd / "cid"
         try:
@@ -250,7 +311,7 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout,
             "peak_rss_gb": round(int(mrss.group(1)) / 1e6, 3) if mrss else None,
             "wall_s": round(time.monotonic() - t0, 1),
             "protocol": {"period_um": period_um, "mesh_n": mesh_n,
-                         "bzi_order": BZI_ORDER, "n_xi": xi_n,
+                         "bzi_order": bzi_order, "n_xi": xi_n,
                          "regions_variant": variant,
                          "xi_max": xi_max, "film_t_um": film_t_um,
                          "lattice": "2D", "image": SCUFF_IMAGE}}
@@ -260,7 +321,8 @@ def dry_run(rows_spec) -> int:
     print("M-03 rows (2D lattice, comment-stripped MATERIAL blocks):")
     for name, mat, gap, film, mesh_n, timeout, ab, opts in rows_spec:
         p = PREREG[name]
-        geo = scuffgeo(mat, 2.0 * gap / 1000.0, gap / 1000.0,
+        geo = scuffgeo(mat, opts.get("period_um", 2.0 * gap / 1000.0),
+                       gap / 1000.0,
                        opts.get("film_t_nm", T_STAR_NM) / 1000.0 if film
                        else None, opts.get("variant", "A"))
         n_surf = geo.count("SURFACE ") + geo.count("OBJECT ") // 1
@@ -305,12 +367,39 @@ def grade(rows: dict) -> dict:
                       "ci_hit": bool(lo <= phi <= hi)}
     for tag, num, den in (("mesh_drift", "film_ir_0p7_n6", "film_ir_0p7_n4"),
                           ("mesh_drift_gl32", "film_ir_0p7_n6_gl32",
-                           "film_ir_0p7_n4_gl32")):
+                           "film_ir_0p7_n4_gl32"),
+                          ("mesh_drift_v3", "film_ir_0p7_n6_v3",
+                           "film_ir_0p7_n4_v3")):
         if num in rows and den in rows:
             drift = (rows[num]["energy_per_area_J_m2"]
                      / rows[den]["energy_per_area_J_m2"])
             lo, hi = PREREG["mesh_drift_ci"]
             g[tag] = {"value": drift, "ci_hit": bool(lo <= drift <= hi)}
+    # v3 FIX-2 observables: gap-differenced film energy (self terms cancel)
+    # and the directly-measured phi
+    if {"film_ir_0p7_n4_v3", "film_ir_far7_n4_v3"} <= rows.keys():
+        d_e = (rows["film_ir_0p7_n4_v3"]["energy_per_area_J_m2"]
+               - rows["film_ir_far7_n4_v3"]["energy_per_area_J_m2"])
+        p = PREREG["delta_v3"]
+        ratio = d_e / p["dE_ref"]
+        g["delta_v3"] = {"dE_J_m2": d_e, "ratio_vs_ref": ratio,
+                         "pred": p["pred"],
+                         "ci_hit": bool(p["ci"][0] <= ratio <= p["ci"][1])}
+        if "flat_ir_0p7_v3" in rows:
+            phi = d_e / rows["flat_ir_0p7_v3"]["energy_per_area_J_m2"]
+            p = PREREG["phi_v3"]
+            g["phi_v3"] = {"value": phi, "pred": p["pred"],
+                           "phi_tmm": p["phi_tmm"],
+                           "ci_hit": bool(p["ci"][0] <= phi <= p["ci"][1])}
+    # v3 BZ-order trend on the flat row (informational, non-blocking)
+    if "flat_ir_0p7_v3" in rows:
+        for tag, key in (("cc11_over_cc9", "flat_ir_0p7_v3_cc11"),
+                         ("cc13_over_cc9", "flat_ir_0p7_v3_cc13")):
+            if key in rows:
+                g.setdefault("bz_trend_v3", {})[tag] = {
+                    "value": (rows[key]["energy_per_area_J_m2"]
+                              / rows["flat_ir_0p7_v3"]["energy_per_area_J_m2"]),
+                    "pred": PREREG["bz_trend_v3"][tag]}
     return g
 
 
@@ -324,6 +413,8 @@ def main() -> int:
                     help="row set to run")
     ap.add_argument("--variant", default=None, choices=["A", "B"],
                     help="film REGIONS variant override (v2 rows)")
+    ap.add_argument("--force", action="store_true",
+                    help="bypass the v3 not-before/pidfile window gate")
     args = ap.parse_args()
     rows_spec = ROW_SETS[args.set]
     if args.variant:
@@ -336,14 +427,28 @@ def main() -> int:
     busy = container_busy()
     if busy:
         raise SystemExit(f"container owned by pid {busy[0]} ({busy[1]})")
+    out_path = OUT_BY_SET.get(args.set, OUT)
+    if args.set == "v3" and not args.force:
+        today = datetime.now(timezone.utc).date().isoformat()
+        if today < V3_NOT_BEFORE:
+            raise SystemExit(f"v3 window opens {V3_NOT_BEFORE} (after S1-C3 "
+                             f"+ S1-B, Q-29 schedule); today {today}. "
+                             "--force overrides.")
+        live = any_live_pidfile()
+        if live:
+            raise SystemExit(f"live pidfile {live[0]} (pid {live[1]}) — "
+                             "the box is owned; --force overrides.")
     PIDFILE.parent.mkdir(parents=True, exist_ok=True)
     PIDFILE.write_text(str(os.getpid()))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    result = {"prereg": "docs/t1-m03-scuff-prereg.md", "t_star_nm": T_STAR_NM,
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    result = {"prereg": ("docs/t1-m03-scuff-corrected-design.md"
+                         if args.set == "v3" else
+                         "docs/t1-m03-scuff-prereg.md"),
+              "t_star_nm": T_STAR_NM,
               "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     rows, aborted = {}, None
-    if args.resume and OUT.exists():
-        rows = json.loads(OUT.read_text()).get("rows", {})
+    if args.resume and out_path.exists():
+        rows = json.loads(out_path.read_text()).get("rows", {})
         print(f"resume: keeping {sorted(rows)}", flush=True)
     try:
         for name, mat, gap, film, mesh_n, timeout, aborting, opts in rows_spec:
@@ -352,7 +457,7 @@ def main() -> int:
             r = run_row(name, mat, gap, film, mesh_n, timeout, **opts)
             rows[name] = r
             result.update({"rows": rows, "grades": grade(rows)})
-            OUT.write_text(json.dumps(result, indent=2) + "\n")
+            out_path.write_text(json.dumps(result, indent=2) + "\n")
             gr = result["grades"][name]
             print(f"{name}: E/A={r['energy_per_area_J_m2']:.6e} "
                   f"ratio={gr['ratio_vs_ref']:.4f} ci_hit={gr['ci_hit']} "
@@ -365,7 +470,7 @@ def main() -> int:
         PIDFILE.unlink(missing_ok=True)
     result.update({"rows": rows, "grades": grade(rows), "aborted": aborted,
                    "finished": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-    OUT.write_text(json.dumps(result, indent=2) + "\n")
+    out_path.write_text(json.dumps(result, indent=2) + "\n")
     print(f"\naborted: {aborted}")
     print(json.dumps(result["grades"], indent=2))
     return 0

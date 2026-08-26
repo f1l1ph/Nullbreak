@@ -7,6 +7,51 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-33 DONE / Q-32 QUEUED (2026-08-26, CPU-only, no Docker) — M-03 CORRECTED
+RE-RUN DESIGNED & PRE-REGISTERED; container launch gated to the 2026-09-06
+window (after S1-C3 + S1-B, Q-29 one-container schedule).** Design FROZEN
+`docs/t1-m03-scuff-corrected-design.md`; calc
+`scripts/t1_m03_corrected_calc.py` (`--check` 7 pins PASS — reproduces the
+Q-28 v2 forecast bit-exactly, 1.016313/6.227567, and pins the FIX-2
+self-term cancellation identity to 4e-15); artifact
+`data/artifacts/m03_scuff_corrected/prereg_calc.json`; runner `--set v3`
+added to `scripts/t1_m03_scuff.py` (dry-run verified; NOT executed — the v3
+path self-refuses before 2026-09-06 and while ANY `data/t1_surrogate/*.pid`
+is live, since S1 pidfiles don't match `container_busy()`'s patterns).
+**Both Q-28 fixes implemented as INDEPENDENT routes so a single systematic
+can't fake a verdict: FIX 1 grades the raw four-surface film row against
+the SCUFF-reference-state energy E_int + 2·E_self = −1.2007e-1 J/m²; FIX 2
+re-runs the identical film geometry at gap 7.0 nm with period (1.4 nm),
+mesh and GL-32 ξ grid frozen to the near row's, so ΔE = E(0.7) − E(7.0)
+cancels the self terms exactly and the N8 t\* suppression φ is directly
+measured.** Frozen centers (Q-28 reconstruction × mesh residual, ±10 % CI):
+flat Ir 0.7 nm 1.0163; film vs corrected ref 0.9771; ΔE/ΔE_ref 0.9205;
+φ 0.6130 (φ_TMM 0.6768); drift [0.90, 1.10]; BZ trend (Q-19 requirement)
+CC-11/CC-9 0.9824, CC-13/CC-9 0.9774 — the model says CC-13 is
+BZ-converged at this cell. Pre-named model risk with a frozen decision
+rule: the far row sits at gap/L = 5 (reconstruction validated at 0.5) and
+CC-9 overweights its 0.24 %-dense residual interaction ~22× (~5 % of ΔE,
+charged in the center — SCUFF runs the identical CC rule); P2‴ AND P3‴
+must pass for the film verdict, and a lone miss attributes to its
+pre-registered suspect instead of being diagnosed post hoc. Verdict map:
+all pass → **M-03 substance CLOSED, "certified 12.64 under review" rider
+lifted** (the 2026-08-25 FAIL stays on record as a grading outcome); any
+≥0.4-order deviation on a passing pipeline → floor DEMOTED, escalate. v2
+amendment superseded-not-deleted (Q-28 pre-registered v2-as-frozen fails
+worse, 6.23 vs 0.979, and refuted its REGIONS hypothesis). Est ≈ 8 h
+worst case, one ≤9 h slice; PEC/Au controls not re-run (v1 passes, ξ
+change immaterial there: 1.0003/1.0038). Q-32 prompt corrected on the
+frozen record (verify-briefs): diagnosis lives in Q-28 §5 (not §3–4); the
+"1e4–1e12 rad/s GL nodes" spec is garbled (grid = GL-32 on [0, 6/gap_um]);
+"minimum 5 nm Ir period per fab rule" would verify the wrong object — the
+floor cell IS t\* = 0.5203 nm / 0.7 nm (5 nm is the buildable rule) — N8
+geometry retained. Fast suite green. Flag: `data/artifacts/m03/` (Q-20's
+v1 measurement JSON+log, referenced by Q-28 and this prereg) is still
+untracked — left to the Q-20 owner per agents-commit-their-own rule.
+F1–F4 clean (design + CPU references only; no solver runs). Queue Q-33 →
+DONE, Q-32 → QUEUED. Diary `2026-08-26-q33-m03-corrected-design`
+(`diary/_index.md` dirty/owned elsewhere, not indexed).
+
 **Q-31 DONE (2026-08-26, CPU-only, no Docker) — Ir FILM PERCOLATION
 CROSS-CHECK: every measured percolation threshold is thicker than the N8
 floor's 2.35-ML film; forcing a measured-continuous film at the 0.7 nm record
