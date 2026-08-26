@@ -68,6 +68,13 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   - Gaussian-smoothing the Lentz template cuts NEC violation >13× at Ns=21 —
     the violation is FD-spike-dominated (confirms R3).
   - Reset `metric=struct();` before assembling in a shared Octave session.
+  - High-compactness TOV/poly evals near the Buchdahl wall run 2-3x slower
+    and hit per-eval timeouts (Q-27: 200-eval budget estimated 2.5-3 h, ran
+    8.1 h) — budget wall-clock ~3x the nominal eval rate for any campaign
+    that probes a compactness edge. Solver wall signature: `findK: no
+    bracket` from metricGet_PolyWarpShell (physics class, not a bug).
+    Harness nit for the owner: nec_floor_score can see a payload with null
+    nec_min → TypeError (2 evals in Q-27); guard and PENALTY it explicitly.
 - ✅ DONE (2026-07-10): utility objective + multi-seed runs. utility_score =
   violation/transported_volume (SIGNED co-moving cells g01<=-0.95v — unsigned
   counted Lentz's counter-moving rear lobe, 44% overcount; zero transport =
