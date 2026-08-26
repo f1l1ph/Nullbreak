@@ -7,6 +7,53 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**FINITE-TEMPERATURE LIFSHITZ DONE (2026-08-26, CPU-only, no Docker) —
+T = 300 K moves the T1 floor by 1.2e-6 to 1.8e-5 ORDERS; room temperature is
+CLOSED as a T1 question.** Report
+`data/research/agent_reports/theorist/2026-08-26-finite-temp-lifshitz.md`;
+core `scripts/lifshitz_ref.py` (new `lifshitz_E_per_A_T` /
+`lifshitz_E_per_A_T0_matsubara` — the Matsubara sum with the n = 0 term at
+half weight, same Fresnel algebra and same log-k grid 1e4–1e12/400 pts as the
+committed T = 0 routine); driver `scripts/t1_finite_temp.py` (`--check` 26
+gates PASS, ~15 min; `--all` ~30 min; `--replot`); tests
+`foundry/tests/test_finite_temp_lifshitz.py` (11 fast, ~12 s); artifacts
+`data/artifacts/t1_finite_temp/` (JSON + 2 plots). **Ratios |F(300 K)|/|F(0)|:
+flat bulk-Ir pair 1.0000028 / 1.0000026 / 0.9999886 at s = 0.7/1/5 nm; BARE N8
+stack per-period E_add 1.0000295 / 1.0000320 / 1.0000417 at t = 0.5201 /
+0.700 / 2.985 nm (t\* of record). The 12.636-order floor becomes 12.63599 —
+four orders of magnitude below the narrowest systematic already carried
+(±0.11 plane, ±0.13 Ir ε band); the buildable s = t = 5 nm point deepens by
+9.3e-6 orders. Nothing on the record moves.** Method note that is the real
+deliverable: **the finite-T sum IS the trapezoid rule for the T = 0 integral
+with step ξ₁**, so differencing it against the committed T = 0 routines
+(which disagree with it by 6–8e-6 on quadrature alone — the size of the
+signal) would give a meaningless number; every ratio uses a T = 0 baseline
+from the SAME pipeline driven to zero step (Richardson over sub = 1…16,
+observed order p = 1.89–2.01, residual 1e-8; ±2–3 % quoted on each
+deviation). Stack machinery re-expresses N8's two-sided TMM with an arbitrary
+ξ quadrature and **reproduces `e_add` to 0.0e+00 when fed the GL nodes**.
+Validation pins: low-T F(10 K) vs `lifshitz_E_per_A` 7.8e-6; classical limit
+(ε = 1e8, TM-only) 0.80 % at 5 µm / 0.021 % at 20 µm; ξ-cutoff tail 0.00e+00;
+thick-film limit t → ∞ reproduces the flat-pair ratio to 2.0e-7. **Three
+traps recorded: (1) `ε k₀² → 0` at n = 0 is Drude/dielectric-specific — the
+PLASMA model keeps ε k₀² → w_p²/c² and a live n = 0 TE reflection (that IS
+the Drude/plasma split); (2) ε = 1e8 is NOT an ideal metal at nm gaps (its TE
+switches on below ξ₁ and the sum under-resolves it — reports 6.4e-4 at 5 nm,
+three orders too big), replaced by an exact ideal-metal closed form; (3) the
+stack T-ratio is NOT t-independent.** F3 note: several ratios EXCEED 1
+(|F| slightly larger at 300 K) — treated as a bug first and it survives: it
+is the Euler–Maclaurin defect ΔF = −(ħξ₁²/48π²)I′(0), reproduced from I′(0)
+alone to 3–6 %, with I′_TM > 0 ∝ 1/s² against a gap-independent I′_TE < 0
+(the Drude TE turn-on) ⇒ the flat-pair sign flips between 2.5 and 3.0 nm;
+invariant under every numerical knob (≤6e-8), and the internal energy U flips
+the sign back. Gap scan to 1 µm: deviation crosses 1 % only at ~110 nm
+(λ_T/2π = 1.21 µm) — the thermal-Casimir controversy lives 3–4 decades away
+from anything T1 builds; the Drude/plasma spread at the T1 gaps is
+2.8e-6…1.1e-5. Drude kept as the model of record (not switched). Ambient
+blackbody energy density 6.13e-6 J/m³ = 12.4 orders below the floor. F1–F4
+clean. Diary `2026-08-26-finite-temp-lifshitz` (`diary/_index.md`
+dirty/owned elsewhere, not indexed).
+
 **Q-29 DONE (2026-08-26, CPU-only, no Docker) — S1 CAMPAIGN SCHEDULE COMMITTED:
 frozen calendar dates + re-baselined container hours written into the S1-A/B/C3/D
 queue entries; both VC commands (2026-08-26T00:39Z + T03:41Z) answered 3 days
