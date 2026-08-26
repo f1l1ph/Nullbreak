@@ -7,6 +7,88 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**M-03 FLOOR FORENSICS DONE (2026-08-26, CPU-only, no Docker) — the 0.7 nm
+Lifshitz floor is self-consistent and UNCHANGED at 12.64 orders; the
+scuff-cas3D disagreement that failed M-03 is fully accounted for and is NOT
+about iridium and NOT about physics.** Report
+`data/research/agent_reports/theorist/2026-08-26-m03-floor-forensics.md`;
+script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS, ~20 s);
+artifacts `data/artifacts/m03_forensics/` (JSON + 5 plots). **(1) Sub-nm
+sweep [1.0, 0.3] nm, Ir headline + Au baseline, SRM + tunneling charged:
+u\*(0.7 nm) = 1.4559e7 J/m³ = 12.636 orders, bit-reproducing N8. LOCAL
+Lifshitz shows NO inflection and NO softening anomaly — per-area running
+exponent 2.070 → 2.049 → 2.019 (1.0/0.7/0.3 nm), a monotone approach to the
+exact non-retarded s⁻² law; Ir had already crossed into the vdW regime ABOVE
+1 nm, so nothing new happens below it. Every exponent break is the TUNNELING
+charge. New: volumetrically there IS mild local softening (p_u 3.100 → 2.997
+→ 2.917 at 5/0.7/0.5 nm) because **t\*/s RISES as the gap closes** (Ir 0.597
+→ 0.743 → 0.940; at 0.5 nm the optimal film is 4.2 ML and as thick as the
+gap) — extends N8 §3's t\* rule below its published range; and charging the
+corrections moves AU's t\* rule (0.555 local → 0.858 at 0.7 nm) but not Ir's,
+so N2's t\* ≈ 0.5s is correction-naive as well as Drude-Au-specific. Ir/Au
+volumetric edge is ×3.53 at the floor once corrections are charged (×2.35
+local). 0.7 → 0.5 nm buys only 0.29 orders corrected vs 0.47 local.**
+**(2) Tunneling cross-check: Au and Ir genuinely part company.** N3b's Au
+bracket reproduces to one grid step (s\* = 0.40 cond/WKB, 0.70 cond/midgap,
+never dens/WKB; worst-variant 0.70 nm, p = −0.33 there — Au's growth is dead
+AT 0.7 nm). **Ir never turns over at any gap down to 0.07 nm**, and this
+SURVIVES N8's own model-scope objection: the `bound=True` switch is not a
+valid bracket (it breaks the τ→0 limit — 93 % suppression at 1 nm where
+τ = 6e-11), so a **τ-interpolated junction** was built (vacuum at τ = 0,
+plate at τ = 1, pinned 2.2e-16) and it moves the 0.7 nm suppression by
+**0.06 %**. The ×0.40 deep-gap suppression floor below 0.2 nm IS a
+model-scope artifact and is labelled as such. **(3) Ir ε band CONFIRMED, not
+widened: u(0.7 nm) ∈ [1.369e7, 1.820e7] = 12.539–12.662 orders, width 0.124
+= the record's ±0.13.** Spectrally resolved for the first time: **ξ_c = c/2s
+is NOT where the floor energy lives** — at 0.7 nm the median sits at 7.6 eV
+and 90 % is below 31.2 eV (≥100 eV: 0.77 %); the probe moves 5.4 → 7.6 eV
+between 5 nm and 0.7 nm, not 19.7 → 141 eV (deep non-retarded regime: the ξ
+cutoff is set by where the MATERIAL stops responding). Two record framings
+refined, no number moved: the Ir-vs-PEC anti-correlation is the s⁻³-vs-s⁻²
+exponent split, not a spectral shift; N8 §7.1's high-ξ f-sum branches do
+weigh 77× more at the floor but go 0.01 % → 0.77 %. 10–25 eV carries 26.5 %
+of the floor energy and **44 % of the Ir source band → the P3 lit-watch
+target is correctly aimed**, but priced honestly: the band is asymmetric
+(−0.027 A→B / +0.094 f-sum-renorm) so closing it buys 12 % of the width; the
+dominant edge is the film-density deficit (needs a density measurement, not
+ε₂). The closed-form 4-oscillator fit of record reproduces its parent spine
+to ×1.0000 at the floor despite being 45 % low at 800 eV — **model of record
+validated where it matters**. **(4) M-03 SCUFF discrepancy SOLVED: all five
+rows reconstructed from CPU physics to 0.4–6.9 % with exactly two
+ingredients.** Rank 1 = ξ-quadrature (GL-10's lowest node at 21.9 eV vs an
+integrand 90 % below 31.2 eV; factor 0.6292, reconstruction 0.604 vs 0.6185
+measured) — **independently confirms the M-03 owner's v2-amendment
+diagnosis to 4 s.f.**; root cause of the mis-grade is that the prereg centre
+was `cc9_factor × mesh_residual` and `cc9_factor` is a ratio in which the ξ
+rule CANCELS, while `E_ref` used a dense grid to 3ξ_max. Rank 2 = **NOT the
+amendment's "inverted REGIONS"** but a **reference-state mismatch**:
+scuff-cas3D's energy is relative to ALL surfaces separated, so a
+free-standing film built from two SURFACEs is charged its own
+interface–interface energy (E_self = −5.06e-2 J/m² vs a −1.88e-2 interaction
+reference → factor 6.37) which the TMM reference omits. Evidence: the A/B
+variants returned **bit-identical** `energy_cell = -1.6404462447875086`
+(REGIONS order is a no-op → the inversion hypothesis is dead), the pathology
+appears at 50 nm in Au where quadrature is innocent and the flat control
+passes, the ratio is ≈4 across 71× in gap, and mesh drift is 0.956 with zero
+warnings; the inverted-stack hypothesis misses by +72 % (Ir) and +163 % (Au).
+Rank 3 BZ CC-9 (few %, material-dependent, sign-changing). Ranks 4–6
+REFUTED with evidence: no scale-invariant rescaling is used (PEC@0.7 nm
+passes at 1.027), the **Ir MATERIAL block is correct** (algebraically ≡
+`eps_ir` at w = iξ; the `junk at end of line` was a pre-fix parser abort),
+per-cell/per-area conversion is correct. **Pre-registered forecast: if the
+frozen v2 amendment runs as written, `flat_ir_0p7_gl32` → 1.016 (PASS) and
+`film_ir_0p7_n4_gl32` → 6.23 vs a 0.979 centre (FAIL, worse than v1)** —
+fixing the quadrature removes the accidental suppression of the omitted
+term. Two one-line fixes given (add 2·E_self to the film reference → 0.977;
+or difference two gaps so the self terms cancel exactly and φ becomes
+directly measurable). **M-03's FAIL-with-cause verdict stands as a grading
+outcome; half its recorded cause is superseded. Nothing here is evidence
+against N8's floor — and nothing here verifies it either: 3D BEM
+verification of the floor cell remains OPEN.** F1–F4 clean (static T = 0
+Casimir; suppression gate P7 passes at every gap). Diary
+`2026-08-26-m03-floor-forensics` (`diary/_index.md` dirty/owned elsewhere,
+not indexed).
+
 **Q-27 DONE (2026-08-26, ~8.1 h Octave container, one-container rule held) —
 S1-A CONTINUATION PILOT RAN: the mass axis is BOUNDED at the compactness
 wall; the strongest S1-A lever is now physics-terminated, not

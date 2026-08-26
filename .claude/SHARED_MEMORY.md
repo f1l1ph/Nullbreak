@@ -1981,3 +1981,52 @@ Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
   ~1 h). First scan: all clear — nobody has published anything that reopens
   a closed lever, moves the 12.64 floor, or dents the QI wall; Lentz is now
   refuted three ways. Next scan 09-25."
+
+## 2026-08-26 — M-03 FLOOR FORENSICS (theorist, CPU-only, no Docker)
+Report `data/research/agent_reports/theorist/2026-08-26-m03-floor-forensics.md`;
+script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
+`--all` ~11 min); artifacts `data/artifacts/m03_forensics/`.
+- **Floor UNCHANGED: u*(0.7 nm) = 1.4559e7 J/m3 = 12.636 orders** (bit-repro
+  of N8). Local Lifshitz has NO inflection/softening anomaly in [1.0, 0.3] nm:
+  per-area exponent 2.070 -> 2.049 -> 2.019, monotone to the vdW s^-2 law.
+  Every exponent break below 1 nm is the TUNNELING charge, not Lifshitz.
+- New: volumetric local exponent DOES soften (3.100 -> 2.997 -> 2.917 at
+  5/0.7/0.5 nm) because **t*/s RISES** as the gap closes (Ir 0.597 -> 0.743 ->
+  0.940). Charging corrections moves AU's t* rule (0.555 -> 0.858 at 0.7 nm),
+  not Ir's. Ir/Au volumetric edge ×3.53 at the floor (corrected) vs ×2.35 local.
+- Tunneling: N3b's Au bracket reproduces (0.40 / 0.70 / never); Au's growth is
+  DEAD at 0.70 nm (p = -0.33). **Ir never turns over down to 0.07 nm**, and it
+  survives N8's own model-scope objection — a tau-interpolated junction (vacuum
+  at tau=0, plate at tau=1, pinned 2.2e-16) moves the 0.7 nm suppression by
+  0.06%. `eps_junction(bound=True)` is NOT a valid bracket (breaks tau->0).
+- Ir eps band CONFIRMED at the record's ±0.13 (12.539-12.662 orders).
+  **xi_c = c/2s is NOT where the floor energy lives**: median 7.6 eV, 90% below
+  31.2 eV at 0.7 nm. 10-25 eV carries 26.5% of the energy and 44% of the band
+  (P3 lit-watch aimed right) — but the band is asymmetric (-0.027 A->B /
+  +0.094 f-sum), so closing it buys only 12% of the width; the dominant edge is
+  the FILM-DENSITY deficit. The closed-form fit of record is exact at the floor.
+- **M-03 SCUFF discrepancy SOLVED — not iridium, not physics.** All 5 rows
+  reconstructed from CPU physics to 0.4-6.9% with two ingredients:
+  (1) xi-quadrature (GL-10's lowest node 21.9 eV; factor 0.6292; recon 0.604 vs
+  0.6185) — independently confirms the M-03 owner's v2 diagnosis to 4 s.f.; the
+  mis-grade came from `cc9_factor` being a RATIO in which the xi rule cancels;
+  (2) **reference-state mismatch**: scuff-cas3D's energy is relative to ALL
+  surfaces separated, so a 2-SURFACE free-standing film is charged its own
+  interface-interface energy (factor 6.37) that the TMM reference omits.
+  The amendment's "inverted REGIONS" cause is DEAD: A/B returned bit-identical
+  `energy_cell = -1.6404462447875086`, so REGIONS order is a no-op; and the ×4
+  shows up in Au at 50 nm where quadrature is innocent.
+- **PRE-REGISTERED FORECAST: the frozen v2 amendment will FAIL again if run as
+  written** — `flat_ir_0p7_gl32` -> 1.016 (pass), `film_ir_0p7_n4_gl32` -> 6.23
+  vs a 0.979 centre. Fixes: add 2*E_self to the film reference (-> 0.977), or
+  difference two gaps so the self terms cancel and phi becomes measurable.
+- LESSON (general, for any future scuff-cas3D film/multilayer row): **scuff's
+  Casimir energy includes each free-standing film's own self-energy.** Always
+  either difference two displacements or add the self term to the reference.
+- MIKE RELAY (one line): "The 0.7 nm floor survived forensics unchanged —
+  12.64 orders, no anomaly in the physics. Last night's solver failure is
+  explained and is a harness bug plus a definition mismatch, not iridium: the
+  solver counts the energy of *making* each film, our reference only the energy
+  of bringing two finished films together. Two one-line fixes; without them the
+  planned re-run fails again, worse." Do NOT relay this as M-03 verified —
+  3D BEM verification of the floor cell is still OPEN.
