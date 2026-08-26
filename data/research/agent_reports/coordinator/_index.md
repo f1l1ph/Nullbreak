@@ -9,6 +9,12 @@ simulationist reports.
   All clear — zero reopens, all roadmap falsifiers un-fired, five flags for
   verdict owners. Raw scan logs in `litwatch-001/`. Protocol:
   `docs/lit-watch-protocol.md`; next scan due 2026-09-25.
+- `2026-08-26-literature-watch.md` — daily literature watch, day-2 scan:
+  window = new since 2026-08-25 (arXiv gr-qc/hep-th + INSPIRE-HEP APIs).
+  ZERO qualifying hits across all 4 categories (positive-energy warp,
+  metric-engineering+neg-energy, dynamic-Casimir >1e-3 J/m³, QEI n<4).
+  One out-of-window pattern-match note (f(T,τ) wormhole, arXiv:2608.24108)
+  flagged to S1-C owner, no verdict change. Next due 2026-08-27.
 - `litwatch-001/` — raw per-area scan files (search logs, negative results)
   supporting the 2026-08-25 literature-watch report.
 - `2026-09-02-strategic-memo.md` — VC COMMAND 3: strategic decision memo for
