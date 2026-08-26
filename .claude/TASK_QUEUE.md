@@ -137,7 +137,18 @@ container-free window after the chain. CPU/design/literature work runs NOW in pa
 edit; S1-C3 in particular is still genuinely PENDING, not stale. See STATE.md/
 SHARED_MEMORY.md 2026-07-19 through 2026-07-23 entries for the fuller history.)
 
-### Task S1-A — Violation-free boundary harness [STATUS: FIRST CAMPAIGN DONE 2026-08-25 — BOUNDED, no zero-violation candidate; report data/research/agent_reports/simulationist/2026-08-25-s1a-boundary-hunt.md]
+### Task S1-A — Violation-free boundary harness [STATUS: COMPLETE 2026-08-26 — campaign 1 (08-25) + continuation pilot Q-27 (08-26) both RAN, BOUNDED; no further container hours committed (Q-29)]
+Q-29 SCHEDULE (frozen 2026-08-26, VC commands 00:39Z/03:41Z): **ALREADY RAN — the VC's
+"when will S1-A run" is answered by actuals, not a promise.** Campaign 1: 2026-08-25,
+~8 h/family × 2 families (~90 s/eval wall × 320 evals/family) vs the ~1–2 h scope
+estimate. Continuation pilot (Q-27): 2026-08-26, 8.1 h actual vs 2.5–3 h est (~146
+s/eval wall incl. 17 high-compactness timeouts). Owner: Claude Code (primary), Mike
+relays. Success gate (MET): per-lever floor fit with F-A falsifier ladder — outcome
+BOUNDED everywhere (global floor 1.36e40 J/m³, ~33 orders above N8 supply;
+existence-proof falsifier ≤1.5e19 J/m³ never fired). Contingency (standing): the only
+unwalked lever is Rthick (box-pinned, ~0.2-order class) — deliberately NOT scheduled;
+it cannot move the BOUNDED verdict and would displace S1-B. Re-baselined S1 planning
+cost from these actuals: 1.5–2.5 min/eval wall (Ns≈33 class, overheads+timeouts in).
 First campaign ran (Mike/Hermes wave, container): warp_shell_poly/Gamma_p + warp_shell_tov/Mshell_t,
 8-pt ladders x 2 seeds x 20 evals, 16/16 OK per family, zero verify_required. VERDICT: floors pinned
 ~40 orders above zero everywhere (TOV 4.19e40 best, monotone↓, 0.28 ord; POLY 1.43e40 best at Γ≈2.2,
@@ -162,7 +173,27 @@ FIRST CAMPAIGN (at first Octave window, after T1 chain): warp_shell_poly lever G
 sequencing vs ML batch decided at dispatch.
 
 ### Task S1-B — Demand-curve design: VdB family + total-negE objective
-[STATUS: IMPL DONE 2026-07-19 (49cacfa) — container anchors PENDING first Octave window]
+[STATUS: COMMITTED 2026-08-28 — anchors+pilot 2026-08-28; main search 08-29→09-01; ladders+P2 09-02→09-05; est 28–48 container-h (re-baselined ×3–4 from the 8–11 h design number per Q-27/campaign-1 actuals); Q-29]
+Q-29 SCHEDULE (frozen 2026-08-26): Owner: Claude Code (primary), Mike relays. Daily
+container slices ≤9 h (Q-27 precedent), one-container rule, resumable per-phase.
+Phases + re-baselined hours (basis: 2–3.5 min/eval wall = measured 1.5–2.5 min S1-A
+eval × ~2.3 S1-template cost, design §2.2):
+  B1 2026-08-28: 4 slow container anchors (§2.3, falsifier F1; Ns 21–41) — 0.5–2 h.
+  B2 2026-08-28 (same slice): P1 pilot, V_min=100/v=0.1, 60-eval CMA + 60-eval paired
+     amp=0 baseline = 120 evals — 4–7 h.
+  B3 2026-08-29→09-01: remaining curve — V_min ∈ {30,300,1000} × 120 evals + v ∈
+     {0.05,0.2} winner re-search ≈ 420 evals — 14–24 h across 4 slices.
+  B4 2026-09-02→09-05: falsifier ladders (F2 1.5×L + F3 Ns 49/65 on ~8 winners) + P2
+     shell runs + F7 — 9–15 h.
+Container work COMPLETE 2026-09-05 (buffer to 09-09; a further 2× overrun on B3/B4
+still lands ~09-16). Report + S1-D crossing chart (CPU) by 2026-09-12 → M-04 (09-30)
+folds both answers. Success gate: F1 anchors pass, every curve point passes F2/F3/F6;
+deliverable = demand curve E⁻(V_min) + paired pocket-vs-baseline lever. The
+pre-registered amp→0 collapse is itself a measured result (feeds P2 extrapolation +
+S1-D), NOT a failure. Contingency: F1 anchor fail = family bug → stop, fix, slip B2+
+(S1-C3 unaffected); amp>0 winning at metre scale = probable aliasing exploit (F3)
+before belief; if S1-B shows no measurable lever, next question = P2 split-grid
+scale-ratio extrapolation (already designed, §4.4).
 Implemented per the design doc under Filip's 2026-07-19 "just work" mandate — the
 doc's two [DECISION] markers resolved by adopting its own recommendations
 (v1 infeasible handling = Octave error() -> CMA PENALTY; Ns=33 reference).
@@ -222,7 +253,17 @@ self-destructs: relief operator = the collider-constrained non-metricity operato
 Derivation numerically verified (fsolve vs closed-form h², fluid contraction exact).
 NOT committed — main session reviews.
 
-### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: IMPL DONE 2026-08-25 — claim falsified on CPU; container confirmation PENDING Octave window]
+### Task S1-C3 — Fell & Heisenberg 2021 WF scrutiny [STATUS: COMMITTED 2026-08-27 — container confirmation runs at tomorrow's Octave window (window OPEN: no T1 container work queued, no live pidfiles); est 3–8 h re-baselined from the 2–4 h [est]; Q-29]
+Q-29 SCHEDULE (frozen 2026-08-26): 2026-08-27, single slice, before S1-B (shortest job
+first; closes a pending falsification and derisks the Octave path ahead of the long
+S1-B block). Owner: Claude Code (primary), Mike relays. Run test_r3_fell_heisenberg
+(~4 WF solves at Ns 41/61 + energy-condition maps; design "several min" per solve
+re-baselines to 3–8 h wall at measured Octave costs). Success gate: NEC/WEC violation
+present and NOT shrinking under Ns 41→61 refinement = published claim FALSIFIED in WF
+(expected — CPU identity proof already forces total Eulerian E = 0). Contingency: if
+WF instead shows PSD ρ_E surviving refinement, that contradicts a proven CPU identity
+→ treat as harness/transcription bug first, and if it survives audit escalate to
+Filip immediately (existence-proof class).
 Built by Mike (Hermes) wave: fell_heisenberg family (legacy template, analytic-gradient shift,
 m=n=1 spherical limit — the paper's m,n are unspecified), 11 fast tests (128 fast suite green),
 R3-style slow container test (test_r3_fell_heisenberg, not run — S1-A holds the box), report
@@ -240,7 +281,7 @@ protocol that tested Lentz (R3 pattern). A published positive-energy claim we ca
 independently check = exactly our pipeline's job. Also noted (steering, not wall):
 arXiv:2606.22531. Queue behind the T1 chain with the S1-A campaign.
 
-### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-A/B data]
+### Task S1-D — Supply-vs-demand crossing chart [STATUS: BLOCKED on S1-B data — expected unblock ~2026-09-06 per Q-29 schedule; CPU-only, chart by 2026-09-12]
 
 ### Task T1-23 — G8-FAIL ruling + autopilot stability-gate wiring + sweep-008 audit [STATUS: DONE 2026-07-31]
 Filip directive 2026-07-31: Claude DECIDES — do not bounce back to Filip.
@@ -344,8 +385,32 @@ S1-A first campaign (2026-08-25) pinned boundary-condition floors at ~40 orders 
 Prompt: Read `docs/s1-a-continuation-pilot.md` (pre-registered design for S1-A continuation: Mshell_p lever walk, warp_shell_poly family, 3.6e27→8e27 kg, 5 pts × 2 seeds × 20 budget, ~2.5–3 h Octave runtime). Check container availability (one-container rule: no T1 Docker running). Launch at the first free Octave window: `scripts/t2_boundary_map.py --go --lever mshell_p --family warp_shell_poly --bounds [3.6e27,8e27] --points 5 --seeds 1,2 --budget 20`. Monitor for verify_required flags (any floor ≤1.5e19 J/m³ = existence proof, escalate to Filip immediately). Report to data/research/agent_reports/simulationist/2026-08-XX-s1a-continuation.md with floor vs lever curve, CI verdict (bounded/consistent-with-zero/inconclusive), and F3 gate status. Commit. Octave-only, container-gated.
 
 
-### Task Q-28 — M-03 SCUFF failure forensics: sub-0.7-nm gap floor audit [STATUS: PENDING] [FABLE]
+### Task Q-28 — M-03 SCUFF failure forensics: sub-0.7-nm gap floor audit [STATUS: DONE] [FABLE]
 
 M-03 failed 2026-08-25 — Ir rows at 0.7 nm do not reproduce in scuff-cas3D (P3/P4 gates miss). The 12.64-orders certified floor is now "under review" per STATE.md. Drops assumption: bulk Lifshitz ε accurately extrapolates to ultrathin Ir films at 0.7 nm (2.35 ML, ~0.74 nm Ir atomic diameter). Either the true flat-plate floor is higher than 0.7 nm, or Ir undergoes material loss below bulk film-quality threshold.
 
 Prompt: **CPU-only forensics**: (1) Sweep the gap range s ∈ [1.0, 0.5] nm in 0.1 nm steps using lifshitz_ref (Au/vacuum baseline for scaling, Ir/vacuum for headline) with SRM+tunneling corrections; plot E(s) and u(s) to visually identify the inflection from 0.7 nm if Lifshitz itself softens below 1 nm. (2) Cross-check against the N3b tunneling model threshold (s*≈0.4–0.7 nm): does the Lifshitz model predict growth stalls at the same gap as tunneling predicts gap-shorting, or do they diverge? (3) Derive honest uncertainty band on u* by varying Ir ε within the [Schmitt-MS,Schmitt-ALD] audit range and the Hass/Windt alternatives at ξ_c. If Lifshitz is self-consistent and the floor still stands at 0.7 nm (or higher per truncation model), report a SCUFF-vs-Lifshitz discrepancy hypothesis. Save to data/research/agent_reports/theorist/2026-08-XX-m03-floor-forensics.md. Commit. CPU-only, no Docker.
+
+### Task Q-29 — S1 Campaign Schedule: Committed Dates & Resource Allocation [STATUS: DONE 2026-08-26 — committed dates frozen into S1-A/B/C3/D entries above; answers both VC commands (00:39Z + 03:41Z) 3 days before the 08-29 deadline] [FABLE]
+Result 2026-08-26 (CPU-only, no Docker): re-baseline from actuals (campaign-1 ~90
+s/eval wall, Q-27 ~146 s/eval wall) → S1 planning cost 1.5–2.5 min/eval (×2.3 for the
+S1 template). Committed calendar: S1-A ALREADY RAN (08-25 + 08-26, BOUNDED, no further
+hours); S1-C3 2026-08-27 (3–8 h); S1-B 2026-08-28→09-05 (28–48 h in daily ≤9 h
+slices: anchors+pilot 08-28, main search 08-29→09-01, ladders+P2 09-02→09-05); S1-D
+chart by 09-12. One-container check: window OPEN now (no live pidfiles/containers, no
+queued T1 container work — T1-ML batch ran 08-20, M-03 closed). Resource allocation:
+local Hetzner box, nullbreak/octave-warpfactory image, ~31–56 total container-h booked
+08-27→09-05, zero incremental cash (owned hardware — nothing for the VC to fund). M-04
+gate answer (VC command 1 Q5): S1 container results land 09-05 (buffer 09-09, 2×
+contingency ~09-16), reports by 09-12 → M-04 (09-30) FOLDS BOTH answers (supply wall +
+S1 demand-side verdicts), not "still running".
+VC commands due 2026-08-29 demand committed S1-A/B/C3 run dates, container hours, and resource allocation. Q-27 took 8.1 h actual vs 2.5–3 h estimate (massive overrun); re-baseline all campaigns. Drops no physics, but gates the M-04 decision (2026-09-30) on whether S1 results land in time.
+Prompt: Read VC command files (data/vc/commands/2026-08-26T00:39Z.md, 2026-08-26T03:41Z.md) and STATE.md Q-27 results (actual 8.1 h Octave for S1-A pilot). Estimate real wall-clock hours for S1-A full campaign (per run specification), S1-B (container anchors + main search), S1-C3 (container test). Check one-container rule: when can S1-B and S1-C3 fit after S1-A? Propose committed calendar start dates. Update .claude/TASK_QUEUE.md entries (S1-A, S1-B, S1-C3) with frozen [STATUS: COMMITTED <date>]. Commit. CPU-only, no Docker.
+
+### Task Q-30 — Finite-T Lifshitz Floor at Room Temperature [STATUS: PENDING] [FABLE]
+Q-25 literature watch found zero published finite-T Casimir data; T=0 is assumed optimal across the 12.64-order floor. NEW hypothesis: drop the T=0 assumption; compute |E_flat(s)| for Ir/vacuum + N8 stack at T=300K (room temp) and compare to T=0. Expect finite-T to be WEAKER (as thermodynamics predicts); if stronger, it's a measurement/model bug. Falsifier: if T=300K floor rises above T=0, report as a discrepancy flag.
+Prompt: Extend scripts/lifshitz_ref.py to compute Casimir energy at finite temperature T (implement or use Fresnel reflection coefficients with Matsubara sum instead of contour integral). Compute |E_flat,Ir(s)|, |E_stack(s)| for s ∈ {0.7, 1, 5} nm at T=0 (baseline) and T=300K (room temp). Report the ratio u_fin_T / u_T0 (expect ≤ 1.0). Save to data/research/agent_reports/theorist/2026-08-XX-finite-temp-lifshitz.md with plots showing the T-dependence of the floor. Commit. CPU-only, no Docker.
+
+### Task Q-31 — Altunin 2025 Film Percolation Cross-Check [STATUS: PENDING] [FABLE]
+Q-25 flagged Altunin et al. 2025 (Pt films discontinuous below 1.0 nm): N8's 0.7 nm Ir floor uses 2.35 ML assumed-coherent film. Hypothesis: if Ir is sub-percolation at 0.7 nm (per Pt→Ir scaling), the film ceases to be a metallic continuum; either the effective ε changes or the model breaks. Compute the gap where Ir reaches percolation (~3–5 ML for Pt/Ir analogues) and recompute u* at that gap. Falsifier: if percolation threshold occurs above 0.7 nm, the floor shifts higher (worse); if below 0.7 nm, the current floor assumption is still defensible.
+Prompt: Read Altunin et al. 2025 (arXiv/Molecules link from Q-25 report §2, OA). Literature search: Ir percolation threshold for <5nm films (check Wigner-Seitz volume scaling, Pt analogues, any 2024–2025 nanofilm percolation studies). If found: compute N8 floor (volumetric u* with SRM+tunneling) at the gap where Ir reaches the percolation thickness. Report whether the floor moves, and by how much. If no threshold data found: document the gap and flag for experimental rig design. Save to data/research/agent_reports/literature_miner/2026-08-XX-ir-percolation-crosscheck.md. Commit. CPU-only, no Docker.

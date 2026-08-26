@@ -7,6 +7,29 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-29 DONE (2026-08-26, CPU-only, no Docker) — S1 CAMPAIGN SCHEDULE COMMITTED:
+frozen calendar dates + re-baselined container hours written into the S1-A/B/C3/D
+queue entries; both VC commands (2026-08-26T00:39Z + T03:41Z) answered 3 days
+before their 08-29 deadline.** Re-baseline from actuals (campaign-1 ~90 s/eval
+wall; Q-27 ~146 s/eval wall incl. timeouts): S1 planning cost 1.5–2.5 min/eval,
+×2.3 for the S1 template (s1-vdb-design §2.2), i.e. ×3–4 on the frozen 8–11 h
+S1-B design estimate. **Committed: S1-A ALREADY RAN (08-25 campaign 1 + 08-26
+Q-27 pilot, BOUNDED — the VC's "when will S1-A run" is answered by actuals; only
+Rthick unwalked, ~0.2-order class, deliberately not scheduled). S1-C3 →
+2026-08-27, 3–8 h (shortest first; falsification confirmation expected). S1-B →
+2026-08-28→09-05, 28–48 h in daily ≤9 h slices (B1 anchors + B2 pilot 08-28; B3
+main search 420 evals 08-29→09-01; B4 ladders + P2 + F7 09-02→09-05). S1-D chart
+(CPU) by 09-12.** One-container check: window OPEN now — no live pidfiles, no
+running containers, no queued T1 container work (T1-ML batch ran 08-20; M-03
+closed). Allocation: local box, nullbreak/octave-warpfactory, ~31–56 container-h
+total, zero incremental cash — nothing for the VC to fund. M-04 gate answer (VC
+Q5): container results land 09-05 (buffer 09-09; 2× overrun contingency ~09-16),
+reports by 09-12 → **M-04 (09-30) folds both answers (supply wall + S1
+demand-side), not "still running."** Success gates + contingencies frozen
+per-entry in `.claude/TASK_QUEUE.md`. Queue Q-29 → DONE. F1–F4 clean
+(scheduling only; no solver runs). Diary `2026-08-26-q29-s1-schedule`
+(`diary/_index.md` dirty/owned elsewhere, not indexed).
+
 **M-03 FLOOR FORENSICS DONE (2026-08-26, CPU-only, no Docker) — the 0.7 nm
 Lifshitz floor is self-consistent and UNCHANGED at 12.64 orders; the
 scuff-cas3D disagreement that failed M-03 is fully accounted for and is NOT
