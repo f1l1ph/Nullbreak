@@ -595,8 +595,27 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-26 — Q-31 Ir film percolation cross-check DONE (Fable, CPU-only)
+- Altunin 2025 flag priced: every measured percolation threshold (Pt sputtered
+  1.0 nm; Ir ALD 3.1–12.1 nm — Schmitt 2021 Coatings 11,173 + Han 2025 Small
+  21,2504724, both OA) is thicker than the N8 floor's 2.35-ML film. Forcing a
+  measured-continuous film at the 0.7 nm gap costs +0.05…+0.85 orders on the
+  record path. Central 12.64 UNCHANGED; film systematic now a quantified band
+  (sputter-analogy 12.69–12.84; ALD process-of-record 12.97–13.16 — first
+  traceable basis for the "realistic 12.9–13.0"). Buildable 15.24 untouched.
+- NO sputtered/evaporated-Ir percolation measurement exists anywhere →
+  RIG-Q31: 4-point-probe R(t) of PVD Ir on SiO₂, 0.2–6 nm + AFM. Days of
+  standard metrology; collapses the whole ladder to one number.
+- MIKE relay: "Checked whether the record floor's ultra-thin Ir film can
+  physically exist as a metal — measured data says no film that thin is
+  continuous. Costs at most ~0.9 orders of the 12.64; headline number stands,
+  its realistic band now has a citation instead of judgement. A cheap
+  standard lab measurement (RIG-Q31) would pin it exactly."
+- Report data/research/agent_reports/literature_miner/2026-08-26-ir-percolation-crosscheck.md;
+  script scripts/t1_ir_percolation_floor.py (--check pins); commit 009a9ad.
+
 ---
-Last updated: 2026-07-19 by Fable (S1-C2 EiBI closure)
+Last updated: 2026-08-26 by Fable (Q-31 Ir percolation cross-check)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

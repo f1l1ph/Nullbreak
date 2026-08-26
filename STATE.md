@@ -7,6 +7,50 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-31 DONE (2026-08-26, CPU-only, no Docker) — Ir FILM PERCOLATION
+CROSS-CHECK: every measured percolation threshold is thicker than the N8
+floor's 2.35-ML film; forcing a measured-continuous film at the 0.7 nm record
+gap costs +0.05…+0.85 orders. Central 12.64 UNCHANGED; the N8 §7.5 film
+systematic is re-priced from a qualitative caveat to a quantified one-sided
+band.** Report
+`data/research/agent_reports/literature_miner/2026-08-26-ir-percolation-crosscheck.md`;
+script `scripts/t1_ir_percolation_floor.py` (`--check` 10 pins PASS, incl.
+record reproduction u(0.7, 0.5201) = 1.4559e7 to dev 1.9e-7 and
+constrained-u ≤ record gates); artifact `data/artifacts/q31/`; commit
+`009a9ad`. **Literature (researcher sweep, all OA statuses Unpaywall-checked):
+Ir-specific thresholds EXIST but are all ALD-grown — Schmitt 2021 (Coatings
+11, 173): percolation 3.1–5.2 nm = 14–23 ML at only 58–67 % bulk density;
+Han 2025 (Small 21, 2504724): minimum conductive thickness 5.2–12.1 nm,
+process-dependent. Pt sputtered (Altunin 2025, Molecules 30, 4794): 1.0 nm
+(lit band 0.83–1.3), near-continuous 2.0, fully continuous 3.0. Wigner–Seitz
+Pt→Ir scaling is a 2–6 % non-factor — the dominant confound is DEPOSITION
+METHOD (all Pt data sputtered, all Ir data ALD); NO sputtered/evaporated-Ir
+percolation measurement exists anywhere → RIG-Q31 filed: 4-point-probe R(t)
+of PVD Ir on amorphous SiO₂, 0.2–6 nm + AFM coverage — days of standard
+metrology, the single datum that collapses the ladder to one number. Kopnov &
+Gerber (arXiv:2503.01377): conduction-onset thresholds understate true
+continuity by up to ~4× → every rung is a lower bound.** Ladder on the exact
+record path (`u_of(s=0.7, t_perc, tun="worst", srm=True)`): t_perc = 1.0 nm
+(Pt-sputter analogue) → 12.686 (+0.050); 2.0 → 12.838 (+0.202); 3.1 (Ir ALD
+onset, measured) → 12.973 (+0.337); 5.2 (Ir ALD closed) → 13.156 (+0.520);
+12.1 (worst ALD process) → 13.490 (+0.854). Two monotonicity gates make the
+constrained optimum sit exactly at (s = 0.7, t = t_perc) — **percolation does
+not move the optimal gap**; the brief's literal "gap where t\*(s) = t_perc"
+point (s_perc 1.47–36.9 nm) is computed but strictly dominated (0.9–5.4
+orders worse) and NOT quoted as a floor. **Verdict: number of record stays
+1.4559e7 J/m³ = 12.64 (precedent P2/M-03 — bands move, centrals don't);
+two-bracket presentation: sputter-analogy 12.69–12.84 (physics-limit,
+INFERRED-only for Ir), ALD process-of-record 12.97–13.16 — which lands inside
+and finally gives a traceable basis for the "realistic 12.9–13.0" the repo
+already quoted on judgement. N8's own internal 3-ML floor (+0.007) was
+7×–120× too small. Buildable 15.24 is percolation-safe (5 nm min-feature is
+stricter than every rung ≤ 5 nm; worst-case 12.1 would cost +0.18).**
+Queue falsifier fired on its "above" branch; recorded distinction: the
+threshold constrains the FILM t, not the GAP s. F1–F4 clean (static T = 0
+Casimir; every constrained |E| is SMALLER than the record — no F3 exposure).
+Queue Q-31 → DONE. Diary `2026-08-26-q31-ir-percolation` (`diary/_index.md`
+dirty/owned elsewhere, not indexed).
+
 **FINITE-TEMPERATURE LIFSHITZ DONE (2026-08-26, CPU-only, no Docker) —
 T = 300 K moves the T1 floor by 1.2e-6 to 1.8e-5 ORDERS; room temperature is
 CLOSED as a T1 question.** Report
