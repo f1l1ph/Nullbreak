@@ -23,3 +23,11 @@ to the coordinator / theorist / simulationist reports.
   measured-continuous film costs +0.05…+0.84 orders at the record gap.
   Central number of record UNCHANGED, film systematic re-priced. Flags
   RIG-Q31 (R(t) on sputtered/evaporated Ir — no such measurement exists).
+- `2026-08-27-soliton-landscape-baseline.md` — Q-45 window-opening baseline
+  (window 2026-08-27 → 09-12). NEGATIVE RESULT: no warp/soliton paper
+  submitted or revised on arXiv since 2026-08-12 (coverage complete through
+  the 08-27 announcement); Q-40 anchors verified as recorded (best demand
+  7.70e35 J/m³ = 28.72 orders, 8.7 clear of the 20-order trigger); Q-45
+  triggers made well-posed on the N8 ladder; einstein-online.info ruled out
+  as a monitoring source (outreach site, no literature registry); recount
+  protocol frozen for the 2026-09-12 sweep.
