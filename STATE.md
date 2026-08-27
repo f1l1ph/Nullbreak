@@ -7,6 +7,44 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-38 DONE (2026-08-27, CPU-only, no Docker) — FINITE-T AT T2 DEMAND-SIDE
+SCALES: the demand-vs-ceiling ratio shifts by EXACTLY 0 % at 300 K for every
+T2 family on disk (ρ_req is a classical GR solve, the Ford–Roman A/τ⁴ is the
+vacuum worldline QI — no T in either; anchors reproduce Q-18: lentz +70.4,
+alc +73.4, tov +73.6) — the queue falsifier fires on its "T = 0 proven
+universal" branch, no T2-ceiling recalculation triggered. The member that
+DOES move is the SUPPLY at µm pocket gaps (new pressure machinery, Q-18
+conventions, flat-Au pair + thick-film-regime Ir stack at 0.5/1/5 µm):
+F(300)/F(0) = 0.908/0.830/1.463 (Au; stack within 2 %), p_z ratios
+0.940/0.873/0.901 — below λ_T/2π = 1.215 µm the Drude (Bostrom–Sernelius)
+TE loss REDUCES |F|; the ×1.46 enhancement at 5 µm was F3-audited and is the
+classical material-independent n = 0 TM term (Au pair and Ir stack converge
+to the same |F(300)|), i.e. PURE ENTROPY: internal energy U = F − T dF/dT —
+the T00-like quantity T2 demand is stated in — is +0.7 %/−2.5 %/−92 %, and
+at 5 µm the ambient blackbody bath (6.13e-6 J/m³) is 7.7× the Casimir
+magnitude — a room-T µm pocket is net POSITIVE before any demand accounting.
+RULING (caveat on record): T = 0 is proven universal for demand-vs-ceiling;
+it is NOT universal for any future demand-vs-supply comparison quoted at µm
+pocket scales (use finite-T U there); nm-scale floor numbers 12.64/15.24
+untouched (≤1.8e-5 orders, 2026-08-26 report). η relaxes 3.34 → 2.06 at 5 µm
+(classical d⁻² regime). Script `scripts/t2_finite_temp.py` (`--check` 20
+pins PASS ~2 min: pressure kernel vs −dF/ds 3e-6; T→0 vs Q-18's independent
+pressure integrals 6.9e-6 flat/2.4e-4 stack; gap kernel bit-reproduces
+`e_add` on GL nodes 0.0e+00; classical 20 µm limits 2e-4; ξ-tails 0.0e+00 —
+n_max = 55/28/6 at 0.5/1/5 µm is semiclassical physics, not breakdown);
+artifact `data/artifacts/q38/finite_temp_t2.json`; report
+`data/research/agent_reports/theorist/2026-08-27-q38-finite-temp-t2.md`.
+Verify-briefs corrections: dispatch's "vdb_pocket" has NO on-disk ρ_req/τ
+(S1-B runs 08-28→09-05) — warp_shell_tov substituted from the frozen Q-18
+JSON, re-run part 2 for vdb_pocket when S1-B lands (one-line addition);
+"hour-scale worldtube durations" is wrong (on-disk τ₀ = 1.4e-8–1.8e-7 s);
+"ξ_c ≈ 0.6 keV, 100× higher than nm" is inverted (ξ_c = c/2s ≈ 0.1 eV at
+1 µm). F1–F4 clean (static equilibrium; thermal time ħ/k_BT = 2.5e-14 s ≪
+every τ₀; no QI claim attaches). Queue Q-38 → DONE (queue edit left
+uncommitted — TASK_QUEUE.md carries other sessions' edits, T1-26 precedent).
+Diary `2026-08-27-q38-finite-temp-t2` (`diary/_index.md` dirty/owned
+elsewhere, not indexed).**
+
 **Q-37 (ADHESION) DONE (2026-08-27, CPU-only, no Docker) — SUB-0.7 nm CEILING
 PRICED: a 0.5 nm gap is worth +0.288 orders (u(0.5)/u(0.7) = 1.939, record
 path, t\* re-optimized monotonically) and the gain is systematic-immune (ε
