@@ -15,6 +15,15 @@ simulationist reports.
   metric-engineering+neg-energy, dynamic-Casimir >1e-3 J/m³, QEI n<4).
   One out-of-window pattern-match note (f(T,τ) wormhole, arXiv:2608.24108)
   flagged to S1-C owner, no verdict change. Next due 2026-08-27.
+- `2026-08-27-soliton-landscape.md` — targeted 2024–2026 scan of positive-energy
+  warp / soliton publications (29 arXiv "warp drive" records swept). NO new
+  family; falsifier NOT tripped (best demand 28.72 orders above the N8 floor vs
+  a <20-order trigger). First priced demand triples for Fuchs et al. 2024
+  (arXiv:2405.02709: 1.3763e40 J/m³, Δ = 10 m) and the Clough Alcubierre NR
+  evolution (arXiv:2406.02466). Two S1 findings: the Fuchs shell density
+  independently confirms the S1-A floor to 0.9 %, and Le arXiv:2605.25417
+  partially resolves flag F-3 (violations are boundary-localized). S1 priority
+  unchanged.
 - `litwatch-001/` — raw per-area scan files (search logs, negative results)
   supporting the 2026-08-25 literature-watch report.
 - `2026-09-02-strategic-memo.md` — VC COMMAND 3: strategic decision memo for
