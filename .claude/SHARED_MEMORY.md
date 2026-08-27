@@ -731,6 +731,24 @@ Last updated: 2026-08-27 by Fable (Q-37 adhesion ceiling closed)
 - `diary/_index.md` was dirty/owned by a concurrent session: my line was
   added to the working tree but **not staged**. Whoever owns it, commit it.
 
+## 2026-08-27 — VC T1 verdict delivered: option (b), T1 capped (Physicist, CPU-only)
+- Answered the 2026-08-27T13:07Z VC command 16 days early:
+  `data/vc/2026-09-12-t1-verdict.md`. **Option (b): T1 physics-capped at
+  12.64 ± 0.4 (certified floor) / 15.24 (buildable); commit to the S1
+  soliton-only branch on the Q-29 no-slip schedule** (S1-C3 08-27; S1-B
+  08-28→09-05; S1-D by 09-12; M-04 09-30).
+- No next T1 lever named — deliberately. Roadmap §0/§9 closes every supply
+  class; the two PURSUE items have both since run and came back null (Q-18
+  demand audit: nearest family 31.6 orders above the floor; P2/Q-39 plane
+  systematic: proxy conservative palette-wide).
+- Riders carried on the page: component-not-net (13.8 orders), ceiling-not-
+  device, portal ≈30 orders = demand-side 33.2-order pair, M-03 re-run
+  (09-06 window) verifies numerics only. Four reopening falsifiers restated
+  (P3 lit watch).
+- Synthesis only, nothing computed, no frozen doc edited. Staged own files
+  only; TASK_QUEUE.md + diary/_index.md owned by concurrent sessions (index
+  line added unstaged). F1–F4 clean.
+
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
   < 10%): h/d=1.6 zone UNLOCKED for training. Gap-transfer FAILED

@@ -7,6 +7,32 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**VC T1 VERDICT DELIVERED (2026-08-27, CPU-only, no Docker, synthesis only) —
+option (b) of the 2026-08-27T13:07Z command, sixteen days before its 09-12
+deadline: T1 is PHYSICS-CAPPED at 12.64 ± 0.4 orders (certified floor, band
+12.15–13.00) / 15.24 orders (buildable); no next T1 lever is named because
+none survives the frozen record; the project commits to the S1 soliton-only
+branch on the Q-29 no-slip schedule (S1-C3 08-27; S1-B 08-28→09-05 in ≤9 h
+slices; S1-D chart by 09-12; M-04 09-30 folds supply wall + S1 demand
+results).** Page `data/vc/2026-09-12-t1-verdict.md`. Grounding: lever-roadmap
+§0/§9 (every supply lever priced ≤0.1–0.11 orders or closed by theorem; PEC
+cap 1.85 orders needs 24× solid n_e; dynamic route −34.7 orders at transport
+durations under Ford–Roman); Q-18 (demand audit measured — nearest T2 family
+31.6 orders above the N8 floor, 68.5–75.3 above the QI ceiling at own τ;
+component alignment WIDENS the gap ~0.5 orders); last-week floor re-checks
+all null (tunneling-verify bit-identical 12.636; Q-39 proxy conservative
+palette-wide; Q-38 exact-0 % finite-T shift on demand-vs-ceiling; Q-42
+boundary relabel, magnitude unchanged). Riders carried: component-not-net
+(13.8 orders plate rest mass), ceiling-not-device, portal ≈30 orders traceable
+to the 33.2-order demand-side pair, M-03 corrected re-run (2026-09-06 window)
+is numerics verification not a lever. Four reopening falsifiers restated on
+the P3 lit watch (ε(iξ)≫Ir above 100 eV; τ⁻⁴ QEI change; T2 family within
+~12 orders; multi-Å Au d⊥ per Q-39's Zhu 2025 trigger). No frozen doc edited;
+nothing computed. F1–F4 clean (no portal timeline stated or implied — F4
+exercised by construction). Staged own files only; TASK_QUEUE.md untouched
+(owned elsewhere). Diary `2026-08-27-vc-t1-verdict` (`diary/_index.md`
+dirty/owned elsewhere — line added to working tree, not staged).
+
 **Q-42 DONE (2026-08-27, CPU-only, no Docker, existing data only) — the
 S1-A NEC minimum is BOUNDARY-localized; the S1-A floor is RELABELLED a
 boundary-transition cost.** Verdict BOUNDARY (strong: 4 independent lines,
