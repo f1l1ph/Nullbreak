@@ -7,6 +7,36 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-45 BASELINE DONE (2026-08-27, CPU-only, literature only) — soliton
+landscape window-opening scan: NO new soliton solution, NO S1-A failure
+proof; Q-40 anchors verified as recorded (best demand 7.70e35 J/m³ =
+28.72 orders, Clough–Dietrich–Khan arXiv:2406.02466; 8.7 orders clear of
+the <20-order re-audit trigger; everything else 33 ± 0.4 orders).** No
+warp/soliton paper submitted or revised on arXiv since 2026-08-12
+(coverage complete through the 08-27 announcement: 150 gr-qc + 120 hep-th
+API records + full 08-27 listing batch + abstract-level regex screen +
+revision sweep; INSPIRE agrees, newest 2608.08213). One adjacent item
+flagged, fires nothing: arXiv:2608.24577 (Shirokov, negative-ADM-mass NR
+evolution) — assumes the exotic source, lowers no floor, F2-graded
+not-a-propulsion. Corrections of record: (1) brief's input path was wrong —
+watch scans live under `coordinator/`, not `literature_miner/`; (2)
+"monitor daily for 16 days" replaced by baseline-now + single retrospective
+sweep on 2026-09-12 (arXiv listings are archival — identical information);
+(3) the "|T00_wall| ≥ 1e30 J/m³" trigger arm is non-discriminating under
+either orders-reading (every Q-40 family already satisfies it) — resolved
+per Q-26 precedent into arms A (new portal-class family, non-escalating) /
+B (demand <20 orders escalate, <15 escalate to Filip same day) / C (proof
+S1-A boundary constraint is loose); (4) Einstein-online is outreach-only
+(newest "literature" entry 2005) — dropped as a monitoring source in
+favour of arXiv listings (HTTPS API only; http:// 301s to a 0-byte file
+that mimics "no results"), INSPIRE-HEP, ADS. The 08-26 watch screened
+titles only — recount protocol now mandates abstract-level screening.
+Recount due 2026-09-12 → `data/research/agent_reports/literature_miner/
+2026-09-12-soliton-landscape-recount.md`; frozen protocol (9 verbatim
+queries + newest-hit baselines) in §5 of the baseline report
+`data/research/agent_reports/literature_miner/2026-08-27-soliton-landscape-baseline.md`.
+Queue Q-45 updated (baseline DONE, recount pending). F1–F4 clean.
+
 **VC T1 VERDICT DELIVERED (2026-08-27, CPU-only, no Docker, synthesis only) —
 option (b) of the 2026-08-27T13:07Z command, sixteen days before its 09-12
 deadline: T1 is PHYSICS-CAPPED at 12.64 ± 0.4 orders (certified floor, band
