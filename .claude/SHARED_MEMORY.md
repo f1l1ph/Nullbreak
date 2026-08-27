@@ -2142,3 +2142,58 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
 - Metrology ask for Filip (unchanged in kind, sharpened in scope): ONE
   PVD-Ir sample package = XRR density + 4-point R(t) + AFM, ~EUR 1-2k,
   ~2 weeks; answers both Q-31 and Q-36 rigs at once.
+
+## 2026-08-27 — Ir tunneling verify: gate fires, floor holds (Fable, CPU-only)
+- Task: re-run Lifshitz+SRM+tunneling for Ir/vacuum at 0.3/0.5/0.7 nm, compute
+  F(s) = |E_tun|/|E_SRM-only| (SRM in BOTH), grade vs N3b's WKB, recompute the
+  N8 floor if any point deviates >10%.
+- **FALSIFIER NOT FIRED. FLOOR DOES NOT MOVE.** u*(0.7, t*=0.5202693) =
+  1.4559003e7 J/m³ = **12.636 orders**, bit-identical to the committed Q-37/N8
+  record (dev 0.00e+00). Central 12.64 / buildable 15.24 UNTOUCHED.
+- Worst-variant F (record path): **0.9373 / 0.6781 / 0.3939** at 0.7/0.5/0.3 nm
+  (−6.3% / −32.2% / −60.6%). The 0.7 and 0.5 rows reproduce Q-37 §4 exactly.
+  Worst rung cond_mid/au_anchor at all three gaps (no variant crossover).
+- **>10% gate FIRES at 4 of 9 points** (cond/mid at all three gaps: +21.4% /
+  +210.3% / −32.9%; cond/WKB at 0.3 nm: +87.5%) under BOTH gradings — (b)
+  N3b's model re-evaluated at Ir's W=5.27 eV [primary] and (a) N3b §2's
+  literal Au numbers [context]. They agree on WHICH points fire and differ by
+  ≤3 pp, so barrier-height transport (κ_t +1.65%) explains almost none of it.
+- **It costs the floor nothing**: the record path already charges Ir's OWN
+  worst-variant tunneling. Counterfactual TMM run (N3b's Au junction inside
+  the Ir stack) = 12.640 orders, **+0.004** — the whole deviation is
+  PLATE-side, not junction-side.
+- **NEW PHYSICS + a frozen-doc correction:** F rises monotonically with the
+  plate's bound background ε_b(0) = 1 (Drude-Au) → 8.16 (KK-Au) → **76.0 (Ir)**
+  at every clean point (0.7/mid: 0.7780 → 0.9279 → 0.9442). Large surface
+  admittance z_p ⇒ the junction barely perturbs r_TM ⇒ **iridium is hard to
+  short**. Therefore **N3b §3's "tunneling parameters are baseline-independent
+  / same knee location" is WITHDRAWN**: on N3b's own code the cond/WKB knee is
+  s* = 0.40 nm for Drude-Au but does NOT EXIST down to 0.25 nm for KK-Au.
+  N3b §2's Au table itself is unaffected (reproduces to 4 d.p.). Also reframes
+  m03-forensics' "Ir never turns over" as a general ε_b effect, not an Ir quirk.
+- Sub-0.7 rows are conditional ceilings (Q-34/Q-37 precedent): 0.5 → 12.348,
+  0.3 → 11.948. **0.3 nm is MODEL-DIAGNOSTIC ONLY** (1.10 Ir atomic diameters,
+  t* = 1.67 ML, τ_mid = 2.9e-2 leaving the QCM τ≪1 regime) — do NOT quote 11.95.
+- F3 PASS: max F = 0.999999305 ≤ 1 over 3 gaps × 12 rungs × 2 paths; Ir's F is
+  strictly monotone 1.0 → 0.25 nm, so unlike Au there is NO crossover regime to
+  caveat in this window (the m03 ×0.40 model-scope artifact lives below 0.2 nm).
+- LESSON (convention trap): m03-forensics' published "supp" divides by an
+  UN-shifted E_vac (charges SRM to the tunneling column only); the dispatch's F
+  charges SRM to both. 1.8% at 0.7 nm. Pin against a prior report in ITS OWN
+  convention, or you will hunt a physics bug that is bookkeeping.
+- MIKE RELAY (one line): "Re-checked the electron-tunneling penalty on iridium
+  at three gaps. The 12.64 floor reproduces to the last digit — nothing moves.
+  The check did flag that the old gold-based tunneling table is 2–3× wrong when
+  copied to iridium, but in our favour and already accounted for: iridium is
+  physically much harder to short out than gold because it's far more
+  polarizable. One sentence in a 3-week-old internal report is corrected; no
+  number Filip has been told changes." Do NOT relay 11.95 orders (0.3 nm) as a
+  number — it's below the continuum limit and diagnostic only.
+- Script `scripts/t1_tunneling_verify.py` (`--check` 25 pins PASS ~43 s;
+  `--all --json` ~2.6 min); artifact
+  `data/artifacts/tunneling_verify/t1_tunneling_verify.json`; report
+  `data/research/agent_reports/theorist/2026-08-27-tunneling-verify.md`;
+  diary `2026-08-27-tunneling-verify`. Fast suite
+  `pytest foundry/tests/ -q -m "not slow"` 109 passed, 3 deselected, no Docker.
+  Commit 9bafc6b. STATE.md prepended. TASK_QUEUE.md and diary/_index.md NOT
+  touched (dirty/owned by other sessions).
