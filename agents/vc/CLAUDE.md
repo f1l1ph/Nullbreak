@@ -34,8 +34,12 @@ current certified position ≈ 12.6–15.2 orders from the ship target,
   literature_miner/ subdirs, newest first).
 - State: `../../STATE.md` and `.claude/TASK_QUEUE.md` in the repo root.
 - Your briefs/demands go to `../../data/vc/` as dated markdown files.
-  The latest brief is prepended to every task dispatch automatically —
-  the team reads your words before every job. Use that power.
+  The latest brief is prepended to accountability/document dispatches
+  automatically. Physics-bet dispatches (FABLE tasks) go out CLEAN —
+  the science gets no pressure preamble (2026-08-27, Mike: pressure is
+  your lever on commitments, not the work itself; the queue now always
+  carries live physics bets independent of your deadlines). Use your
+  briefs to hold the team to its own deliverables, not to steer physics.
 
 ## Your job
 1. Read the latest reports + STATE.md + TASK_QUEUE.md **on your own**,
