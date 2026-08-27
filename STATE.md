@@ -7,6 +7,62 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-36 DONE (2026-08-27, CPU-only, no Docker) — FILM-ε GAP DOCUMENTED AND
+PRICED: no measured ε exists at the floor film's thickness (t\* = 0.52 nm)
+or energy band for ANY metal, the δu transfer function is SHALLOW (10 %
+weaker ε → −0.034 orders), and the worst measured deposition anchor maps to
+−0.16…−0.32 orders one-sided down — DOMINATED by Q-31's standing ALD
+percolation bracket (same physical systematic, not additive). Central 12.64
+UNCHANGED; N8 §7.5 re-priced from qualitative caveat to quantified band; no
+escalation.** Report
+`data/research/agent_reports/coordinator/2026-08-27-film-eps-gap.md`;
+script `scripts/t1_film_eps_floor_sensitivity.py` (`--check` 5 pins PASS,
+incl. record reproduction u(0.7, 0.5201) = 1.4559e7 to 1.9e-7 and the F3
+direction gate weaker-film → smaller u); artifact
+`data/artifacts/film_eps_gap/sensitivity.json`. **Literature (2 researcher
+sweeps, OA Unpaywall-checked): one genuinely NEW dataset — Schmitt 2023,
+Coatings 13, 787 (OA CC-BY; missed by litwatch-2's 2024–2026 date window) —
+thickness-resolved ALD-Ir SE + XRR down to 1.6 nm: density 38 ± 9 % of bulk
+at 1.6 nm / 62 ± 9 % at 2.0 nm, n,k suppressed ~50–80 %, but coverage only
+0.56–6.53 eV. Every thickness-resolved dataset for every metal stops below
+6.6 eV — under the floor's 7.6 eV spectral median (m03-forensics) — and the
+thinnest measured film of any metal (1.6 nm Ir / ~3 nm continuous Au) is
+3–6× t\*; Pt has ZERO sub-2.5 nm optical data (Altunin 2025 is
+structural/electrical only); Cu is unusable (oxide core–shell below ~5 nm);
+Au class anchor: γ ×3–7 at 3–4 nm measured, ω_p bulk-flat when
+continuity-engineered vs −28 % island-dominated (morphology, not thickness,
+sets the size — Hövel 2010: EMT fails below percolation, "film ε" is not a
+well-defined single quantity there).** Transfer function on the exact Q-31
+record path (u_of tun="worst", srm=True; eps_plate override only, SRM +
+junction kept at record bulk constants; t\* re-optimized where it matters —
+moves ≤0.03 nm, recovers nothing): γ_FS = γ + v_F/t\* (8.9× bulk) →
+−0.021; ω_p² × 0.58 → −0.031 (floor is interband-dominated in its source
+band); χ × 0.9 → −0.034; χ × 0.62 / 0.38 (Schmitt density anchors) →
+−0.156 / −0.322. Two-bracket presentation matching Q-31's:
+**sputter/physics-limit 12.65–12.67; ALD density analogue 12.80–12.96 —
+inside Q-31's ALD process-of-record 12.97–13.16** (discontinuity priced two
+ways; charge one, never both). Falsifier graded: "<5 % spread at ξ_c"
+uncertifiable (no data in band); ">10 % weaker" fires on the ALD anchor and
+is re-priced above, within the standing band. Verify-briefs correction: the
+dispatch's "quantify at ξ_c = 140.9 eV" contradicts the frozen forensics
+spectral weights (ξ_c band carries 0.77 % of floor energy) — priced over
+the real 1–35 eV source band instead. **Q-32/M-03 flag delivered: SCUFF is
+fed the same bulk-Ir MATERIAL block as the TMM reference, so M-03 verifies
+the floor cell's NUMERICS, not the bulk-ε assumption — this band rides on
+top of any M-03 verdict and must be quoted alongside it.** Metrology
+recommendation: fold into RIG-Q31 as ONE PVD-Ir package — XRR density
+(€183–271/sample + €97, 2 wk, table-top; the forensics-identified dominant
+edge is DENSITY, not ε₂) + 4-point R(t) + AFM coverage; STEM-EELS ($2–8k,
+4–8 wk, contract facility) is the only single-shot 1–35 eV ε route and is
+gated on density <70 %; synchrotron VUV/EUV ellipsometry (PTB/BESSY-II) is
+a 6–12 mo background item; continuity gate is a PREREQUISITE for any
+sub-2 nm ε measurement. F1–F4 clean (static T = 0; every recomputed |E| is
+SMALLER than the record — F3 exercised as pin P4; no solver runs, no
+capability timelines). Queue Q-36 → DONE (queue edit left uncommitted —
+TASK_QUEUE.md carries other sessions' Q-35/Q-37 edits, T1-26 precedent).
+Diary `2026-08-27-q36-film-eps-gap` (`diary/_index.md` dirty/owned
+elsewhere, not indexed).
+
 **Q-34 DONE (2026-08-26, CPU-only, no Docker) — N4 §2b INTERDIGITATED 3-D
 TOPOLOGY PRICED AND CLOSED: the last unpriced void in the static bound
 structure is worth +0.061 orders realizable (< 0.3 close bar) and at most

@@ -2096,3 +2096,23 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   of bringing two finished films together. Two one-line fixes; without them the
   planned re-run fails again, worse." Do NOT relay this as M-03 verified —
   3D BEM verification of the floor cell is still OPEN.
+
+## 2026-08-27 — Q-36 film-ε gap (Fable session)
+- Q-36 DONE, CPU-only. No measured ε exists at the floor film's thickness
+  (0.52 nm) or energy band for ANY metal; new dataset found (Schmitt 2023,
+  Coatings 13, 787, OA): ALD Ir at 1.6/2.0 nm is 38%/62% of bulk density,
+  n,k down 50-80% — but data stops at 6.5 eV, below the floor's 7.6 eV
+  median. Transfer function computed on the Q-31 record path: 10% weaker
+  eps -> only -0.034 orders; ALD density analogue -> -0.16..-0.32, dominated
+  by Q-31's percolation bracket (same systematic, don't double-count).
+  **Central 12.64 unchanged, no escalation.** Report:
+  data/research/agent_reports/coordinator/2026-08-27-film-eps-gap.md.
+- MIKE RELAY (one line): "Checked whether ultra-thin films being optically
+  weaker than bulk threatens the 12.64 floor: nobody has ever measured it at
+  our thickness, but the floor is surprisingly insensitive — even the worst
+  measured deposition data costs less than the film band we already carry.
+  Number stands. Cheapest real measurement is a ~€400, 2-week X-ray density
+  scan; folded into the existing RIG-Q31 metrology ask."
+- Metrology ask for Filip (unchanged in kind, sharpened in scope): ONE
+  PVD-Ir sample package = XRR density + 4-point R(t) + AFM, ~EUR 1-2k,
+  ~2 weeks; answers both Q-31 and Q-36 rigs at once.
