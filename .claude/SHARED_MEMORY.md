@@ -749,6 +749,49 @@ Last updated: 2026-08-27 by Fable (Q-37 adhesion ceiling closed)
   only; TASK_QUEUE.md + diary/_index.md owned by concurrent sessions (index
   line added unstaged). F1–F4 clean.
 
+## 2026-08-27 — N8 volumetric NEC/WEC/DEC grid audit: F3-CLEAN (Physicist, CPU-only)
+- Audited all **87 points** of `data/artifacts/n8/t1_floor_volumetric.json`
+  (72 table + 4 t_star + 3 record + 8 proximity) against every pointwise
+  energy condition its fields support. **All 87 violate WEC, NEC-z, NEC-∥,
+  ρ+p_∥+p_z and DEC — the expected Casimir answer.** Deepest: ρ_cell
+  −1.5945e7, ρ+p_z −8.9417e7 J/m³, both at s=0.7 nm. η_local ∈ [2.049,
+  2.672] grid-wide (vdW 2 … PEC 3, rising with s).
+- **NET (matter+field) ρ > 0 at every point by 13.63–17.39 orders** —
+  reproduces the record's 13.8-order component-not-net rider from scratch
+  (floor cell: field −1.4559e7 vs Ir rest energy +8.6453e20 J/m³).
+- **Anomaly battery A1–A11 clean; 18/18 pins bit-exact (dev 0.00e+00)**,
+  incl. **9 cross-pins against the committed Q-18 artifact**
+  `data/t2_demand/t1_stress_tensor.json` (p_z bit-identical) and the record
+  `u(0.7,0.5203)=1.4559003e7` / `12.6356 orders`. Battery validated by
+  5-fault injection (each fires its gate, exit 1).
+- **VERIFY-BRIEFS: the dispatch's premise was wrong.** The artifact holds
+  **no T_μν and no radial grid** — it is a 2-D (s,t) design table of scalar
+  energy densities; **p_z/p_∥ are stored nowhere** and had to be
+  reconstructed (Q-18 machinery). The radial NEC object that does exist is
+  the T2 one (Q-42 `nec_boundary_vs_bulk.json`).
+- Conventions recorded: artifact stores ρ as a **POSITIVE MAGNITUDE**
+  (ρ = −u); p_∥ follows from EM tracelessness so ρ+2p_∥+p_z ≡ 2ρ is an
+  identity, not a measurement (holds to 3.6e-16); mixed corrected-ρ /
+  local-p_z convention inflates η, so A5 gates on self-consistent η_local
+  (spread on ρ+p_z: 0.00–3.58 %).
+- Two dangerous-looking numbers run down to mundane causes, both graded
+  not-a-result: (1) deepest grid ρ_cell is 9.52 % **deeper** than the record
+  — it is the correction-naive `proximity` row, 1/0.9131 = the SRM+tunneling
+  charge; (2) |ρ|/|ρ_FordRoman(2s/c)| reaches 2.74 > 1 — **not F3**, a PEC
+  cavity exceeds the same Minkowski-vacuum bound by 512π⁴/2160 = 23.09 at
+  every gap; the operative bound is the PEC envelope, and every point sits
+  8×–105× below it.
+- Supply-side note, **not a lever**: |ρ+p_z|/|ρ| = 5.53 (0.742 orders) at the
+  floor cell, but Q-18 measured component alignment as **widening** the
+  demand-vs-supply gap ~0.5 orders. **Central 12.64 / buildable 15.24
+  UNTOUCHED; no frozen doc edited.** 3-D BEM verification of the floor cell
+  remains OPEN (unaffected).
+- Script `scripts/t1_qi_volumetric_audit.py` (~40 s, exit 0/1/2, reusable on
+  any `t1_floor_volumetric`-style artifact, CI-safe); artifact
+  `data/artifacts/n8_qi_audit/qi_volumetric_audit.json`; report
+  `data/research/agent_reports/theorist/2026-08-27-qi-volumetric-audit.md`.
+  Fast suite 109 passed, 3 deselected (no Docker). F1–F4 clean.
+
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
   < 10%): h/d=1.6 zone UNLOCKED for training. Gap-transfer FAILED
