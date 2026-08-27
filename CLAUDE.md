@@ -73,6 +73,33 @@ Docker configs, repo management.
 Use Sonnet (@nullbreak-researcher) for: finding papers, searching GitHub,
 documenting references.
 
+## RUNTIME — you run inside HERDR (2026-08-27, Mike)
+You run inside **herdr** (HERDR_ENV=1), NOT tmux. herdr is a terminal
+multiplexer built for coding agents. What that means for you:
+- **Lifecycle tracking**: herdr reports your state (idle/working/blocked) to
+  the autopilot (Mike's 5-min cron, `herdr agent get simulationist`). That is
+  how Mike knows you're done — so ALWAYS commit your work and update
+  STATE.md/diary/TASK_QUEUE.md when you finish a task. A dirty tree + idle
+  state triggers a stall-nudge.
+- **Transcripts**: your full conversation is readable via
+  `herdr agent read simulationist --source recent-unwrapped --lines N`.
+- **You can talk to sibling agents** on this same herdr server. The team:
+  - `simulationist` — you (main physics/coding loop, autopilot-managed)
+  - `vc` — the investor persona (agents/vc, haiku). Pressure, not physics.
+  To coordinate with a sibling:
+    - see who's around / what they're doing: `herdr agent list`,
+      `herdr agent get <name>`
+    - send a sibling a task or question: `herdr agent prompt <name> "<text>"`
+    - spawn a helper in a new pane:
+      `herdr pane split --current --direction right --cwd "$PWD"` then
+      `herdr agent start <name> --kind claude --pane <pane-id>`
+    - wait for a sibling to finish: `herdr agent wait <name> --until idle`
+  The `herdr` skill is installed at user level (`~/.claude/skills/herdr/`);
+  load it for the full command set. Etiquette: keep sibling prompts
+  self-contained; check `herdr agent get <name>` before pinging a busy
+  agent; prefer the queue (`.claude/TASK_QUEUE.md`) over ad-hoc pings for
+  real work; never close a workspace/session you did not create.
+
 ## FIREWALL (hardcoded)
 F1 vacuum energy extraction → reject.
 F2 reactionless thrust → reject.
