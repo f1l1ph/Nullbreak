@@ -7,6 +7,47 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-39 DONE (2026-08-27, CPU-only, no Docker) — D-PARAMETER PALETTE: the
+rigid ±0.1 nm reflection-plane proxy is CONSERVATIVE for the whole fab
+palette; falsifier fired on its UNIFORM branch, no material-specific bounds
+needed. For |d⊥| = 1 Å, d∥ = 0 the strict (dispersion-free) equivalent rigid
+shift is Au 0.0890 / Ir 0.0842 / Si 0.0816 / SiO₂ 0.0639 nm — all < 0.1, none
+near the ±0.15 trigger (1.5 Å: ≤ 0.134). Uniformity is a THEOREM, pinned
+pointwise (Q2): δ_TM/d⊥ = εk²/[k²(ε+1)+ε(ξ/c)²] ∈ (0,1) for ANY local ε, so
+the proxy upper-bounds the d-parameter band material-independently,
+conditional ONLY on the amplitude class |d⊥| ≲ 1–1.5 Å. Surprises: Au (not
+Ir) is the widest member (⟨w_TM⟩ 0.874 vs 0.825) and keeps most of its band
+under KK dispersion (δ_eq 0.053 vs Ir 0.029 — pure-Drude Au carries its
+energy at low ξ/ω_p), so P2's dispersive ±0.11-order tightening is
+Ir-flavoured and does NOT transfer to Au as-is — the rigid proxy is what
+transfers. Si predicts its own amplitude: hydrodynamic z0 = −β/ω_p = −0.64 Å
+[calc] (ω_p(valence) 16.6 eV = measured EELS plasmon) → δ_eq +0.047 nm,
+one-sided DOWN, gap-flat. SiO₂: the field-wide never-examined local-limit
+default is now PRICED (smallest weight 0.635; < 0.1 nm even at 1.5 Å).
+Literature (researcher sweep): Au is the only palette material with published
+d-parameters — ALP-RPA (Optica 2021) sub-Å below 3 eV supports the working
+bracket DIRECTLY; but Zhu 2025's only broadband measurement reaches −10…−15 Å
+near 2.6–3.5 eV (σ ≈ 5 Å, text-vs-figure sign tension at low ω, unresolved) →
+PRE-REGISTERED REOPENING CONDITION: confirmed multi-Å Au d⊥(iξ) at eV scales
+flips the metals to material-specific bounds (at 3 Å const-d, Au/Ir/Si would
+hit 0.24–0.28 nm equiv). Si/SiO₂: NO d-parameters exist for any
+semiconductor/insulator (2025 roadmap: zero occurrences of
+silicon/semiconductor/insulator in its Feibelman sections). Figshare 13772371
+(numeric Au tables) STILL 403, 3 ways — cheapest closure remains that
+download (P2 §8 flag stands). Central 12.64 / buildable 15.24 UNTOUCHED; no
+frozen doc edited. Script `scripts/t1_q39_dparam_palette.py` (`--check` 10
+pins PASS ~19 s, incl. Q4 bit-exact Ir cross-pin vs the committed P2 artifact
+0.0e+00 and Q0 d=0 == lifshitz_ref 1.5e-16 over 4 materials × 4 gaps);
+artifact `data/artifacts/q39/d_parameter_palette.json`; report
+`data/research/agent_reports/theorist/2026-08-27-q39-d-param-palette.md`.
+Fast suite 237 passed. F1–F4 clean (static T = 0, classical Fresnel only per
+dispatch; |E|-increasing edges are systematics, not levers; spill-out 3 Å
+rows quoted only as reopening trigger levels — outside gradient-expansion
+validity, never physics). Queue Q-39 → DONE (queue edit left uncommitted —
+TASK_QUEUE.md carries other sessions' edits, T1-26 precedent). Diary
+`2026-08-27-q39-d-param-palette` (`diary/_index.md` dirty/owned elsewhere,
+not indexed).**
+
 **Q-38 DONE (2026-08-27, CPU-only, no Docker) — FINITE-T AT T2 DEMAND-SIDE
 SCALES: the demand-vs-ceiling ratio shifts by EXACTLY 0 % at 300 K for every
 T2 family on disk (ρ_req is a classical GR solve, the Ford–Roman A/τ⁴ is the
