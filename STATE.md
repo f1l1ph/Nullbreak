@@ -7,6 +7,47 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-37 (ADHESION) DONE (2026-08-27, CPU-only, no Docker) — SUB-0.7 nm CEILING
+PRICED: a 0.5 nm gap is worth +0.288 orders (u(0.5)/u(0.7) = 1.939, record
+path, t\* re-optimized monotonically) and the gain is systematic-immune (ε
+source band cancels in the ratio to ±0.0004; image-force branch +0.21;
+percolation-constrained t = 1.0/3.1 nm +0.26/+0.22; 3 ML continuity +0.28) —
+the queue falsifier ("≤0.15 → engineering-limited") does NOT fire — but the
+LEVER IS CLOSED ON ITS PREMISE: at 0.5 nm the gap is 1.84 Ir atomic diameters,
+t\* = 0.470 nm = 2.12 ML (deeper below every measured percolation threshold
+than the record's 2.35), and |E_add| = 0.53 % of 2γ_Ir — adhesion is contact
+chemistry, not Casimir, and termination layers that reduce it add ~0.2–0.3 nm
+per surface into the gap. RULING (judgment-call precedent): **the 0.7 nm floor
+is GRANULARITY-limited, not adhesion-limited — adhesion control cannot unlock
+0.5 nm; +0.29 recorded as a conditional ceiling (Q-34 precedent), central
+12.64 UNCHANGED, buildable 15.24 untouched, no escalation.** Tunneling
+validated at 0.5 nm: τ-model regular (τ_wkb 6.8e-6/τ_mid 2.6e-3, all 9
+junction ε finite ≥ 1, no singularities), all variants SUPPRESS (charge −6.3 %
+→ −32.2 % over 0.7 → 0.5 nm, monotone, worst variant cond_mid/au_anchor
+unchanged — no crossover). N8's "image force bites much harder at 0.5"
+quantified for the first time: at FIXED W_eff = 2 eV the charge is gap-flat
+(−46 % both gaps); only gap-scaled ΔW ∝ 1/s (W_eff(0.5) = 0.69 eV [calc],
+QCM-scope-stretched) makes it bite (−54.7 %), and even that branch keeps
++0.21. T_μν audit at 0.5 nm CLEAN (Q-18 machinery): pair η = 2.033 (exact
+−dln|E|/dln s identity to 2e-7), stack η_gap = 2.312, p_∥ > 0, NEC combos
+regular, u/u_PEC-envelope = 4.1e-3 ≪ 1 — NO worldline-QI anomaly, no F3 bug.
+Running exponent 0.7 → 0.5 is s^−1.97 (vs s^−3 naive: +0.44 promised, +0.29
+real — softening is part of the finding). Script
+`scripts/t1_adhesion_ceiling.py` (`--check` 15 pins PASS ~1 min, incl.
+bit-exact record reproduction u(0.7, 0.5203) = 1.4559003e7 and bit-exact
+cross-pins vs the m03-forensics sub-nm sweep); artifact
+`data/artifacts/q37/adhesion_ceiling.json`; report
+`data/research/agent_reports/theorist/2026-08-27-q37-adhesion-floor.md`.
+Verify-briefs: "via lifshitz_ref.py" → record path is
+`t1_floor_volumetric.u_of` (built on it); **TASK_QUEUE.md carries TWO "Task
+Q-37" entries** (S1-D chart BLOCKED — untouched — and this adhesion entry) —
+numbering collision flagged for the queue owner. F1–F4 clean (static T = 0;
+the one |E|-increasing number is graded NOT-buildable — do not relay as
+headroom). Queue adhesion-Q-37 → DONE (queue edit left uncommitted, carries
+other sessions' Q-35/Q-36/Q-38/Q-39 edits, T1-26 precedent). Diary
+`2026-08-27-q37-adhesion-ceiling` (`diary/_index.md` dirty/owned elsewhere,
+not indexed).**
+
 **Q-36 DONE (2026-08-27, CPU-only, no Docker) — FILM-ε GAP DOCUMENTED AND
 PRICED: no measured ε exists at the floor film's thickness (t\* = 0.52 nm)
 or energy band for ANY metal, the δu transfer function is SHALLOW (10 %

@@ -661,8 +661,34 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   data/artifacts/q34/. Dispatch's "N4 §7" citation was garbled (no §7
   exists) — verify-briefs correction in doc §0.
 
+## 2026-08-27 — Q-37 sub-0.7 nm adhesion ceiling priced & CLOSED (Fable, CPU-only)
+- Priced what adhesion engineering could buy below the 0.7 nm floor on the
+  exact record path: u(0.5)/u(0.7) = 1.939 = +0.288 orders, and the gain
+  survives every standing systematic (ε band cancels in the ratio; image-force
+  branch +0.21; percolation-constrained films +0.22…0.26; continuity +0.28).
+- Lever CLOSED on its premise, not its ratio: at 0.5 nm the gap is 1.84 Ir
+  atomic diameters and the optimal film is 2.12 ML (deeper sub-percolation
+  than the record's 2.35 ML); Casimir energy is 0.53 % of 2γ_Ir. The 0.7 nm
+  floor is GRANULARITY-limited, not adhesion-limited — surface chemistry that
+  reduces adhesion adds ~0.2–0.3 nm of atoms per surface into a 0.5 nm gap
+  (self-defeating, Q-34 zero-volume-walls precedent). 12.64 unchanged.
+- MIKE relay: "Checked whether adhesion-control tricks could shrink the gap
+  below 0.7 nm and buy more density. On paper a 0.5 nm gap is worth ~2× (0.29
+  orders) and that number is unusually robust — but the gap itself can't
+  exist: it's under two atoms wide and the required film is thinner than any
+  metal film ever measured continuous. Floor stands at 12.64; nothing to
+  fund." Do NOT relay +0.29 as available headroom — it's a conditional
+  ceiling on a gap that granularity forbids, same grading as Q-34's +0.469.
+- Script scripts/t1_adhesion_ceiling.py (--check 15 pins, bit-exact vs record
+  + m03-forensics sweep); artifact data/artifacts/q37/adhesion_ceiling.json;
+  report data/research/agent_reports/theorist/2026-08-27-q37-adhesion-floor.md.
+- FLAG for queue owner: TASK_QUEUE.md has TWO "Task Q-37" headings (S1-D
+  crossing chart, BLOCKED, untouched — and this adhesion task, now DONE).
+  Renumber the S1-D one (suggest Q-40) before it dispatches in the 09-06
+  window, or its DONE-marking will collide.
+
 ---
-Last updated: 2026-08-26 by Fable (Q-34 interdigitated void closed)
+Last updated: 2026-08-27 by Fable (Q-37 adhesion ceiling closed)
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
