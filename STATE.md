@@ -7,6 +7,37 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-42 DONE (2026-08-27, CPU-only, no Docker, existing data only) — the
+S1-A NEC minimum is BOUNDARY-localized; the S1-A floor is RELABELLED a
+boundary-transition cost.** Verdict BOUNDARY (strong: 4 independent lines,
+0 dissenting). The extremum sits at the OUTER shell surface R2 —
+d_edge/Rthick = 0.131 / 0.106 at Ns 25/33, 0.61–0.63 Rthick from the wall
+midpoint, in a half-depth layer Δ/Rthick = 0.042 / 0.060 that is sub-cell
+(Δ/dx = 0.20 / 0.38). Payload-interior "bulk" is structurally impossible
+for this family (flat interior + vacuum exterior ⇒ T_μν ≡ 0, every EC
+exactly saturated), and the floor is decoupled from the matter:
+d log|nec_min|/d log M = **−0.218** at fixed geometry while
+d log|T00_min|/d log M = +1.497 (8.8× mass scan). Grid behaviour is a
+distributional SURFACE violation: |nec_min| converges (18 % over 2×
+refinement) while ∫E_neg ∝ dx^0.94 and |T00_min| ∝ dx^−1.17. **Number of
+record UNCHANGED: 1.3638e40 J/m³ ≈ 33.0 orders above the N8 supply floor —
+now described as a boundary-transition cost, not a bulk negative-energy
+requirement** (per Q-40 / Le arXiv:2605.25417). Re-aims the T2 lever list at
+surface/interface knobs (smoothFactor, ρ/ρ′ continuity at R2, Rbuff/σ ramp)
+and away from shell mass — which is why Q-27's mass axis was never the right
+lever. Data gap found and fixed on paper: `ignition/driver.py` computes
+`min_cell_radius`/`t00_half_cells` but `scripts/t2_boundary_map.py` (~L197)
+drops both before `evals.jsonl`; a 2-line logger addition makes this a
+direct measurement next campaign at zero solver cost. Ledger: 135/168 evals
+usable, **33 null `nec_min`** (16 TimeoutExpired, 15 RuntimeError
+`no JSON payload`, **2 TypeError** — the known harness null-guard bug,
+reproduced). F-3 CLEAN (0/135 evals with `nec_min ≥ 0`; no verify-required,
+no violation reduced). Script `scripts/t2_nec_boundary_vs_bulk.py`;
+artifact `data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json`;
+report `data/research/agent_reports/theorist/2026-08-27-q42-nec-boundary-vs-bulk.md`.
+Diary `2026-08-27-q42-nec-boundary-vs-bulk` (`diary/_index.md` dirty/owned
+elsewhere — line added to the working tree, not staged).
+
 **TUNNELING-VERIFY DONE (2026-08-27, CPU-only, no Docker) — Ir/vacuum
 suppression F(s) = |E_tun|/|E_SRM-only| re-run at 0.3/0.5/0.7 nm. FALSIFIER
 NOT FIRED, FLOOR DOES NOT MOVE: u*(0.7, t*=0.5202693) = 1.4559003e7 J/m³ =
@@ -527,6 +558,10 @@ bound (G1 PASS vs campaign-1 1.43e40), then monotonically WORSE —
 majority 6.55e27) — inside the pre-computed Buchdahl/causal-Γ window
 7.0–7.8e27 kg (prereg §3). Extension gain: **zero orders**; global S1-A
 floor stands at 1.36e40 J/m³ ≈ 33.0 orders above the N8 supply floor.
+**[Q-42 relabel, 2026-08-27] That floor is a BOUNDARY-TRANSITION COST —
+the energy-condition price of the shell's outer surface R2, not a bulk
+negative-energy density filling the wall** (magnitude unchanged; see the
+Q-42 block at the top of this file).
 Fitter INCONCLUSIVE (the lever rises; asymptote CI unbounded) → verdict of
 record **BOUNDED** per F-A3's raw-magnitude rule. **P4 MISS = the finding:
 winner Γ migrates 2.26→2.61→3.04→3.43 with mass — the TOV-mass and

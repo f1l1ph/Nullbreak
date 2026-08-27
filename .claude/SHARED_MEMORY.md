@@ -690,6 +690,47 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 ---
 Last updated: 2026-08-27 by Fable (Q-37 adhesion ceiling closed)
 
+## 2026-08-27 — Q-42 S1-A nec_min BOUNDARY-localized (Physicist, CPU-only)
+- **Verdict BOUNDARY (strong, 4 lines, 0 dissenting) → the S1-A floor is
+  RELABELLED a boundary-transition cost.** Magnitude untouched: 1.3638e40
+  J/m³ ≈ 33.0 orders above the N8 supply floor. Per Q-40 / Le
+  arXiv:2605.25417.
+- Extremum sits at the **outer** shell surface R2: d_edge/Rthick =
+  0.131 / 0.106 (Ns 25/33), 0.61–0.63 Rthick from the wall midpoint,
+  half-depth layer Δ/Rthick = 0.042 / 0.060 and sub-cell (Δ/dx = 0.20/0.38).
+- Payload-interior "bulk" is **structurally impossible** for this family:
+  flat interior (M(r<R1)=0, constant shift = boosted Minkowski) + vacuum
+  Schwarzschild exterior ⇒ T_μν ≡ 0, every EC exactly saturated. The real
+  question was edge vs wall-filling.
+- Matter-decoupled: d log|nec_min|/d log M = **−0.218** at fixed geometry
+  over an 8.8× mass scan, while d log|T00_min|/d log M = +1.497.
+- Distributional **surface** violation: |nec_min| converges (18 % over 2×
+  refinement) while ∫E_neg ∝ dx^0.94 and |T00_min| ∝ dx^−1.17.
+- **LESSON / harness bug for the owner:** `ignition/driver.py` computes
+  `min_cell_radius` + `t00_half_cells` (and `_package_result` returns them),
+  but `scripts/t2_boundary_map.py` (~L197) drops both before `evals.jsonl`.
+  That is why this took four indirect routes instead of one lookup. 2-line
+  fix in the report §0 — zero solver cost, makes Q-42 a direct measurement
+  next campaign.
+- **LESSON / provenance trap:** `scripts/t2_demand_vs_ceiling.py` attributes
+  the `qi_winners_eval.json` `warp_shell_tov` row to `util30-seed4`. It is
+  `qi-seed1` (nec_min matches to 0.03 %; `docs/preprint/addendum-qi.md`
+  confirms the Δ values). The two candidates differ by R2 = 9.37 vs 12.34 m
+  — enough to flip the verdict. Always pin the winner before using r_min.
+- Ledger: 135/168 evals usable, 33 null `nec_min` (16 TimeoutExpired,
+  15 RuntimeError `no JSON payload`, 2 TypeError = the known null-guard bug,
+  reproduced). F-3 CLEAN (0/135 with `nec_min ≥ 0`).
+- Re-aims T2 levers at surface/interface knobs (smoothFactor, ρ/ρ′
+  continuity at R2, Rbuff/σ ramp placement) and away from shell mass —
+  explains after the fact why Q-27's mass axis was never the right lever.
+- Script `scripts/t2_nec_boundary_vs_bulk.py`; artifact
+  `data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json`
+  (gitignored per `data/t2_search/*`, regenerate in ~1 s); report
+  `data/research/agent_reports/theorist/2026-08-27-q42-nec-boundary-vs-bulk.md`;
+  diary `2026-08-27-q42-nec-boundary-vs-bulk`.
+- `diary/_index.md` was dirty/owned by a concurrent session: my line was
+  added to the working tree but **not staged**. Whoever owns it, commit it.
+
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%
   < 10%): h/d=1.6 zone UNLOCKED for training. Gap-transfer FAILED
