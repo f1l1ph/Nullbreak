@@ -7,6 +7,72 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**IR ULTRATHIN-FILM ε AUDIT DONE (2026-08-27, CPU-only, no Docker) — bulk Ir
+ε(iξ) does NOT extrapolate to the N8 floor's t\* = 0.5201 nm (2.346 ML)
+film. Risk is ONE-SIDED DOWN (floor can only get shallower); the ">10 %
+ε₂ divergence" branch FIRES. Central 12.64 UNCHANGED (precedent P2/Q-31/Q-36
+— bands move, centrals don't); no escalation.** Two record changes.
+(1) **Correction of a logged input:** Q-36 and the comment block of
+`scripts/t1_film_eps_floor_sensitivity.py` record Schmitt 2023 (Coatings 13,
+787) as "62 ± 9 % of bulk density at 2.0 nm". Primary Table 1 reads
+4.1 ± 2.0 g/cm³ = **18 ± 9 %** (ρ₀ = 22.562, Arblaster 2010); the 1.6 nm
+anchor 8.5 ± 2.0 = 37.7 ± 8.9 % is correct as recorded. Re-run on the exact
+Q-31/Q-36 record path, the ALD-density-analogue bracket moves **12.80–12.96
+→ 12.97–13.23** central (12.89–13.49 on ±1σ). That top edge pokes +0.07
+orders past Q-31's ALD process-of-record bracket (13.16), so Q-36's "wholly
+dominated by Q-31" is now only marginally true; still inside Q-31's full
+ladder (worst rung 13.490) and +0.27 orders on a band edge is under the
+0.5-order escalation bar (Q-34). Sputter/physics-limit bracket 12.65–12.67
+and the shallow transfer function (χ×0.9 → −0.034) are UNCHANGED.
+(2) **New sub-1 nm physics that no ε-scaling can carry:** Paul et al. 2023,
+ACS AMI `10.1021/acsami.2c22590` (green OA arXiv:2212.08435, full text read)
+— ALD Ir/Al₂O₃, Ir sublayers 0.1–7.6 nm. XPS: 0.9 nm Ir is **68 % metallic /
+32 % oxidic**, ~1–2 ML consumed per interface; at 0.1 nm the Ir is entirely
+Al–O–Ir–O–Al. Their conclusion: metallic Ir "starting from about 1 nm". At
+2.346 ML the two interfacial shells (2–4 ML) meet — **zero metallic core**.
+Process-scoped caveat recorded (thermal ALD, O₂ co-reactant, oxide
+neighbours ≠ PVD Ir/vacuum); what transfers is the counting argument — at
+2.35 ML there is no bulk-coordinated Ir atom, and Ir's ε(iξ) over the floor's
+1–35 eV source band is 5d-interband, i.e. a bulk-band quantity. Both Ir
+papers also report EMA (MG/BG) **failing** on their own Ir systems, with
+Paul's best-fit Ir volume fraction *below* the true one — same one-sided-down
+sign. New independent Ir rung: Paul's optical insulator-to-metal transition
+at 2–4 nm maps to 12.84–13.07 on the Q-31 ladder — corroborating, not
+escalating. Counter-evidence recorded honestly: Paul's XRR/HRTEM/STM show
+**layer-by-layer** growth (97 % coverage at 4 cycles), so sub-nm geometric
+continuity is achievable — but the same paper's XPS says those layers are
+O–Ir–O, not metallic. Continuous ≠ metallic.
+**Literature 2024–26: EMPTY.** No STEM-EELS, valence-EELS, thickness-resolved
+XAS or ellipsometry exists for sputtered/evaporated Ir below 2 nm at any
+energy; arXiv full text `iridium AND "electron energy loss"` returns **zero**
+records. ≥40.7 % of the floor's energy sits above 10 eV where no
+thickness-resolved data exists for ANY metal; the only Ir thickness series
+(SE 190–980 nm = 1.27–6.53 eV) stops below the floor's 7.6 eV median.
+**RIG-Q31-B FILED — STEM-EELS UPGRADED from contingent to PRIMARY.** Q-36
+gated STEM-EELS on "XRR density < 70 % bulk"; that gate is now
+literature-pre-satisfied (18–38 % at 1.6–2.0 nm), so another density
+measurement confirms a known deficit while the ε it implies spans 0.6 orders.
+Ask: PVD Ir on amorphous SiO₂, 0.3–5 nm series, in-situ capped —
+monochromated low-loss STEM-EELS → KK → ε(ω) 0–50 eV (~$2–8k/sample, 4–8 wk)
+as the primary; XRR + 4-pt R(t) + AFM retained as context; plan-view HAADF
+for continuity. Pre-registered escalation: a *measured* PVD-Ir ε(iξ) putting
+the floor beyond **13.14** escalates to Filip; the literature ladder alone
+does not (13.23 rests on an ALD-nanoparticle density proxy extrapolated 4× in
+thickness, 5× in energy). RIG-Q31 (R(t) continuity gate) unchanged;
+RIG-Q31-B is its promoted spectroscopic half; RIG-P2 is a different axis
+(surface, not film) — do not sum their bands. Report
+`data/research/agent_reports/literature_miner/2026-09-12-ir-ultrathin-film-audit.md`
+(brief-specified filename; work date 2026-08-27); script
+`scripts/t1_ir_film_eps_audit.py` (`--check` 6 pins PASS incl. record
+reproduction to 1.9e-7 and the non-monotonic-XRR flag; `--all` 155 s);
+artifact `data/artifacts/ir_film_eps_audit/audit.json`. Q-32/M-03 flag
+carried forward: SCUFF is fed the same bulk-Ir MATERIAL block as the TMM
+reference, so M-03 verifies floor-cell numerics, not the bulk-ε assumption —
+this band rides on top of any M-03 verdict. F1–F4 clean (static T = 0
+Casimir; every recomputed |u| SMALLER than the record — F3 exercised as pins
+A5/A6; no solver runs). `SHARED_MEMORY.md` and `TASK_QUEUE.md` were dirty
+from concurrent sessions and were NOT touched (T1-26 precedent).
+
 **Q-45 BASELINE DONE (2026-08-27, CPU-only, literature only) — soliton
 landscape window-opening scan: NO new soliton solution, NO S1-A failure
 proof; Q-40 anchors verified as recorded (best demand 7.70e35 J/m³ =

@@ -1,0 +1,128 @@
+{
+ "s_nm": 0.7,
+ "t_nm": 0.5201,
+ "u_record": 14559000.0,
+ "rho_bulk_ir_g_cm3": 22.562,
+ "source": "Schmitt 2023 Coatings 13,787 Table 1 (arXiv:2210.05369); Paul 2023 ACS AMI (arXiv:2212.08435) XPS",
+ "path": "u_of(0.7, t, tun='worst', srm=True), eps_plate override only",
+ "rows": [
+  {
+   "name": "record",
+   "u_fixed_t": 14559002.741273789,
+   "d_orders_fixed_t": 8.177209750925518e-08
+  },
+  {
+   "name": "schmitt23_30cyc_1.6nm_central_chi_x0.377",
+   "u_fixed_t": 6885332.400160698,
+   "d_orders_fixed_t": -0.3252066346924154,
+   "t_star_nm": 0.5473748164452763,
+   "u_reopt": 6890473.386315233,
+   "d_orders_reopt": -0.32488248639115275
+  },
+  {
+   "name": "schmitt23_30cyc_1.6nm_minus1s_chi_x0.288",
+   "u_fixed_t": 5544874.157167354,
+   "d_orders_fixed_t": -0.4192398519010736
+  },
+  {
+   "name": "schmitt23_30cyc_1.6nm_plus1s_chi_x0.465",
+   "u_fixed_t": 8136190.811840442,
+   "d_orders_fixed_t": -0.25271042082556316
+  },
+  {
+   "name": "schmitt23_45cyc_2.0nm_central_chi_x0.182",
+   "u_fixed_t": 3768021.871343969,
+   "d_orders_fixed_t": -0.5870181310604908,
+   "t_star_nm": 0.5755069993339612,
+   "u_reopt": 3779703.023942636,
+   "d_orders_reopt": -0.5856738679251579
+  },
+  {
+   "name": "schmitt23_45cyc_2.0nm_minus1s_chi_x0.093",
+   "u_fixed_t": 2057023.4219109102,
+   "d_orders_fixed_t": -0.8498923092995079
+  },
+  {
+   "name": "schmitt23_45cyc_2.0nm_plus1s_chi_x0.270",
+   "u_fixed_t": 5263420.023746168,
+   "d_orders_fixed_t": -0.441863517701754
+  },
+  {
+   "name": "schmitt23_60cyc_3.0nm_central_chi_x0.523",
+   "u_fixed_t": 8911038.467468176,
+   "d_orders_fixed_t": -0.21320322758607932,
+   "t_star_nm": 0.537413795976948,
+   "u_reopt": 8913734.32349653,
+   "d_orders_reopt": -0.21307186036813194
+  },
+  {
+   "name": "schmitt23_60cyc_3.0nm_minus1s_chi_x0.479",
+   "u_fixed_t": 8317443.615633954,
+   "d_orders_fixed_t": -0.24314168058811125
+  },
+  {
+   "name": "schmitt23_60cyc_3.0nm_plus1s_chi_x0.567",
+   "u_fixed_t": 9489587.843920989,
+   "d_orders_fixed_t": -0.18588419567276415
+  },
+  {
+   "name": "schmitt23_75cyc_4.0nm_central_chi_x0.798",
+   "u_fixed_t": 12301350.486265993,
+   "d_orders_fixed_t": -0.07317875357623987
+  },
+  {
+   "name": "schmitt23_75cyc_4.0nm_minus1s_chi_x0.753",
+   "u_fixed_t": 11782876.089434508,
+   "d_orders_fixed_t": -0.09188023543824886
+  },
+  {
+   "name": "schmitt23_75cyc_4.0nm_plus1s_chi_x0.842",
+   "u_fixed_t": 12810713.10458886,
+   "d_orders_fixed_t": -0.055558240742393225
+  },
+  {
+   "name": "schmitt23_100cyc_5.7nm_central_chi_x0.891",
+   "u_fixed_t": 13361162.606273519,
+   "d_orders_fixed_t": -0.037287296613883456
+  },
+  {
+   "name": "schmitt23_100cyc_5.7nm_minus1s_chi_x0.869",
+   "u_fixed_t": 13112195.54373196,
+   "d_orders_fixed_t": -0.04545612873893914
+  },
+  {
+   "name": "schmitt23_100cyc_5.7nm_plus1s_chi_x0.913",
+   "u_fixed_t": 13608132.446868906,
+   "d_orders_fixed_t": -0.029333018456274076
+  },
+  {
+   "name": "schmitt23_150cyc_8.7nm_central_chi_x0.997",
+   "u_fixed_t": 14529380.308937175,
+   "d_orders_fixed_t": -0.0008844543899389668
+  },
+  {
+   "name": "schmitt23_150cyc_8.7nm_minus1s_chi_x0.975",
+   "u_fixed_t": 14289500.48080843,
+   "d_orders_fixed_t": -0.008114498644973328
+  },
+  {
+   "name": "schmitt23_150cyc_8.7nm_plus1s_chi_x1.000",
+   "u_fixed_t": 14559002.741273787,
+   "d_orders_fixed_t": 8.177209750925518e-08
+  },
+  {
+   "name": "paul23_xps_metallic_0.9nm_chi_x0.680",
+   "u_fixed_t": 10901495.905047491,
+   "d_orders_fixed_t": -0.1256454500455092,
+   "t_star_nm": 0.5301876080775231,
+   "u_reopt": 10902625.191973645,
+   "d_orders_reopt": -0.12560046377169698
+  },
+  {
+   "name": "q36_superseded_chi_x0.620",
+   "u_fixed_t": 10159493.358273176,
+   "d_orders_fixed_t": -0.15625949529103653
+  }
+ ],
+ "wall_s": 154.6
+}

@@ -23,6 +23,17 @@ to the coordinator / theorist / simulationist reports.
   measured-continuous film costs +0.05…+0.84 orders at the record gap.
   Central number of record UNCHANGED, film systematic re-priced. Flags
   RIG-Q31 (R(t) on sputtered/evaporated Ir — no such measurement exists).
+- `2026-09-12-ir-ultrathin-film-audit.md` — Ir ultrathin-film ε audit (work
+  date 2026-08-27; brief-specified filename). VERDICT: bulk Ir ε(iξ) does
+  NOT extrapolate to the N8 floor's 0.52 nm (2.35 ML) film — one-sided-DOWN
+  risk, >10 % ε₂-divergence branch FIRES (measured ALD Ir is 18–38 % of bulk
+  density at 1.6–2.0 nm). Corrects a logged Q-36 input (Schmitt 2023's 2.0 nm
+  density is 18 ± 9 %, not 62 ± 9 %) → ALD-analogue bracket 12.80–12.96 →
+  12.97–13.23 central. New direct sub-1 nm evidence: Paul 2023 (ACS AMI,
+  arXiv:2212.08435) XPS — 0.9 nm ALD Ir is only 68 % metallic, 1–2 ML
+  oxidised per interface; metallic Ir "starts from about 1 nm". Central
+  12.64 UNCHANGED. 2024–26 STEM-EELS/XAS sweep on <2 nm PVD Ir: EMPTY →
+  RIG-Q31-B filed (STEM-EELS promoted to primary).
 - `2026-08-27-soliton-landscape-baseline.md` — Q-45 window-opening baseline
   (window 2026-08-27 → 09-12). NEGATIVE RESULT: no warp/soliton paper
   submitted or revised on arXiv since 2026-08-12 (coverage complete through
