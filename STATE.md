@@ -7,6 +7,51 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**TUNNELING-VERIFY DONE (2026-08-27, CPU-only, no Docker) — Ir/vacuum
+suppression F(s) = |E_tun|/|E_SRM-only| re-run at 0.3/0.5/0.7 nm. FALSIFIER
+NOT FIRED, FLOOR DOES NOT MOVE: u*(0.7, t*=0.5202693) = 1.4559003e7 J/m³ =
+**12.636 orders**, bit-identical to the committed Q-37/N8 record (dev
+0.00e+00, tol 1e-6). Worst-variant F (record path, SRM in both num+denom):
+**0.9373 / 0.6781 / 0.3939** at 0.7/0.5/0.3 nm (= −6.3 % / −32.2 % / −60.6 %;
+the 0.7 and 0.5 rows reproduce Q-37 §4 exactly). Flat-SRM path 0.9442 /
+0.6936 / 0.4310; forensics-convention path 0.9395 / 0.7353 / 0.4569 (pub.
+0.940/0.735/0.457 ✓). Worst rung cond_mid/au_anchor at all three gaps, no
+variant crossover. **The >10 % gate FIRES at 4 of 9 graded points**
+(cond/mid at all three gaps: +21.4 % / +210.3 % / −32.9 %; cond/WKB at
+0.3 nm: +87.5 %) under BOTH gradings — (b) N3b's model re-evaluated at Ir's
+W = 5.27 eV [primary, ruled per dispatch] and (a) N3b §2's literal Au numbers
+[context]; the two agree on which points fire and differ by ≤ 3 pp, i.e. the
+barrier-height transport (κ_t +1.65 %) explains almost none of it. **It fires
+for a reason that costs the floor nothing:** N3b's table is Au-specific and
+the record already charges Ir's OWN tunneling. Counterfactual TMM run
+(N3b's Au junction inside the Ir stack) = 12.640 orders, **+0.004** — the
+entire deviation is PLATE-side, not junction-side. MECHANISM + a correction
+to a frozen doc: F rises monotonically with the plate's bound background
+ε_b(0) = 1 (Drude-Au) → 8.16 (KK-Au) → **76.0 (Ir)** at every clean point
+(0.7/mid: 0.7780 → 0.9279 → 0.9442), because large surface admittance z_p
+makes the junction's perturbation to r_TM small — **iridium is hard to
+short**. Consequently **N3b §3's "tunneling parameters are
+baseline-independent / same knee location" is WITHDRAWN**: on N3b's own code
+the cond/WKB knee is s* = 0.40 nm for Drude-Au but does NOT EXIST down to
+0.25 nm for KK-Au. N3b §2's Au table itself is unaffected (reproduces to
+4 d.p., pin P4). Also explains m03-forensics' "Ir never turns over" as a
+general ε_b effect, not an Ir quirk. Sub-0.7 rows stay conditional ceilings
+(Q-34/Q-37 precedent): 0.5 nm → 12.348, 0.3 nm → 11.948 — **0.3 nm is
+model-diagnostic ONLY (1.10 Ir atomic diameters, t* = 1.67 ML, τ_mid = 2.9e-2
+leaving the QCM τ≪1 regime); do not quote 11.95.** F3 PASS: max F =
+0.999999305 ≤ 1 over 3 gaps × 12 rungs × 2 paths, zero |E|-increasing points;
+Ir's F is strictly monotone 1.0 → 0.25 nm so the Au crossover caveat never
+applies here (the m03 ×0.40 model-scope artifact lives below 0.2 nm and is
+excluded by granularity first). Script `scripts/t1_tunneling_verify.py`
+(`--check` 25 pins PASS ~43 s incl. bit-exact N8/Q-37 record pins and the
+m03-forensics + N3b §2 cross-pins; `--all --json` ~2.6 min); artifact
+`data/artifacts/tunneling_verify/t1_tunneling_verify.json`; report
+`data/research/agent_reports/theorist/2026-08-27-tunneling-verify.md`. Fast
+suite `pytest foundry/tests/ -q -m "not slow"` 109 passed, 3 deselected (no
+Docker). Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited, no
+committed `--check` gate touched. Diary `2026-08-27-tunneling-verify`
+(`diary/_index.md` dirty/owned elsewhere, not indexed).**
+
 **Q-39 DONE (2026-08-27, CPU-only, no Docker) — D-PARAMETER PALETTE: the
 rigid ±0.1 nm reflection-plane proxy is CONSERVATIVE for the whole fab
 palette; falsifier fired on its UNIFORM branch, no material-specific bounds
