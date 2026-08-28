@@ -7,6 +7,112 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-62 FM-PROXIMITY HYPOTHESIS IS A CLEAN NULL (2026-08-29, CPU-only, no
+Docker, Opus agent) — AN Ir/Fe BILAYER NEAR T_C IS −0.131 ORDERS AT 0.7 nm (A
+26 % LOSS); THE PRE-REGISTERED +0.05 GATE DID NOT FIRE AND NO SCUFF-EM POINT
+WAS DESIGNED.** The hypothesis loses three independent ways, and each is worth
+keeping. **(1) The brief's own method is refused up front**: "estimate ε_eff
+for Ir/Fe at T_C using published χ(T) and the Lorentz mixing rule" routes a
+MAGNETIC susceptibility into an ELECTRIC permittivity — χ_mag lives in
+μ = 1+χ_mag, Lorentz–Lorenz homogenises *dielectric* constituents, and the T_C
+divergence of χ is a q→0, ω→0 phenomenon while the 0.7 nm integral has its
+median at 7.58 eV (9–11 decades away). So the χ(T_C) story is ALREADY PRICED by
+the frozen μ≠1 verdict. **μ re-anchored at 0.7 nm with two NEW results the
+frozen 2026-08-03 report did not have: an FMR SUM-RULE bound (all FM spectral
+weight sits below ω_M = γ·4πM_s = 60.2 GHz ⇒ μ(iξ)−1 ≤ (ω_M/ξ)² = 1.08e−09 at
+ξ_med, 3.12e−12 at 141 eV — two orders tighter than the 5 nm number, and with
+no fitted oscillator), and the CRITICAL-SLOWING-DOWN SIGN ARGUMENT (the high-ξ
+tail invariant is F·ω₀², not F; near T_C χ~F diverges but ω₀ collapses at least
+as fast, so APPROACHING T_C MAKES THE μ CHANNEL WEAKER — the χ×100-with-slowing
+row is smaller than the plain FMR row).** The n=0 classical Matsubara term —
+the ONLY full-strength μ(0) entry point, per **Banishev, Klimchitskaya,
+Mostepanenko & Mohideen, PRL 110, 137401 (2013)** (the actual Ni-sphere/Ni-plate
+Casimir experiment: *"As μ(iξ) can be large only at ξ < 10⁵−10⁹ Hz, its entire
+contribution to the Lifshitz formula is through the zero Matsubara frequency";
+"for all l ≥ 1 at T = 300 K, μ_l = 1"*) — carries **1.600e−04** of |E| at
+0.7 nm/300 K, so turning its TE part fully on (more than μ(0)=∞ can do) is
+**≤ +6.95e−05 orders**. **(2) THE GEOMETRY TAX NOBODY HAD PRICED — the largest
+number in the report.** Any FM-proximity effect needs Fe at the GAP-FACING
+surface, and at 0.7 nm the Casimir integral is a surface probe, so the
+hypothesis necessarily replaces Ir with Fe where it matters. **New repo asset:
+a screen-grade Fe ε(iξ)** (`data/materials/fe/`, identical recipe to the
+committed W row: Ordal 1988 far-IR + Werner 2009 REELS + Henke; f-sum
+n_eff = 25.51 vs Z = 26 = **0.981**, BETTER closure than Ir's 0.87; independent
+Johnson & Christy 1974 cross-check median ratio **0.948**). Flat pairs at
+s = 0.700 nm: **Ir|Ir 2.7775e−02 J/m² (2.20 % of PEC) vs Fe|Fe 2.0093e−02
+(1.59 %) = −0.1406 orders** (−0.1404 like-for-like, both screen-grade — the
+penalty is physics, not model mismatch). **The Fe(t)-on-Ir bilayer scan is
+MONOTONE DECREASING (t = 0.1/0.5/1/5 nm → −0.0148/−0.0449/−0.0583/−0.0713), so
+the OPTIMAL Fe THICKNESS IS ZERO** — subtask 3's "optimize the Fe thickness"
+answers *remove the Fe*, and even 0.1 nm costs 30 % of the whole gate budget.
+Fe's f-sum is better than Ir's and it still loses because **Ir's 5d/4f strength
+sits in 10–35 eV where sensitivity peaks (S = 0.352) while Fe's 3d weight sits
+at 0–8 eV (S = 0.114)** — where the strength is beats how much there is.
+**(3) NEW SECOND-MOMENT THEOREM, and it is transferable.** ε(iξ)−1 =
+(2/π)[M₀/ξ² − M₂/ξ⁴ + …] and the f-sum rule FIXES M₀, so any *redistribution*
+of spectral weight over a width a well below ξ moves ε(iξ) only at relative
+order (a/ξ)² — **1.7 % at a = 1 eV, ξ_med = 7.58 eV**. Consequence: a **FULL
+2 eV Stoner collapse buys +0.00081 orders** (4 eV, i.e. 2× the real splitting,
+buys +0.00205), computed with an exactly f-sum-conserving KERNEL form (gate G8
+deviation **0.00e+00**; gate G9 second-moment law measured/predicted 0.9824).
+**This is the SAME (ω₀/ξ)² structure that killed the μ channel, now appearing
+on the ELECTRIC side: the 0.7 nm Casimir integral is a MOMENT probe and magnetic
+ordering conserves exactly the moment it would need to move.** Legitimate
+T_C-adjacent electric effects, all priced: **C1 spin-disorder (de Gennes–Friedel)
+resistivity γ×10 → −0.01221 orders (WRONG SIGN — the one mechanism that genuinely
+peaks at T_C hurts); C2 exchange-splitting redistribution +0.0008; C3 the measured
+T_C optical anomaly (Ni 1.96 eV, Appl. Surf. Sci. 389, 1114 (2016); Ni(100)
+1.5 eV FM-only peak, JVST A 40, 033202 (2022) — both OpenAlex `closed`, checked)
+modelled ~5× larger than reported and NON-conservingly → +0.00934, the best
+defensible row in the report.** **TEMPERATURE DEPENDENCE IS INVERTED**: any
+magnetic contribution to the DIAGONAL ε_xx is even in M (the linear term is the
+off-diagonal MOKE response, absent from an unmagnetised Lifshitz calculation), so
+Δε_xx ∝ M(T)² ∝ (1−T/T_C)^{0.73} → fraction of the T=0 effect is 0.186 / 0.035 /
+0.0065 at 1−T/T_C = 0.1 / 0.01 / 0.001. **Operating near T_C monotonically
+DESTROYS the only electric handle; the maximum is at T = 0, where it is still
+−0.13.** And **Fe does not undergo the transition the hypothesis needs**:
+Pickel, Schmidt, Weinelt & Donath, **PRL 104, 237204 (2010)** — the Fe exchange
+splitting *persists to 1.2 T_C* and *"the spin-integrated linewidth shows no
+signature of the magnetic phase transition"* (spin-integrated is exactly what
+ε_xx sees; also Kisker et al., PRL 52, 2285 (1984)). **SCOREBOARD: μ +0.000335,
+n=0 μ(0) bound +0.000069, ε-channel (defensible) +0.009343, Fe-for-Ir swap
+−0.140607, best bilayer +0.000000 ⇒ MOST GENEROUS TOTAL −0.130860; with an
+explicitly f-sum-VIOLATING C4 bracket (uniform ε₂×1.25 over 1–10 eV, +0.0319)
+still −0.108279.** Requirement in its own currency: clearing the gate from ε
+alone needs a **uniform +57.6 % lift of (ε−1) at every frequency** (+15.1 %
+ignoring the swap) against the ~+1.2 % the best defensible T_C row is worth —
+short by 1.5–2 orders. **BUG CAUGHT BY A PRE-REGISTERED GATE (recorded): the
+first C2 implementation resampled ε₂(ω±Δ/2) on the grid, which for a Drude metal
+drags the ε₂~ω⁻³ far-IR divergence into the window — f-sum inflated ×2.67 and C2
+reported +0.19 orders, i.e. IT WOULD HAVE FIRED THE GATE ON AN ARTEFACT. G8/G9
+were added and the number fell by ×240. The bug's direction was FAVOURABLE to
+the hypothesis — which is the entire reason pre-registered gates exist. LESSON:
+a perturbation claiming to model a redistribution must be tested against the
+conservation law it claims to respect, IN THE CODE, not the prose** (same species
+as P1's "a caveat not propagated into the headline is still a bug" and P2's "a
+documented trap that still catches the next person is a missing guard").
+**RECOMMENDATION: close Q-62 as a null, no container time on ferromagnets.** The
+transferable rule for the next "exotic material state" proposal: under the f-sum
+rule, changing the electronic structure at a scale W well below ξ_med buys at
+most ~(W/ξ_med)² of the affected band — **check this first, exactly as √3/2 is
+now the first check on the next "better tensor match"** (P1). Script
+`scripts/t1_q62_fm_proximity.py` (**11 gates all PASS**: G0 interpolant/direct-KK,
+G1 f-sum, G2 high-ξ limit, G3 two branch seams, G4 independent Fe spine, G5
+E_md(μ=1) vs `lifshitz_ref` 0.0006 %, **G6 Proposition M1 / F3 CI gate max
+|E|/|E_PEC| = 0.0220**, G7 bilayer t→0 reduction 0.0e+00, G8, G9; `--validate`
+~40 s, `--all --json` ~4 min); artifact `data/artifacts/q62/fm_proximity.json`;
+report `data/research/agent_reports/theorist/2026-08-29-q62-fm-proximity-hypothesis.md`;
+commit `ec0aefb`. Fast suite **294 passed, 25 deselected**. **The frozen μ≠1
+verdict is STRENGTHENED, not amended; `scripts/t1_material_screen.py` is
+UNMODIFIED (Fe is injected at runtime, so the frozen Q-2 screen verdict map is
+untouched); Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited.
+F1–F4 clean** (F1: static T=0/300 K interaction energies only, T_C is a material
+parameter never an energy source; F2: mirror-symmetric pairs throughout so Boyer
+repulsion is excluded by construction; **F3: no QI computed and none claimed —
+M1 is enforced as gate G6**; F4: no timeline). Diary
+`2026-08-29-q62-fm-proximity` (`diary/_index.md` dirty/owned elsewhere — line
+appended to the working tree, not staged).
+
 **S1-B SUCCESS THRESHOLDS PRE-REGISTERED (2026-08-28, CPU-only, no Docker,
 Opus agent, VC command 2026-08-28T16:22Z) — DEMAND-TO-SUPPLY AT EVERY S1-B
 V_min POINT IS ~31 ORDERS; THE LITERATURE FALSIFIER IS CLEAN; AND THE VdB
