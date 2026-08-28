@@ -7,6 +7,89 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P2 d-PARAMETER FLOOR INTEGRATION DONE (2026-08-29, CPU-only, no Docker) —
+THE RIGID ±0.1 nm REFLECTION-PLANE PROXY IS RETIRED. BOTH FALSIFIERS PASS, NO
+ESCALATION. Central 12.6356 UNCHANGED; the band TIGHTENS ×2.17, from
+12.3745–12.9874 (±0.3064) to 12.5038–12.7861 (±0.1411).**
+`scripts/t1_floor_volumetric.py` now charges the reflection-plane systematic
+from the per-ξ Ir d⊥(iξ) curves of P2/Q-39 instead of a material-blind ±1 Å
+guess. Currency: the per-surface **equivalent rigid shift** δ_eq(model, s), the
+energy-matched exact reduction of the per-ξ curve on the flat Ir pair
+(`equiv_rigid_shift` on `E_flat_dpar`), computed **live** and pinned
+**bit-for-bit (0.0e+00 nm)** against `data/artifacts/q39/ir_dperp_per_xi.json`
+(pin P12). Default `--rp-mode dparam`; the legacy proxy survives as
+`--rp-mode rigid`; new `--dparam` pathway → `data/artifacts/p2-dparam/
+floor_dparam.json`. **Record path re-run bit-exactly first**: s = 0.7,
+t\* = 0.5202843 nm, SRM δ = +0.0031266, worst variant `cond_mid/au_anchor`,
+**u\* = 1.4559003e7 J/m³ = 12.6356 orders**. Per-model plane locations
+(ABSOLUTE reading, δ_eq REPLACES the SRM shift): **M4 SRM-tab-ε +0.003385 nm →
+12.6364 (+0.0008); M2 LRA+ε_b,Ir +0.027763 → 12.7146 (+0.0790); M1 LRA
++0.028748 → 12.7179; M3 HDM-native +0.045737 → 12.7753 (+0.1397); M5 PZ
+unscreened −0.042091 → 12.5052 (−0.1304, SPILL-OUT = SIGN RISK).**
+**THE NEW CONTENT IS A SIGN, WHICH THE PROXY COULD NOT GIVE: all four screened
+models put the plane further INTO the metal, so the floor is 0.079–0.140 orders
+DEEPER (worse) than the record — one-sided, small, quantified.** And the
+uncomfortable corollary: M4 (an explicit LOWER bound) lands on
+`srm_shift_nm(0.7)` to **+8.3 %**, which (a) proves nothing is double-counted —
+the record already charges the M4 row, so δ_eq replaces rather than augments —
+and (b) means **the floor of record has been sitting on the most optimistic
+member of the d-parameter family.** t\* re-optimised at the shifted plane
+drifts 0.5203 → 0.5934 (M2) / 0.6490 nm (M3) but recovers only 0.0024/0.0077
+orders, so the band is not a stale-t artefact (side note: that is 2.68–2.93 ML,
+still under the 3 ML continuity floor — buildable 15.24 unaffected). Other
+record points, same run: **a_buildable 15.2407 ±0.0457 → ±0.0230 (×1.99);
+b_litho 14.2786 ±0.1068 → ±0.0518 (×2.06)** — centrals untouched, tightening
+grows as the gap shrinks. **FALSIFIERS: (F-1) central move 0.0000 orders in the
+band convention / +0.0790 in the signed convention vs a ±0.2 bar → PASS under
+every reading. (F-2) band full width 0.2823 vs a 0.8 bar → PASS; the band
+NARROWED (rigid was 0.6129). (F-3 flag) the brief's ±0.11 gate FIRES in an
+ORDERS reading (±0.1411 > 0.11) and is CLEAR in the shift currency the palette
+is actually stated in (max|δ_eq| = 0.04574 nm < Q-39's Ir bound 0.08423 <
+the old 0.1 — pin P14): NOTHING WIDENED, every material-aware displacement is
+smaller than the number it replaces, and the row that trips the orders reading
+is M3, the NO-FREE-AMPLITUDE model. Flag raised, not softened.** The genuine
+sign risk is **M5** (unscreened Persson–Zaremba jellium, r_s = 3.02 = exactly
+Ir's fitted conduction gas): the only |E|-INCREASING row, contradicted by every
+screened estimate and both published Ag facets, carried as a band edge and
+**never as headroom** (pin P13). **Two accounting bugs found and fixed:**
+(1) the old band minimised tunneling over the 3 variants at the **film** γ_t
+only while `u_of` takes the full 3×3 maximin — a 5.5 % inconsistency, so the
+band's shift-zero point did not equal u\*; `u_at_shift` now uses the full
+maximin and **pin P11 asserts `u_at_shift(δ_SRM) == u_of(srm=True)` to dev
+0.00e+00**, i.e. the band is provably the record model at a different plane;
+(2) **the Q-39 argparse trap fired again** — a bare `--json` with
+`const=<committed N8 path>` clobbered `data/artifacts/n8/
+t1_floor_volumetric.json` from the `--dparam` pathway; caught by `git status`
+within one command, restored by `git checkout`, and now blocked structurally
+(sentinel const resolved per pathway **+ a hard rc-2 refusal** to write the N8
+artifact from a pathway that did not recompute it). Backward compatibility: the
+legacy `reflection_plane_band` key is byte-unchanged, the material-aware block
+is a new `reflection_plane` key, and **the N8 artifact is verified untouched.**
+Verify-briefs: **there is no "±0.11" anywhere in the frozen record** — the
+neighbours are ±0.1 nm (N8 §7.2 proxy), 0.08423 nm (Q-39 Ir at 1 Å), ±0.15 nm
+(Q-39's material-specific-bounds trigger), ±0.307/±0.253 orders (the report's
+half-widths); both readings evaluated rather than picking the flattering one.
+Also: **two rigid ±0.1 nm conventions were live in the repo** — `record()`'s
+absolute/film-γ one (12.3676–12.9750 at full maximin, 12.2519–12.9713 at film-γ)
+and P2's `n8_regression` centred/full-maximin one (12.3745–12.9874, the
+published row) — every new band uses the centred convention so the comparison
+is apples-to-apples. Known limits on record: the flat-pair → stack transfer of
+δ_eq is an assumption (the same one N3 already makes, bounded at 0.96 % by pin
+P10); a genuinely per-interface d-parameter Fresnel BC inside the Airy
+recursion was NOT implemented and is the obvious next tightening; the Ir
+amplitude is still unmeasured (M1/M2 carry z0 = −1 Å; M3/M4/M5 disagree ×13,
+which is why the ENVELOPE governs); d∥ = 0 throughout. Battery now **14 pins
+PASS (~23 s)**; fast suite **109 passed, 3 deselected**. **Central 12.64 /
+buildable 15.24 UNTOUCHED; no frozen doc edited; F1–F4 clean** (static T = 0
+throughout, no sampling function, no QI claim — a QI violation would be a bug,
+never a result; F3 exercised as designed gates P13/P14). Report
+`data/research/agent_reports/theorist/2026-08-29-p2-dparam-integrated.md`;
+artifact `data/artifacts/p2-dparam/floor_dparam.json`; commits 65223e1
+(script + artifact), fc761d6 (report), e6f39e4 (diary). Diary
+`2026-08-29-p2-dparam-floor-integration` (`diary/_index.md` dirty/owned
+elsewhere — line added to the working tree, not staged; `TASK_QUEUE.md`
+untouched, it carries other sessions' edits per the T1-26 precedent).
+
 **P3a / Q-58 DONE (2026-08-29, CPU-only, no Docker, literature only) — NO NEW
 MEASURED Ir ε₂ EXISTS IN 10–25 eV FOR 2024–2026. THE P3 WATCH STANDS AND
 Q-58's ESCALATION FALSIFIER DOES NOT FIRE** (it is band-scoped, and no dataset

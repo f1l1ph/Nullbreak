@@ -617,6 +617,54 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-29 — P2 d-parameter floor integration DONE (Fable, CPU-only)
+- The rigid ±0.1 nm reflection-plane proxy in `scripts/t1_floor_volumetric.py`
+  is retired in favour of the per-ξ Ir d⊥(iξ) curves (P2/Q-39). Default
+  `--rp-mode dparam`; legacy behind `--rp-mode rigid`; new `--dparam` pathway
+  writes `data/artifacts/p2-dparam/floor_dparam.json`.
+- **Central 12.6356 UNCHANGED. Band 12.3745–12.9874 (±0.3064) →
+  12.5038–12.7861 (±0.1411), a ×2.17 tightening.** Both pre-registered
+  falsifiers PASS: central move 0.0000 (band convention) / +0.0790 (signed)
+  vs ±0.2; width 0.2823 vs 0.8. NO ESCALATION.
+- **New content is a SIGN the proxy could not give:** all four screened
+  material-informed models are spill-IN ⇒ the floor is **0.079–0.140 orders
+  DEEPER (worse)** than the record. And M4 (an explicit LOWER bound) lands on
+  `srm_shift_nm(0.7)` to +8.3 % ⇒ nothing is double-counted, but **the floor
+  of record has been carrying the family's most optimistic member.**
+- **F3 flag raised, not softened:** the brief's ±0.11 gate FIRES in an *orders*
+  reading (±0.1411) and is CLEAR in the *shift* currency the palette is stated
+  in (max|δ_eq| 0.04574 nm < Q-39's Ir 0.08423 < the old 0.1). Nothing widened.
+  The genuine sign risk is M5 (unscreened jellium, the only |E|-increasing
+  row): band edge, **never headroom**.
+- MIKE relay: "We replaced our biggest remaining guess — where exactly the
+  mirror surface sits — with iridium's own answer, computed four ways from its
+  measured optical data. Headline unchanged at 12.64; the error bar around it
+  shrinks by 2.2×. Two bonuses: we now know which way the error points (the
+  floor is 0.08–0.14 orders worse, not better), and we found we'd been
+  carrying the most optimistic surface model without knowing it." Do NOT relay
+  the M5 spill-out row (12.51) as an improvement — it is an unscreened
+  free-electron idealisation every other line of evidence contradicts.
+- **Two accounting bugs fixed:** (1) the old band under-charged its own
+  tunneling (3 variants at film γ_t only vs `u_of`'s 3×3 maximin — 5.5 % off,
+  so the band's shift-zero point did not equal u\*); `u_at_shift` now uses the
+  full maximin and pin P11 asserts it reproduces `u_of(srm=True)` to dev
+  0.00e+00. (2) **The Q-39 argparse trap fired AGAIN** — a bare `--json` with
+  `const=<committed path>` clobbered the committed N8 artifact from a pathway
+  that did not compute it. Restored via `git checkout`; now blocked
+  structurally (sentinel const + a hard rc-2 refusal). **Lesson: a documented
+  trap that still catches the next person is a missing guard, not a missing
+  warning.**
+- Verify-briefs: **no "±0.11" exists in the frozen record** (neighbours: ±0.1 nm
+  proxy, 0.08423 nm Q-39 Ir bound, ±0.15 nm Q-39 trigger, ±0.307/±0.253
+  orders). Also: two rigid ±0.1 nm conventions were live in the repo —
+  `record()`'s absolute/film-γ one and P2's centred/full-maximin one (the
+  published 12.3745–12.9874); all new bands use the centred one.
+- 14 pins PASS (~23 s; new P11–P14). Fast suite 109 passed, 3 deselected.
+  Central 12.64 / buildable 15.24 untouched; N8 artifact byte-verified
+  unchanged; F1–F4 clean (static T = 0, no QI claim). Report
+  `data/research/agent_reports/theorist/2026-08-29-p2-dparam-integrated.md`;
+  commits 65223e1, fc761d6, e6f39e4.
+
 ## 2026-08-26 — Q-33 M-03 corrected design DONE / Q-32 QUEUED (Fable, CPU-only)
 - The corrected M-03 floor-cell SCUFF run is designed, pre-registered and
   armed: docs/t1-m03-scuff-corrected-design.md (FROZEN), calc
