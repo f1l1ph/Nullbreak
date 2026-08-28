@@ -7,6 +7,55 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-51 DONE (2026-08-28, CPU-only, no Docker) — GRAPHENE-ON-Ir HYPOTHESIS
+CLOSED (negative): a graphene monolayer cannot deepen the T1 floor, and the
+argument is sum-rule-rigorous, closing the VC reopening falsifier for the
+whole 2D-material class.** ε(iξ): Ir beats the graphene model of record at
+EVERY ξ in the floor's 1–35 eV source band (narrowest ×1.29 at 15 eV); at
+the VC falsifier point 141 eV Ir is ×2.29 above graphene and **×1.65 above
+graphene's rigorous f-sum ceiling** (all C spectral weight, K-shell
+included, moved to ω → 0) — so "ε(iξ) ≫ Ir above 100 eV" does NOT fire for
+any causal passive carbon sheet; a 2D candidate must beat Ir's areal
+spectral weight per nm in-band, and the ε-table gives the bar. The queue
+premise ("anomalous Dirac UV polarization") is Model A — constant σ₀
+extrapolated — which violates its own f-sum ceiling above 70.3 eV (×2.02 at
+141 eV): Dirac physics says where graphene's small weight sits, it does not
+add weight. Floor arms on the exact record path (record bit-reproduced,
+dev 1.8e-8): every physically placeable geometry SHALLOWS the floor — slab
+coat −0.169 orders, sheet at the measured 0.338 nm graphene/Ir(111)
+physisorption height −0.280, re-optimised Ir core under coat −0.134;
+buildable 5 nm cell −0.03…−0.12. Marginal theorem-shaped closure: at the
+band median graphene's χ_A = 1.36 nm equals 0.244 nm of Ir (×1.37 weaker
+per occupied nm), so by the record's own du/dt = 0 definition of t\* any
+volume-costing placement must lose; same-gap r_TM gains exist (+7…+22 %
+free sheet) but are the tunneling-verify ε_b mechanism in reverse — Ir is
+hard to short AND hard to help. Only zero-volume, zero-standoff sheets gain
+(+0.159; +0.285 with ceiling-ε) — Q-34 zero-volume-wall class, F3-audited
+(gain = geometric cost deleted by hand), conditional ceilings under the
+0.5 bar, NOT headroom. Feasibility (the branch the falsifier expected to
+fire) is the part that survives: graphene/Ir(111) is the canonical
+epitaxial system, no metal-film percolation applies, wafer-scale transfer
+is damage-free at ~1.66 % wrinkle coverage — physics said no first. Central
+12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited; F1–F4 clean
+(static T = 0; sum-rule ceiling is a bound, not a source). Script
+`scripts/t1_graphene_ir.py` (`--check` 11 pins PASS ~7 min incl. bit-level
+record pin and transparent-overlayer TMM reductions; `--all --json`
+~25 min); artifact `data/artifacts/q51/graphene_ir.json`; report
+`data/research/agent_reports/theorist/2026-09-12-graphene-ir-hypothesis.md`
+(brief-specified filename; work date 2026-08-28). Verify-briefs corrections:
+the dispatch's ξ_c = 141 eV pricing point re-corrected per Q-36 precedent
+(0.77 % of floor energy; priced over 1–35 eV); its "ω_p,graphene ≈ 5–10 eV
+Drude" spec replaced (undoped graphene has no Drude pole — σ₀ = e²/4ħ +
+f-sum-anchored interband model used instead). Ops incident: two background
+physicist agents were killed by session teardown before committing —
+multi-hour agent tasks must commit incrementally; work salvaged from the
+on-disk script (OOM fix: KK transform blocked for the 3.7 GB box; pin P6's
+expectation corrected — transparent overlayer ≡ bare stack at s + 2t_g,
+verified 2e-5). Queue Q-51 → DONE (queue edit left uncommitted —
+TASK_QUEUE.md carries other sessions' edits, T1-26 precedent). Diary
+`2026-08-28-q51-graphene-ir` (`diary/_index.md` dirty/owned elsewhere —
+line added to working tree, not staged).
+
 **IR ULTRATHIN-FILM ε AUDIT DONE (2026-08-27, CPU-only, no Docker) — bulk Ir
 ε(iξ) does NOT extrapolate to the N8 floor's t\* = 0.5201 nm (2.346 ML)
 film. Risk is ONE-SIDED DOWN (floor can only get shallower); the ">10 %
