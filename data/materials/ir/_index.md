@@ -28,3 +28,16 @@ Units: n,k tables are `wavelength_um n k`; .nff are `E_eV f1 f2`.
 
 Ir is AUDIT-GRADE as of 2026-08-06 (two-spine KK, closed-form fit, 19-gate
 battery): see `data/research/agent_reports/literature_miner/2026-08-06-ir-promotion-audit.md`.
+
+## P3a addition (2026-08-29, Ir ε₂ data watch)
+
+- `ocdb-2026-ir.txt` - Saadeh et al. 2026 via PTB OCDB, **35.42-247.97 eV**
+  (235 pts), 43 nm Ir film on Si, angle-dependent synchrotron reflectance,
+  measured 10/2024. First Ir dataset with a published uncertainty band
+  (3-sigma; median 1.67 % on eps2 - the bounds are NOT carried into this file).
+  Opt. Express 34(15), 28239 (2026), DOI 10.1364/OE.595748, gold CC-BY.
+  - source: https://www.ocdb.ptb.de/fileadmin/documents/ocdb/data/Ir_nk.txt
+  - NOT part of spine A or B. Held as an external cross-check: substituting it
+    for the Windt branch over its range moves eps(i xi) by <= +0.096 %
+    (median eps2 ratio OCDB/Windt = 0.9856). See
+    `data/research/agent_reports/literature_miner/2026-08-29-p3a-ir-eps2-scan.md`.

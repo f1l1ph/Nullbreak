@@ -7,6 +7,92 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P3a / Q-58 DONE (2026-08-29, CPU-only, no Docker, literature only) — NO NEW
+MEASURED Ir ε₂ EXISTS IN 10–25 eV FOR 2024–2026. THE P3 WATCH STANDS AND
+Q-58's ESCALATION FALSIFIER DOES NOT FIRE** (it is band-scoped, and no dataset
+exists in the band to fire it). Three independent modalities converge on the
+same empty set: **arXiv all-time** `abs:iridium AND abs:ellipsometry` = **0**,
+`abs:iridium AND abs:"dielectric function"` = **0**, `all:iridium AND
+all:"electron energy loss"` = **0**, `all:iridium AND all:"vacuum
+ultraviolet"` = **0** (controls green: `abs:iridium` 293, `all:ellipsometry`
+561, `all:iridium AND all:film` 25 — the zeros are real, not an AND artefact);
+**OpenAlex 2024–26** ten boolean title+abstract queries capped at 3 conjuncts
+per the frozen parser caveat, closure query `("optical constants" OR
+"dielectric function") AND ("platinum group" OR iridium OR osmium OR rhenium)`
+returns **9 papers in three years, one of which is an Ir measurement**; three
+WebSearches; ADS **401** without a token (free token recommended for next
+cycle). **Exactly two Ir optical measurements exist in the window and NEITHER
+enters the band.** (1) **Saadeh, Sokolov, Störmer et al., Opt. Express 34(15),
+28239–28292 (2026), DOI 10.1364/OE.595748 — OA GOLD CC-BY** (Unpaywall +
+OpenAlex + Semantic Scholar; `opg.optica.org` serves a **Radware CAPTCHA at
+HTTP 200** — a BOT WALL, a third access species beside the ACS login wall and
+a real paywall): 43 nm Ir film on Si, measured 10/2024, angle-dependent
+monochromatized-synchrotron reflectance + Bayesian inversion, **235 points over
+5.0–35.0 nm = 35.424–247.968 eV**, and the **first Ir dataset ever published
+with an uncertainty band** (3σ, median 1.67 % on ε₂ — Hass/Windt/Weaver have
+none). (2) JJAP 2026 `10.35848/1347-4065/ae9dcd` (hybrid CC-BY-NC-ND),
+RF-sputtered Ir SE, **0.80 eV** — the right sample class for RIG-Q31 but 1.2
+orders below the band. **UNPLANNED BONUS — SECOND EXTERNAL VALIDATION OF THE
+FLOOR'S Ir ε(iξ)** (after Q-57's Kim 2006): rebuilding spine A with the new
+measured data replacing the **Windt-1988** branch over 35.4–248 eV (593/4000
+grid points, same KK kernel and Drude tail) moves ε(iξ) by **at most
++0.096 %** anywhere on the imaginary axis — **+0.048 % at the 7.58 eV band
+median, +0.095 % at ξ_c(5 nm), +0.093 % at the VC 141 eV point** — and the
+shift is **UPWARD** (floor marginally deeper, bounded < 0.0005 orders since
+d ln|E|/d ln ε < 1). **Median ε₂ ratio OCDB/Windt = 0.9856** (mean 1.0110);
+the ±30–40 % local excursions are a **sampling artefact, not a discrepancy** —
+Windt contributes **8 tabulated points** between 35.4 and 248 eV against
+OCDB's 235, so log-log interpolation across Ir's N₆,₇ edge region smears
+exactly the "previously unresolved fine-structure" the paper claims to
+resolve. **12.636 UNCHANGED at the 4th decimal; no re-pricing warranted and
+none claimed.** refractiveindex.info Ir shelf enumerated via the GitHub
+contents API: **6 upstream entries (Hass-300C, Hass-40C, Roberts,
+Schmitt-ALD, Schmitt-MS, Windt), 6 in the repo — NOTHING MISSED, and there is
+no Palik Ir entry.** Saadeh has not propagated to RII; it lives only in OCDB,
+which is why the two-database check was required. **Prior action Z2 CLOSED**:
+the PyPI `ocdb` 0.2.1 sdist (2026-01-26) ships **no** `Ir.txt`, but the
+website does — and the **prior audit's inferred "≈50–155 eV" for Saadeh's Ir
+is SUPERSEDED by the measured 35.42–247.97 eV** (the peer-proxy method was
+sound, the conclusion "above the band" holds, but Ir is the WIDEST entry in
+OCDB, not a typical one). Arm B **pre-registered** for whoever ever gets a
+10–25 eV measurement: falsified if ε(iξ) at the band median moves > **±10 %**
+(the width the two spines already bracket via
+`test_spine_b_within_band_at_xic`); escalate to Filip only past the 0.5-order
+Q-34 bar, or past +0.3 orders upward. Execution recipe in §5.2 — note
+`test_material_blocks_registration_pinned` pins the SCUFF `MATERIAL IRIDIUM`
+block to the verbatim generator output, so any refit MUST be propagated to
+`run_t1_sweep.MATERIAL_BLOCKS`; that tripwire is by design (2026-08-19 palette
+ruling) and is what stops a silent ε change reaching the solver. Adjacent
+find filed against **RIG-Q31-B**: *"Beyond the bulk: probing the EUV optical
+constants of nanoscale amorphous silicon films"*, Opt. Express 33(25), 52978
+(2025), DOI 10.1364/oe.578082, **gold CC-BY** — same DESY/PTB community,
+**5–50 nm thickness series** with EUV-reflectometry-reconstructed optical
+constants: a published worked example of the RIG-Q31-B protocol (does NOT
+lower the sub-2 nm bar — 5 nm is still ~10× t\* — and is not Ir data).
+Concrete new collaboration route that did not exist before this scan:
+**extending the Saadeh consortium's own Ir measurement DOWN to 10–25 eV
+(Elettra BEAR spans 3 eV–1.6 keV in one instrument) is a smaller ask than
+commissioning a new one.** Verify-briefs correction: the dispatch pointed at
+`scripts/t1_au_eps_ixi.py` for the Ir assumptions — the Ir model of record is
+**`scripts/t1_ir_eps_ixi.py`** (spines A/B, `eps_ir_fit`, `XI_C`); `t1_kk_core`
+was cited correctly. Method caveat added: **Crossref `query.bibliographic` is
+a DOI-resolution tool, not a discovery tool** for this class (119k/194k
+relevance-ranked candidates, zero Ir papers in either top-12) — its zeros must
+not be reported as gaps. Standing repo flag restated, still open:
+`scripts/t1_kk_core.py` and `scripts/t1_au_eps_ixi.py` remain **UNTRACKED**,
+so `t1_ir_eps_ixi.py` and `foundry/tests/test_ir_dielectric.py` will not run
+from a clean checkout (Q-52 flagged this 2026-08-28; Q-50 owner to commit).
+New source table `data/materials/ir/ocdb-2026-ir.txt` (+ `_index.md` entry);
+report `data/research/agent_reports/literature_miner/2026-08-29-p3a-ir-eps2-scan.md`
+(brief-specified filename). Next P3a cycle **2026-11-29** or on any of five
+named triggers (§8). **Central 12.64 / buildable 15.24 UNTOUCHED; no frozen
+doc edited; no escalation. F1–F4 clean** (no solver runs; the only numeric
+change is +0.096 % in ε(iξ), explicitly NOT claimed as headroom; static T = 0,
+no QI claim). Queue Q-58 → DONE (queue edit left uncommitted — TASK_QUEUE.md
+carries other sessions' edits, T1-26 precedent). Diary
+`2026-08-29-p3a-ir-eps2-scan` (`diary/_index.md` dirty/owned elsewhere — line
+added to the working tree, not staged).
+
 **Q-57 DONE (2026-08-29, CPU-only, no Docker) — OXIDIC ULTRATHIN Ir PRICED
 AND CLOSED: FALSIFIER NOT FIRED. Every oxidation fraction is one-sided DOWN,
 the best row in a 26-row sweep is the 0 % baseline itself (+0.000 vs a

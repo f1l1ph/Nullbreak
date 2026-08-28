@@ -63,3 +63,24 @@ to the coordinator / theorist / simulationist reports.
   triggers made well-posed on the N8 ladder; einstein-online.info ruled out
   as a monitoring source (outreach site, no literature registry); recount
   protocol frozen for the 2026-09-12 sweep.
+- `2026-08-29-p3a-ir-eps2-scan.md` — **P3a (Q-58) Ir ε₂ watch, 10–25 eV,
+  2024–2026. VERDICT: no new measured Ir ε₂ in the band — P3 watch STANDS,
+  Q-58 escalation falsifier does NOT fire.** Three modalities converge on the
+  same empty set (arXiv all-time: `abs:iridium AND abs:ellipsometry` = 0,
+  `AND abs:"dielectric function"` = 0, `all:iridium AND all:"electron energy
+  loss"` = 0, controls green; OpenAlex 2024–26 boolean ×10, closure query
+  `("optical constants" OR "dielectric function") AND ("platinum group" OR
+  iridium OR osmium OR rhenium)` = 9 papers total; 3 WebSearches; ADS 401
+  without token). **Two Ir optical measurements exist in the window and
+  neither enters the band**: Saadeh et al., Opt. Express 34(15), 28239 (2026),
+  DOI 10.1364/OE.595748 — **gold CC-BY**, 43 nm Ir on Si, synchrotron
+  reflectance, **35.42–247.97 eV** (supersedes the prior audit's inferred
+  "≈50–155 eV"; data pulled from PTB OCDB, closing action Z2); and JJAP 2026
+  `10.35848/1347-4065/ae9dcd`, sputtered Ir SE at 0.80 eV. **BONUS — second
+  external validation of the floor's Ir ε(iξ)**: substituting the new measured
+  data for the Windt-1988 branch over 35.4–248 eV moves ε(iξ) by **≤ +0.096 %**
+  (+0.048 % at the 7.58 eV band median), median ε₂ ratio 0.9856; floor bound
+  < 0.0005 orders, **12.636 unchanged**. refractiveindex.info Ir shelf
+  enumerated: 6 upstream entries, 6 in repo, **nothing missed, no Palik Ir**.
+  New source table `data/materials/ir/ocdb-2026-ir.txt`. Arm B pre-registered
+  (±10 % at the band median = the width the two spines already bracket).

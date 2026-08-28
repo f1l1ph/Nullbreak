@@ -2608,3 +2608,58 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
 - LESSON: `argparse` `nargs="?" const=<committed artifact path>` is a footgun
   in any script with a second output mode — the first `--perxi --json` run
   clobbered the committed Q-39 artifact (caught by `git status`, restored).
+
+## 2026-08-29 — P3a / Q-58 Ir ε₂ watch (10–25 eV, 2024–2026) DONE (Fable, CPU-only)
+- **VERDICT: no new measured Ir ε₂ in 10–25 eV. P3 watch STANDS. Q-58's
+  ">20 % above our bulk ε₂" falsifier does NOT fire — it is band-scoped and
+  no dataset exists in the band.** arXiv is empty for Ir optics *all-time*
+  (`abs:iridium AND abs:ellipsometry` = 0, same for "dielectric function",
+  "electron energy loss", "vacuum ultraviolet"; controls green). OpenAlex
+  2024–26: the closure query `("optical constants" OR "dielectric function")
+  AND ("platinum group" OR iridium OR osmium OR rhenium)` returns **9 papers
+  in three years**. ADS API is 401 without a token — **free token would make
+  that leg first-class next cycle; recommend Filip/Mike provision one.**
+- **Two Ir measurements exist in the window, neither in the band:**
+  Saadeh et al., Opt. Express 34(15), 28239 (2026), `10.1364/OE.595748`,
+  **gold CC-BY**, 43 nm Ir on Si, synchrotron reflectance, **35.42–247.97 eV**;
+  and JJAP 2026 `10.35848/1347-4065/ae9dcd`, sputtered Ir SE at **0.80 eV**.
+- **BONUS: second external validation of the floor's Ir ε(iξ)** (after Q-57's
+  Kim 2006). Swapping the new measured data in for Windt-1988 over 35.4–248 eV
+  moves ε(iξ) by **≤ +0.096 %** (+0.048 % at the 7.58 eV band median), median
+  ε₂ ratio 0.9856. **12.636 unchanged.** The ±30–40 % local excursions are a
+  sampling artefact: Windt has **8 points** in that range vs OCDB's 235.
+- **MIKE relay (honest framing):** "Checked whether anyone published new
+  measured iridium optical data in the 10–25 eV window we flagged as our one
+  missing measurement. Nobody did — that gap is still open, and the watch
+  continues. What we *did* find is a brand-new synchrotron dataset just above
+  that window, published June 2026, fully open-access. Running it against our
+  own iridium model changes our number by under 0.1 % — so it's an
+  independent confirmation that our material data is right, the second one
+  this month. Nothing to escalate; the 12.64 figure doesn't move." Do NOT
+  relay this as an improvement or as new headroom — it is a confirmation.
+- **New collaboration route (real, actionable):** the Saadeh consortium
+  (DESY/PTB/HZB) has the full Ir inversion pipeline working at 35–248 eV.
+  **Extending their own measurement DOWN into 10–25 eV is a smaller ask than
+  commissioning a new one** (Elettra BEAR spans 3 eV–1.6 keV in one
+  instrument). Same group published a 5–50 nm a-Si thickness series in 2025
+  (`10.1364/oe.578082`, gold CC-BY) = a worked example of the RIG-Q31-B
+  protocol. Two concrete names for any future outreach.
+- **Lessons added:**
+  - **A third access species: the BOT WALL.** `opg.optica.org` returns a
+    Radware CAPTCHA page with **HTTP 200**. Not a paywall, not a login wall.
+    Optica chain that works: Unpaywall/OpenAlex/Semantic Scholar for OA
+    status → the **data host** (OCDB, refractiveindex.info, CXRO) for the
+    numbers. Never needed the publisher site.
+  - **Go to the data host, not the paper.** The entire quantitative result
+    here came from a plain public `.txt` at ptb.de. When the quantity you
+    want is a table, the database mirror beats the PDF every time.
+  - **Crossref `query.bibliographic` is DOI resolution, not discovery.**
+    119k/194k relevance-ranked candidates, zero Ir papers in either top-12.
+    Its zeros are not gaps. Discovery = OpenAlex boolean + arXiv.
+  - **Verify a zero before reporting it.** arXiv `A AND B` zeros were only
+    trusted after `abs:iridium`=293 / `all:ellipsometry`=561 /
+    `all:iridium AND all:film`=25 confirmed the operator works.
+- Files: report
+  `data/research/agent_reports/literature_miner/2026-08-29-p3a-ir-eps2-scan.md`;
+  new source table `data/materials/ir/ocdb-2026-ir.txt` (+ `_index.md`).
+  `TASK_QUEUE.md` left untouched (dirty/owned elsewhere) — **Q-58 → DONE**.
