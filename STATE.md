@@ -7,6 +7,85 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-52 DONE (2026-08-28, CPU-only, no Docker) — MoS₂ FALSIFIER FIRES:
+SEMICONDUCTORS CLOSED as a T1 supply lever, and the 2D-material class is now
+closed from both ends (Q-51 the 2D metal, Q-52 the 2D semiconductor).** The
+queue's premise about areal susceptibility is CORRECT and still loses: at the
+floor's band median (7.6 eV) MoS₂ carries χ_A = 2.414 nm = **×1.78 graphene's**
+— and occupies **×1.84 the thickness** (0.6147 vs 0.335 nm) to do it. Per
+occupied nm MoS₂ is **×1.4159 weaker than Ir in-plane (−0.1510 orders)** and
+**×1.9924 once its own anisotropy is charged (−0.2994 orders)**, vs graphene's
+×1.3708 / −0.1370 — i.e. MoS₂ is WORSE than the candidate Q-51 already closed,
+and the gate asked for ≥ **+0.10** orders. Ir beats MoS₂ at EVERY ξ in the
+1–35 eV source band (narrowest ×1.303 in-plane at 15 eV; ×1.675 against the
+TM-relevant geometric mean at 25 eV); at 141 eV Ir is ×1.80 above MoS₂, so the
+VC reopening falsifier does not fire here either. Floor arms on the exact record
+path (record bit-reproduced, dev 1.79e-8): all-MoS₂ N8 cell **−0.239 orders**
+(t\*(MoS₂) = 0.5233 nm, u\* = 9.190e6 J/m³ → 12.397); monolayer slab on each Ir
+face −0.371; 0.25–0.35 nm vdW standoff −0.520…−0.563; re-optimised Ir core under
+the coat only −0.330 and its optimum is t_Ir → 0 ("delete the iridium");
+buildable 5 nm cell −0.086/−0.191. Flat pairs at 0.7 nm: MoS₂|MoS₂ 0.578×,
+**MoS₂|Ir mixed pair 0.755×**, isotropic-generous 0.738/0.856× — the material
+substitution loses before geometry is considered. **Two mechanisms, the second
+general: (a) areal susceptibility is RENTED PER NANOMETRE — t\* is defined by
+du/dt = 0, so anything weaker per occupied nm than the material already there
+must lose when it costs geometry; (b) A BAND GAP IS A HOLE IN THE SUM RULE —
+ε(iξ) integrates ε₂ over all ω, MoS₂ has no Drude pole and nothing below 1.2 eV
+while Ir carries free-carrier weight all the way down (Ir ×7.25 at 1 eV,
+narrowing to ×1.30 at 15 eV where core/valence weight dominates for both); at
+fixed electron count opening a gap can only move weight up and lower ε(iξ)
+below it. That closes the CLASS, not just MoS₂.** The "huge anisotropic
+response" the queue counted as upside is a LIABILITY: the TM channel sees
+√(ε_o ε_e) and ε_e is 2.16× weaker, costing another ×1.41 — half the total
+penalty. Q-51's mechanism reappears verbatim (ε_b(0) ≈ 76: **iridium is hard to
+short AND hard to help**) — a MoS₂ layer next to Ir LOWERS r_TM at every ξ
+(−14.7 % at 2 eV → −28.2 % at 31.2 eV; −18…−37 % with standoff). Method of
+record: measured-data KK via `t1_kk_core` (Beal & Hughes 1979, J. Phys. C 12,
+881 — 1.00–15.29 eV in-plane bulk, the ONLY measured MoS₂ ε₂ reaching the source
+band — + Henke f2(Mo)+2·f2(S) above; **no low-energy tail: the gap is the
+physics**), KK BLOCKED over ξ rows per the 3.7 GB OOM lesson; plus a **uniaxial
+generalisation of the record's TMM** (separate TM/TE κ sequences, κ_TM =
+√((ε_o/ε_e)k² + ε_o(ξ/c)²)) pinned to reduce BIT-EXACTLY (dev 0.0e+00) to
+`t1_floor_volumetric.lifshitz_twosided_gap` when all materials are isotropic.
+Zero-parameter validation: ε_o(iξ→0) = 16.203 vs literature bulk ε_∞,∥ ≈ 15.5
+(4.5 %); f-sum n_eff(30 keV) = 78.0 vs Z = 74; assembly spread ≤ 1.74 % in band.
+Zero-volume/zero-standoff sheet arms (+0.246; +0.494 with ceiling-ε) are the
+Q-34 zero-volume-wall class, F3-audited, **EXCLUDED from the verdict per the
+brief — NOT headroom**; non-escalating flag on record: C1b's +0.4943 is the
+closest any priced arm has come to the 0.5 bar and is the same impossible
+construction as Q-34's +0.469 (doubly impossible here — zero volume AND all 74
+electrons at ω → 0). **Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc
+edited; F1–F4 clean** (static T = 0; sum-rule ceiling is a bound, not a source;
+F3 exercised as pin P11 + the C1/C1b audit). Verify-briefs: **all three
+dispatch citations garbled** — "Aspnes 1995" is Yu et al., Sci. Rep. 5, 16996
+(**2015**), Aspnes 7th of 11 authors, and covers only 1.5–3 eV not "10+ eV";
+"Robusto 2020 arXiv" does not exist; **Palik has NO MoS₂ chapter** (verified by
+enumerating all 29 MoS₂ datasets in refractiveindex.info — none Palik-sourced;
+"NIST Palik" also conflates two publishers). The brief's "χ_A ≈ 0.8 nm" is the
+**2D polarizability α_2D = χ_A/4π** in Gaussian units: our χ_A(0) = 9.347 nm →
+α_2D = 0.744 nm, matching the literature 7–7.6 Å — right number, right
+"graphene's class" inference (graphene α_2D = 0.721 nm), but α_2D is STATIC and
+the floor lives at 1–35 eV. Trap recorded: **a thin layer of fixed bulk ε is not
+a 2D sheet** — the zero-volume arm silently measured nothing until χ_A was
+explicitly preserved (`sheet_of`, convergence-pinned); first draft reported
+−0.005 instead of +0.246. Script `scripts/t1_mos2_eps_ixi.py` (`--check` 12 pin
+groups PASS ~4 min incl. bit-exact record + three Q-51 cross-pins; `--all
+--json` ~25 min); artifact `data/artifacts/q52/mos2_floor.json`; source tables
+`data/materials/mos2/` (+ `_index.md`, two data gaps recorded: no measured MoS₂
+ε₂ between 15.3 eV and X-ray, and no measured OUT-OF-PLANE ε₂ at any energy —
+the ε_e branch is modelled, error one-sided AGAINST MoS₂, and the verdict holds
+on the isotropic-generous arm anyway); report
+`data/research/agent_reports/theorist/2026-08-29-mos2-floor.md` (brief-specified
+filename; work date 2026-08-28). Fast suite 109 passed, 3 deselected. **FLAG for
+the Q-50 owner: `scripts/t1_kk_core.py` and `scripts/t1_au_eps_ixi.py` are
+UNTRACKED in the working tree — `t1_mos2_eps_ixi.py` imports `t1_kk_core`, so it
+will not run from a clean checkout until they are committed** (left alone per
+agents-commit-their-own-deliverables; same class as the standing
+`data/artifacts/m03/` flag). Queue Q-52 → DONE (queue edit left uncommitted —
+TASK_QUEUE.md carries other sessions' edits, T1-26 precedent). Diary
+`2026-08-28-q52-mos2-floor` (`diary/_index.md` dirty/owned elsewhere — line
+added to the working tree, not staged).
+
 **Q-51 DONE (2026-08-28, CPU-only, no Docker) — GRAPHENE-ON-Ir HYPOTHESIS
 CLOSED (negative): a graphene monolayer cannot deepen the T1 floor, and the
 argument is sum-rule-rigorous, closing the VC reopening falsifier for the

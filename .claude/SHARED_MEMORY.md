@@ -2364,3 +2364,67 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   (owned by concurrent sessions, T1-26 precedent); `diary/_index.md` dirty/owned
   elsewhere — line added to the working tree, not staged. F1–F4 clean; F3 not
   exercised (nothing computed).
+
+## 2026-08-28 — Q-52 MoS2 floor DONE (Fable, CPU-only, no Docker)
+- FALSIFIER FIRES (negative). MoS2 does NOT beat Ir per occupied nanometre:
+  x1.4159 weaker in-plane (-0.1510 orders), x1.9924 with its own anisotropy
+  charged (-0.2994) -- vs graphene's x1.3708 in Q-51. The gate wanted >= +0.10
+  orders. MoS2 is WORSE than the candidate Q-51 already closed.
+- The queue's premise was RIGHT and still lost: MoS2 carries x1.78 graphene's
+  areal susceptibility at the band median (2.414 vs 1.358 nm) -- and occupies
+  x1.84 the thickness (0.6147 vs 0.335 nm) to do it. Susceptibility is rented
+  per nm; t* is defined by du/dt = 0, so weaker-per-nm must lose.
+- GENERAL RESULT worth keeping: **a band gap is a hole in the sum rule.**
+  eps(i xi) integrates eps2 over ALL omega; MoS2 has no Drude pole and nothing
+  below 1.2 eV while Ir carries free-carrier weight all the way down (Ir x7.25
+  at 1 eV, narrowing to x1.30 at 15 eV). At fixed electron count, opening a gap
+  moves weight up and lowers eps(i xi) below it. This closes SEMICONDUCTORS as
+  a T1 supply lever, not just MoS2. With Q-51 (2D metal) the 2D-material class
+  is now closed from both ends.
+- The "huge anisotropic response" the queue counted as upside is a LIABILITY:
+  the Casimir TM channel sees sqrt(eps_o eps_e) and eps_e is 2.16x weaker --
+  half the total penalty. Required a uniaxial generalisation of the record's
+  TMM (kappa_TM = sqrt((eps_o/eps_e)k^2 + eps_o(xi/c)^2)), pinned to reduce
+  BIT-EXACTLY (dev 0.0e+00) to lifshitz_twosided_gap when isotropic.
+- Floor arms (record bit-reproduced, dev 1.79e-8): all-MoS2 N8 cell -0.239
+  orders (12.397); slab on each Ir face -0.371; vdW standoff -0.520..-0.563;
+  re-optimised Ir core -0.330 (optimum t_Ir -> 0); buildable -0.086/-0.191.
+  Flat pairs at 0.7 nm: MoS2|MoS2 0.578x, MoS2|Ir 0.755x -- material
+  substitution loses before geometry. Central 12.64 / buildable 15.24
+  UNTOUCHED, no frozen doc edited, no escalation, F1-F4 clean.
+- MIKE relay: "Tested the best 2D semiconductor as a replacement/coating for
+  the floor plates. It has MORE polarizability than graphene -- and needs
+  almost twice the thickness to carry it, so per nanometre of space it costs,
+  it is weaker than the iridium already there. Every buildable version makes
+  the floor SHALLOWER. The reason generalises: a semiconductor's band gap is
+  missing absorption, and missing absorption is missing Casimir response --
+  so the whole semiconductor class is closed, and with last week's graphene
+  result the 2D-material lever is closed from both ends. Nothing to fund,
+  headline 12.64 unchanged." Do NOT relay +0.246/+0.494 as headroom -- those
+  are the Q-34 zero-volume-wall class (physically self-contradicting) and are
+  excluded from the verdict.
+- Verify-briefs: ALL THREE dispatch citations garbled. "Aspnes 1995" = Yu et
+  al., Sci. Rep. 5, 16996 (2015), Aspnes 7th of 11 authors, covers only
+  1.5-3 eV not "10+ eV". "Robusto 2020 arXiv" does not exist. Palik has NO
+  MoS2 chapter (verified: all 29 MoS2 datasets in refractiveindex.info
+  enumerated, none Palik-sourced; "NIST Palik" conflates two publishers).
+  Real spine = Beal & Hughes 1979, J. Phys. C 12, 881 (1.00-15.29 eV, the only
+  measured MoS2 eps2 reaching the source band) + Henke above. The brief's
+  "chi_A ~ 0.8 nm" is the 2D polarizability alpha_2D = chi_A/4pi (ours: 0.744
+  nm) -- right number, but a STATIC one, and the floor lives at 1-35 eV.
+- TRAP recorded (cost me a wrong first answer): **a thin layer of fixed bulk
+  eps is NOT a 2D sheet.** Shrinking thickness at fixed eps shrinks chi_A with
+  it; the zero-volume arm reported -0.005 (i.e. nothing) until chi_A was
+  explicitly preserved. Q-51's graphene eps was built as 1 + chi_A/t so its
+  arm was right by construction. Fixed + convergence-pinned (`sheet_of`).
+- FLAG for the Q-50 owner: `scripts/t1_kk_core.py` and `scripts/t1_au_eps_ixi.py`
+  are UNTRACKED in the working tree. `scripts/t1_mos2_eps_ixi.py` imports
+  t1_kk_core, so it will not run from a clean checkout until they are
+  committed. Left alone per agents-commit-their-own-deliverables (same class
+  as the standing data/artifacts/m03/ flag).
+- Report data/research/agent_reports/theorist/2026-08-29-mos2-floor.md
+  (brief-specified filename; work date 2026-08-28); script
+  scripts/t1_mos2_eps_ixi.py (--check 12 pin groups PASS ~4 min incl. bit-exact
+  record + 3 Q-51 cross-pins); artifact data/artifacts/q52/mos2_floor.json;
+  data data/materials/mos2/. Fast suite 109 passed. Queue Q-52 -> DONE (edit
+  left uncommitted, T1-26 precedent). Diary 2026-08-28-q52-mos2-floor.
