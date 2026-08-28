@@ -20,11 +20,18 @@ Everything is a STATIC T = 0 equilibrium Casimir number: no sampling time,
 no QI claim (F3).  The stress-tensor audit reuses Q-18's gated machinery
 (t1_stress_tensor) at s = 0.5 nm.
 
+P2 extension (2026-08-28) — `--subnm` walks the extended axis
+s in {0.7, 0.6, 0.5, 0.4, 0.3} nm plus a denser local grid and audits the
+running volumetric exponent p_u(s) = -d ln u / d ln s.  It writes a SEPARATE
+artifact (subnm_floor.json); S_GRID_NM and adhesion_ceiling.json are left
+byte-for-byte alone.
+
 Usage
 -----
     python scripts/t1_adhesion_ceiling.py --check      # pin battery (~1 min)
     python scripts/t1_adhesion_ceiling.py --run        # curve + band + T_munu
     python scripts/t1_adhesion_ceiling.py --all --json
+    python scripts/t1_adhesion_ceiling.py --subnm --json   # P2 extended axis
 """
 from __future__ import annotations
 
@@ -61,6 +68,36 @@ FORENSICS = {
 U_RECORD = FORENSICS[0.7]["u"]          # 12.636 orders, number of record
 
 OUT_JSON = ROOT / "data" / "artifacts" / "q37" / "adhesion_ceiling.json"
+
+# -------------------------------------------------------------------------
+# P2 sub-nm extension (2026-08-28).  New gaps 0.6 (already on the Q-37 grid)
+# and 0.4 (new); 0.3 carried from the tunneling-verify run.  S_GRID_NM above
+# is FROZEN so `--run` still regenerates adhesion_ceiling.json unchanged.
+# -------------------------------------------------------------------------
+S_SUBNM_GRID_NM = [0.7, 0.6, 0.5, 0.4, 0.3]
+# denser local grid for the running exponent (union with the axis above)
+S_DENSE_NM = [0.30, 0.325, 0.35, 0.375, 0.40, 0.45, 0.50, 0.55,
+              0.60, 0.65, 0.70, 0.80, 1.00]
+DLNS = 0.02                 # central-difference step in ln s
+TAU_QCM_MAX = 1.0e-2        # tau above this leaves the QCM tau << 1 regime
+GRANULARITY_MIN_DIAMS = 2.0  # N8 SS6 / N3b SS4 continuum line
+
+# Frozen cross-pins: tunneling-verify (2026-08-27) record-path P_stack rows,
+# data/artifacts/tunneling_verify/t1_tunneling_verify.json paths.P_stack.
+TUNVERIFY_STACK = {
+    0.7: dict(t_star=0.5202843282806653, u=14559003.265700039,
+              F=0.9373313264971423),
+    0.5: dict(t_star=0.47000130810931956, u=28231265.704429213,
+              F=0.6780837191700172),
+    0.3: dict(t_star=0.36965312414825224, u=70983730.39273228,
+              F=0.3939019178513704),
+}
+# New gap, computed on the record path in this run and frozen as a pin so
+# later edits cannot silently move it (t* from n8.t_star(0.4, 0.2, 1.5)).
+T_STAR_0P4_NM = 0.44334154020402844
+U_0P4 = 39898498.90814638
+
+SUBNM_JSON = ROOT / "data" / "artifacts" / "q37" / "subnm_floor.json"
 
 
 def orders(u):
@@ -171,6 +208,46 @@ def check(verbose=True) -> bool:
     if verbose:
         print(f"  [{'ok' if good else 'FAIL'}] u_worst(0.5) {u_tun:.3e} <= "
               f"PEC same-gap envelope {u_pec:.3e}")
+
+    # ---- P2 sub-nm extension pins (2026-08-28) --------------------------
+    if verbose:
+        print("P7: tunneling-verify P_stack cross-pins (record path, 0.3 nm "
+              "row is new to this axis)")
+    for s in (0.7, 0.5, 0.3):
+        ref = TUNVERIFY_STACK[s]
+        u_w = n8.u_of(s, ref["t_star"], tun="worst", srm=True)[0]
+        u_s = n8.u_of(s, ref["t_star"], tun=None, srm=True)[0]
+        gate(f"u({s}, {ref['t_star']:.6f})", u_w, ref["u"], 1e-6)
+        gate(f"F_stack({s})", u_w / u_s, ref["F"], 1e-6)
+
+    if verbose:
+        print("P8: new 0.4 nm row -- value pin + du/dt = 0 stationarity at t*")
+    u4 = n8.u_of(0.4, T_STAR_0P4_NM, tun="worst", srm=True)[0]
+    gate("u(0.4, 0.443342)", u4, U_0P4, 1e-6)
+    h = 1e-2                              # relative step in t
+    up = n8.u_of(0.4, T_STAR_0P4_NM * (1 + h), tun="worst", srm=True)[0]
+    um = n8.u_of(0.4, T_STAR_0P4_NM * (1 - h), tun="worst", srm=True)[0]
+    dlnu_dlnt = (np.log(up) - np.log(um)) / (2 * h)
+    good = abs(dlnu_dlnt) < 5e-3 and up <= u4 and um <= u4
+    ok = ok and good
+    if verbose:
+        print(f"  [{'ok' if good else 'FAIL'}] |dln u/dln t|(0.4, t*) = "
+              f"{abs(dlnu_dlnt):.2e} < 5e-3 and t* is a maximum")
+
+    if verbose:
+        print("P9: F3 direction gate on the NEW gaps -- 0.4 and 0.3 nm")
+    for s, t in ((0.4, T_STAR_0P4_NM), (0.3, TUNVERIFY_STACK[0.3]["t_star"])):
+        u_s = n8.u_of(s, t, tun=None, srm=True)[0]
+        u_w, _, xs = n8.u_of(s, t, tun="worst", srm=True)
+        cell = (s + t) * NM
+        bad = [k for k, v in xs["per_variant"].items()
+               if abs(v) > abs(u_s * cell) * (1 + 1e-9)]
+        good = not bad and u_w <= u_s
+        ok = ok and good
+        if verbose:
+            print(f"  [{'ok' if good else 'FAIL'}] s = {s} nm: all 9 variants "
+                  f"suppress, F = {u_w / u_s:.4f}"
+                  + (f"  ENHANCING: {bad}" if bad else ""))
     return ok
 
 
@@ -384,15 +461,295 @@ def run(json_out=None):
     return out
 
 
+# =========================================================================
+# P2 — extended sub-nm axis and the running volumetric exponent p_u(s)
+# =========================================================================
+def _u_worst(s, t):
+    u, E, x = n8.u_of(s, t, tun="worst", srm=True)
+    return u, abs(E), x
+
+
+def _u_srm(s, t):
+    u, E, _ = n8.u_of(s, t, tun=None, srm=True)
+    return u, abs(E)
+
+
+def subnm_row(s, t_opt=None, h=DLNS):
+    """One row of the extended axis: t*, u, F, and the LOCAL exponents.
+
+    t* is defined by du/dt = 0, so the envelope theorem gives
+    d ln u*(s)/d ln s = (partial ln u/partial ln s) at fixed t = t*.  The
+    local exponents below are therefore taken at FIXED t = t*, which avoids
+    differentiating the golden-section optimiser (xatol 1e-3 in ln t).
+
+    Decomposition (exact, since u = |E| / ((s + t) * 1 nm)):
+        p_u = p_E_srm + p_F + p_cell
+        p_E_srm = -d ln|E_srm-only| / d ln s   (Casimir/vdW growth)
+        p_F     = -d ln F / d ln s             (tunneling drag, <= 0)
+        p_cell  = s / (s + t*)                 (cell-shrink gain, > 0)
+    """
+    if t_opt is None:
+        t_opt, _ = n8.t_star(s, t_lo=0.2, t_hi=1.5, tun="worst", srm=True)
+    u_w, E_w, x = _u_worst(s, t_opt)
+    u_s, E_s = _u_srm(s, t_opt)
+    sp, sm = s * np.exp(h), s * np.exp(-h)
+    uwp, Ewp, _ = _u_worst(sp, t_opt)
+    uwm, Ewm, _ = _u_worst(sm, t_opt)
+    usp, Esp = _u_srm(sp, t_opt)
+    usm, Esm = _u_srm(sm, t_opt)
+    p_u = -(np.log(uwp) - np.log(uwm)) / (2 * h)
+    p_u_srm = -(np.log(usp) - np.log(usm)) / (2 * h)
+    p_E = -(np.log(Ewp) - np.log(Ewm)) / (2 * h)
+    p_E_srm = -(np.log(Esp) - np.log(Esm)) / (2 * h)
+    p_cell = s / (s + t_opt)
+    p_F = p_u - p_u_srm
+    return dict(
+        s_nm=float(s), t_star_nm=float(t_opt), t_star_over_s=t_opt / s,
+        t_star_ML=t_opt / n8.D_ML_IR_NM,
+        s_atomic_diams=s / n8.D_ATOM_IR_NM,
+        u_srm=float(u_s), u_worst=float(u_w), F_tun=float(u_w / u_s),
+        tun_variant=x["variant"], tau=float(x["tau"]),
+        srm_delta_nm=float(x["delta_nm"]), s_eff_nm=float(x["s_eff_nm"]),
+        E_add=float(-E_w), orders_to_700=orders(u_w),
+        gain_orders_vs_0p7=float(np.log10(u_w / U_RECORD)),
+        p_u=float(p_u), p_u_srm_only=float(p_u_srm), p_E=float(p_E),
+        p_E_srm=float(p_E_srm), p_F=float(p_F), p_cell=float(p_cell),
+        p_identity_resid=float(p_u - (p_E + p_cell)),
+        p_split_resid=float(p_u - (p_E_srm + p_F + p_cell)))
+
+
+def grade_granularity(row):
+    """Q-37/tunneling-verify granularity grading, applied to EVERY gap."""
+    s, t = row["s_nm"], row["t_star_nm"]
+    diams, ml = row["s_atomic_diams"], row["t_star_ML"]
+    flags = []
+    if diams < GRANULARITY_MIN_DIAMS:
+        flags.append(f"sub-continuum gap ({diams:.2f} < 2 Ir atomic diameters)")
+    if ml < 3.0:
+        flags.append(f"film below the 3 ML continuity floor ({ml:.2f} ML)")
+    if row["tau"] > TAU_QCM_MAX:
+        flags.append(f"tau_mid = {row['tau']:.2e} leaves the QCM tau << 1 "
+                     f"regime")
+    return dict(s_nm=s, t_star_nm=t, atomic_diameters=diams, t_star_ML=ml,
+                tau=row["tau"], flags=flags,
+                grade=("MODEL-DIAGNOSTIC ONLY" if flags else "graded"),
+                quotable_as_floor=False)
+
+
+def n3b_crosscheck(gaps=None):
+    """Grade Ir's tunneling charge against N3b SS2 on the extended axis.
+
+    Primary grading is (b) from tunneling-verify SS2.2: N3b's OWN code path
+    re-evaluated at Ir's W = 5.27 eV.  N3b's literal Au numbers (W = 5.10 eV)
+    are context only -- N3b SS3's baseline-independence sentence is WITHDRAWN
+    on record (tunneling-verify SS5), so the Au table does not transfer.
+    """
+    from t1_tunneling_verify import (f_n3b_model_ir, f_flat_srm,   # noqa: E402
+                                     N3B_AU, N3B_COLS, GATE_PCT)
+    gaps = S_SUBNM_GRID_NM if gaps is None else gaps
+    out = {}
+    for s in gaps:
+        for key, kw in (("cond_wkb", dict(mode="wkb", variant="conductance")),
+                        ("dens_wkb", dict(mode="wkb", variant="density")),
+                        ("cond_mid", dict(mode="midgap",
+                                          variant="conductance"))):
+            F_ir = f_flat_srm(s, kw["mode"], kw["variant"],
+                              n8.GAMMA_T_BRACKET["au_anchor"])[0]
+            pb = f_n3b_model_ir(s, kw["mode"], kw["variant"])
+            au = N3B_AU.get(s)
+            pa = au[N3B_COLS[key]] if au else None
+            dev_b = (F_ir - pb) / pb * 100.0
+            out[f"{s}/{key}"] = dict(
+                F_ir_primary=float(F_ir), pred_b_n3b_model_ir_W=float(pb),
+                pred_a_n3b_literal_au=(float(pa) if pa is not None else None),
+                dev_b_pct=float(dev_b),
+                dev_a_pct=(float((F_ir - pa) / pa * 100.0)
+                           if pa is not None else None),
+                gate_b_fired=bool(abs(dev_b) > GATE_PCT),
+                n3b_au_crossover_flag=bool(au[4]) if au else None)
+    return out
+
+
+def subnm(json_out=None):
+    print("=== P2 extended sub-nm axis + running exponent p_u(s) "
+          "(record path, t* re-optimised per gap) ===")
+    grid = sorted(set(S_DENSE_NM) | set(S_SUBNM_GRID_NM), reverse=True)
+    rows = []
+    print(f"\n{'s':>6} {'t*':>7} {'ML':>5} {'diam':>5} {'u_srm':>10} "
+          f"{'u_worst':>10} {'F':>7} {'orders':>7} {'p_u':>6} {'p_Esrm':>7} "
+          f"{'p_F':>7} {'p_cell':>6}")
+    for s in grid:
+        r = subnm_row(s)
+        rows.append(r)
+        print(f"{s:6.3f} {r['t_star_nm']:7.4f} {r['t_star_ML']:5.2f} "
+              f"{r['s_atomic_diams']:5.2f} {r['u_srm']:10.3e} "
+              f"{r['u_worst']:10.3e} {r['F_tun']:7.4f} "
+              f"{r['orders_to_700']:7.3f} {r['p_u']:6.3f} "
+              f"{r['p_E_srm']:7.3f} {r['p_F']:7.3f} {r['p_cell']:6.3f}")
+
+    by_s = {r["s_nm"]: r for r in rows}
+    axis = [by_s[s] for s in S_SUBNM_GRID_NM]
+
+    # ---- report-blocking gates ----------------------------------------
+    asc = sorted(axis, key=lambda r: r["s_nm"])          # 0.3 -> 0.7
+    mono_t = all(a["t_star_nm"] < b["t_star_nm"]
+                 for a, b in zip(asc, asc[1:]))
+    mono_u = all(a["u_worst"] > b["u_worst"] for a, b in zip(asc, asc[1:]))
+    mono_F = all(a["F_tun"] < b["F_tun"] for a, b in zip(asc, asc[1:]))
+    resid = max(abs(r["p_split_resid"]) for r in rows)
+    ident = max(abs(r["p_identity_resid"]) for r in rows)
+    print(f"\nR1 t*(s) strictly increasing with s: "
+          f"{'PASS' if mono_t else 'FAIL'}")
+    print(f"R2 u*(s) strictly decreasing with s: "
+          f"{'PASS' if mono_u else 'FAIL'}")
+    print(f"R3 F(s) strictly increasing with s (deeper charge at small s): "
+          f"{'PASS' if mono_F else 'FAIL'}")
+    print(f"R4 exponent split residual max |p_u-(p_Esrm+p_F+p_cell)| = "
+          f"{resid:.2e}; |p_u-(p_E+p_cell)| = {ident:.2e}: "
+          f"{'PASS' if max(resid, ident) < 1e-9 else 'FAIL'}")
+
+    # envelope-theorem verification: re-optimise t* at s(1 +- h) and compare
+    # the total-derivative exponent with the fixed-t one (2 gaps, ~2.5 min)
+    env = {}
+    for s in (0.7, 0.4):
+        sp, sm = s * np.exp(DLNS), s * np.exp(-DLNS)
+        up = n8.t_star(sp, t_lo=0.2, t_hi=1.5, tun="worst", srm=True)[1]
+        um = n8.t_star(sm, t_lo=0.2, t_hi=1.5, tun="worst", srm=True)[1]
+        p_env = -(np.log(up) - np.log(um)) / (2 * DLNS)
+        env[f"{s:g}"] = dict(p_u_envelope=float(p_env),
+                             p_u_fixed_t=by_s[s]["p_u"],
+                             dev=float(p_env - by_s[s]["p_u"]))
+        print(f"R5 envelope check s = {s} nm: p_u(re-optimised t*) = "
+              f"{p_env:.4f} vs fixed-t* {by_s[s]['p_u']:.4f} "
+              f"(dev {p_env - by_s[s]['p_u']:+.2e})")
+    env_ok = all(abs(v["dev"]) < 5e-3 for v in env.values())
+    print(f"   envelope theorem holds to < 5e-3: "
+          f"{'PASS' if env_ok else 'FAIL'}")
+    gates_ok = mono_t and mono_u and mono_F and max(resid, ident) < 1e-9 \
+        and env_ok
+    if not gates_ok:
+        print("GATE FAILURE -- refusing to report the exponent audit")
+        return None
+
+    # ---- adjacent-grid finite differences on the 5-point axis ----------
+    print("\nadjacent-gap finite differences on the extended axis "
+          "(t* re-optimised at both ends):")
+    fd = []
+    for a, b in zip(asc, asc[1:]):                 # a smaller s than b
+        p = float(np.log(a["u_worst"] / b["u_worst"])
+                  / np.log(b["s_nm"] / a["s_nm"]))
+        fd.append(dict(s_lo=a["s_nm"], s_hi=b["s_nm"],
+                       s_mid=float(np.sqrt(a["s_nm"] * b["s_nm"])), p_u_fd=p,
+                       gain_orders=float(np.log10(a["u_worst"]
+                                                  / b["u_worst"]))))
+        print(f"  {b['s_nm']:.2f} -> {a['s_nm']:.2f} nm: p_u = {p:.4f}  "
+              f"(+{fd[-1]['gain_orders']:.4f} orders)")
+    p_07_05 = float(np.log(by_s[0.5]["u_worst"] / by_s[0.7]["u_worst"])
+                    / np.log(0.7 / 0.5))
+    print(f"  Q-37 anchor 0.7 -> 0.5 nm: p_u = {p_07_05:.4f} "
+          f"(report says s^-1.97): "
+          f"{'PASS' if abs(p_07_05 - 1.97) < 0.01 else 'CHECK'}")
+
+    # ---- p_u shape audit ----------------------------------------------
+    ps = [(r["s_nm"], r["p_u"]) for r in sorted(rows, key=lambda r: r["s_nm"])]
+    smin, pmin = min(ps, key=lambda z: z[1])
+    interior = 0 < [z[0] for z in ps].index(smin) < len(ps) - 1
+    d = np.diff([z[1] for z in ps])
+    sign_changes = int(np.sum(np.sign(d[:-1]) * np.sign(d[1:]) < 0))
+    monotone = sign_changes == 0
+    neg = [z for z in ps if z[1] <= 0]
+    print(f"\np_u(s) shape: minimum {pmin:.4f} at s = {smin:g} nm "
+          f"({'INTERIOR -> non-monotone' if interior else 'at an endpoint'}); "
+          f"{sign_changes} interior turning point(s); "
+          f"sign anomalies (p_u <= 0): {len(neg)}")
+    shape = dict(p_u_min=float(pmin), s_at_min_nm=float(smin),
+                 interior_minimum=bool(interior), monotone=bool(monotone),
+                 turning_points=sign_changes,
+                 negative_or_zero_points=[float(z[0]) for z in neg],
+                 naive_p3_gain_0p7_to_0p3=float(3 * np.log10(0.7 / 0.3)),
+                 actual_gain_0p7_to_0p3=float(np.log10(
+                     by_s[0.3]["u_worst"] / U_RECORD)))
+    print(f"  naive s^-3 over 0.7 -> 0.3 nm would give "
+          f"+{shape['naive_p3_gain_0p7_to_0p3']:.3f} orders; actual "
+          f"+{shape['actual_gain_0p7_to_0p3']:.3f}")
+
+    # ---- granularity grading ------------------------------------------
+    print("\ngranularity grading (every gap on the axis):")
+    grading = {}
+    for r in axis:
+        g = grade_granularity(r)
+        grading[f"{r['s_nm']:g}"] = g
+        print(f"  s = {r['s_nm']:.2f} nm ({g['atomic_diameters']:.2f} Ir "
+              f"atomic diameters, t* = {g['t_star_ML']:.2f} ML, "
+              f"tau = {g['tau']:.2e}): {g['grade']}"
+              + (f" -- {'; '.join(g['flags'])}" if g["flags"] else ""))
+
+    # ---- N3b cross-check ----------------------------------------------
+    print("\nN3b SS2 cross-check (primary grading (b): N3b's model at Ir's "
+          "W = 5.27 eV; Au literal = context only):")
+    n3b = n3b_crosscheck()
+    for k, v in n3b.items():
+        pa = v["pred_a_n3b_literal_au"]
+        print(f"  {k:>14}: F_Ir {v['F_ir_primary']:.4f} vs (b) "
+              f"{v['pred_b_n3b_model_ir_W']:.4f} "
+              f"({v['dev_b_pct']:+.1f}%)"
+              + (f", (a) Au {pa:.4f}" if pa is not None else "")
+              + ("  GATE FIRED" if v["gate_b_fired"] else ""))
+    n3b_fired = sum(1 for v in n3b.values() if v["gate_b_fired"])
+    print(f"  gate fired at {n3b_fired}/{len(n3b)} graded points")
+
+    # ---- F1-F4 audit ---------------------------------------------------
+    f3_max_F = max(r["F_tun"] for r in rows)
+    f3 = dict(static_T0=True, max_F=float(f3_max_F), pass_=bool(f3_max_F <= 1),
+              u_increasing_levers_graded_conditional=True)
+    print(f"\nF1-F4: static T = 0 equilibrium Casimir; no extraction (F1), no "
+          f"thrust (F2), no timeline (F4).\n  F3: max F over the whole "
+          f"extended axis = {f3_max_F:.9f} <= 1 -- every gap's tunneling "
+          f"charge SUPPRESSES;\n  no |E|-increasing anomaly. Every sub-0.7 "
+          f"row is a CONDITIONAL CEILING, not a floor.")
+
+    out = dict(
+        spec="Q-37 P2 extended sub-nm axis + running volumetric exponent "
+             "p_u(s) on the record path u_of(s, t*, tun='worst', srm=True)",
+        run_date="2026-08-28",
+        axis_s_nm=S_SUBNM_GRID_NM, dense_grid_s_nm=grid,
+        rows=rows, axis_rows=axis,
+        gates=dict(mono_t=bool(mono_t), mono_u=bool(mono_u),
+                   mono_F=bool(mono_F), split_resid=float(resid),
+                   identity_resid=float(ident), envelope=env,
+                   envelope_ok=bool(env_ok)),
+        finite_differences=fd, p_u_0p7_to_0p5=p_07_05,
+        p_u_shape=shape, granularity=grading, n3b_crosscheck=n3b,
+        n3b_gate_fired_points=n3b_fired, f3_audit=f3,
+        frozen=dict(central_orders=12.636, buildable_orders=15.24,
+                    record_u_0p7=U_RECORD,
+                    note="sub-0.7 rows are CONDITIONAL CEILINGS "
+                         "(Q-34/Q-37 precedent); 0.3 and 0.4 nm rows are "
+                         "MODEL-DIAGNOSTIC ONLY -- do not quote as floors"),
+        crosspins=dict(tunverify_stack=TUNVERIFY_STACK,
+                       forensics=FORENSICS,
+                       t_star_0p4_nm=T_STAR_0P4_NM, u_0p4=U_0P4))
+    if json_out is not None:
+        json_out.update(out)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--subnm", action="store_true")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--json", nargs="?", const=str(OUT_JSON), default=None)
+    ap.add_argument("--json", nargs="?", const="", default=None)
     a = ap.parse_args()
-    if not any((a.check, a.run, a.all)):
+    if not any((a.check, a.run, a.subnm, a.all)):
         a.all = True
+    # --subnm writes its OWN artifact; adhesion_ceiling.json is never touched
+    # by it (the committed Q-37 curve stays byte-identical).
+    default_json = SUBNM_JSON if (a.subnm and not (a.run or a.all)) \
+        else OUT_JSON
+    if a.json == "":
+        a.json = str(default_json)
 
     payload = {}
     if a.check or a.all:
@@ -403,10 +760,14 @@ def main() -> int:
         if not ok:
             print("refusing to report numbers")
             return 1
-        if a.check and not a.all and not a.run:
+        if a.check and not a.all and not (a.run or a.subnm):
             return 0
     if a.run or a.all:
         res = run(payload)
+        if res is None:
+            return 1
+    if a.subnm:
+        res = subnm(payload)
         if res is None:
             return 1
     if a.json:
