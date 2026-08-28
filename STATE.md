@@ -7,6 +7,51 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-54 DONE (2026-08-28, CPU-only, no Docker, Opus agent) — PoC MEASUREMENT
+CELL DESIGNED: the design-point cell is NOT MEASURABLE; a ×8-scaled
+sphere-plate cell IS (with effort), and it tests the real claim.** Four
+independent blockers at the 50 nm design point: s_min = 5.146 nm is 4× below
+the smallest separation ever measured (Ederth 2000, 20–100 nm); roughness
+alone +4.4 % at 0.6 nm rms; η moves −29 %/+52 % for ∓2 nm groove depth
+(depth is the dominant tolerance, ∂ln η/∂h = +0.160 nm⁻¹, degenerate ×2 with
+distance zero); no published fab route for 18.4 nm ridges on 50 nm pitch.
+**1×1 cm parallel plate infeasible by 2–4 orders at ANY scale** (1 % force
+uniformity → 0.0073 arcsec parallelism; near-field exponent set by s_min,
+not d). Viable design: **sphere–plate (R = 150 µm), geometric ×8 scale**
+(400 nm pitch, 717.7 nm deep, s_min = 41.2 nm; F = 0.567 nN, MEMS thermal
+noise 23 fN/√Hz → SNR 2.5e4 in 1 s — metrology-limited, never
+statistics-limited), die = ~40-field carrier (corrugated/flat/depth
+ladder/CD ladder/period scaling/anomaly control/TEM coupons). Primary
+observable g(d) = P_meas/P_PFA(as-built): H0 = 1.00 vs H1 = 1.5–1.9 — a
+70 % effect against 0.19 % state of the art (Decca 2007). "Measure at
+100 nm–1 µm and extrapolate down" is VOID (η_E 49.7 → 1.88 over d = 50 →
+100 nm; within 3 % of unity by 300 nm) — the axis to move is geometric
+scale, not gap. **Top recommendation: the prediction isn't yet worth
+testing — there is NO certified L1a champion** (winner g8_dev 10.42 % FAIL,
+η_ny16 = 84.541 provisional per T1-23, ny32 confirm INFEASIBLE per T1-24;
+the mesh pathology is in gap units, so it reappears at ×8) — re-run L1a at a
+meshable neighbour first. First article in Si recommended (Chan 2008 etched
+same pitch/1.4× depth; `eps_si` best-audited, `eps_au` un-audited). Fillet
+wall: `_fillet_chain` refuses r ≳ 0.15 gap units → profile must be moulded +
+electroplated, not conformally deposited. Risk R1 (external): Intravaia 2013
+unexplained >2× shortfall in our exact system class — measurement placed at
+d/period ≈ 0.10, anomaly carried as a control field. Verify-briefs
+corrections (report §0): no `docs/t1-l1a-design.md`; "f≈0.78" was the PFA
+corner (and that 692–697 ceiling reference is invalid — champion η_pfa
+271.92 already exceeds the proven 158.35); "period ~1 mm, depth ~10 µm"
+wrong ×2e4/×1e2 (actual 50.0 / 89.708 nm); ×1.31/12.64/15.24 conflation
+untangled — this cell measures NONE of them (champion |u| = 10^3.32 J/m³,
+9.32 orders shallower than the N8 floor); "Krishna et al." citation NOT
+FOUND (not guessed — two nearest candidates recorded). Report
+`data/research/agent_reports/coordinator/2026-08-29-poc-measurement-design.md`;
+script `scripts/t1_poc_cell_design.py` (`--check` 7 pins PASS); artifact
+`data/artifacts/poc_cell/design.json`; commit 2a7950a; fast suite 109
+passed. Central 12.64 / buildable 15.24 UNTOUCHED; F1–F4 clean (static
+force-ratio measurement, no achievable-|E| claims). Diary
+`2026-08-28-poc-measurement-cell` (`diary/_index.md` line in tree,
+dirty/owned elsewhere, not staged). Queue Q-54 → DONE (TASK_QUEUE dirty/
+shared, edited in tree only).
+
 **P2 DONE (2026-08-28, CPU-only, no Docker) — SUB-nm AXIS FILLED IN: THE
 Q-37 ADHESION-CEILING BOUND HOLDS, and the running exponent p_u(s) has a
 real interior minimum at 0.47 nm that is 100 % tunneling drag.** With 0.6 and
