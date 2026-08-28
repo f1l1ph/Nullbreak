@@ -1,0 +1,296 @@
+{
+ "task": "Q-57",
+ "s_nm": 0.7,
+ "t_nm": 0.5202693,
+ "u_record": 14559003.0,
+ "path": "u_of(0.7, t, tun='worst', srm=True), eps_plate override",
+ "V_RATIO_IrO2_per_Ir": 2.256915767307766,
+ "rows": [
+  {
+   "name": "record_bulk_Ir",
+   "u_fixed_t": 14559003.26069278,
+   "d_orders": 7.776455232941685e-09,
+   "orders": 7.163131643301293,
+   "x_ox": 0.0,
+   "f_vol": 0.0,
+   "t_star_nm": 0.5203484098106921,
+   "u_reopt": 14559003.211871827,
+   "d_orders_reopt": 6.32012810945356e-09
+  },
+  {
+   "name": "BG_swell_x000",
+   "u_fixed_t": 14559003.260692785,
+   "d_orders": 7.776455329374428e-09,
+   "orders": 7.163131643301294,
+   "x_ox": 0.0,
+   "f_vol": 0.0,
+   "mix": "bruggeman",
+   "oxide": "kim_IrO2",
+   "conv": "swell",
+   "t_star_nm": 0.5203484098106921,
+   "u_reopt": 14559003.211871827,
+   "d_orders_reopt": 6.32012810945356e-09
+  },
+  {
+   "name": "BG_swell_x030",
+   "u_fixed_t": 11143095.919906013,
+   "d_orders": -0.11612576657802869,
+   "orders": 7.047005868946809,
+   "x_ox": 0.3,
+   "f_vol": 0.4916760981430295,
+   "mix": "bruggeman",
+   "oxide": "kim_IrO2",
+   "conv": "swell",
+   "t_star_nm": 0.555383429423139,
+   "u_reopt": 11156995.679911602,
+   "d_orders_reopt": -0.11558437060887376
+  },
+  {
+   "name": "BG_swell_x050",
+   "u_fixed_t": 9614559.181972608,
+   "d_orders": -0.18020225846625534,
+   "orders": 6.982929377058583,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "oxide": "kim_IrO2",
+   "conv": "swell",
+   "t_star_nm": 0.5786579502148378,
+   "u_reopt": 9647756.061736582,
+   "d_orders_reopt": -0.17870532148965007
+  },
+  {
+   "name": "BG_swell_x070",
+   "u_fixed_t": 8475342.438493421,
+   "d_orders": -0.23497438102215346,
+   "orders": 6.928157254502684,
+   "x_ox": 0.7,
+   "f_vol": 0.8404120379985205,
+   "mix": "bruggeman",
+   "oxide": "kim_IrO2",
+   "conv": "swell",
+   "t_star_nm": 0.5985406455115768,
+   "u_reopt": 8527938.264007859,
+   "d_orders_reopt": -0.23228758780314904
+  },
+  {
+   "name": "BG_swell_x100",
+   "u_fixed_t": 7274878.110291355,
+   "d_orders": -0.3013059143577979,
+   "orders": 6.86182572116704,
+   "x_ox": 1.0,
+   "f_vol": 1.0,
+   "mix": "bruggeman",
+   "oxide": "kim_IrO2",
+   "conv": "swell",
+   "t_star_nm": 0.6205833834051849,
+   "u_reopt": 7349252.223385045,
+   "d_orders_reopt": -0.2968884830772035
+  },
+  {
+   "name": "BG_novol_x000",
+   "u_fixed_t": 14559003.260692785,
+   "d_orders": 7.776455329374428e-09,
+   "orders": 7.163131643301294,
+   "x_ox": 0.0,
+   "f_vol": 0.0,
+   "mix": "bruggeman",
+   "conv": "novol"
+  },
+  {
+   "name": "BG_novol_x030",
+   "u_fixed_t": 12528677.813606625,
+   "d_orders": -0.06522639442319045,
+   "orders": 7.097905241101648,
+   "x_ox": 0.3,
+   "f_vol": 0.3,
+   "mix": "bruggeman",
+   "conv": "novol"
+  },
+  {
+   "name": "BG_novol_x050",
+   "u_fixed_t": 11081238.185431253,
+   "d_orders": -0.11854334561467862,
+   "orders": 7.04458828991016,
+   "x_ox": 0.5,
+   "f_vol": 0.5,
+   "mix": "bruggeman",
+   "conv": "novol"
+  },
+  {
+   "name": "BG_novol_x070",
+   "u_fixed_t": 9560192.715295574,
+   "d_orders": -0.1826649886100485,
+   "orders": 6.98046664691479,
+   "x_ox": 0.7,
+   "f_vol": 0.7,
+   "mix": "bruggeman",
+   "conv": "novol"
+  },
+  {
+   "name": "BG_novol_x100",
+   "u_fixed_t": 7274878.110291355,
+   "d_orders": -0.3013059143577979,
+   "orders": 6.86182572116704,
+   "x_ox": 1.0,
+   "f_vol": 1.0,
+   "mix": "bruggeman",
+   "conv": "novol"
+  },
+  {
+   "name": "BGhi_swell_x000",
+   "u_fixed_t": 14559003.260692785,
+   "d_orders": 7.776455329374428e-09,
+   "orders": 7.163131643301294,
+   "x_ox": 0.0,
+   "f_vol": 0.0,
+   "mix": "bruggeman",
+   "oxide": "kim+deepIr"
+  },
+  {
+   "name": "BGhi_swell_x030",
+   "u_fixed_t": 12472681.724070152,
+   "d_orders": -0.06717179529798789,
+   "orders": 7.0959598402268504,
+   "x_ox": 0.3,
+   "f_vol": 0.4916760981430295,
+   "mix": "bruggeman",
+   "oxide": "kim+deepIr"
+  },
+  {
+   "name": "BGhi_swell_x050",
+   "u_fixed_t": 11449436.780354716,
+   "d_orders": -0.10434751209785685,
+   "orders": 7.058784123426982,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "oxide": "kim+deepIr"
+  },
+  {
+   "name": "BGhi_swell_x070",
+   "u_fixed_t": 10652707.321474684,
+   "d_orders": -0.13567164039266455,
+   "orders": 7.0274599951321735,
+   "x_ox": 0.7,
+   "f_vol": 0.8404120379985205,
+   "mix": "bruggeman",
+   "oxide": "kim+deepIr"
+  },
+  {
+   "name": "BGhi_swell_x100",
+   "u_fixed_t": 9783008.855948552,
+   "d_orders": -0.17265918885929776,
+   "orders": 6.990472446665541,
+   "x_ox": 1.0,
+   "f_vol": 1.0,
+   "mix": "bruggeman",
+   "oxide": "kim+deepIr"
+  },
+  {
+   "name": "MG_metalhost_x050",
+   "u_fixed_t": 9801707.764267871,
+   "d_orders": -0.1718298855483754,
+   "orders": 6.991301749976463,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "MG_HS_upper"
+  },
+  {
+   "name": "MG_oxidehost_x050",
+   "u_fixed_t": 9500597.937098254,
+   "d_orders": -0.18538069627700213,
+   "orders": 6.977750939247836,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "MG_HS_lower"
+  },
+  {
+   "name": "Wiener_par_x050",
+   "u_fixed_t": 11802555.58717437,
+   "d_orders": -0.09115558099504757,
+   "orders": 7.071976054529791,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "wiener_parallel_ABSMAX"
+  },
+  {
+   "name": "Wiener_par_x030",
+   "u_fixed_t": 12751014.440759497,
+   "d_orders": -0.05758689793146,
+   "orders": 7.1055447375933785,
+   "x_ox": 0.3,
+   "f_vol": 0.4916760981430295,
+   "mix": "wiener_parallel_ABSMAX"
+  },
+  {
+   "name": "Wiener_ser_x030",
+   "u_fixed_t": 10234072.095162535,
+   "d_orders": -0.15308316343779432,
+   "orders": 7.0100484720870435,
+   "x_ox": 0.3,
+   "f_vol": 0.4916760981430295,
+   "mix": "wiener_series_LAYERED"
+  },
+  {
+   "name": "Wiener_ser_x050",
+   "u_fixed_t": 8923038.586856538,
+   "d_orders": -0.21261886446839057,
+   "orders": 6.950512771056448,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "wiener_series_LAYERED"
+  },
+  {
+   "name": "BG_swell_x050_wpd2.0",
+   "u_fixed_t": 9343626.189260254,
+   "d_orders": -0.19261618024163318,
+   "orders": 6.970515455283205,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "sens": "wpd2.0"
+  },
+  {
+   "name": "BG_swell_x050_wpd4.0",
+   "u_fixed_t": 9986485.98340452,
+   "d_orders": -0.16371893873912638,
+   "orders": 6.999412696785712,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "sens": "wpd4.0"
+  },
+  {
+   "name": "BG_swell_x050_winf10",
+   "u_fixed_t": 8892007.430024866,
+   "d_orders": -0.2141318186079334,
+   "orders": 6.9489998169169045,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "sens": "winf10"
+  },
+  {
+   "name": "BG_swell_x050_winf30",
+   "u_fixed_t": 11406304.849475073,
+   "d_orders": -0.10598666099225099,
+   "orders": 7.057144974532587,
+   "x_ox": 0.5,
+   "f_vol": 0.6929610492117145,
+   "mix": "bruggeman",
+   "sens": "winf30"
+  }
+ ],
+ "junction_ceiling": {
+  "u_no_tunneling": 15532409.563938526,
+  "d_orders": 0.028107198127009923,
+  "note": "upper bound on ANY oxide-barrier recovery at s=0.7 nm",
+  "u_x050_no_tunneling": 10722744.59742121,
+  "d_orders_x050_no_tunneling": -0.1328256737730904
+ },
+ "falsifier_gate_d_orders": 0.1,
+ "best_d_orders_any_row": 7.776455329374428e-09,
+ "falsifier_fired": false,
+ "wall_s": 252.2
+}
