@@ -164,6 +164,28 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   Check `docker ps` after any interrupted test run and stop strays *by
   container ID*. (Burned 2026-08-03 on a 2-core box: an orphaned R1
   container competed with run-002's in-flight eval for ~18 min.)
+- **OA hunting: when Unpaywall says green but its `best_oa_location` is a
+  repository landing page that 403s, ask Semantic Scholar for
+  `externalIds` — it often carries an arXiv ID that Unpaywall's record
+  lacks.** Q-57: Paul 2023 (ACS AMI, login wall) resolved to
+  arXiv:2212.08435 that way after both the Göttingen and Fraunhofer
+  repository mirrors returned 403 to a plain fetch. Chain that works:
+  Unpaywall → OpenAlex `locations` → Semantic Scholar `externalIds` →
+  arXiv PDF → `pdftotext`. (`api.semanticscholar.org/graph/v1/paper/DOI:<doi>
+  ?fields=title,openAccessPdf,externalIds`, no key needed.)
+- **Kill a falsifier with a BOUND, not a ladder.** A sweep only tests the
+  parameter values, mixing rule and material model you happened to pick. If
+  the quantity is monotone in something you can bound over *all*
+  configurations (Q-57: any two-phase mixture ≤ Wiener parallel mean ≤ pure
+  Ir), compute the bound and the verdict stops depending on your modelling
+  choices. Then bound the one channel with the opposite sign separately
+  (Q-57: the whole tunneling budget = +0.028 orders) and the gate is closed
+  for good. Cheaper than a bigger sweep and much harder to argue with.
+- **Free cross-checks hide in the tables you're already reading.** Kim
+  cond-mat/0607027 was fetched for IrO₂ and its Ir row turned out to be the
+  first independent validation of the floor's own ε(iξ) (15 % max deviation
+  over six decades). When pulling a material table for phase B, always check
+  whether it also measured phase A that you already model.
 - scuff-cas3D has capital D, not scuff-cas3d
 - SCUFF-EM needs ldconfig after make install in Docker
 - SCUFF-EM configure needs --without-hdf5 if HDF5 headers missing
@@ -791,6 +813,62 @@ Last updated: 2026-08-27 by Fable (Q-37 adhesion ceiling closed)
   `data/artifacts/n8_qi_audit/qi_volumetric_audit.json`; report
   `data/research/agent_reports/theorist/2026-08-27-qi-volumetric-audit.md`.
   Fast suite 109 passed, 3 deselected (no Docker). F1–F4 clean.
+
+## 2026-08-29 — Q-57 oxidic ultrathin Ir priced & CLOSED (Physicist, CPU-only)
+- **FALSIFIER NOT FIRED.** Paul et al. 2023 (ACS AMI 15, 22626; OA green
+  CC-BY via **arXiv:2212.08435**) measure ALD Ir at ~0.9 nm as "approximately
+  68 % metallic and 32 % oxidic" (XPS), trending to "mainly O–Ir–O bonded
+  layers" below ~0.3 nm. Transferred to the N8 floor via Bruggeman mixing of
+  the record Ir ε(iξ) with **measured** IrO₂ (Kim et al.,
+  arXiv:cond-mat/0607027 Table I; reflectivity 3.7 meV–20 eV + KK +
+  Drude–Lorentz). Record path `u_of(0.7, t, tun="worst", srm=True)`, t\*
+  re-optimized: **x = 0/30/50/70/100 % oxidic → u\* = 1.4559003e7 / 1.1143e7
+  / 9.6146e6 / 8.4753e6 / 7.2749e6 J/m³ = −0.000 / −0.116 / −0.180 / −0.235 /
+  −0.301 orders** (gap 12.636 → 12.937). Best of 26 rows is the baseline;
+  gate was +0.100. **Central 12.636 UNCHANGED. M-03 SCUFF does NOT need to
+  model oxidation** (but Q-36's "SCUFF verifies NUMERICS, not the bulk-ε
+  assumption" flag stands and must be quoted alongside any M-03 verdict).
+- **Closed structurally, not numerically** — the part worth reusing:
+  (1) ε_IrO₂(iξ) < ε_Ir(iξ) **pointwise** on 10¹³–10¹⁹ rad/s for both the
+  nominal and a deliberately generous oxide; (2) every two-phase mixture is
+  ≤ the **Wiener parallel mean** ≤ pure Ir, so no microstructure —
+  isotropic, laminated, percolating, core–shell — can beat the baseline, and
+  the EMT choice is not load-bearing (HS bracket at 50 % is 0.013 orders
+  wide); (3) the only up-channel is the tunneling junction, bounded exactly
+  by `tun=None`.
+- **REUSABLE NUMBER: the entire tunneling-junction budget at s = 0.7 nm is
+  +0.028 orders** (u = 1.5532e7 with tunneling switched off, bulk Ir). Any
+  future hypothesis whose mechanism is "something suppresses the N3b
+  conductive short" is capped there before it starts — quote it and move on.
+- Ledger discipline (Q-31/Q-36 precedent applied): the Q-57 band
+  **12.75–12.94 coincides with Q-36's ALD-density band 12.80–12.96**.
+  Under-dense Ir and oxidised Ir are two mechanisms producing ONE systematic
+  ("film ε weaker than bulk") through the same shallow transfer function —
+  **not additive, charge one never both**; Q-36's −0.322 still governs. The
+  positive content is ROBUSTNESS: XRR density and XPS chemistry converge on
+  ≈ **−0.30 ± 0.02 orders** as the mechanism-independent worst case.
+- **BONUS — first external validation of the floor's Ir ε(iξ):** Kim's
+  independently measured Ir row (different samples/instruments/decade)
+  agrees with the record `eps_ir` to **max rel dev 0.15** over six decades of
+  ξ (pin P6) ⇒ ≲ 0.05 orders through Q-36's transfer function. A REDUCTION
+  of an assumed uncertainty, not a new one. It fell out of a sanity
+  cross-check written only to confirm I was reading the table correctly.
+- Honest limits: EMT is formally OUT OF REGIME at 2.35 ML / 0.7 nm (Hövel
+  2010) — verdict rests on the microstructure-free Wiener bracket, not on
+  Bruggeman. Chemistry transfer is UNMEASURED: Paul's oxidation is
+  Al₂O₃-ALD-driven (Ir–O–Al bonding, O precursor on the film); N8's cell is
+  Ir | vacuum ⇒ a bound over a hypothesis, not a measurement of our film.
+  Paul 2023 and Q-36's Schmitt 2023 anchor share a coauthor/group/tool — not
+  statistically independent. Metrology hook: **one Ir 4f metallic/oxidic XPS
+  deconvolution on the RIG-Q31 PVD-Ir samples closes it** — add it next to
+  the XRR density line.
+- Script `scripts/t1_ir_oxidation_floor.py` (`--check` 9 pins PASS ~60 s;
+  `--all` ~4 min); artifact `data/artifacts/q57/oxidation_floor.json`; report
+  `data/research/agent_reports/theorist/2026-08-29-q57-ir-oxidation.md`;
+  created the missing `data/research/agent_reports/theorist/_index.md`.
+  F1–F4 clean, **F3 exercised as a designed gate** (4 of 9 pins assert the
+  oxidised plate gives a SMALLER |E| — an |E|-increasing row would be a bug).
+  Commit 675ba4d.
 
 ## 2026-07-13 — sweep-005 audit + iteration 3 (Claude Code)
 - Sweep-005 COMPLETE + audited. Mesh ladder CONVERGED (ny16→ny32 +7.6%

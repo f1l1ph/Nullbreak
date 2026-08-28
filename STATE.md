@@ -7,6 +7,89 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-57 DONE (2026-08-29, CPU-only, no Docker) — OXIDIC ULTRATHIN Ir PRICED
+AND CLOSED: FALSIFIER NOT FIRED. Every oxidation fraction is one-sided DOWN,
+the best row in a 26-row sweep is the 0 % baseline itself (+0.000 vs a
++0.100 gate), and film-ε does NOT re-open as a lever. Central 12.636
+UNCHANGED; M-03 SCUFF does NOT need to model oxidation.** Ladder on the exact
+record path `u_of(0.7, t, tun="worst", srm=True)`, Bruggeman mixing of the
+record Ir ε(iξ) with MEASURED IrO₂, t\* re-optimized (it moves UP with a
+weaker plate — 0.5203 → 0.5554 / 0.5787 / 0.5985 / 0.6206 nm — and recovers
+≤ +0.004): **x = 0/30/50/70/100 % oxidic → u\* = 1.4559003e7 / 1.1143e7 /
+9.6146e6 / 8.4753e6 / 7.2749e6 J/m³ = −0.000 / −0.116 / −0.180 / −0.235 /
+−0.301 orders ⇒ gap 12.636 / 12.752 / 12.816 / 12.871 / 12.937.** THE
+VERDICT IS STRUCTURAL, NOT NUMERICAL: (1) ε_IrO₂(iξ) < ε_Ir(iξ) POINTWISE on
+10¹³–10¹⁹ rad/s for both the nominal oxide and a deliberately generous one
+(Kim's IrO₂ + Ir's own 14.0/72.9 eV oscillators at full metallic strength) —
+no crossover, since Ir's Drude (8.97 eV) dwarfs IrO₂'s (2.9 eV) and Ir's
+sub-2 eV bound strength 42.6 dwarfs IrO₂'s 22.0; (2) every two-phase mixture
+is bounded above by the Wiener parallel mean ≤ pure Ir, so NO
+microstructure — isotropic, laminated, percolating, core–shell — can beat the
+baseline (pins P3/P3b/P4); (3) **the only channel that could push UP is the
+tunneling junction (an oxide barrier killing the N3b conductive short) and
+its ENTIRE budget at s = 0.7 nm is +0.028 orders** (`tun=None`, bulk Ir,
+u = 1.5532e7) — ≪ the +0.100 gate, and on an oxidized plate the combined row
+is still −0.133. Footnote: rutile IrO₂ is a METAL (ρ 35–60 μΩ·cm), so a
+crystalline interlayer would short the junction HARDER; +0.028 is the
+best-case insulating-IrOₓ ceiling. Mixing-rule choice is not load-bearing:
+the full Hashin–Shtrikman bracket at 50 % is 0.013 orders wide (MG metal-host
+−0.172 / oxide-host −0.185); the absolute Wiener-parallel max is −0.091 at
+50 % / −0.058 at 30 %; and the **physically-indicated LAYERED O–Ir–O geometry
+(Wiener series = ε⊥) is WORSE than Bruggeman** (−0.153 / −0.213). Oxide-model
+brackets: ħω_pD(IrO₂) 2–4 eV → ±0.015, ε_∞ placement 10–30 eV → ±0.054.
+**Literature: Paul et al., ACS AMI 15, 22626 (2023), DOI
+10.1021/acsami.2c22590 — OA GREEN CC-BY (Unpaywall + OpenAlex + Semantic
+Scholar; ACS landing page is a LOGIN WALL, NOT a paywall), full text read
+from author preprint arXiv:2212.08435.** The queue's "30–70 % oxidic" is a
+fair sweep bracket but the MEASURED datum is a single point — "approximately
+68 % metallic and 32 % oxidic" at ~0.9 nm ALD Ir, trending to "mainly O–Ir–O
+bonded layers" below ~0.3 nm — and **Paul's oxidation is Al₂O₃-ALD-DRIVEN
+(Ir–O–Al interfacial bonding, oxygen precursor on the film) whereas N8's
+cell is Ir | VACUUM: the transfer to sputtered Ir is a HYPOTHESIS, not a
+measurement.** P. Schmitt is a coauthor, so Paul 2023 and Q-36's Schmitt 2023
+density anchor are the SAME group/tool — not statistically independent.
+New measured ε entering the repo: **Kim et al. (Noh group),
+arXiv:cond-mat/0607027 Table I** — sputtered IrO₂, reflectivity 3.7 meV–20 eV
++ KK + Drude–Lorentz, 7 oscillators + ε_∞ = 2.4; internal check
+ε_∞ + Σ(ω_pj/ω_j)² = 31.1 vs their quoted 29 ± 5 ✓. **UNPLANNED BONUS — first
+external validation of the floor's Ir ε(iξ): Kim's INDEPENDENTLY measured Ir
+row agrees with the record `eps_ir` to max rel dev 0.15 over
+10¹³–10¹⁹ rad/s** (pin P6) — through Q-36's transfer function that is
+≲ 0.05 orders, i.e. a REDUCTION of an assumed uncertainty, not a new one.
+LEDGER RULING (Q-31/Q-36 precedent, applied): the Q-57 oxidation band
+**12.75–12.94** coincides with Q-36's ALD-density-analogue band 12.80–12.96
+and sits below Q-31's ALD process-of-record 12.97–13.16. Under-dense Ir and
+oxidised Ir are two DISTINCT MECHANISMS producing the SAME systematic ("film
+ε is weaker than bulk") through the same shallow transfer function —
+**not additive, charge one never both**; Q-36's −0.322 remains the governing
+worst case. The positive content is ROBUSTNESS: two independent physical
+channels (XRR density, XPS chemistry) converge on **≈ −0.30 ± 0.02 orders**
+as the mechanism-independent worst-case film-ε debit. Q-36's standing flag is
+unchanged and now harder to dismiss: SCUFF is fed the same bulk-Ir MATERIAL
+block as the TMM reference, so **M-03 verifies the floor cell's NUMERICS, not
+the bulk-ε assumption**, and this band rides on top of any M-03 verdict.
+Metrology hook: Ir 4f metallic/oxidic XPS deconvolution on the RIG-Q31 PVD-Ir
+sample set is standard, cheap, and closes caveat 1 — **add it to RIG-Q31 next
+to the XRR density line.** Scope: Q-36 precedent, `eps_plate` override only
+(SRM + junction stay bulk Ir). Known limits stated in the report: EMT is
+formally OUT OF REGIME at 2.35 ML / 0.7 nm (Hövel 2010), which is why the
+verdict rests on the microstructure-free Wiener bracket; amorphous IrOₓ (the
+likelier native phase) is more insulating and would sit at or BELOW the
+−0.30 row; monotonicity of u in ε is empirical (26/26 rows), not proven;
+anisotropy is bracketed, not solved (no uniaxial Lifshitz kernel in
+`lifshitz_twosided_gap`). F1–F4 clean; **F3 exercised as a DESIGNED gate**
+(P3/P3b/P4/P8 all assert the oxidised plate gives a SMALLER |E|) — every
+number is one-sided down, none of it is headroom. Script
+`scripts/t1_ir_oxidation_floor.py` (`--check` 9 pins PASS ~60 s incl.
+bit-close record reproduction u = 1.4559003e7 dev 1.8e-08; `--all` ~4 min);
+artifact `data/artifacts/q57/oxidation_floor.json`; report
+`data/research/agent_reports/theorist/2026-08-29-q57-ir-oxidation.md`.
+Created the missing `data/research/agent_reports/theorist/_index.md` (folder
+had 27 reports and no index). Queue Q-57 → DONE (queue edit left uncommitted —
+TASK_QUEUE.md carries other sessions' Q-50/Q-51/Q-52…Q-56 edits, T1-26
+precedent). Diary `2026-08-29-q57-ir-oxidation` (`diary/_index.md`
+dirty/owned elsewhere, line added to the working tree, not staged).
+
 **P2/Q-39 PER-ξ d_Ir(iξ) DONE (2026-08-29, CPU-only, no Docker) — THE ±1 Å
 PALETTE ASSUMPTION IS CONSERVATIVE FOR IRIDIUM BY ×1.8–×25 AT EVERY ξ ON THE
 FLOOR'S 1–35 eV SOURCE BAND, and for the first time that rests on a curve
