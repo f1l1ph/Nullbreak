@@ -2761,3 +2761,80 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
 - **LESSON: a caveat that is written down but not propagated into the headline
   number is still a bug.** Same species as P2's "documented trap that still
   catches the next person is a missing guard". The guard here is gate N6.
+
+## 2026-08-29 — Q-62 FM-proximity hypothesis: CLEAN NULL (Physicist, CPU-only)
+
+**Relay to Filip in one line:** *"We tested whether a magnetic iron layer next
+to the iridium, run at its Curie point, could deepen the Casimir well. It
+can't — it's 26 % WORSE, and the best iron thickness is zero. Three separate
+reasons, all now written down. No solver time spent."*
+
+- **Verdict: −0.131 orders vs the flat Ir pair at s = 0.7 nm** (most generous
+  defensible accounting; −0.108 even with an f-sum-violating bracket).
+  **Pre-registered +0.05 gate NOT fired**, so subtask 3 (the SCUFF-EM point)
+  was correctly SKIPPED. A clean null is the deliverable.
+- **The brief contained a physics error and it is refused in §1, not worked
+  around.** "Estimate ε_eff for Ir/Fe at T_C using χ(T) and the Lorentz mixing
+  rule" routes a MAGNETIC susceptibility into an ELECTRIC permittivity. χ_mag
+  lives in μ = 1+χ_mag; Lorentz–Lorenz homogenises *dielectric* constituents;
+  and χ's T_C divergence is q→0, ω→0 while the 0.7 nm integral's median is
+  7.58 eV. So the whole χ(T_C) story was ALREADY priced by the frozen μ≠1
+  verdict (2026-08-03). Precedent engaged, not rediscovered.
+- **Two NEW results the frozen μ report did not have.** (i) FMR SUM-RULE bound:
+  all FM magnetic weight sits below ω_M = γ·4πM_s = 60.2 GHz, so
+  μ(iξ)−1 ≤ (ω_M/ξ)² = **1.08e−09** at ξ_med — two orders tighter than the
+  5 nm number and with no fitted oscillator. (ii) CRITICAL SLOWING DOWN: the
+  high-ξ tail invariant is F·ω₀², not F, so near T_C the μ channel gets
+  **WEAKER** — the "sweet spot at T_C" intuition is inverted.
+- **The n=0 classical Matsubara term is the ONLY full-strength μ(0) route**
+  (Banishev/Klimchitskaya/Mostepanenko/Mohideen, PRL 110, 137401 (2013) — the
+  real Ni-sphere/Ni-plate Casimir experiment, verbatim: *"its entire
+  contribution to the Lifshitz formula is through the zero Matsubara
+  frequency"*). At 0.7 nm/300 K it carries 1.6e−04 of |E| ⇒ **≤ +7e−05 orders**
+  even at μ(0)=∞. Channel closed with the divergence included.
+- **THE KILLER IS GEOMETRY, and nobody had priced it.** FM proximity requires
+  Fe at the GAP-FACING surface. **Fe|Fe = −0.1406 orders vs Ir|Ir** and the
+  Fe(t)-on-Ir scan is MONOTONE DECREASING ⇒ **the optimal Fe thickness is
+  ZERO**. "Optimize the Fe thickness" answers *remove the Fe*. Even 0.1 nm
+  costs 30 % of the gate budget.
+- **NEW TRANSFERABLE RULE — the second-moment theorem.** ε(iξ)−1 =
+  (2/π)[M₀/ξ² − M₂/ξ⁴ + …] and the f-sum rule FIXES M₀, so any *redistribution*
+  of spectral weight over width a ≪ ξ moves ε(iξ) only at order (a/ξ)² — 1.7 %
+  at a = 1 eV. A FULL 2 eV Stoner collapse buys **+0.0008 orders**. Same
+  (ω₀/ξ)² structure that killed μ, now on the ELECTRIC side. **Use this as the
+  first check on the next "exotic material state" proposal, exactly as √3/2 is
+  now the first check on the next "better tensor match" (P1).**
+- **Temperature dependence is INVERTED**: Δε_xx ∝ M(T)² vanishes at T_C
+  (0.035 of the T=0 effect at 1−T/T_C = 0.01); the one thing that peaks at T_C
+  (spin-disorder resistivity, γ×10) has the **wrong sign** (−0.012 orders). And
+  Fe's spin-integrated electronic structure shows **no signature of T_C at all**
+  (Pickel et al., PRL 104, 237204 (2010): exchange splitting persists to
+  1.2 T_C).
+- **New repo asset:** screen-grade Fe ε(iξ) in `data/materials/fe/` (Ordal 1988
+  + Werner 2009 REELS + Henke, the committed W recipe). f-sum closes at
+  **0.981** of Z=26 — better than Ir's 0.87 — and cross-checks against Johnson
+  & Christy 1974 at median ratio 0.948. Fe was never screened before; it is now
+  measured at −0.14 orders vs Ir at 0.7 nm. `t1_material_screen.py` is
+  UNMODIFIED (Fe injected at runtime), so the frozen Q-2 screen map is untouched.
+- **BUG CAUGHT BY A PRE-REGISTERED GATE.** The first C2 implementation resampled
+  ε₂(ω±Δ/2) on the grid; for a Drude metal that drags the ε₂~ω⁻³ far-IR
+  divergence into the window — f-sum inflated ×2.67, C2 reported **+0.19
+  orders**, i.e. **it would have fired the gate on an artefact**. Gates G8
+  (f-sum conservation, now 0.0e+00) and G9 (the a²·M₀ second-moment law, 0.982)
+  were added; the number fell by ×240. **The bug's direction was FAVOURABLE to
+  the hypothesis — which is the entire reason pre-registered gates exist.**
+- **LESSON: a perturbation that claims to model a redistribution must be tested
+  against the conservation law it claims to respect, IN THE CODE, not in the
+  prose.** Same species as P1's "a caveat not propagated into the headline is
+  still a bug" and P2's "a documented trap that still catches the next person is
+  a missing guard".
+- Script `scripts/t1_q62_fm_proximity.py` (**11 gates PASS**; `--validate` ~40 s,
+  `--all --json` ~4 min); artifact `data/artifacts/q62/fm_proximity.json`;
+  report `data/research/agent_reports/theorist/2026-08-29-q62-fm-proximity-hypothesis.md`.
+  Commits `ec0aefb` (report+script+Fe data), `7d5f7e8` (STATE+diary). Fast suite
+  **294 passed, 25 deselected**. Central 12.64 / buildable 15.24 UNTOUCHED, no
+  frozen doc edited. **F1–F4 clean** (F3: no QI computed or claimed; Proposition
+  M1 is enforced as CI gate G6, max |E|/|E_PEC| = 0.0220).
+- **RECOMMENDATION: close Q-62, no container time on ferromagnets.**
+
+Last updated: 2026-08-29 by Physicist (Q-62 FM-proximity null)
