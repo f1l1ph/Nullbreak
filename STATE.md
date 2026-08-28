@@ -7,6 +7,96 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P1 N8-STACK T_μν DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE
+STACK IS CLOSER TO THE ALCUBIERRE DEMAND THAN THE FLAT Ir PAIR, BUT BY +0.0027
+IN COSINE, NOT THE +0.0365 P1 IMPLIED: 93 % OF THE PUBLISHED IMPROVEMENT WAS
+THE PER-CELL CONVENTION. AND A NEW CLOSED-FORM CEILING SAYS THE SHAPE AXIS IS
+SATURATED.** Extraction half is a REPRODUCTION (P1 Test 1 committed every
+component at `30cab5e`): `t1_p1_tmunu_eos.py --check` re-derives the Q-18 rows
+to dev 0.00e+00 and 11 gate groups PASS. **N8 stack, record path (SRM + worst
+tunneling), s = 0.700 nm, t\* = 0.5200 nm, period 1.220 nm — gap-attributed
+ρ = −2.5374e7, p_∥ = +1.1784e7, p_z = −4.8942e7 J/m³, η = p_z/ρ = 1.9288,
+w_∥ = −0.4644, ρ+p_z = −7.4316e7, ρ+p_∥ = −1.3590e7, trace 0.00e+00; per cell
+ρ = −1.4559e7 (= −u\*, the 12.636-order floor), p_∥ = +6.7612e6, p_z unchanged
+−4.8942e7, ρ+p_z = −6.3501e7, ρ+p_∥ = −7.7978e6.** Flat Ir pair baseline at the
+same gap: **ρ = −3.9679e7, p_∥ = +2.0806e7, p_z = −8.1290e7, η = 2.0487,
+w_∥ = −0.5244, ρ+p_z = −1.2097e8, ρ+p_∥ = −1.8873e7.** So the stack is
+**shallower in every component** (ρ ×0.64, |p_z| ×0.60) and **softer in
+anisotropy** (η 2.05 → 1.93). p_∥ and p_z have OPPOSITE SIGNS in every row and
+that is forced, not incidental: tracelessness with ρ < 0 and p_z < 0 REQUIRES
+p_∥ > 0 — tension along the plate normal, compression in-plane, which is the
+opposite arrangement to the wall. **VERIFY-BRIEFS FINDING (the main
+correction): P1 §4.1's shape table quoted the flat pair GAP-ATTRIBUTED against
+the N8 stack PER CELL** — conventions that differ by s/(s+t) = 0.5738 applied
+to ρ but NOT to p_z. P1 flagged the η consequence as caveat C2 ("w_z,cell > 3
+is a convention artefact") **but the shape-overlap headline inherits the same
+artefact and was not flagged.** Matched (gap-attributed both sides, thin wall):
+**flat pair 0.859888 → +stacking (N8 local) 0.851010 (−0.008878, stacking
+HURTS) → +SRM & tunneling (N8 RECORD) 0.862544 (+0.011534, tunneling HELPS) =
+NET PHYSICS +0.002656; the per-cell convention then adds +0.033832, so the
+published +0.036488 is 93 % CONVENTION, 7 % PHYSICS.** **VERDICT: CLOSER —
+sign-robust across all three walls (+0.002656 thin, +0.003145 champion-scale,
++0.003004 gen_alc), magnitude negligible (30.70° → 30.40°, residual 51.0 % →
+50.6 %), and the mechanism is N3b TUNNELING, NOT STACKING — if the tunneling
+model ever weakens, the verdict flips sign.** **NEW CLOSED-FORM RESULT: a
+vacuum-gap Casimir tensor is traceless, which with ρ < 0 forces
+w_∥ = (1−η)/2 — a ONE-PARAMETER family. Against the ideal thin wall
+(−1, 3, 1, −1) the inner product is 1 + 3η + w_∥(1) + w_∥(−1) and w_∥ CANCELS
+IDENTICALLY (the wall's two non-dominant stresses are +1 and −1 while the
+Casimir in-plane pressure is isotropic, so p_∥ costs norm and buys no
+alignment). Maximising: η\* = 5/3, w_∥\* = −1/3, cos θ_max = √3/2 =
+0.8660254 EXACTLY, θ = 30.00°, least-squares residual floor EXACTLY 1/2.** So
+**no vacuum-gap Casimir configuration of any material, gap or geometry can ever
+remove more than HALF of an idealised thin Alcubierre wall** — and the N8
+record cell is already at **99.66 % of that ceiling** (flat pair 99.35 %,
+N8 local 98.32 %). **THE SHAPE AXIS IS SATURATED: total remaining prize is
+0.34 % of a cosine against a 32.27-order magnitude gap; any future proposal
+justified as "better tensor match" should be checked against √3/2 first.** Two
+corollaries: **(i) η = 3 is NOT the target, η = 5/3 is — ideal PEC reaches only
+cos 0.8326, WORSE than every real dispersive row here; the textbook-perfect
+mirror is the worst-shaped one, and real metals at sub-nm gaps sit at
+η ≈ 1.9–2.4 nearer the optimum by accident.** **(ii) MOMENTUM BINDS, NOT
+TRACE — against the realistic gen_alc wall the traceless ceiling collapses to
+cos 0.400653 (residual floor 91.6 %) WITH momentum vs 0.818816 without, and the
+record cell reaches 97.43 % of that; so P1's O3 is the operative obstruction
+once the wall is not idealised, not O1.** **F3 SELF-DIAGNOSIS: the per-cell rows
+come out at 103.56 % / 102.41 % of cos_max — a traceless source cannot exceed
+√3/2, so anything that does has borrowed trace from the bookkeeping. Confirmed:
+per-cell trace/ρ = +1.4328 (record) / +1.7614 (local) instead of 0, and since
+the wall WANTS trace 2ρ a fake positive trace looks exactly like the missing
+ingredient. It is not the films' trace either — Ir rest energy diluted over the
+cell is 8.65e20 J/m³ = 13.77 orders above |ρ_cell| (gate N2b), i.e. the real
+matter would swamp the budget with the wrong sign. The per-cell trace matches
+NEITHER the vacuum (0) NOR the matter (10^13.8) and must not be quoted as a
+shape gain.** No P1 conclusion is overturned: all three obstructions, the
+32.27-order gap and the "not orthogonal but capped" verdict stand — one
+comparative number is resized and attributed, and a provable bound is added.
+Known limits carried forward from P1 verbatim: ρ̄ = E/s is an ATTRIBUTION not a
+local density (C1); overlaps are single-point UPPER BOUNDS at the wall's
+peak-|ρ| point where f″ = 0 (C3); the ceiling's constants are
+Alcubierre-specific though its structure recurs whenever w₂ + w₃ ≈ 0 (C4); the
+demand side is a classical Einstein-tensor source, not a quantum expectation
+value (C5). Script `scripts/t1_p1_n8_shape.py` (`--check` 6 gate groups PASS
+~25 s: N1 upstream pins, N2 tracelessness 0.00e+00 on every gap row, N2b the
+13.77-order matter check, N3 the manifold to 1.1e−16, N4 the ceiling
+[η\* 6.6e−6, cos √3/2 to 7.5e−12, floor 1/2 to 2.2e−11, closed form 1.3e−16],
+N5 numeric σR = 1000 convergence 5.8e−4, N6 F3 direction gates incl. every
+traceless row ≤ ceiling and record/local |E_add| = 0.9131 ≤ 1; `--all --json`
+~30 s); artifact `data/artifacts/p1/tmunu_n8_shape.json` (**NEW path — the
+committed `tmunu_eos.json` verified byte-unchanged; the Q-39 argparse trap did
+NOT fire**); report `data/research/agent_reports/theorist/
+2026-08-29-p1-t_mu_nu-n8-stack.md` (brief-specified filename). Fast suite
+**109 passed, 3 deselected**. **Central 12.64 / buildable 15.24 UNTOUCHED; no
+frozen doc edited; the demand ledger restated as-is. F1–F4 clean** (static
+T = 0 supply; the ceiling is an upper BOUND on a geometric shape match and
+supplies no energy; the momentum result is a NEGATIVE, not thrust; no QI claim
+attaches — one would be a bug, never a result; F3 exercised as designed gates
+N6/N2b). **LESSON: a caveat that is written down but not propagated into the
+headline number is still a bug** — same species as P2's "a documented trap that
+still catches the next person is a missing guard". The guard here is gate N6.
+Diary `2026-08-29-p1-tmunu-n8-stack` (`diary/_index.md` dirty/owned elsewhere —
+line added to the working tree, not staged).
+
 **P2 d-PARAMETER FLOOR INTEGRATION DONE (2026-08-29, CPU-only, no Docker) —
 THE RIGID ±0.1 nm REFLECTION-PLANE PROXY IS RETIRED. BOTH FALSIFIERS PASS, NO
 ESCALATION. Central 12.6356 UNCHANGED; the band TIGHTENS ×2.17, from

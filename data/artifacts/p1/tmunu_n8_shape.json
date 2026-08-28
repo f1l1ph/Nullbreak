@@ -1,0 +1,378 @@
+{
+ "spec": "P1 follow-up -- N8 stack T_munu, convention-matched shape vs the flat Ir pair and the Alcubierre wall",
+ "upstream": "scripts/t1_p1_tmunu_eos.py (P1 Test 1)",
+ "s_nm": 0.7,
+ "t_star_nm": 0.52,
+ "check_pass": true,
+ "supply": [
+  {
+   "tag": "flat Ir pair",
+   "convention": "gap (= cell; no film)",
+   "rho": -39678597.75101704,
+   "p_par": 20805901.59768836,
+   "p_z": -81290400.94639376,
+   "eta": 2.0487216170412705,
+   "w_par": -0.5243608085206353,
+   "nec_z": -120968998.69741079,
+   "nec_par": -18872696.153328683,
+   "trace": 0.0
+  },
+  {
+   "tag": "N8 local path",
+   "convention": "gap-attributed",
+   "rho": -27789254.354073714,
+   "p_par": 19050669.28394539,
+   "p_z": -65890592.9219645,
+   "eta": 2.371081716782566,
+   "w_par": -0.6855408583912829,
+   "nec_z": -93679847.27603821,
+   "nec_par": -8738585.070128325,
+   "trace": 0.0
+  },
+  {
+   "tag": "N8 local path",
+   "convention": "per cell (s+t)",
+   "rho": -15944654.137583276,
+   "p_par": 10930711.88423096,
+   "p_z": -65890592.9219645,
+   "eta": 4.132456706392473,
+   "w_par": -0.6855408583912829,
+   "nec_z": -81835247.05954777,
+   "nec_par": -5013942.253352316,
+   "trace": -28084515.015919298
+  },
+  {
+   "tag": "N8 RECORD path",
+   "convention": "gap-attributed",
+   "rho": -25374260.689044237,
+   "p_par": 11783861.909802679,
+   "p_z": -48941984.508649595,
+   "eta": 1.9288043544764684,
+   "w_par": -0.4644021772382341,
+   "nec_z": -74316245.19769382,
+   "nec_par": -13590398.779241558,
+   "trace": 0.0
+  },
+  {
+   "tag": "N8 RECORD path",
+   "convention": "per cell (s+t)",
+   "rho": -14559002.034697512,
+   "p_par": 6761232.243329406,
+   "p_z": -48941984.508649595,
+   "eta": 3.3616304463732734,
+   "w_par": -0.4644021772382342,
+   "nec_z": -63500986.543347105,
+   "nec_par": -7797769.791368106,
+   "trace": -20860517.987293273
+  },
+  {
+   "tag": "ideal PEC gap",
+   "convention": "gap-attributed (reference)",
+   "rho": -1.0,
+   "p_par": 1.0,
+   "p_z": -3.0,
+   "eta": 3.0,
+   "w_par": -1.0,
+   "nec_z": -4.0,
+   "nec_par": 0.0,
+   "trace": 0.0
+  }
+ ],
+ "demand": [
+  {
+   "label": "gen_alc best (R=9.46, sig=0.953)",
+   "R": 9.46,
+   "sigma": 0.953,
+   "beta": 0.1,
+   "point": [
+    0.0,
+    0.0,
+    9.46,
+    0.0
+   ],
+   "alpha": 1.0,
+   "rho": -2.733796984646598e+39,
+   "S_trace": -1.0627288450080004e+40,
+   "p_principal": [
+    -8.201391852547739e+39,
+    -3.946745524741055e+39,
+    1.5208489272087895e+39
+   ],
+   "w_principal": [
+    3.000000328703247,
+    1.443686399138836,
+    -0.5563137774129163
+   ],
+   "j_norm": 1.2129481550019585e+40,
+   "j_over_rho": 4.436862582752311,
+   "nec_min": -3.5173866938939326e+40,
+   "T4_trace": -7.893491465433407e+39,
+   "rho_analytic": -2.733797212328552e+39,
+   "rho_dev": 8.32841414721841e-08
+  },
+  {
+   "label": "champion-scale wall (R=5, sig=2.36)",
+   "R": 5.0,
+   "sigma": 2.36,
+   "beta": 0.1,
+   "point": [
+    0.0,
+    0.0,
+    5.0,
+    0.0
+   ],
+   "alpha": 1.0,
+   "rho": -1.6765034028123856e+40,
+   "S_trace": -6.166123808826954e+40,
+   "p_principal": [
+    -5.029510807737642e+40,
+    -2.2448100122770885e+40,
+    1.108197011187776e+40
+   ],
+   "w_principal": [
+    3.0000003574704857,
+    1.3389832722745156,
+    -0.6610168576626457
+   ],
+   "j_norm": 5.683062876263563e+40,
+   "j_over_rho": 3.389830803045226,
+   "nec_min": -1.806144985487195e+41,
+   "T4_trace": -4.489620406014569e+40,
+   "rho_analytic": -1.6765035424375715e+40,
+   "rho_dev": 8.328356149167604e-08
+  },
+  {
+   "label": "thin wall (R=100, sig=10)",
+   "R": 100.0,
+   "sigma": 10.0,
+   "beta": 0.1,
+   "point": [
+    0.0,
+    0.0,
+    100.0,
+    0.0
+   ],
+   "alpha": 1.0,
+   "rho": -3.0100966004472584e+41,
+   "S_trace": -9.054365194356396e+41,
+   "p_principal": [
+    -9.03029122883721e+41,
+    -3.0221338211023534e+41,
+    2.9980598555831678e+41
+   ],
+   "w_principal": [
+    3.000000474235755,
+    1.003998948290665,
+    -0.9960012097743633
+   ],
+   "j_norm": 1.2040669744232144e+40,
+   "j_over_rho": 0.040000941306810776,
+   "nec_min": -1.2272058302535398e+42,
+   "T4_trace": -6.0442685939091354e+41,
+   "rho_analytic": -3.010096850868823e+41,
+   "rho_dev": 8.319385613742014e-08
+  }
+ ],
+ "overlap": {
+  "flat Ir pair | gap (= cell; no film) | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.3873347967330101,
+   "angle_deg": 67.2112360072079,
+   "cos_no_momentum": 0.7915980888456078,
+   "residual_frac": 0.9219391277301326,
+   "residual_nec_min": -5.1689927501338286e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 0.9667594826662927
+  },
+  "N8 local path | gap-attributed | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.37932335680668994,
+   "angle_deg": 67.70822387769567,
+   "cos_no_momentum": 0.7752250684300219,
+   "residual_frac": 0.9252641736179482,
+   "residual_nec_min": -5.827360145346725e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 0.9467635112640124
+  },
+  "N8 local path | per cell (s+t) | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.4076115420528553,
+   "angle_deg": 65.9451163400421,
+   "cos_no_momentum": 0.8330377761099116,
+   "residual_frac": 0.9131554253166836,
+   "residual_nec_min": -6.10241521082161e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 1.0173687643030311
+  },
+  "N8 RECORD path | gap-attributed | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.3903394493419414,
+   "angle_deg": 67.02437742329245,
+   "cos_no_momentum": 0.7977387126236324,
+   "residual_frac": 0.9206710130591871,
+   "residual_nec_min": -4.86880863427041e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 0.9742588770566312
+  },
+  "N8 RECORD path | per cell (s+t) | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.41573114438481995,
+   "angle_deg": 65.43463143205908,
+   "cos_no_momentum": 0.8496318485825689,
+   "residual_frac": 0.9094875565880425,
+   "residual_nec_min": -5.453131354880909e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 1.0376347012033944
+  },
+  "ideal PEC gap | gap-attributed (reference) | gen_alc best (R=9.46, sig=0.953)": {
+   "cos": 0.3656234298392785,
+   "angle_deg": 68.55404532758779,
+   "cos_no_momentum": 0.7472264581936101,
+   "residual_frac": 0.930762863221649,
+   "residual_nec_min": -6.680542509387654e+39,
+   "ceiling_cos": 0.400652699743635,
+   "frac_of_ceiling": 0.9125694899178999
+  },
+  "gen_alc best (R=9.46, sig=0.953) || CEILING": {
+   "eta_star": 1.3230932499999999,
+   "cos_max": 0.400652699743635,
+   "residual_floor": 0.9162300007029549,
+   "no_momentum": {
+    "eta_star": 1.3230932499999999,
+    "cos_max": 0.8188159547837118,
+    "residual_floor": 0.5740561228587658
+   }
+  },
+  "flat Ir pair | gap (= cell; no film) | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.47735531807221476,
+   "angle_deg": 61.487184344816235,
+   "cos_no_momentum": 0.8099820024471951,
+   "residual_frac": 0.8787103620125205,
+   "residual_nec_min": -2.9791189982501214e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 0.9751980520532
+  },
+  "N8 local path | gap-attributed | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.46872035728148,
+   "angle_deg": 62.048735824844805,
+   "cos_no_momentum": 0.7953301015098011,
+   "residual_frac": 0.8833466061914326,
+   "residual_nec_min": -3.3880903495246316e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 0.9575575301528942
+  },
+  "N8 local path | per cell (s+t) | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.49976934215224234,
+   "angle_deg": 60.0152590274367,
+   "cos_no_momentum": 0.848014376697384,
+   "residual_frac": 0.8661585332055068,
+   "residual_nec_min": -3.5627966725756213e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 1.0209880784632748
+  },
+  "N8 RECORD path | gap-attributed | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.48050012960464084,
+   "angle_deg": 61.28192863990676,
+   "cos_no_momentum": 0.8153181548810686,
+   "residual_frac": 0.8769946553143432,
+   "residual_nec_min": -2.7933155035740775e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 0.9816226459864604
+  },
+  "N8 RECORD path | per cell (s+t) | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.5086595641116745,
+   "angle_deg": 59.42541483747028,
+   "cos_no_momentum": 0.8630994077262235,
+   "residual_frac": 0.8609677391387678,
+   "residual_nec_min": -3.161743864391779e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 1.0391500781497374
+  },
+  "ideal PEC gap | gap-attributed (reference) | champion-scale wall (R=5, sig=2.36)": {
+   "cos": 0.4534990951109955,
+   "angle_deg": 63.03159511970358,
+   "cos_no_momentum": 0.7695024885224505,
+   "residual_frac": 0.8912567367114307,
+   "residual_nec_min": -3.921313415089474e+40,
+   "ceiling_cos": 0.4894957665954952,
+   "frac_of_ceiling": 0.9264617307421041
+  },
+  "champion-scale wall (R=5, sig=2.36) || CEILING": {
+   "eta_star": 1.3959285,
+   "cos_max": 0.4894957665954952,
+   "residual_floor": 0.8720056734248285,
+   "no_momentum": {
+    "eta_star": 1.3959285,
+    "cos_max": 0.8305820553495202,
+    "residual_floor": 0.5568962644257605
+   }
+  },
+  "flat Ir pair | gap (= cell; no film) | thin wall (R=100, sig=10)": {
+   "cos": 0.8598882513089352,
+   "angle_deg": 30.695961930069316,
+   "cos_no_momentum": 0.8600029004930713,
+   "residual_frac": 0.5104823163057278,
+   "residual_nec_min": -4.2530406847593215e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 0.993487775937542
+  },
+  "N8 local path | gap-attributed | thin wall (R=100, sig=10)": {
+   "cos": 0.8510100605747709,
+   "angle_deg": 31.678300337161637,
+   "cos_no_momentum": 0.8511235260268084,
+   "residual_frac": 0.5251493852234091,
+   "residual_nec_min": -5.017358366946796e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 0.9832301942652635
+  },
+  "N8 local path | per cell (s+t) | thin wall (R=100, sig=10)": {
+   "cos": 0.8863804982704566,
+   "angle_deg": 27.578112440785453,
+   "cos_no_momentum": 0.8864986796746172,
+   "residual_frac": 0.4629574627174907,
+   "residual_nec_min": -5.365666948351015e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 1.0240960828580352
+  },
+  "N8 RECORD path | gap-attributed | thin wall (R=100, sig=10)": {
+   "cos": 0.8625441134002098,
+   "angle_deg": 30.396552773083595,
+   "cos_no_momentum": 0.8626591166913143,
+   "residual_frac": 0.5059818696738508,
+   "residual_nec_min": -3.90958433002313e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 0.9965562752666592
+  },
+  "N8 RECORD path | per cell (s+t) | thin wall (R=100, sig=10)": {
+   "cos": 0.8963760117495521,
+   "angle_deg": 26.314275194714615,
+   "cos_no_momentum": 0.8964955258588212,
+   "residual_frac": 0.44329453590132006,
+   "residual_nec_min": -4.629054751114152e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 1.0356445840040667
+  },
+  "ideal PEC gap | gap-attributed (reference) | thin wall (R=100, sig=10)": {
+   "cos": 0.8325547496028051,
+   "angle_deg": 33.637926022169985,
+   "cos_no_momentum": 0.8326657544021441,
+   "residual_frac": 0.5539427668214565,
+   "residual_nec_min": -6.0322304215496115e+41,
+   "ceiling_cos": 0.865524742362803,
+   "frac_of_ceiling": 0.9619075098072958
+  },
+  "thin wall (R=100, sig=10) || CEILING": {
+   "eta_star": 1.6631304999999998,
+   "cos_max": 0.865524742362803,
+   "residual_floor": 0.5008661701071491,
+   "no_momentum": {
+    "eta_star": 1.6631304999999998,
+    "cos_max": 0.8656401430621501,
+    "residual_floor": 0.5006666982328067
+   }
+  }
+ },
+ "verdict": {
+  "cos_pair": 0.8598882513089352,
+  "cos_stack_local_gap": 0.8510100605747709,
+  "cos_stack_record_gap": 0.8625441134002098,
+  "cos_stack_record_cell": 0.8963760117495521,
+  "delta_physics": 0.0026558620912745523,
+  "delta_convention": 0.033831898349342304
+ }
+}

@@ -32,6 +32,22 @@ be added here by their author with a one-line verdict.
   Script `scripts/t1_floor_volumetric.py` (`--dparam`, `--rp-mode`); artifact
   `data/artifacts/p2-dparam/floor_dparam.json`.
 
+- `2026-08-29-p1-t_mu_nu-n8-stack.md` — **P1 follow-up**: the N8 stack's full
+  T_μν on the record path (gap-attributed ρ = −2.5374e7, p_∥ = +1.1784e7,
+  p_z = −4.8942e7 J/m³, η = 1.9288, ρ+p_z = −7.4316e7; per cell ρ = −u\* =
+  −1.4559e7) vs the flat Ir pair. **Verdict: CLOSER, but +0.0027 in cosine,
+  not the +0.0365 P1 implied — 93 % of that was the per-cell convention
+  (P1 caveat C2 propagating into the headline), and the 7 % that is physics
+  comes from tunneling, not stacking** (stacking alone is −0.0089). New
+  closed-form result: any **traceless** tensor — i.e. any vacuum-gap Casimir
+  tensor, any material/gap/geometry — caps at **cos = √3/2 (30.00°) at
+  η = 5/3, w_∥ = −1/3, residual floor exactly 50 %**. Record cell is at
+  **99.66 % of that ceiling ⇒ the shape axis is saturated**; ideal PEC
+  (η = 3) is *worse* than every real dispersive row; against a realistic
+  momentum-carrying wall the ceiling collapses to 0.4007, so **O3 momentum
+  binds, not O1 trace**. Script `scripts/t1_p1_n8_shape.py` (6 gate groups);
+  artifact `data/artifacts/p1/tmunu_n8_shape.json`.
+
 Earlier reports (not yet summarised here):
 `2026-08-06`…`2026-08-27` Ir promotion / N3 nonlocal / N4 interdigitated /
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /

@@ -2711,3 +2711,53 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   `data/research/agent_reports/literature_miner/2026-08-29-p3a-ir-eps2-scan.md`;
   new source table `data/materials/ir/ocdb-2026-ir.txt` (+ `_index.md`).
   `TASK_QUEUE.md` left untouched (dirty/owned elsewhere) — **Q-58 → DONE**.
+
+## 2026-08-29 — P1 N8-stack T_μν + traceless ceiling DONE (Fable, CPU-only)
+- Extraction was a REPRODUCTION (P1 Test 1, commit 30cab5e, had every
+  component; `t1_p1_tmunu_eos.py --check` re-derives Q-18 to dev 0.00e+00).
+- **N8 stack, RECORD path (SRM + worst tunneling), s=0.700 nm, t*=0.5200 nm:**
+  gap-attributed **ρ = −2.5374e7, p_∥ = +1.1784e7, p_z = −4.8942e7 J/m³,
+  η = 1.9288, w_∥ = −0.4644, ρ+p_z = −7.4316e7, ρ+p_∥ = −1.3590e7, trace 0**;
+  per cell **ρ = −1.4559e7 = −u\*** (the 12.636-order floor), p_∥ = +6.7612e6.
+- **Flat Ir pair baseline:** ρ = −3.9679e7, p_∥ = +2.0806e7, p_z = −8.1290e7,
+  η = 2.0487, ρ+p_z = −1.2097e8. Stack is shallower in every component
+  (ρ ×0.64) and softer in anisotropy (η 2.05 → 1.93).
+- **VERDICT: the stack is CLOSER to the Alcubierre demand — by +0.0027 in
+  cosine (30.70° → 30.40°), sign-robust across three walls, magnitude
+  negligible.** Mechanism: **tunneling (+0.0115), NOT stacking (−0.0089)**.
+- **CORRECTION TO P1 (verify-briefs):** its §4.1 table compared the flat pair
+  *gap-attributed* against the N8 stack *per cell*. P1 flagged that convention
+  as artefact C2 for η but **the shape headline inherited it unflagged** —
+  **93 % of the published +0.0365 is convention, 7 % is physics.**
+- **NEW CLOSED FORM (the actual result): any TRACELESS tensor — i.e. any
+  vacuum-gap Casimir tensor, any material/gap/geometry — caps at
+  cos = √3/2 = 0.8660 (30.00°) at η = 5/3, w_∥ = −1/3, with a least-squares
+  residual floor of EXACTLY 50 %.** w_∥ cancels identically in the inner
+  product (wall's non-dominant stresses are +1 and −1; Casimir in-plane
+  pressure is isotropic ⇒ costs norm, buys no alignment).
+  **N8 record cell is at 99.66 % of that ceiling ⇒ THE SHAPE AXIS IS
+  SATURATED** (0.34 % of a cosine left, vs a 32.27-order magnitude gap).
+- Corollaries: **(i) η = 3 is not the target, η = 5/3 is — ideal PEC (cos
+  0.8326) is WORSE-shaped than every real dispersive row.** (ii) Against a
+  realistic momentum-carrying wall the ceiling collapses to 0.4007 ⇒
+  **P1's O3 (momentum) binds, not O1 (trace).**
+- **F3 self-diagnosis:** per-cell rows score 103.6 % of cos_max — impossible
+  for a traceless source, so the convention manufactures a trace/ρ = +1.43
+  that is NEITHER the vacuum's (0) NOR the films' (10^13.77 above |ρ_cell|,
+  gate N2b). Never quote it as a shape gain. Gate N6 now asserts the bound.
+- MIKE relay: "Yes the stack is better-shaped than a flat pair — but by a
+  third of a degree, and we found that most of the improvement we'd published
+  was a bookkeeping convention, not physics. The real news is a proof: no
+  Casimir gap of any design can ever match more than half of a warp wall's
+  stress tensor, and we're already at 99.7 % of that limit. Shape is done as a
+  research direction; the 32 orders of magnitude are not." Do NOT relay the
+  per-cell cos 0.8964 as a result — it exceeds a provable ceiling.
+- Script `scripts/t1_p1_n8_shape.py` (6 gate groups PASS ~25 s); artifact
+  `data/artifacts/p1/tmunu_n8_shape.json` (new path; committed
+  `tmunu_eos.json` byte-verified unchanged — Q-39 argparse trap did not fire).
+  Report `data/research/agent_reports/theorist/2026-08-29-p1-t_mu_nu-n8-stack.md`.
+  Fast suite 109 passed, 3 deselected. Central 12.64 / buildable 15.24
+  untouched. F1–F4 clean.
+- **LESSON: a caveat that is written down but not propagated into the headline
+  number is still a bug.** Same species as P2's "documented trap that still
+  catches the next person is a missing guard". The guard here is gate N6.
