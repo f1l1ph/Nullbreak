@@ -2471,3 +2471,62 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   script `scripts/t1_p1_tmunu_eos.py`; artifact
   `data/artifacts/p1/tmunu_eos.json`. Central 12.64 / buildable 15.24
   untouched. F1–F4 clean.
+
+## 2026-08-29 — P2/Q-39 per-ξ d_Ir(iξ) DONE (Fable, CPU-only, no Docker)
+- The ±1 Å Feibelman-amplitude assumption is CONSERVATIVE for iridium by
+  ×1.8–×25 at every ξ on the floor's 1–35 eV source band (which carries
+  83.00 % of |E_flat,Ir(0.7 nm)|, median ξ = 7.58 eV — reproduces the
+  standing 7.6 eV). Energy-equivalent uniform d⊥ at 0.7 nm: HDM native
+  −0.5526 Å, LRA-jellium@1 Å −0.3467 (P2's row, bit-exact), LRA+ε_b,Ir
+  −0.3348, SRM-on-tabulated-ε −0.0407, vs palette −1.0000. ALL SPILL-IN
+  (floor gets worse, not better); published Ag(100)/Ag(111) bracket them
+  at −0.13/−0.30 Å.
+- Two methods are new: **Mortensen 2021 Eq. (16a)** (LRA with the interband
+  background ε₊ = ε_b,Ir(iξ) restored) continued to iξ in closed form —
+  reduces to the repo's `dperp_lra` to **3.39e-17 nm** at ε_b=1, γ=0, so it
+  is an extension of the convention, not a fork; and **d⊥(iξ) extracted from
+  the repo's own SRM r_TM**, which reproduces `E_srm_ir(0.7)` to 0.15 % and
+  `srm_shift_nm(0.7)` to +8.3 %. The nonlocal correction the floor already
+  charges IS a d-parameter effect, and it is tiny.
+- **Third sighting of "iridium is hard to short":** with ε_b forced to 1 the
+  SRM extraction gives −0.780 Å ≈ the bare hydrodynamic −0.784; Ir's
+  ε_b(0) = 76 suppresses it ×11.8. Junction channel (tunneling-verify),
+  overlayer channel (Q-51/Q-52), now surface-response channel. Corollary:
+  P2's dispersive tightening is even MORE Ir-specific than Q-39 said.
+- Floor implication (record path, tun recharged): reflection-plane half-width
+  ±0.307 orders (rigid) → ±0.253 (palette 1 Å) → **±0.089 (M1 LRA, which
+  reproduces the committed P2 floor_bracket BIT-FOR-BIT)** → ±0.086 (ε_b) →
+  ±0.010 (tabulated-ε). δ_eq is gap-flat, so it **very nearly cancels in
+  every P2 sub-nm ratio** — not what limits the sub-0.7 axis.
+- LITERATURE: **no d-parameter exists for Ir or W, or any 5d metal**
+  (re-confirmed 2026; figshare 13772371 still 403 three ways). TWO new
+  usable-at-iξ sources: **Zhang & Ding PRL 134, 146901 (2025) SI Table S1**
+  (KK-consistent Lorentz fits for Ag(100)/Ag(111)/Na → closed-form
+  d⊥(iξ) = Σ(f_j+γ'_jξ)/(ω_j²+ξ(ξ+γ_j)) — the ONLY published d⊥(iξ) for real
+  metals) and **Persson & Apell PRB 27, 6058 (1983) / Persson & Zaremba
+  PRB 30, 5669 (1984)** (d⊥(iξ) = ζ − ξ_c ξ/ω_p; r_s = 3 values ζ = 0.8 Å,
+  ξ_c = 0.3 Å — and Ir's fitted conduction gas is r_s = 3.02). The jellium
+  row is spill-OUT below 24.2 eV = the residual SIGN RISK, F3-graded, NOT
+  headroom.
+- MIKE relay: "Our 'where exactly is the mirror surface' error bar for
+  iridium was assumed, because nobody has ever measured or computed
+  iridium's quantum surface response — still true in 2026, and true for
+  tungsten too. We computed it four ways from iridium's own measured optical
+  data, frequency by frequency: every method agrees on the direction (it
+  makes the floor slightly worse) and every method comes in 2–25× under the
+  assumed value. So the error bar is too generous, not too tight. Nothing in
+  the headline numbers moves." Do NOT relay the spill-out row as upside.
+- Flagged for RIG-Q31-B: **Shelden & Munday arXiv:2601.10118 (2026)**
+  reconstructs ε(ω) over 7 decades from ONE Casimir force curve — a
+  published route to the ε our STEM-EELS ask exists to obtain. Read before
+  funding metrology.
+- Script `scripts/t1_q39_dparam_palette.py` (`--check` 17 pins PASS ~19 s;
+  new `--perxi --json` ~7 min); artifact
+  `data/artifacts/q39/ir_dperp_per_xi.json` (the committed palette artifact
+  is byte-identical, verified); report
+  `data/research/agent_reports/theorist/2026-08-29-p2-ir-dparam.md`; commit
+  6fe4e44. Fast suite 109 passed, 3 deselected. Central 12.64 / buildable
+  15.24 untouched. F1–F4 clean.
+- LESSON: `argparse` `nargs="?" const=<committed artifact path>` is a footgun
+  in any script with a second output mode — the first `--perxi --json` run
+  clobbered the committed Q-39 artifact (caught by `git status`, restored).
