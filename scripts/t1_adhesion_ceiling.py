@@ -76,8 +76,8 @@ OUT_JSON = ROOT / "data" / "artifacts" / "q37" / "adhesion_ceiling.json"
 # -------------------------------------------------------------------------
 S_SUBNM_GRID_NM = [0.7, 0.6, 0.5, 0.4, 0.3]
 # denser local grid for the running exponent (union with the axis above)
-S_DENSE_NM = [0.30, 0.325, 0.35, 0.375, 0.40, 0.45, 0.50, 0.55,
-              0.60, 0.65, 0.70, 0.80, 1.00]
+S_DENSE_NM = [0.30, 0.325, 0.35, 0.375, 0.40, 0.425, 0.45, 0.475, 0.50,
+              0.55, 0.60, 0.65, 0.70, 0.80, 1.00]
 DLNS = 0.02                 # central-difference step in ln s
 TAU_QCM_MAX = 1.0e-2        # tau above this leaves the QCM tau << 1 regime
 GRANULARITY_MIN_DIAMS = 2.0  # N8 SS6 / N3b SS4 continuum line
@@ -501,7 +501,11 @@ def subnm_row(s, t_opt=None, h=DLNS):
     p_u_srm = -(np.log(usp) - np.log(usm)) / (2 * h)
     p_E = -(np.log(Ewp) - np.log(Ewm)) / (2 * h)
     p_E_srm = -(np.log(Esp) - np.log(Esm)) / (2 * h)
-    p_cell = s / (s + t_opt)
+    # cell term: the SAME central difference as the others, so the identity
+    # closes to machine precision (the analytic s/(s+t*) is carried too and
+    # differs only by the O(h^2) truncation, ~3e-6 at h = 0.02).
+    p_cell = (np.log(sp + t_opt) - np.log(sm + t_opt)) / (2 * h)
+    p_cell_analytic = s / (s + t_opt)
     p_F = p_u - p_u_srm
     return dict(
         s_nm=float(s), t_star_nm=float(t_opt), t_star_over_s=t_opt / s,
@@ -514,25 +518,55 @@ def subnm_row(s, t_opt=None, h=DLNS):
         gain_orders_vs_0p7=float(np.log10(u_w / U_RECORD)),
         p_u=float(p_u), p_u_srm_only=float(p_u_srm), p_E=float(p_E),
         p_E_srm=float(p_E_srm), p_F=float(p_F), p_cell=float(p_cell),
+        p_cell_analytic=float(p_cell_analytic),
         p_identity_resid=float(p_u - (p_E + p_cell)),
         p_split_resid=float(p_u - (p_E_srm + p_F + p_cell)))
 
 
 def grade_granularity(row):
-    """Q-37/tunneling-verify granularity grading, applied to EVERY gap."""
+    """Granularity grading, applied to EVERY gap on the axis.
+
+    Two INDEPENDENT axes, kept separate on purpose:
+
+    * model validity (does the continuum Lifshitz/QCM model apply at all)
+      -- N3b SS4's own line: ~2.4 atomic diameters is "marginal but
+      meaningful", ~1.4 is "not a continuum gap"; tunneling-verify SS6 adds
+      tau_mid > ~1e-2 as leaving the QCM tau << 1 regime.
+    * buildability (t* below the 3 ML continuity floor / Q-31 percolation).
+      This flag fires on the RECORD row too (t*(0.7) = 2.35 ML) -- it is
+      precisely why the BUILDABLE number is 15.24 and not 12.64, and it does
+      NOT make the record model-diagnostic.
+
+    Nothing below 0.7 nm is ever a floor: sub-0.7 rows are conditional
+    ceilings (Q-34/Q-37 precedent) whatever this grading returns.
+    """
     s, t = row["s_nm"], row["t_star_nm"]
     diams, ml = row["s_atomic_diams"], row["t_star_ML"]
-    flags = []
-    if diams < GRANULARITY_MIN_DIAMS:
-        flags.append(f"sub-continuum gap ({diams:.2f} < 2 Ir atomic diameters)")
-    if ml < 3.0:
-        flags.append(f"film below the 3 ML continuity floor ({ml:.2f} ML)")
+    model_flags, build_flags = [], []
+    if diams < 1.5:
+        model_flags.append(f"{diams:.2f} Ir atomic diameters -- NOT a "
+                           f"continuum gap (N3b SS4 line at ~1.4)")
+    elif diams < GRANULARITY_MIN_DIAMS:
+        model_flags.append(f"{diams:.2f} Ir atomic diameters -- sub-continuum "
+                           f"(< 2), granularity-blocked")
     if row["tau"] > TAU_QCM_MAX:
-        flags.append(f"tau_mid = {row['tau']:.2e} leaves the QCM tau << 1 "
-                     f"regime")
+        model_flags.append(f"tau_mid = {row['tau']:.2e} leaves the QCM "
+                           f"tau << 1 regime")
+    if ml < 3.0:
+        build_flags.append(f"t* = {ml:.2f} ML, below the 3 ML continuity "
+                           f"floor (Q-31 percolation)")
+    if any("NOT a continuum" in f for f in model_flags) or \
+            row["tau"] > TAU_QCM_MAX:
+        grade = "MODEL-DIAGNOSTIC ONLY"
+    elif model_flags:
+        grade = "CONDITIONAL CEILING (sub-continuum, granularity-blocked)"
+    elif s < S_REF_NM:
+        grade = "CONDITIONAL CEILING (continuum marginal)"
+    else:
+        grade = "record row (continuum marginal, 2.58 diameters)"
     return dict(s_nm=s, t_star_nm=t, atomic_diameters=diams, t_star_ML=ml,
-                tau=row["tau"], flags=flags,
-                grade=("MODEL-DIAGNOSTIC ONLY" if flags else "graded"),
+                tau=row["tau"], model_flags=model_flags,
+                buildability_flags=build_flags, grade=grade,
                 quotable_as_floor=False)
 
 
@@ -606,7 +640,7 @@ def subnm(json_out=None):
           f"{'PASS' if mono_F else 'FAIL'}")
     print(f"R4 exponent split residual max |p_u-(p_Esrm+p_F+p_cell)| = "
           f"{resid:.2e}; |p_u-(p_E+p_cell)| = {ident:.2e}: "
-          f"{'PASS' if max(resid, ident) < 1e-9 else 'FAIL'}")
+          f"{'PASS' if max(resid, ident) < 1e-12 else 'FAIL'}")
 
     # envelope-theorem verification: re-optimise t* at s(1 +- h) and compare
     # the total-derivative exponent with the fixed-t one (2 gaps, ~2.5 min)
@@ -625,7 +659,7 @@ def subnm(json_out=None):
     env_ok = all(abs(v["dev"]) < 5e-3 for v in env.values())
     print(f"   envelope theorem holds to < 5e-3: "
           f"{'PASS' if env_ok else 'FAIL'}")
-    gates_ok = mono_t and mono_u and mono_F and max(resid, ident) < 1e-9 \
+    gates_ok = mono_t and mono_u and mono_F and max(resid, ident) < 1e-12 \
         and env_ok
     if not gates_ok:
         print("GATE FAILURE -- refusing to report the exponent audit")
@@ -653,16 +687,42 @@ def subnm(json_out=None):
     # ---- p_u shape audit ----------------------------------------------
     ps = [(r["s_nm"], r["p_u"]) for r in sorted(rows, key=lambda r: r["s_nm"])]
     smin, pmin = min(ps, key=lambda z: z[1])
-    interior = 0 < [z[0] for z in ps].index(smin) < len(ps) - 1
+    i = [z[0] for z in ps].index(smin)
+    interior = 0 < i < len(ps) - 1
     d = np.diff([z[1] for z in ps])
     sign_changes = int(np.sum(np.sign(d[:-1]) * np.sign(d[1:]) < 0))
     monotone = sign_changes == 0
     neg = [z for z in ps if z[1] <= 0]
+    vert = None
+    if interior:      # parabola in ln s through the bracketing triple
+        x = np.log([ps[i - 1][0], ps[i][0], ps[i + 1][0]])
+        y = np.array([ps[i - 1][1], ps[i][1], ps[i + 1][1]])
+        c = np.polyfit(x, y, 2)
+        vert = dict(s_min_nm=float(np.exp(-c[1] / (2 * c[0]))),
+                    p_u_min=float(np.polyval(c, -c[1] / (2 * c[0]))))
     print(f"\np_u(s) shape: minimum {pmin:.4f} at s = {smin:g} nm "
           f"({'INTERIOR -> non-monotone' if interior else 'at an endpoint'}); "
           f"{sign_changes} interior turning point(s); "
           f"sign anomalies (p_u <= 0): {len(neg)}")
+    if vert:
+        print(f"  parabola vertex (ln s): p_u,min = {vert['p_u_min']:.4f} at "
+              f"s = {vert['s_min_nm']:.4f} nm")
+    # the same shape audit on the drag term, which is where it comes from
+    pf = [(r["s_nm"], r["p_F"]) for r in sorted(rows, key=lambda r: r["s_nm"])]
+    sf, pfmin = min(pf, key=lambda z: z[1])
+    pe = [(r["s_nm"], r["p_u_srm_only"])
+          for r in sorted(rows, key=lambda r: r["s_nm"])]
+    de = np.diff([z[1] for z in pe])
+    print(f"  drag term p_F minimum {pfmin:.4f} at s = {sf:g} nm; "
+          f"untunneled p_u(SRM only) is monotone: "
+          f"{'YES' if np.all(de > 0) else 'NO'} "
+          f"({pe[0][1]:.3f} at {pe[0][0]:g} nm -> {pe[-1][1]:.3f} at "
+          f"{pe[-1][0]:g} nm)")
     shape = dict(p_u_min=float(pmin), s_at_min_nm=float(smin),
+                 parabola_vertex=vert,
+                 p_F_min=float(pfmin), s_at_p_F_min_nm=float(sf),
+                 untunneled_p_u_monotone=bool(np.all(de > 0)),
+                 untunneled_p_u_range=[float(pe[0][1]), float(pe[-1][1])],
                  interior_minimum=bool(interior), monotone=bool(monotone),
                  turning_points=sign_changes,
                  negative_or_zero_points=[float(z[0]) for z in neg],
@@ -681,8 +741,9 @@ def subnm(json_out=None):
         grading[f"{r['s_nm']:g}"] = g
         print(f"  s = {r['s_nm']:.2f} nm ({g['atomic_diameters']:.2f} Ir "
               f"atomic diameters, t* = {g['t_star_ML']:.2f} ML, "
-              f"tau = {g['tau']:.2e}): {g['grade']}"
-              + (f" -- {'; '.join(g['flags'])}" if g["flags"] else ""))
+              f"tau = {g['tau']:.2e}): {g['grade']}")
+        for f in g["model_flags"] + g["buildability_flags"]:
+            print(f"      - {f}")
 
     # ---- N3b cross-check ----------------------------------------------
     print("\nN3b SS2 cross-check (primary grading (b): N3b's model at Ir's "
