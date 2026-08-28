@@ -760,12 +760,19 @@ def subnm(json_out=None):
     print(f"  gate fired at {n3b_fired}/{len(n3b)} graded points")
 
     # ---- F1-F4 audit ---------------------------------------------------
+    # NOTE: F_tun is the WORST rung (maximin over the 9 variant x gamma_t
+    # combinations), so this is max over gaps of the worst rung.  The
+    # per-rung direction gate is pins P4 (0.5 nm) and P9 (0.4 / 0.3 nm).
     f3_max_F = max(r["F_tun"] for r in rows)
-    f3 = dict(static_T0=True, max_F=float(f3_max_F), pass_=bool(f3_max_F <= 1),
+    f3 = dict(static_T0=True, max_F=float(f3_max_F),
+              max_worst_rung_F_over_gaps=float(f3_max_F),
+              definition="max over gaps of the worst-rung F; per-rung gate "
+                         "is pins P4/P9",
+              pass_=bool(f3_max_F <= 1),
               u_increasing_levers_graded_conditional=True)
     print(f"\nF1-F4: static T = 0 equilibrium Casimir; no extraction (F1), no "
-          f"thrust (F2), no timeline (F4).\n  F3: max F over the whole "
-          f"extended axis = {f3_max_F:.9f} <= 1 -- every gap's tunneling "
+          f"thrust (F2), no timeline (F4).\n  F3: max over gaps of the "
+          f"worst-rung F = {f3_max_F:.9f} <= 1 -- every gap's tunneling "
           f"charge SUPPRESSES;\n  no |E|-increasing anomaly. Every sub-0.7 "
           f"row is a CONDITIONAL CEILING, not a floor.")
 

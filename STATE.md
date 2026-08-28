@@ -7,6 +7,65 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P2 DONE (2026-08-28, CPU-only, no Docker) — SUB-nm AXIS FILLED IN: THE
+Q-37 ADHESION-CEILING BOUND HOLDS, and the running exponent p_u(s) has a
+real interior minimum at 0.47 nm that is 100 % tunneling drag.** With 0.6 and
+0.4 nm added and p_u audited on a 15-point grid, the **0.7 nm floor is still
+GRANULARITY-limited, not adhesion-limited**, and every sub-0.7 row is still a
+**CONDITIONAL CEILING**. Record bit-exact (dev 0.00e+00 vs both the Q-37
+artifact and the tunneling-verify pin): u\*(0.7, t\* = 0.5202843) =
+1.4559003e7 J/m³ = **12.636 orders**. Axis (record path, t\* re-optimised,
+worst rung `cond_mid/au_anchor` at EVERY gap): 0.60 → t\* 0.4861, 2.0605e7,
+**12.485 (+0.151)**, F 0.8399; 0.50 → 0.4701, 2.8231e7, 12.348 (+0.288),
+F 0.6781; **0.40 → 0.4433, 3.9898e7, 12.198 (+0.438), F 0.5077 (NEW)**;
+0.30 → 0.3696, 7.0984e7, 11.948 (+0.688), F 0.3939. **p_u(s) is NON-MONOTONE:
+2.982 (1.0 nm) → interior minimum 1.504 at s = 0.4685 nm → 2.324 (0.3 nm);
+one turning point, NO sign anomaly (p_u > 0 everywhere — Ir's growth never
+dies).** Exact split (residual 7.8e-14; envelope theorem verified against
+re-optimised t\*, dev ≤ 1.7e-4): p_u = p_E,srm + p_F + p_cell, where
+**p_E,srm is smooth/monotone 2.417 → 2.250, p_cell smooth/monotone
+0.589 → 0.448, and p_F (tunneling drag) is the ONLY non-monotone term**
+(min −1.314 at 0.475 nm, same gap). **So the untunneled envelope goes as
+s^−2.70…−3.01 — the naive s^−3 is essentially RIGHT — and Q-37's published
+s^−1.97 (reproduced to 4 d.p., 1.9681 over 0.7 → 0.5) is 100 % tunneling, not
+vdW.** F(s) is a sigmoid in ln s; below its inflection the junction saturates
+and the drag relaxes, so the p_u "recovery" under 0.47 nm is the
+m03-forensics free-carrier-saturation systematic (flagged below 0.2 nm,
+visibly starting at 0.3–0.4 nm) — **labelled model-scope, NOT headroom**.
+**GRANULARITY: 0.4 nm graded MODEL-DIAGNOSTIC ONLY, same as 0.3 — 1.47 Ir
+atomic diameters = N3b §4's own "≈1.4 = not a continuum gap" line, τ_mid
+8.5e-3 at the QCM edge, t\* exactly 2.00 ML. DO NOT QUOTE 12.198 (0.4 nm) or
+11.948 (0.3 nm) as achievable.** 0.6 (2.21 diams) and 0.5 (1.84 diams) stay
+conditional ceilings; naive s^−3 to 0.3 nm would promise +1.104 orders vs the
+actual +0.688. Grading split into two independent axes in code (model
+validity: diameters/τ; buildability: ML vs the 3 ML continuity floor — the ML
+flag fires on the RECORD row too, which is exactly why buildable is 15.24 not
+12.64). **N3b CROSS-CHECK: "growth dies at 0.4–0.7 nm" does NOT transfer to
+Ir.** Graded at Ir's W = 5.27 eV (N3b §3's baseline-independence sentence
+stays WITHDRAWN; Au literal = context only): gate fires **7/15**, up from
+4/9; the new **0.4/cond_WKB at +10.02 %** sits exactly where N3b's Drude-Au
+curve dies (s\* = 0.38–0.40 nm) while Ir is still at F = 0.980 with p_u =
++1.68 and RISING; Ir's per-area exponent bottoms at **≈ 1.00 near 0.47 nm**
+and never nears zero. Same mechanism: ε_b(0) = 76, **iridium is hard to
+short**. **Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited;
+no withdrawn claim revived; F1–F4 clean** (static T = 0, no QI claim; max
+worst-rung F = 0.99788 ≤ 1, and pins P4/P9 verify all 9 rungs individually
+suppress at 0.5/0.4/0.3 nm). Script `scripts/t1_adhesion_ceiling.py`
+(`--check` now 24 gate lines PASS ~30 s incl. new P7 tunneling-verify
+cross-pins at 0.7/0.5/0.3 for u AND F all dev 0.00e+00, P8 the new 0.4 nm
+value pin + du/dt = 0 stationarity 8.0e-5, P9 F3 direction at the new gaps;
+`--check --subnm --json` ~35 min). **`S_GRID_NM` and the committed
+`data/artifacts/q37/adhesion_ceiling.json` deliberately UNTOUCHED** — the
+extension writes its own artifact `data/artifacts/q37/subnm_floor.json`;
+report `data/research/agent_reports/theorist/2026-08-29-p2-subnm-floor.md`
+(brief-specified filename; work date 2026-08-28). Fast suite 109 passed,
+3 deselected. Diary `2026-08-28-p2-subnm-floor` (`diary/_index.md`
+dirty/owned elsewhere — line added to the working tree, not staged).
+Process note: the first `--subnm` run tripped its own R4 gate at 2.9e-6
+because the identity mixed an ANALYTIC p_cell against finite-difference p_u —
+pure O(h²) truncation, not physics; fixed by using the same central
+difference and carrying the analytic value separately.
+
 **Q-52 DONE (2026-08-28, CPU-only, no Docker) — MoS₂ FALSIFIER FIRES:
 SEMICONDUCTORS CLOSED as a T1 supply lever, and the 2D-material class is now
 closed from both ends (Q-51 the 2D metal, Q-52 the 2D semiconductor).** The
