@@ -43,3 +43,19 @@ simulationist reports.
   (G8 dev 10.42 % FAIL, ny32 INFEASIBLE) and that the dispatch's period/depth
   spec was wrong by 4–5 orders. Script `scripts/t1_poc_cell_design.py`
   (`--check` 7 pins PASS ~10 s); artifact `data/artifacts/poc_cell/design.json`.
+- `2026-08-29-s1b-success-thresholds.md` — PRE-REGISTERED S1-B decision framework
+  (written before results exist): named SUCCESS (S-1 paired lever ≤ 0.25, S-2
+  slope break ≥ 0.15, S-3 P2/F7, S-4 Γ_ρ < 15) / NULL (N-1a amp collapse + N-1c
+  Ns ≥ 51 confound guard, N-2, N-3, N-4) / DECISION BOUNDARY (≥15 vs <15 orders,
+  kill date 2026-09-12). Demand-to-supply forecast **Γ_ρ = 31.3–31.7 orders** at
+  V_min {30,100,300,1000} m³ (admissible envelope 30.62–31.72); pocket branch
+  +2.3–2.6 orders WORSE. Literature falsifier **CLEAN, no escalation** —
+  Krasnikov gr-qc/0207057 prices at 106.6 orders in the governing density
+  currency (ρ/ρ_Planck = 1.28); the "<15 orders" reading is a totals-only
+  denominator artifact. Key structural result: exact λ-scaling ⇒ **1 order of
+  total-energy reduction costs exactly 2 orders of demand density**, so the whole
+  VdB/Krasnikov shrink-the-exterior family moves the binding number the wrong way.
+  Fallback roadmap FB-1…FB-7; only FB-3 (zero-violation positive-energy solitons)
+  has non-zero probability. Four verify-briefs corrections incl. the design doc's
+  wrong Krasnikov arXiv ID and a pocket-infeasibility finding at Ns = 33.
+  Feeds VC Q1/Q2 of `data/vc/commands/2026-08-28T16:22Z.md`.
