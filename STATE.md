@@ -7,6 +7,47 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**S1-B SUCCESS THRESHOLDS PRE-REGISTERED (2026-08-28, CPU-only, no Docker,
+Opus agent, VC command 2026-08-28T16:22Z) — DEMAND-TO-SUPPLY AT EVERY S1-B
+V_min POINT IS ~31 ORDERS; THE LITERATURE FALSIFIER IS CLEAN; AND THE VdB
+POCKET IS GEOMETRICALLY INFEASIBLE AT THE Ns=33 REFERENCE GRID.**
+Normalization extracted, not guessed: 12.64 = log10(700·c²/u*) with
+u* = 1.4559003e7 J/m³ (N8 certified supply density; buildable
+u_b = 3.6144e4 → 15.2407); ledger convention Γ_ρ = log10(ρ_demand/u*)
+reproduces STATE's 1.3638e40 → 32.972. Demand law
+|E⁻| = (1/9)(c⁴/G)v²R²/Δ validated on two logged anchors (gen_alc total
+ratio 0.977, peak-density 0.805). **Γ_ρ at V_min {30,100,300,1000 m³} =
+{31.69, 31.35, 31.28, 31.49}** (admissible-Δ envelope 30.62–31.72; +2.605
+vs buildable u_b; QI violation ~72.7–73.1 orders reported, expected).
+Supplying the V_min=100 baseline from certified N8 stack needs 5.3e34 m³ =
+4.9e13 Earth volumes. **Falsifier (2) CLEAN, no escalate**: Krasnikov's
+real paper is gr-qc/0207057 (PRD 67 104013; the design doc's 9909078 is a
+wrong-paper citation) and gives 1.1e-6 kg, not kg-scale — 106.61 orders in
+the governing density currency (his exotic layer IS Planck-density,
+ρ/ρ_Pl = 1.28); the "3.83 orders" reading is a free-V_device denominator
+artifact. VdB 1999 ≥ 64.57; literature best remains 28.72. **Structural
+result: exact λ-scaling (totals ∝ λ, densities ∝ λ⁻²) means one order of
+total-energy reduction costs TWO orders of demand density — the
+shrink-the-exterior family moves the binding number the wrong way at
+2:1.** Pre-registered thresholds: SUCCESS S-1 paired lever L ≤ 0.25 at
+≥1 V_min, S-2 slope break ≤ −0.15 with CI excluding 0, S-3 P2/F7 ≤ 10 %,
+S-4 mission-relevant Γ_ρ < 15.00 (prob ≈ 0); NULL N-1a amp_v* < 0.45 in
+≥3/4, N-1b L > 0.25 everywhere, **N-1c NEW confound guard: R_min = 11·dx
+= 10.31 m at Ns=33 exceeds the family's own R_v ≤ 10.0 m, so an
+amp_v → 0 collapse at Ns=33 is CONFOUNDED and only counts as a null at
+Ns ≥ 51 — this changes how S1-B must be run**, N-2 no break, N-4 < 3/8
+ladder survivors. Decision boundary: Branch A (<15) freeze + 24 h
+F3-class escalation with four named clearances; Branch B (≥15, expected)
+method+bound, S1-D chart, fallbacks in order. **Kill date 2026-09-12**
+(container 09-05, backstop 09-16, M-04 09-30). Verify-briefs corrections
+(§0b): Krasnikov ID, "kg-scale", "≤9 h" is the slice (campaign 28–48 h
+per frozen Q-29), the N-1c infeasibility. Report
+`data/research/agent_reports/coordinator/2026-08-29-s1b-success-thresholds.md`;
+commit 5cb11c3. **Central 12.64 / buildable 15.24 UNTOUCHED; F1–F4 clean
+(F3: QI ~70-order violation reported as expected, no compliance claim).**
+Diary `2026-08-28-s1b-success-thresholds` (`diary/_index.md` dirty/owned
+elsewhere — line added to working tree, not staged).
+
 **P1 N8-STACK T_μν DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE
 STACK IS CLOSER TO THE ALCUBIERRE DEMAND THAN THE FLAT Ir PAIR, BUT BY +0.0027
 IN COSINE, NOT THE +0.0365 P1 IMPLIED: 93 % OF THE PUBLISHED IMPROVEMENT WAS
