@@ -30,3 +30,16 @@ simulationist reports.
   Filip ahead of the 2026-09-02 gate (position 12.15–15.24 orders from ship,
   why T2 stays parked, why declaring the ceiling is premature before M-04,
   decision points, recommendation — no decision). Written 2026-08-19.
+- `2026-08-29-poc-measurement-design.md` — PoC Casimir measurement-cell design
+  for validating the L1a champion's corrugation enhancement (work date
+  2026-08-28, CPU-only, no SCUFF run). VERDICT: the 50 nm design point is NOT
+  measurable (s_min = 5.146 nm is 4× below Ederth 2000's 20 nm record; ±2 nm of
+  groove depth moves η by −29 %/+52 %); a 1 × 1 cm parallel plate is infeasible
+  by 2–4 orders in tilt (0.0073 arcsec); a geometrically ×8-scaled sphere-plate
+  cell (400 nm pitch, 718 nm deep, s_min = 41 nm) IS measurable with effort and
+  tests the real claim — the beyond-PFA diffraction factor g = 1.700, a 70 %
+  effect against a state of the art of 0.19 % (Decca 2007). Six verify-briefs
+  corrections in §0, including that there is no *certified* L1a champion
+  (G8 dev 10.42 % FAIL, ny32 INFEASIBLE) and that the dispatch's period/depth
+  spec was wrong by 4–5 orders. Script `scripts/t1_poc_cell_design.py`
+  (`--check` 7 pins PASS ~10 s); artifact `data/artifacts/poc_cell/design.json`.
