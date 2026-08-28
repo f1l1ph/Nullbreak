@@ -7,6 +7,73 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P1 TEST 1 DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE CASIMIR
+STRESS TENSOR HAS THE WRONG SHAPE, NOT JUST THE WRONG SIZE. Three structural
+obstructions on top of the 32.3-order magnitude gap; none is removable by
+Casimir engineering.** Supply half is a REPRODUCTION (Q-18 ran it 2026-08-25):
+gate G4 re-derives every committed 0.7 nm row of
+`data/t2_demand/t1_stress_tensor.json` to **dev 0.00e+00**. Numbers on the
+record: flat Ir pair at 0.7 nm ρ̄ = **−3.9679e7**, p_z = **−8.1290e7**,
+p_∥ = **+2.0806e7 J/m³**, **η = 2.0487**, ρ+p_z = −1.2097e8, ρ+p_∥ = −1.8873e7;
+N8 planar stack (s = 0.7, t\* = 0.520) local path gap ρ = −2.7789e7,
+p_z = −6.5891e7, p_∥ = +1.9051e7, η_gap = 2.3710, per-cell ρ = −1.5945e7;
+**RECORD path (SRM + worst tunneling)** gap ρ = −2.5374e7, p_z = −4.8942e7,
+p_∥ = +1.1784e7, **η_gap = 1.9288** (softer than local — tunneling suppression
+grows as s shrinks and flattens d|E|/ds, a first-time-recorded consequence of
+N3b on the stress tensor), per-cell ρ = **−1.4559e7 J/m³ = the 12.636-order
+floor**. NEW WORK = the demand side, never written down before. An independent
+numerical Einstein-tensor routine (4th-order FD on the analytic 4-metric;
+reproduces the closed-form Alcubierre density to **8.3e-8**, Minkowski
+round-off floor 2.8e-8 of signal) gives the **exact thin-wall Alcubierre EOS**:
+**(p₁,p₂,p₃) = (3ρ, ρ, −ρ), T^μ_μ = 2ρ_wall**, converging as 4/(σR) (checked
+σR = 10²/10³/10⁴), with the **+3 tension along the direction of travel, +1
+along the other wall tangent, and compression (−1) along the wall NORMAL** —
+the opposite arrangement to a plate gap. **THREE OBSTRUCTIONS: (O1) the
+vacuum-gap Casimir stress is EXACTLY TRACELESS** (conformal invariance of the
+free Maxwell field — any material, any gap, any geometry; residual 0.0e+00)
+while the wall needs T^μ_μ = 2ρ; the only trace on offer is the plate matter,
++13.8 orders of POSITIVE energy (component-not-net rider, now with a tensor
+reason). **(O2) SIGN PATTERN** — best orientation is plate normal along the
+travel direction, then only 2 of 3 stress components sign-match; in the ideal
+PEC limit the residual is exactly **(0, 2ρ, 0)**, a pure uniaxial tension with
+ZERO energy density = the trace deficit again, NEC-violating on its own (O1
+and O2 are one mechanism). **(O3) MOMENTUM** — static Casimir has T^{0i} ≡ 0
+identically, while the wall scan gives **|j|max/|ρ|max = 33.95**, which
+INDEPENDENTLY REPRODUCES Warp Factory's ~37 (T^{0i} ∝ v vs T^{00} ∝ v²) from a
+disjoint codebase. Quantified honestly, the shapes are **not orthogonal**:
+best-case scale-free overlap **cos 0.8964 (26.3°)** for the N8 record cell vs
+an idealised thin wall, falling to **0.4157 (65.4°)** against a realistic
+momentum-carrying wall; least-squares residual after the best Casimir
+subtraction **44.3–55.4 % of ‖T_warp‖ (thin) / 86.1–93.1 % (realistic)**, and
+**the residual is NEC-VIOLATING in all 12 pairings** — Casimir does not turn
+the exotic-matter problem into a non-exotic remainder. Lentz/Bobrick–Martire
+graded **NOT a ratio test**: those families want ρ ≥ 0, so ρ < 0 is the wrong
+resource entirely (and R3/Helmerich 2024 finds Lentz violates NEC/WEC anyway).
+Verify-briefs corrections (report §0): **"Ir" = IRIDIUM** (Q-9 palette entry is
+the iridium registration, not an infrared dataset — `data/materials/ir/`,
+W = 5.27 eV Michaelson, fcc a = 3.839 Å); **N8 is NOT corrugated** (1-D planar
+Ir-film/vacuum-gap multilayer; the corrugated objects are the 50 nm SCUFF
+designs, ~9 orders shallower); P1-T1's supply half was already on disk (Q-18).
+Caveats on record: ρ̄ = E/s is an ATTRIBUTION not a local density (C1); the
+per-cell w_z = 3.36–4.13 > PEC's 3 is a CONVENTION ARTEFACT (ρ_cell diluted by
+film volume, p_z continuous through films) — physical anisotropy is the
+gap-attributed η, both < 3 (C2); the overlaps are UPPER BOUNDS (single point,
+the most favourable one, f″ = 0 there) (C4); O1/O3 are generic, **O2 is
+Alcubierre-specific and must be recomputed per family** (C5). Script
+`scripts/t1_p1_tmunu_eos.py` (`--check` 11 gate groups PASS ~9 s incl. the
+bit-exact Q-18 reproduction, the u\* record pin dev 6.6e-8, and the thin-wall
+EOS convergence gate; `--all --json` ~15 s); artifact
+`data/artifacts/p1/tmunu_eos.json`; report
+`data/research/agent_reports/theorist/2026-08-29-p1-test1-tmuv.md`
+(brief-specified filename). Fast suite 109 passed, 3 deselected. **Central
+12.64 / buildable 15.24 UNTOUCHED; the Q-18 artifact reproduced not edited; the
+demand ledger (31.6–33.2 orders above the floor, 68.5–75.3 above the
+Ford–Roman ceiling) restated as-is. F1–F4 clean** (static T = 0; the momentum
+result is a NEGATIVE, not thrust; F3 exercised as gates — record path
+suppresses vs local at 0.9131 ≤ 1; no QI claim attaches). Diary
+`2026-08-29-p1-test1-tmunu-eos` (`diary/_index.md` dirty/owned elsewhere —
+line added to the working tree, not staged).
+
 **Q-54 DONE (2026-08-28, CPU-only, no Docker, Opus agent) — PoC MEASUREMENT
 CELL DESIGNED: the design-point cell is NOT MEASURABLE; a ×8-scaled
 sphere-plate cell IS (with effort), and it tests the real claim.** Four

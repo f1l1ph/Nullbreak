@@ -2428,3 +2428,46 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   record + 3 Q-51 cross-pins); artifact data/artifacts/q52/mos2_floor.json;
   data data/materials/mos2/. Fast suite 109 passed. Queue Q-52 -> DONE (edit
   left uncommitted, T1-26 precedent). Diary 2026-08-28-q52-mos2-floor.
+
+## 2026-08-29 — P1 Test 1: Casimir T^{μν} vs the warp EOS (Opus, CPU-only)
+- Supply half was ALREADY DONE (Q-18, 2026-08-25). Reproduced bit-exactly
+  (dev 0.00e+00 on every committed 0.7 nm row of
+  `data/t2_demand/t1_stress_tensor.json`); the new work is the demand side.
+- Numbers of record at s = 0.7 nm (iridium): flat pair ρ̄ = −3.9679e7,
+  p_z = −8.1290e7, p_∥ = +2.0806e7 J/m³, η = 2.0487. N8 stack RECORD path
+  (SRM+tunneling) per cell ρ = −1.4559e7 J/m³ (= the 12.636-order floor),
+  p_z = −4.8942e7, p_∥ = +6.7612e6; gap-attributed η = 1.9288.
+- NEW: exact thin-wall Alcubierre EOS (p₁,p₂,p₃) = (3ρ, ρ, −ρ), T^μ_μ = 2ρ,
+  with tension along BOTH wall tangents and COMPRESSION along the wall normal
+  — the opposite arrangement to a plate gap.
+- THREE shape obstructions on top of the 32.3-order magnitude gap: (1) the
+  vacuum-gap Casimir stress is exactly traceless (conformal Maxwell — any
+  material/gap/geometry) while the wall needs trace 2ρ; (2) at best 2 of 3
+  stress components sign-match, PEC residual exactly (0, 2ρ, 0) = the trace
+  deficit, itself NEC-violating; (3) static Casimir has T^{0i} ≡ 0 while
+  |j|max/|ρ|max = 33.95 on the wall.
+- Best-case shape overlap cos 0.8964 (thin wall) → 0.4157 (realistic wall);
+  least-squares residual 44–93 % of ‖T_warp‖ and NEC-violating in all 12
+  pairings. Casimir does NOT reduce the exotic-matter problem to a non-exotic
+  remainder.
+- Independent cross-check worth keeping: the new numerical Einstein-tensor
+  routine (`einstein_tensor` in `scripts/t1_p1_tmunu_eos.py`, 4th-order FD on
+  the analytic 4-metric, reproduces the closed-form Alcubierre ρ to 8.3e-8)
+  gives |j|max/|ρ|max = 33.95, matching Warp Factory's ~37 from a disjoint
+  codebase. Useful whenever Docker/Octave is unavailable.
+- MIKE relay: "We already knew Casimir energy was ~32 orders too small for a
+  warp wall. New result: it's also the wrong SHAPE — the wall wants to be
+  stretched sideways and squeezed across, a plate gap does the reverse, and
+  the vacuum stress between plates is mathematically forbidden from having
+  the one ingredient the wall needs most. Even with unlimited Casimir energy,
+  subtracting the best-fitting piece leaves 44–90 % of the job undone, and
+  what's left is still exotic." Do NOT relay cos = 0.90 as "90 % of the way
+  there" — it is a scale-free direction cosine against an IDEALISED thin
+  wall, and it drops to 0.42 for a realistic one.
+- Verify-briefs: "Ir" = iridium (Q-9 palette entry is the iridium
+  registration, not an infrared dataset); **N8 is NOT corrugated** (planar
+  1-D multilayer; corrugated = the 50 nm SCUFF designs).
+- Report `data/research/agent_reports/theorist/2026-08-29-p1-test1-tmuv.md`;
+  script `scripts/t1_p1_tmunu_eos.py`; artifact
+  `data/artifacts/p1/tmunu_eos.json`. Central 12.64 / buildable 15.24
+  untouched. F1–F4 clean.
