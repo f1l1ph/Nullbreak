@@ -289,6 +289,24 @@ def chi_A_nm(eps_fn, xi, t_nm=T_ML_NM):
     return (np.asarray(eps_fn(xi), float) - 1.0) * t_nm
 
 
+def sheet_of(mat, t_thin_nm, t_ref_nm=T_ML_NM):
+    """Recast a slab material as a THINNER layer carrying the SAME areal
+    susceptibility chi_A = (eps - 1) t.
+
+    This is the construction Q-51's C1/C1b arms used implicitly (its graphene
+    eps was built as 1 + chi_A/t, so shrinking t held chi_A fixed).  Passing
+    a fixed bulk eps and shrinking t instead would silently shrink chi_A and
+    turn the arm into 'a very thin layer of nothing'.
+
+    In the resulting t_thin -> 0 limit only the IN-PLANE areal susceptibility
+    survives: the out-of-plane dilution term of the thin-film expansion scales
+    as t_thin^2 / chi_perp -> 0.  That is exactly graphene's non-retarded
+    sheet identity eps_s -> eps_s + k chi_A."""
+    f = t_ref_nm / t_thin_nm
+    return (lambda xi: 1.0 + f * (np.asarray(mat[0](xi), float) - 1.0),
+            lambda xi: 1.0 + f * (np.asarray(mat[1](xi), float) - 1.0))
+
+
 # =========================================================================
 # uniaxial two-sided TMM (the record's machinery, generalised)
 # =========================================================================
@@ -588,6 +606,16 @@ def check(verbose=True) -> bool:
         print("  [FAIL] Q-51 artifact missing -- cross-pins unavailable")
 
     if verbose:
+        print("P10b: areal-susceptibility-preserving sheet limit converges")
+        print("      as t_thin -> 0 (the Q-51 C1 construction, done right)")
+    vals = [e_add_coated(S_REC_NM, T_REC_NM, sheet_of(MAT_MOS2, d), d, 0.0,
+                         8, 40) for d in (0.02, 0.01, 0.005)]
+    gate("sheet limit 0.01 vs 0.005 nm", vals[1], vals[2], 5e-3)
+    if verbose:
+        print(f"      (0.02 nm: {vals[0]:.6e}; a FIXED-eps thin layer instead "
+              f"would\n       shrink chi_A with t and measure nothing)")
+
+    if verbose:
         print("P11: F3 direction gate -- every PHYSICALLY-PLACED MoS2 arm must")
         print("     give u <= the bare Ir record (an overlayer costs volume)")
     e0 = e_add(S_REC_NM, T_REC_NM, None, VAC, 8, 40)
@@ -804,9 +832,9 @@ def floor_arms(m=24, n=64, json_out=None):
         ("M2 slab at 0.35 nm vdW standoff", MAT_MOS2, T_ML_NM, 0.35,
          "physical"),
         ("C1 zero-volume, zero-standoff MoS2 sheet [EXCLUDED, Q-34 class]",
-         MAT_MOS2, 0.005, 0.0, "ceiling"),
+         sheet_of(MAT_MOS2, 0.005), 0.005, 0.0, "ceiling"),
         ("C1b same with the f-sum-ceiling eps [EXCLUDED]",
-         MAT_MOS2_CEIL, 0.005, 0.0, "ceiling"),
+         sheet_of(MAT_MOS2_CEIL, 0.005), 0.005, 0.0, "ceiling"),
     ]
     rows = []
     print(f"\n{'arm':<62} {'period':>7} {'E/E0':>7} {'u/u0':>7} "
@@ -867,8 +895,8 @@ def buildable_arm(m=24, n=64, json_out=None):
             ("MoS2 slab 0.6148 nm", MAT_MOS2, T_ML_NM, 0.0, "physical"),
             ("MoS2 slab @ 0.30 nm vdW", MAT_MOS2, T_ML_NM, H_VDW_NM,
              "physical"),
-            ("zero-volume sheet [EXCLUDED, Q-34 class]", MAT_MOS2, 0.005,
-             0.0, "ceiling")):
+            ("zero-volume sheet [EXCLUDED, Q-34 class]",
+             sheet_of(MAT_MOS2, 0.005), 0.005, 0.0, "ceiling")):
         e = e_add_coated(S_BUILD_NM, T_BUILD_NM, coat, tc, h, m, n)
         per = period_coated(S_BUILD_NM, T_BUILD_NM, tc, h)
         u = abs(e) / (per * NM)
