@@ -1,0 +1,244 @@
+{
+ "spec": "TASK_QUEUE N8 \u2014 volumetric number of record at the tunneling floor (Ir/vacuum periodic stack)",
+ "run_date": "2026-08-19",
+ "model": {
+  "eps": "Ir promotion audit fit (== lifshitz_ref.EPS[Ir])",
+  "wp": 1.36301e+16,
+  "gamma": 339944000000000.0,
+  "beta": 1076293.5070544179,
+  "v_F_free_electron": 1389488.9428176451,
+  "W_eV": 5.27,
+  "kappa_t_per_m": 11759778598.637611,
+  "M_periods": 24,
+  "n_quad": 64
+ },
+ "reflection_plane_mode": "dparam",
+ "dparam_floor": {
+  "record": {
+   "s_nm": 0.7,
+   "t_star_nm": 0.5202843282806653,
+   "u_J_m3": 14559003.265700039,
+   "rho_kg_m3": 1.6198260777031296e-10,
+   "orders_below_700": 12.635629653588119,
+   "path": "SRM + worst-variant tunneling maximin (3 variants x 3 gamma_t rungs)"
+  },
+  "reflection_plane": {
+   "mode": "dparam",
+   "s_nm": 0.7,
+   "t_nm": 0.5202843282806653,
+   "delta_srm_nm": 0.0031266475792717094,
+   "u_central_J_m3": 14559003.265700039,
+   "orders_central": 12.635629653588119,
+   "rigid": {
+    "amplitude_nm": 0.1,
+    "plane_into_bulk": {
+     "shift_nm": 0.10312664757927172,
+     "u_J_m3": 6476851.029328899,
+     "orders": 12.987397388850788,
+     "ratio_to_central": 0.44486912401399714,
+     "d_orders": 0.35176773526266913
+    },
+    "plane_into_gap": {
+     "shift_nm": -0.0968733524207283,
+     "u_J_m3": 26561626.440436393,
+     "orders": 12.374506632499417,
+     "ratio_to_central": 1.8244124240986792,
+     "d_orders": -0.2611230210887019
+    },
+    "orders_band": [
+     12.374506632499417,
+     12.987397388850788
+    ],
+    "half_width_orders": 0.3064453781756855
+   },
+   "models_absolute": {
+    "M1_lra_jellium_1A": {
+     "shift_nm": 0.028747758640688684,
+     "u_J_m3": 12047470.951932289,
+     "orders": 12.717865409206492,
+     "ratio_to_central": 0.8274928394524961,
+     "d_orders": 0.08223575561837393,
+     "provenance": "repo baseline shape, z0 = -1 A [est amplitude]",
+     "screened": true,
+     "source": "live",
+     "flat_ratio": 0.8505283302083416
+    },
+    "M2_lra_epsb_1A": {
+     "shift_nm": 0.027763136617063595,
+     "u_J_m3": 12138204.095636304,
+     "orders": 12.714606861456959,
+     "ratio_to_central": 0.8337249380411252,
+     "d_orders": 0.07897720786884044,
+     "provenance": "Mortensen Eq.(16a) with eps_b,Ir(i xi) tabulated, z0 = -1 A [est amplitude]",
+     "screened": true,
+     "source": "live",
+     "flat_ratio": 0.8550862034761427
+    },
+    "M3_hdm_native": {
+     "shift_nm": 0.04573652644631081,
+     "u_J_m3": 10555563.815174589,
+     "orders": 12.775279861358202,
+     "ratio_to_central": 0.7250196749418097,
+     "d_orders": 0.1396502077700834,
+     "provenance": "hydrodynamic, beta = sqrt(3/5) v_F(Ir) [calc], no free amplitude",
+     "screened": true,
+     "source": "live",
+     "flat_ratio": 0.7772065893865451
+    },
+    "M4_srm_tabeps": {
+     "shift_nm": 0.003384997936049074,
+     "u_J_m3": 14532152.622819433,
+     "orders": 12.63643134667963,
+     "ratio_to_central": 0.9981557361867028,
+     "d_orders": 0.0008016930915122344,
+     "provenance": "extracted from SRM r_TM on tabulated eps_Ir(i xi) [calc]; LOWER bound (no density profile)",
+     "screened": true,
+     "source": "live",
+     "flat_ratio": 0.9804717674041638
+    },
+    "M5_pz_unscreened": {
+     "shift_nm": -0.04209131053508372,
+     "u_J_m3": 19658510.729102563,
+     "orders": 12.505210683167856,
+     "ratio_to_central": 1.3502648753034212,
+     "d_orders": -0.13041897042026207,
+     "provenance": "Persson-Zaremba jellium r_s = 3 asymptote [published calc]; valid xi << wp; UNSCREENED",
+     "screened": false,
+     "source": "live",
+     "flat_ratio": 1.2996105541150942
+    }
+   },
+   "dparam_envelope": {
+    "amplitude_nm": 0.04573652644631081,
+    "plane_into_bulk": {
+     "shift_nm": 0.04886317402558252,
+     "u_J_m3": 10296022.828419486,
+     "orders": 12.78609180022038,
+     "ratio_to_central": 0.7071928373473322,
+     "d_orders": 0.1504621466322611
+    },
+    "plane_into_gap": {
+     "shift_nm": -0.0426098788670391,
+     "u_J_m3": 19720741.118884407,
+     "orders": 12.503838065044441,
+     "ratio_to_central": 1.3545392331455168,
+     "d_orders": -0.13179158854367756
+    },
+    "orders_band": [
+     12.503838065044441,
+     12.78609180022038
+    ],
+    "half_width_orders": 0.14112686758796933,
+    "driving_model": "M3_hdm_native"
+   },
+   "dparam_best": {
+    "amplitude_nm": 0.027763136617063595,
+    "plane_into_bulk": {
+     "shift_nm": 0.030889784196335306,
+     "u_J_m3": 11851701.610104162,
+     "orders": 12.724980588310796,
+     "ratio_to_central": 0.8140462223829509,
+     "d_orders": 0.08935093472267752
+    },
+    "plane_into_gap": {
+     "shift_nm": -0.024636489037791885,
+     "u_J_m3": 17606023.99844658,
+     "orders": 12.553100007539317,
+     "ratio_to_central": 1.2092877291898891,
+     "d_orders": -0.0825296460488012
+    },
+    "orders_band": [
+     12.553100007539317,
+     12.724980588310796
+    ],
+    "half_width_orders": 0.08594029038573936,
+    "driving_model": "M2_lra_epsb_1A"
+   },
+   "dparam_signrisk": {
+    "model": "M5_pz_unscreened",
+    "shift_nm": -0.04209131053508372,
+    "orders_absolute": 12.505210683167856,
+    "d_orders": -0.13041897042026207,
+    "note": "spill-OUT: the only row that RAISES |E|.  Unscreened jellium (r_s = 3.02); every screened estimate and both published Ag facets contradict it.  Sign risk, NOT headroom (F3)."
+   },
+   "signed_best_estimate": {
+    "model": "M2_lra_epsb_1A",
+    "shift_nm": 0.027763136617063595,
+    "u_J_m3": 12138204.095636304,
+    "orders": 12.714606861456959,
+    "d_orders_vs_record": 0.07897720786884044,
+    "screened_orders_range": [
+     12.63643134667963,
+     12.775279861358202
+    ],
+    "note": "ABSOLUTE reading: delta_eq replaces the SRM shift.  All four screened models are spill-IN, so the signed estimate can only move the floor DEEPER (worse) than the record."
+   },
+   "palette_check": {
+    "q39_ir_bound_nm": 0.08422939092322292,
+    "max_material_shift_nm": 0.04573652644631081,
+    "inside_palette_bound": true,
+    "inside_rigid_proxy": true
+   },
+   "governing": {
+    "source": "d-parameter envelope (+-0.04574 nm, M3_hdm_native)",
+    "orders_band": [
+     12.503838065044441,
+     12.78609180022038
+    ],
+    "half_width_orders": 0.14112686758796933,
+    "orders_central": 12.635629653588119,
+    "narrowing_vs_rigid": 2.171417699642964
+   },
+   "t_star_reoptimised": {
+    "best": {
+     "model": "M2_lra_epsb_1A",
+     "shift_nm": 0.027763136617063595,
+     "t_star_nm": 0.5934443285279435,
+     "t_star_shift_vs_record": 0.0731600002472782,
+     "u_reoptimised": 12206410.96484992,
+     "u_at_record_t": 12138204.095636304,
+     "recovery_ratio": 1.0056191895173467,
+     "recovery_orders": 0.0024335520903697727,
+     "orders_reoptimised": 12.71217330936659
+    },
+    "envelope": {
+     "model": "M3_hdm_native",
+     "shift_nm": 0.04573652644631081,
+     "t_star_nm": 0.6489502885795403,
+     "t_star_shift_vs_record": 0.128665960298875,
+     "u_reoptimised": 10744259.945659168,
+     "u_at_record_t": 10555563.815174589,
+     "recovery_ratio": 1.0178764615314353,
+     "recovery_orders": 0.007695071388841512,
+     "orders_reoptimised": 12.76758478996936
+    }
+   },
+   "falsifiers": {
+    "central_move_orders": 0.0,
+    "central_move_signed_reading": 0.07897720786884044,
+    "central_bar_orders": 0.2,
+    "central_verdict": "PASS",
+    "band_full_width_orders": 0.28225373517593866,
+    "band_bar_orders": 0.8,
+    "band_verdict": "PASS",
+    "rigid_full_width_orders": 0.612890756351371,
+    "f3_bar": 0.11,
+    "f3_shift_nm_reading": {
+     "max_shift_nm": 0.04573652644631081,
+     "fires": false
+    },
+    "f3_orders_reading": {
+     "half_width_orders": 0.14112686758796933,
+     "fires": true
+    },
+    "sign_risk_row": {
+     "model": "M5_pz_unscreened",
+     "shift_nm": -0.04209131053508372,
+     "orders_absolute": 12.505210683167856,
+     "d_orders": -0.13041897042026207,
+     "note": "spill-OUT: the only row that RAISES |E|.  Unscreened jellium (r_s = 3.02); every screened estimate and both published Ag facets contradict it.  Sign risk, NOT headroom (F3)."
+    }
+   }
+  }
+ }
+}

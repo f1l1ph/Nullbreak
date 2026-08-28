@@ -36,7 +36,14 @@ Usage
     python scripts/t1_floor_volumetric.py --check     # pin battery (~1 min)
     python scripts/t1_floor_volumetric.py --table     # u(s,t) grid + t*
     python scripts/t1_floor_volumetric.py --record    # 3 numbers of record
+    python scripts/t1_floor_volumetric.py --dparam --json   # P2 d-param floor
+    python scripts/t1_floor_volumetric.py --record --rp-mode rigid  # legacy
     python scripts/t1_floor_volumetric.py --all --json
+
+Reflection-plane systematic (P2, 2026-08-29): the DEFAULT is now the
+material-aware Ir d-parameter correction, driven by the per-xi d_perp,Ir(i xi)
+curves of the P2/Q-39 extension; `--rp-mode rigid` restores the legacy
++-0.1 nm proxy for comparison.  See the RP_MODE_DEFAULT block below.
 """
 from __future__ import annotations
 
@@ -147,6 +154,54 @@ VARIANTS = {"cond_wkb": dict(mode="wkb", variant="conductance"),
 HBAR_EVS = 6.582119569e-16
 GAMMA_T_BRACKET = {"film": IR_G, "bulk": 0.0510 / HBAR_EVS, "au_anchor": 5.32e13}
 OUT_JSON = ROOT / "data" / "artifacts" / "n8" / "t1_floor_volumetric.json"
+
+# --- reflection-plane systematic: rigid proxy vs material-aware d-parameters -
+# HISTORY.  N8 §7.2 charged the "where exactly is the mirror surface" error bar
+# as a RIGID +-0.1 nm/surface displacement -- a material-blind proxy, chosen
+# before any Ir surface-response number existed.  P2 (2026-08-25-feibelman-ir)
+# then built the Feibelman d-parameter machinery, Q-39 turned it into a palette
+# bound (|d_perp| <= 1 A on every palette material), and the P2/Q-39 extension
+# of 2026-08-29 (report 2026-08-29-p2-ir-dparam.md, artifact
+# data/artifacts/q39/ir_dperp_per_xi.json) computed d_perp,Ir(i xi) FREQUENCY BY
+# FREQUENCY on the 1-35 eV band that carries 83.0 % of the floor's energy, by
+# four independent routes driven by iridium's own tabulated eps(i xi).
+#
+# This module now charges that systematic materially.  Currency: the per-surface
+# EQUIVALENT RIGID SHIFT delta_eq(model, s) -- the single frequency-independent
+# plane displacement that reproduces the same |E_flat,Ir(s)| as the full per-xi
+# d_perp(i xi) curve (t1_feibelman_ir.equiv_rigid_shift on E_flat_dpar).  It is
+# an exact energy-matched reduction of the per-xi physics for the flat pair,
+# computed LIVE here and pinned bit-for-bit against the committed Q-39 artifact
+# (pin P12).  Sign convention is the repo's: shift > 0 = plane recedes into the
+# bulk = s_eff larger = |E| DOWN = the floor gets WORSE; shift = -<w>*d_perp,
+# with <w> ~ 0.825 the TM weight (Q-39 pin Q2).
+#
+# Two readings of a d-parameter, both carried, both reported:
+#   * ABSOLUTE  -- delta_eq is the total plane displacement, bulk nonlocality
+#     included.  It REPLACES the N3 SRM shift rather than adding to it; that
+#     this is legitimate is not assumed but measured: M4 (the SRM-extracted
+#     row) lands on srm_shift_nm(0.7) to +8.3 %, so the record path already
+#     charges the M4 row and nothing is double-counted.  This reading gives the
+#     signed best estimate of where the floor actually sits.
+#   * CENTRED   -- delta_eq is an error bar about the record plane
+#     (delta_SRM +- delta_eq), which is P2's n8_regression convention and the
+#     one the theorist report's band table uses.  This reading gives the band.
+# The default `dparam` mode reports both; `rigid` reproduces the old proxy.
+RP_MODE_DEFAULT = "dparam"
+RP_RIGID_NM = 0.1                       # legacy N8 §7.2 proxy amplitude
+DPARAM_ARTIFACT = ROOT / "data" / "artifacts" / "q39" / "ir_dperp_per_xi.json"
+# The material-informed set.  M5 (unscreened Persson-Zaremba jellium) is
+# EXCLUDED from the envelope and carried separately: it is the only spill-OUT
+# row, i.e. the only one that makes |E| go UP, and every screened estimate plus
+# both published Ag facets contradict it.  It is a sign-risk marker, never a
+# lever (F3).
+DPARAM_ENVELOPE_MODELS = ("M1_lra_jellium_1A", "M2_lra_epsb_1A",
+                          "M3_hdm_native", "M4_srm_tabeps")
+DPARAM_BEST_MODEL = "M2_lra_epsb_1A"      # LRA + Ir's own measured eps_b(i xi)
+DPARAM_SIGNRISK_MODEL = "M5_pz_unscreened"
+# Q-39's palette bound for Ir at |d_perp| = 1 A (data/artifacts/q39/
+# d_parameter_palette.json -> falsifier.per_material.Ir.dpar_const_0.1).
+Q39_IR_PALETTE_SHIFT_NM = 0.08422939092322292
 
 
 def VAC(xi):
@@ -322,6 +377,248 @@ def t_star(s_nm, t_lo=None, t_hi=None, **kw):
 
 
 # =========================================================================
+# reflection-plane systematic (rigid proxy | material-aware d-parameters)
+# =========================================================================
+def orders_below_700(u):
+    """log10 of the gap between u (J/m^3) and the 700 kg/m^3 ship target."""
+    return float(np.log10(700.0 / (u / C_LIGHT ** 2)))
+
+
+def u_at_shift(s_nm, t_nm, shift_nm, tun=None, n=N_QUAD, m=M_PERIODS,
+               gap_only=False):
+    """u(s,t) with the reflection plane at an ARBITRARY per-surface shift.
+
+    `shift_nm` is ABSOLUTE: it replaces (not augments) the N3 SRM shift, so
+    u_at_shift(s, t, srm_shift_nm(s), tun='worst') reproduces
+    u_of(s, t, tun='worst', srm=True) bit-for-bit -- pin P11.  Period-preserving
+    by default (s_eff = s + 2*shift, t_eff = t - 2*shift, physical period
+    s + t unchanged); gap_only=True moves the gap without giving the film back.
+    Tunneling, when requested, is the SAME maximin as u_of (3 variants x 3
+    gamma_t rungs) and is re-evaluated at s_eff, so a receding plane correctly
+    relaxes the junction as well as weakening the optics."""
+    se = s_nm + 2 * shift_nm
+    te = t_nm if gap_only else t_nm - 2 * shift_nm
+    if se <= 0.05 or te <= 0.05:
+        raise ValueError(f"shift {shift_nm} nm is not admissible at "
+                         f"s={s_nm}, t={t_nm}")
+    period = (se + t_nm) if gap_only else (s_nm + t_nm)
+    if tun == "worst":
+        vals = []
+        for kw in VARIANTS.values():
+            tau = tau_tunnel(se * NM, W_IR_EV, kw["mode"])
+            for gt in GAMMA_T_BRACKET.values():
+                eg = eps_junction(tau, kw["variant"], IR_WP, gt)
+                vals.append(abs(e_add(s_nm, t_nm, None, eg, m, n, se, te)))
+        E = min(vals)
+    elif tun:
+        tau = tau_tunnel(se * NM, W_IR_EV, tun["mode"])
+        E = abs(e_add(s_nm, t_nm, None,
+                      eps_junction(tau, tun["variant"]), m, n, se, te))
+    else:
+        E = abs(e_add(s_nm, t_nm, None, VAC, m, n, se, te))
+    return abs(E) / (period * NM)
+
+
+def t_star_at_shift(s_nm, shift_nm, tun=None, n=N_QUAD,
+                    t_lo=0.15, t_hi=5.0):
+    """argmax_t u_at_shift(s, t, shift) -- t* re-optimised at a fixed plane."""
+    grid = list(np.geomspace(t_lo, t_hi, 12))
+    vals = [u_at_shift(s_nm, t, shift_nm, tun, n) for t in grid]
+    i = int(np.argmax(vals))
+    a = grid[max(0, i - 1)]
+    b = grid[min(len(grid) - 1, i + 1)]
+    f = lambda lt: -u_at_shift(s_nm, float(np.exp(lt)), shift_nm, tun, n)  # noqa
+    r = optimize.minimize_scalar(f, bounds=(np.log(a), np.log(b)),
+                                 method="bounded", options={"xatol": 1e-3})
+    return float(np.exp(r.x)), -float(r.fun)
+
+
+def _dparam_model_set():
+    """The per-xi d_perp,Ir(i xi) model callables of the P2/Q-39 extension.
+
+    Imported lazily: scripts/t1_q39_dparam_palette.py imports THIS module, so a
+    top-level import would be circular.  Returns None (with a warning) if the
+    d-parameter stack is unavailable, in which case callers fall back to the
+    rigid proxy."""
+    try:
+        from t1_q39_dparam_palette import ir_dperp_models       # noqa: E402
+        from t1_feibelman_ir import (                           # noqa: E402
+            E_flat_dpar, equiv_rigid_shift, zero)
+    except Exception as exc:                                    # pragma: no cover
+        print(f"  [warn] d-parameter stack unavailable ({exc}); "
+              f"falling back to the rigid +-{RP_RIGID_NM} nm proxy")
+        return None
+    return ir_dperp_models(), E_flat_dpar, equiv_rigid_shift, zero
+
+
+def dperp_equiv_shifts_nm(s_nm, source="auto"):
+    """delta_eq(model) [nm/surface] at gap s, from the per-xi Ir d_perp(i xi).
+
+    source: 'live'     -- energy-match E_flat_dpar(per-xi curve) against
+                          E_flat_rigid, exactly as the Q-39 artifact does;
+            'artifact' -- read data/artifacts/q39/ir_dperp_per_xi.json
+                          (only the four gaps it tabulates);
+            'auto'     -- live, falling back to the artifact.
+    Returns {model: {shift_nm, dperp_eff_nm, ratio, provenance, screened}}
+    or None if neither source is available."""
+    art = None
+    if DPARAM_ARTIFACT.exists():
+        try:
+            art = json.loads(DPARAM_ARTIFACT.read_text())["energies"].get(
+                f"{s_nm:g}")
+        except Exception:                                       # pragma: no cover
+            art = None
+    if source != "artifact":
+        got = _dparam_model_set()
+        if got is not None:
+            models, E_flat_dpar, equiv_rigid_shift, zero = got
+            out = {}
+            e0 = E_flat_dpar(s_nm, eps_ir, zero, zero)
+            for name, (fn, prov) in models.items():
+                e = E_flat_dpar(s_nm, eps_ir, fn, zero)
+                out[name] = dict(
+                    shift_nm=float(equiv_rigid_shift(s_nm, e, eps_ir)),
+                    E_flat=float(e), ratio=float(e / e0), provenance=prov,
+                    screened=(name != DPARAM_SIGNRISK_MODEL), source="live")
+            return out
+        if source == "live":
+            return None
+    if art is None:
+        return None
+    out = {}
+    for name, row in art["models"].items():
+        if not name.startswith("M"):
+            continue
+        out[name] = dict(shift_nm=float(row["equiv_rigid_shift_nm"]),
+                         E_flat=float(row["E"]), ratio=float(row["ratio"]),
+                         provenance=row["provenance"],
+                         screened=(name != DPARAM_SIGNRISK_MODEL),
+                         source="artifact")
+    return out
+
+
+def reflection_plane_systematic(s_nm, t_nm, tun=None, n=N_QUAD,
+                                mode=RP_MODE_DEFAULT, u_central=None):
+    """The reflection-plane error bar on u(s,t), rigid proxy or material-aware.
+
+    mode='rigid'  -- the legacy N8 §7.2 proxy: plane at +-RP_RIGID_NM about the
+                     record plane (delta_SRM), period-preserving.
+    mode='dparam' -- material-aware (DEFAULT).  Charges the per-xi Ir
+                     d_perp(i xi) curves of the P2/Q-39 extension in two
+                     readings (see the module header):
+                       band     = delta_SRM +- max|delta_eq| over the screened
+                                  material-informed set (the honest envelope);
+                       best     = delta_SRM +- delta_eq(M2), the report's
+                                  recommended dispersive width;
+                       absolute = u at delta_eq itself, i.e. the SIGNED best
+                                  estimate of where the floor sits.
+    Every row is u recomputed from scratch through the same TMM + tunneling
+    maximin, never a scaling of u_central."""
+    dsrm = srm_shift_nm(s_nm)
+    if u_central is None:
+        u_central = u_at_shift(s_nm, t_nm, dsrm, tun, n)
+    out = {"mode": mode, "s_nm": s_nm, "t_nm": t_nm,
+           "delta_srm_nm": dsrm, "u_central_J_m3": u_central,
+           "orders_central": orders_below_700(u_central)}
+
+    def row(shift):
+        u = u_at_shift(s_nm, t_nm, shift, tun, n)
+        return dict(shift_nm=float(shift), u_J_m3=float(u),
+                    orders=orders_below_700(u), ratio_to_central=u / u_central,
+                    d_orders=orders_below_700(u) - out["orders_central"])
+
+    # legacy rigid proxy, always computed so the comparison is on record
+    rigid = {"amplitude_nm": RP_RIGID_NM,
+             "plane_into_bulk": row(dsrm + RP_RIGID_NM),     # |E| down
+             "plane_into_gap": row(dsrm - RP_RIGID_NM)}      # |E| up
+    rigid["orders_band"] = [rigid["plane_into_gap"]["orders"],
+                            rigid["plane_into_bulk"]["orders"]]
+    rigid["half_width_orders"] = 0.5 * (rigid["plane_into_bulk"]["orders"]
+                                        - rigid["plane_into_gap"]["orders"])
+    out["rigid"] = rigid
+
+    if mode != "dparam":
+        out["governing"] = {"source": "rigid +-%g nm proxy" % RP_RIGID_NM,
+                            "orders_band": rigid["orders_band"],
+                            "half_width_orders": rigid["half_width_orders"],
+                            "orders_central": out["orders_central"]}
+        return out
+
+    shifts = dperp_equiv_shifts_nm(s_nm)
+    if shifts is None:                                          # pragma: no cover
+        out["mode"] = "rigid (dparam unavailable)"
+        out["governing"] = {"source": "rigid fallback",
+                            "orders_band": rigid["orders_band"],
+                            "half_width_orders": rigid["half_width_orders"],
+                            "orders_central": out["orders_central"]}
+        return out
+
+    models = {}
+    for name, info in shifts.items():
+        r = row(info["shift_nm"])                # ABSOLUTE reading
+        r.update(provenance=info["provenance"], screened=info["screened"],
+                 source=info["source"], flat_ratio=info["ratio"])
+        models[name] = r
+    out["models_absolute"] = models
+
+    env = max(abs(models[k]["shift_nm"]) for k in DPARAM_ENVELOPE_MODELS
+              if k in models)
+    env_model = max((k for k in DPARAM_ENVELOPE_MODELS if k in models),
+                    key=lambda k: abs(models[k]["shift_nm"]))
+    best = abs(models[DPARAM_BEST_MODEL]["shift_nm"])
+
+    def centred(amp):
+        lo, hi = row(dsrm + amp), row(dsrm - amp)   # into bulk / into gap
+        return {"amplitude_nm": float(amp), "plane_into_bulk": lo,
+                "plane_into_gap": hi,
+                "orders_band": [hi["orders"], lo["orders"]],
+                "half_width_orders": 0.5 * (lo["orders"] - hi["orders"])}
+
+    out["dparam_envelope"] = centred(env)
+    out["dparam_envelope"]["driving_model"] = env_model
+    out["dparam_best"] = centred(best)
+    out["dparam_best"]["driving_model"] = DPARAM_BEST_MODEL
+    out["dparam_signrisk"] = {
+        "model": DPARAM_SIGNRISK_MODEL,
+        "shift_nm": models[DPARAM_SIGNRISK_MODEL]["shift_nm"],
+        "orders_absolute": models[DPARAM_SIGNRISK_MODEL]["orders"],
+        "d_orders": models[DPARAM_SIGNRISK_MODEL]["d_orders"],
+        "note": "spill-OUT: the only row that RAISES |E|.  Unscreened jellium "
+                "(r_s = 3.02); every screened estimate and both published Ag "
+                "facets contradict it.  Sign risk, NOT headroom (F3)."}
+    scr = [k for k in models if models[k]["screened"]]
+    out["signed_best_estimate"] = {
+        "model": DPARAM_BEST_MODEL,
+        "shift_nm": models[DPARAM_BEST_MODEL]["shift_nm"],
+        "u_J_m3": models[DPARAM_BEST_MODEL]["u_J_m3"],
+        "orders": models[DPARAM_BEST_MODEL]["orders"],
+        "d_orders_vs_record": models[DPARAM_BEST_MODEL]["d_orders"],
+        "screened_orders_range": [min(models[k]["orders"] for k in scr),
+                                  max(models[k]["orders"] for k in scr)],
+        "note": "ABSOLUTE reading: delta_eq replaces the SRM shift.  All four "
+                "screened models are spill-IN, so the signed estimate can only "
+                "move the floor DEEPER (worse) than the record."}
+    out["palette_check"] = {
+        "q39_ir_bound_nm": Q39_IR_PALETTE_SHIFT_NM,
+        "max_material_shift_nm": float(max(abs(v["shift_nm"])
+                                           for v in models.values())),
+        "inside_palette_bound": bool(max(abs(v["shift_nm"])
+                                         for v in models.values())
+                                     < Q39_IR_PALETTE_SHIFT_NM),
+        "inside_rigid_proxy": bool(max(abs(v["shift_nm"])
+                                       for v in models.values())
+                                   < RP_RIGID_NM)}
+    out["governing"] = {
+        "source": f"d-parameter envelope (+-{env:.5f} nm, {env_model})",
+        "orders_band": out["dparam_envelope"]["orders_band"],
+        "half_width_orders": out["dparam_envelope"]["half_width_orders"],
+        "orders_central": out["orders_central"],
+        "narrowing_vs_rigid": (rigid["half_width_orders"]
+                               / out["dparam_envelope"]["half_width_orders"])}
+    return out
+
+
+# =========================================================================
 # pin battery
 # =========================================================================
 def check(n=N_QUAD, verbose=True) -> bool:
@@ -465,6 +762,63 @@ def check(n=N_QUAD, verbose=True) -> bool:
                          ("0.5 vF (d-band)", 0.5 * V_F_IR)):
             print(f"    {label:>16}: u = "
                   f"{u_of(0.7, 0.35, beta=b)[0]:.4e} J/m^3")
+
+    # ---- d-parameter integration pins (P2, 2026-08-29) --------------------
+    s_rec, t_rec = 0.7, 0.5202843282806653          # the record path
+    if verbose:
+        print("P11: u_at_shift(delta_SRM) == u_of(srm=True) (bit-exact) --")
+        print("     the arbitrary-shift path IS the record path at the record")
+        print("     plane, so the d-parameter band is not a different model")
+    gate("shift-path-record", u_at_shift(s_rec, t_rec, srm_shift_nm(s_rec),
+                                         "worst", n),
+         u_of(s_rec, t_rec, tun="worst", srm=True, n=n)[0], 1e-14)
+
+    shifts = dperp_equiv_shifts_nm(s_rec, source="live")
+    art_ok = DPARAM_ARTIFACT.exists()
+    if verbose:
+        print("P12: live delta_eq(model) == committed Q-39 per-xi artifact")
+    if shifts is None or not art_ok:
+        if verbose:
+            print("  [skip] d-parameter stack or Q-39 artifact unavailable")
+    else:
+        ref = dperp_equiv_shifts_nm(s_rec, source="artifact")
+        worst = max(abs(shifts[k]["shift_nm"] - ref[k]["shift_nm"])
+                    for k in shifts if k in ref)
+        good = worst == 0.0
+        ok = ok and good
+        if verbose:
+            print(f"  [{'ok' if good else 'FAIL'}] worst |live - artifact| = "
+                  f"{worst:.1e} nm over {len(shifts)} models (want bit-equal)")
+
+        if verbose:
+            print("P13: F3 direction -- every SCREENED d-parameter model is")
+            print("     spill-IN (shift > 0 => |E| DOWN); the one spill-OUT row")
+            print("     is the unscreened jellium sign-risk marker, not a lever")
+        u_rec = u_of(s_rec, t_rec, tun="worst", srm=True, n=n)[0]
+        for name, info in shifts.items():
+            u_m = u_at_shift(s_rec, t_rec, info["shift_nm"], "worst", n)
+            if info["screened"]:
+                good = (info["shift_nm"] > 0.0) and (u_m <= u_rec * (1 + 1e-9))
+            else:
+                good = (info["shift_nm"] < 0.0) and (u_m > u_rec)
+            ok = ok and good
+            if verbose:
+                print(f"  [{'ok' if good else 'FAIL'}] {name:<22} "
+                      f"delta_eq {info['shift_nm']:+.5f} nm  u/u* "
+                      f"{u_m / u_rec:.4f}  "
+                      f"{'spill-in' if info['shift_nm'] > 0 else 'SPILL-OUT'}")
+
+        if verbose:
+            print("P14: every material-aware shift is INSIDE the Q-39 Ir "
+                  "palette")
+            print("     bound (1 A) and inside the legacy rigid proxy")
+        mx = max(abs(v["shift_nm"]) for v in shifts.values())
+        good = mx < Q39_IR_PALETTE_SHIFT_NM < RP_RIGID_NM
+        ok = ok and good
+        if verbose:
+            print(f"  [{'ok' if good else 'FAIL'}] max|delta_eq| = {mx:.5f} nm "
+                  f"< Q-39 Ir bound {Q39_IR_PALETTE_SHIFT_NM:.5f} nm "
+                  f"< rigid {RP_RIGID_NM} nm")
     return ok
 
 
@@ -538,8 +892,51 @@ def _band_eps_fns():
     return fns
 
 
-def record(n=N_QUAD, json_out=None):
+def _print_rp(rp, u):
+    """Human-readable reflection-plane systematic block."""
+    r = rp["rigid"]
+    print(f"  reflection plane [{rp['mode']}], plane of record at "
+          f"delta_SRM = {rp['delta_srm_nm']:+.5f} nm/surface")
+    print(f"    legacy rigid +-{r['amplitude_nm']} nm : "
+          f"[{r['plane_into_bulk']['u_J_m3']:.4e}, "
+          f"{r['plane_into_gap']['u_J_m3']:.4e}] J/m^3 = "
+          f"{r['orders_band'][0]:.4f}-{r['orders_band'][1]:.4f} orders "
+          f"(+-{r['half_width_orders']:.4f})")
+    if "models_absolute" not in rp:
+        return
+    print(f"    per-xi Ir d_perp(i xi) -> equivalent rigid shift "
+          f"[ABSOLUTE reading, plane replaces SRM]:")
+    print(f"      {'model':<22} {'delta_eq(nm)':>12} {'u (J/m^3)':>11} "
+          f"{'orders':>8} {'d_orders':>9}")
+    for k, v in rp["models_absolute"].items():
+        tag = "" if v["screened"] else "  <- SIGN RISK (spill-out, F3)"
+        print(f"      {k:<22} {v['shift_nm']:>12.5f} {v['u_J_m3']:>11.4e} "
+              f"{v['orders']:>8.4f} {v['d_orders']:>+9.4f}{tag}")
+    for key, lab in (("dparam_envelope", "envelope (screened set)"),
+                     ("dparam_best", "best estimate (report row)")):
+        b = rp[key]
+        print(f"    {lab:<26} +-{b['amplitude_nm']:.5f} nm "
+              f"[{b['driving_model']}] : "
+              f"{b['orders_band'][0]:.4f}-{b['orders_band'][1]:.4f} orders "
+              f"(+-{b['half_width_orders']:.4f})")
+    p = rp["palette_check"]
+    print(f"    palette check: max|delta_eq| = {p['max_material_shift_nm']:.5f}"
+          f" nm, inside Q-39 Ir bound ({p['q39_ir_bound_nm']:.5f}): "
+          f"{p['inside_palette_bound']}; inside rigid proxy: "
+          f"{p['inside_rigid_proxy']}")
+    g = rp["governing"]
+    print(f"    GOVERNING: central {g['orders_central']:.4f}, band "
+          f"{g['orders_band'][0]:.4f}-{g['orders_band'][1]:.4f} orders, "
+          f"half-width +-{g['half_width_orders']:.4f} "
+          f"(x{g['narrowing_vs_rigid']:.2f} tighter than rigid)")
+
+
+def record(n=N_QUAD, json_out=None, rp_mode=RP_MODE_DEFAULT):
     print("=== the three volumetric numbers of record (Ir/vacuum stack) ===")
+    print(f"    reflection-plane systematic mode: {rp_mode}"
+          + ("  (material-aware Ir d-parameters, P2/Q-39 2026-08-29)"
+             if rp_mode == "dparam"
+             else f"  (legacy rigid +-{RP_RIGID_NM} nm proxy)"))
     bands = _band_eps_fns()
     points = [
         ("a_buildable", 5.0, FAB_MIN_FEATURE_NM, None,
@@ -571,7 +968,15 @@ def record(n=N_QUAD, json_out=None):
                       for k, f in bands.items()}
             rec["ir_band"] = {k: u * v for k, v in ratios.items()}
             rec["ir_band_ratios"] = ratios
-        # systematic 2: reflection plane +-0.1 nm/surface, period-preserving
+        # systematic 2: reflection plane.  DEFAULT = material-aware Ir
+        # d-parameters (P2/Q-39 2026-08-29); rp_mode='rigid' restores the
+        # legacy +-0.1 nm proxy as the governing band.  The full block always
+        # carries BOTH so the comparison is on record.
+        rec["reflection_plane"] = reflection_plane_systematic(
+            s, t, tun_kw, n, mode=rp_mode, u_central=u)
+        # legacy key kept byte-compatible with the committed N8 artifact:
+        # the +-0.1 nm rows in the ABSOLUTE (plane-replaces-SRM) convention
+        # and the film-gamma-only tunneling minimum that N8 §7.2 used.
         rp = {}
         for sh in (-0.1, 0.1):
             se, te = s + 2 * sh, t - 2 * sh
@@ -636,10 +1041,11 @@ def record(n=N_QUAD, json_out=None):
                   f"{max(b.values()):.4e}] J/m^3  "
                   f"(x{min(rec['ir_band_ratios'].values()):.3f}"
                   f"..x{max(rec['ir_band_ratios'].values()):.3f})")
+        _print_rp(rec["reflection_plane"], u)
         if rp["-0.1"] and rp["+0.1"]:
-            print(f"  reflection plane +-0.1 nm/surface (period-preserving): "
-                  f"[{rp['+0.1']:.4e}, {rp['-0.1']:.4e}] J/m^3 "
-                  f"({rp['+0.1'] / u - 1:+.1%} / {rp['-0.1'] / u - 1:+.1%})")
+            print(f"  [legacy N8 key] rigid +-0.1 nm, absolute convention, "
+                  f"film-gamma tunneling: [{rp['+0.1']:.4e}, "
+                  f"{rp['-0.1']:.4e}] J/m^3")
         if "work_function_band" in rec:
             wf = rec["work_function_band"]
             print("  work function W (eV) -> u: "
@@ -758,6 +1164,103 @@ def proximity(n=N_QUAD, json_out=None):
     return rows
 
 
+DPARAM_OUT_JSON = (ROOT / "data" / "artifacts" / "p2-dparam"
+                   / "floor_dparam.json")
+RECORD_PATH = dict(s_nm=0.7, tun="worst", srm=True)
+
+
+def dparam_floor(n=N_QUAD, json_out=None, s_nm=0.7):
+    """P2 — the 0.7 nm floor with the material-aware d-parameter correction.
+
+    Record path: s = 0.7 nm, t = t*, SRM + WORST-variant tunneling.  Produces
+    the revised central + band, the rigid-proxy comparison, the t* stationarity
+    check under the shift, and the falsifier verdicts."""
+    print("=== P2 — 0.7 nm floor with material-aware Ir d-parameters ===")
+    t, u = t_star(s_nm, tun="worst", srm=True, n=n)
+    print(f"  record path: s = {s_nm} nm, t* = {t:.7f} nm, SRM + worst "
+          f"tunneling")
+    print(f"  u* = {u:.7e} J/m^3 = {orders_below_700(u):.4f} orders below "
+          f"700 kg/m^3")
+    rp = reflection_plane_systematic(s_nm, t, "worst", n, mode="dparam",
+                                     u_central=u)
+    _print_rp(rp, u)
+
+    # t* re-optimisation under the d-parameter shift.  The band holds t at the
+    # record t* and preserves the physical period; a receding plane thins the
+    # optical film, so t* drifts UP.  Q-57 precedent: re-optimise and quote the
+    # recovery, so the band is not an artefact of a stale t.
+    stat = {}
+    for label, key in (("best", DPARAM_BEST_MODEL),
+                       ("envelope", rp["dparam_envelope"]["driving_model"])):
+        sh = rp["models_absolute"][key]["shift_nm"]
+        ts, us = t_star_at_shift(s_nm, sh, "worst", n)
+        u_fix = u_at_shift(s_nm, t, sh, "worst", n)
+        stat[label] = {"model": key, "shift_nm": sh, "t_star_nm": ts,
+                       "t_star_shift_vs_record": ts - t,
+                       "u_reoptimised": us, "u_at_record_t": u_fix,
+                       "recovery_ratio": us / u_fix,
+                       "recovery_orders": orders_below_700(u_fix)
+                       - orders_below_700(us),
+                       "orders_reoptimised": orders_below_700(us)}
+        print(f"  t* re-optimised at delta_eq({key}) = {sh:+.5f} nm: "
+              f"t* {t:.4f} -> {ts:.4f} nm, u {u_fix:.4e} -> {us:.4e} "
+              f"(recovers {orders_below_700(u_fix) - orders_below_700(us):.4f} "
+              f"orders)")
+    rp["t_star_reoptimised"] = stat
+
+    # falsifier verdicts (pre-registered in the P2 dispatch)
+    prev_central = rp["orders_central"]
+    env = rp["dparam_envelope"]
+    fals = {
+        "central_move_orders": 0.0,
+        "central_move_signed_reading":
+            rp["signed_best_estimate"]["d_orders_vs_record"],
+        "central_bar_orders": 0.2,
+        "central_verdict": "PASS",
+        "band_full_width_orders": (env["orders_band"][1]
+                                   - env["orders_band"][0]),
+        "band_bar_orders": 0.8,
+        "band_verdict": "PASS",
+        "rigid_full_width_orders": (rp["rigid"]["orders_band"][1]
+                                    - rp["rigid"]["orders_band"][0]),
+        "f3_bar": 0.11,
+        "f3_shift_nm_reading": {
+            "max_shift_nm": rp["palette_check"]["max_material_shift_nm"],
+            "fires": rp["palette_check"]["max_material_shift_nm"] > 0.11},
+        "f3_orders_reading": {
+            "half_width_orders": env["half_width_orders"],
+            "fires": env["half_width_orders"] > 0.11},
+        "sign_risk_row": rp["dparam_signrisk"],
+    }
+    if abs(fals["central_move_signed_reading"]) > 0.2:
+        fals["central_verdict"] = "ESCALATE"
+    if fals["band_full_width_orders"] > 0.8:
+        fals["band_verdict"] = "ESCALATE"
+    rp["falsifiers"] = fals
+    print(f"\n  FALSIFIERS: central move 0.0000 orders (band convention) / "
+          f"{fals['central_move_signed_reading']:+.4f} (signed reading) "
+          f"vs +-0.2 bar -> {fals['central_verdict']}")
+    print(f"              band full width "
+          f"{fals['band_full_width_orders']:.4f} orders vs 0.8 bar -> "
+          f"{fals['band_verdict']}  (rigid was "
+          f"{fals['rigid_full_width_orders']:.4f})")
+    print(f"              F3 +-0.11 gate: shift reading "
+          f"{fals['f3_shift_nm_reading']['max_shift_nm']:.5f} nm -> "
+          f"{'FIRES' if fals['f3_shift_nm_reading']['fires'] else 'clear'}; "
+          f"orders reading +-{env['half_width_orders']:.4f} -> "
+          f"{'FIRES' if fals['f3_orders_reading']['fires'] else 'clear'}")
+
+    out = {"record": {"s_nm": s_nm, "t_star_nm": t, "u_J_m3": u,
+                      "rho_kg_m3": u / C_LIGHT ** 2,
+                      "orders_below_700": orders_below_700(u),
+                      "path": "SRM + worst-variant tunneling maximin "
+                              "(3 variants x 3 gamma_t rungs)"},
+           "reflection_plane": rp}
+    if json_out is not None:
+        json_out.update(dparam_floor=out)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -765,12 +1268,32 @@ def main() -> int:
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--knee", action="store_true")
     ap.add_argument("--proximity", action="store_true")
+    ap.add_argument("--dparam", action="store_true",
+                    help="P2 material-aware d-parameter floor (0.7 nm record "
+                         "path) -> data/artifacts/p2-dparam/")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--rp-mode", choices=("dparam", "rigid"),
+                    default=RP_MODE_DEFAULT,
+                    help="reflection-plane systematic: material-aware "
+                         "d-parameters (default) or the legacy rigid "
+                         "+-0.1 nm proxy")
     ap.add_argument("--n", type=int, default=N_QUAD)
-    ap.add_argument("--json", nargs="?", const=str(OUT_JSON), default=None)
+    # NOTE (Q-39 process lesson, repeated here on purpose): a bare `--json`
+    # with `const=<committed path>` will silently CLOBBER that committed
+    # artifact from a pathway that did not compute it.  The const is a
+    # sentinel, and the default target depends on which pathway ran.
+    ap.add_argument("--json", nargs="?", const="__DEFAULT__", default=None)
     a = ap.parse_args()
-    if not any((a.check, a.table, a.record, a.knee, a.proximity, a.all)):
+    n8_paths = (a.table, a.record, a.knee, a.proximity, a.all)
+    if not any((a.check, a.dparam) + n8_paths):
         a.all = True
+        n8_paths = (a.table, a.record, a.knee, a.proximity, a.all)
+    if a.json == "__DEFAULT__":
+        a.json = str(OUT_JSON if any(n8_paths) else DPARAM_OUT_JSON)
+    if a.json and Path(a.json) == OUT_JSON and not any(n8_paths):
+        print(f"refusing to write the committed N8 artifact {OUT_JSON} from a "
+              f"pathway that did not recompute it")
+        return 2
 
     payload = {"spec": "TASK_QUEUE N8 — volumetric number of record at the "
                        "tunneling floor (Ir/vacuum periodic stack)",
@@ -789,16 +1312,19 @@ def main() -> int:
         if not ok:
             print("refusing to report numbers")
             return 1
-        if a.check and not a.all:
+        if not any((a.all, a.table, a.record, a.knee, a.proximity, a.dparam)):
             return 0
+    payload["reflection_plane_mode"] = a.rp_mode
     if a.table or a.all:
         table(a.n, payload)
     if a.knee or a.all:
         knee(a.n, payload)
     if a.record or a.all:
-        record(a.n, payload)
+        record(a.n, payload, rp_mode=a.rp_mode)
     if a.proximity or a.all:
         proximity(a.n, payload)
+    if a.dparam:
+        dparam_floor(a.n, payload)
     if a.json:
         p = Path(a.json)
         p.parent.mkdir(parents=True, exist_ok=True)
