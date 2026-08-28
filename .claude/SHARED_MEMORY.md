@@ -2299,3 +2299,68 @@ script `scripts/t1_m03_floor_forensics.py` (`--check` 16 pins PASS ~20 s,
   `pytest foundry/tests/ -q -m "not slow"` 109 passed, 3 deselected, no Docker.
   Commit 9bafc6b. STATE.md prepended. TASK_QUEUE.md and diary/_index.md NOT
   touched (dirty/owned by other sessions).
+
+## 2026-08-28 — Roadmap §9 P3 thin-film ε literature audit DONE (CPU-only)
+- Material-agnostic complement to the 2026-08-27 Ir audit. 22 records assessed,
+  15 new to the record. **Both gaps stay open; central 12.64 UNCHANGED; nothing
+  recomputed.**
+- Axis 1 (any metal film < 2 nm, 2022–26): still empty over the floor's band.
+  Thinnest PVD-metal optical datum in the window is Ag 1–9 nm (Inorganics 10,
+  235) — refractive index only, ≤ ~6 eV. Thinnest palette metal is Au 3 nm
+  (Akolzina 2023, 0.73–5.17 eV). **Every thickness-resolved optical dataset for
+  every metal still stops below ~6.6 eV**, under the floor's 7.6 eV median;
+  above 10 eV (≥ 40.7 % of floor energy) there is no thickness-resolved data
+  for any metal at any thickness. Q-36 re-confirmed on a wider net.
+- Axis 2 (Ir ε₂ 10–25 eV): **not empty, just old** — Hass & Hunter 1967
+  (6.2–24.8 eV), Weaver 1977 (0.2–40 eV), Windt 1988 (10.2–517 eV), Yang REELS
+  2018 (2–200 eV). Their spread IS the record's ±0.13-order Ir band; closing it
+  is priced at ~0.015 orders by the frozen m03 forensics.
+- Four new items: **Saadeh 2026** (Opt. Express 34, 28239, `10.1364/OE.595748`,
+  gold CC-BY — first modern synchrotron Ir optical constants; says existing
+  compilations show "significant scale deviation"; band inferred ≈ 50–155 eV
+  from OCDB peers, i.e. ≤ 4 % of floor energy — free data, low value);
+  **Vargas 2022** (`10.21926/rpm.2204019`, CC-BY — published Drude–Lorentz ε
+  for bulk Ir 0.2–40 eV, a $0 cross-check on our own 4-oscillator spine);
+  **arXiv:2606.14527** (2026, monolayer MoS₂ XUV response extracted as a **2D
+  sheet conductivity** — independent experimental support that (ε, t) is
+  degenerate at ML thickness, exactly the assumption the N8 cell makes by fiat);
+  **Nature 2025 vdW-squeezed 2D metals** (Bi 6.3 Å … Ga 9.2 Å — sub-1 nm
+  continuous metal now exists, no optical constants, not our palette).
+- Counter-evidence recorded honestly: PRResearch 2, 023096 (2020) finds
+  classical local-ε theory reproduces EELS of Ag/Au down to a few atomic
+  layers. Survives as a caveat (theory; continuous epitaxial films;
+  Drude-dominated sp metals; needs exactly the corrections we omit) — direction
+  unchanged, band unchanged.
+- **Bottom line unchanged: RIG-Q31-B is still the one measurement** (STEM-EELS
+  → KK → ε(ω) 0–50 eV, PVD Ir 0.3–2 nm) — ~0.6 orders of live band vs ~0.015
+  for the Ir 10–25 eV axis. Re-costed at package level: **$12–27k / 3–5 mo
+  commercial; $5–10k / 8–14 mo via a national user facility** (consistent with
+  the standing "$2–8k/sample, 4–8 wk"). **One design change added: the ask must
+  deliver σ_2D(ω) + the raw single-scattering loss function, not only a slab-ε
+  fit**, or it inherits the degeneracy it was bought to remove. New **Gap C**
+  raised: nobody has priced what the slab-ε assumption itself costs the floor —
+  $0, 1–2 days CPU. Four $0 actions (Z1–Z4) should run before any purchase.
+  **Do not commission VUV beamtime for the Ir 10–25 eV axis standalone.**
+- MIKE relay: "Checked whether anyone in the world has measured the optical
+  properties of a metal film thinner than 2 nm since 2022 — nobody has, for any
+  metal, in the energy range that matters to us. The iridium data we rely on in
+  the key 10–25 eV window is from 1967, 1977, 1988 and 2018; it's old but it
+  isn't missing, and replacing it would only buy ~1 % of our uncertainty. The
+  measurement that WOULD matter is unchanged and now properly costed: about
+  $12–27k and 3–5 months commercially, or ~$5–10k and 8–14 months if we queue
+  at a national lab. Headline number 12.64 unchanged." Do NOT relay any cost or
+  schedule figure as a quote — they are best-judgment estimates, labelled as
+  such in the report.
+- Method lesson: **OpenAlex `title_and_abstract.search` silently returns 0** for
+  boolean expressions with ≳ 4 conjuncts + parenthesised disjunctions (two of my
+  queries returned 0 while a strictly broader one returned 7). Cap at 3
+  conjuncts; cross-check every zero on arXiv + WebSearch. All 16 DOIs
+  Unpaywall-verified before any "closed" label. Access asymmetry worth
+  remembering: Windt 1988's **paper is closed but its numeric n,k are freely
+  redistributed** via refractiveindex.info / CXRO.
+- Report `data/research/agent_reports/literature_miner/2026-09-12-thin-film-epsilon-audit.md`
+  (roadmap-assigned filename; work date 2026-08-28); diary
+  `2026-08-28-thin-film-epsilon-audit`. STATE.md and TASK_QUEUE.md NOT touched
+  (owned by concurrent sessions, T1-26 precedent); `diary/_index.md` dirty/owned
+  elsewhere — line added to the working tree, not staged. F1–F4 clean; F3 not
+  exercised (nothing computed).

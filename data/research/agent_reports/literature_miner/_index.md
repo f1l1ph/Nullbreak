@@ -34,6 +34,27 @@ to the coordinator / theorist / simulationist reports.
   oxidised per interface; metallic Ir "starts from about 1 nm". Central
   12.64 UNCHANGED. 2024–26 STEM-EELS/XAS sweep on <2 nm PVD Ir: EMPTY →
   RIG-Q31-B filed (STEM-EELS promoted to primary).
+- `2026-09-12-thin-film-epsilon-audit.md` — roadmap §9 P3: ultrathin-metal-film
+  ε audit (work date 2026-08-28; roadmap-assigned filename). Material-agnostic
+  complement to the Ir audit above. 22 records assessed, 15 new to the record.
+  **Both gaps stay open.** No metal film < 2 nm has a measured ε over the
+  floor's band, for any metal (thinnest PVD-metal optical datum in 2022–26 is
+  Ag 1–9 nm, *n* only, ≤ 6 eV, Inorganics 10, 235); every thickness-resolved
+  optical dataset for every metal still stops below ~6.6 eV, under the floor's
+  7.6 eV median. Ir ε₂ at 10–25 eV rests on 1967 / 1977 / 1988 / 2018 data —
+  not empty, just old. Four new items: Saadeh 2026 (Opt. Express 34, 28239,
+  CC-BY — first modern synchrotron Ir optical constants, but EUV band, ~50–155
+  eV inferred); Vargas 2022 (RPM 4(4) 019, CC-BY — published Drude–Lorentz ε
+  for bulk Ir 0.2–40 eV, a free cross-check on our spine); arXiv:2606.14527
+  (2026 — monolayer MoS₂ XUV response measured as a **2D sheet conductivity**,
+  independent support that slab-ε at ML thickness is the wrong object);
+  Nature 2025 vdW-squeezed 2D metals (sub-1 nm continuous metal exists, no
+  optical constants). Bottom line UNCHANGED: **RIG-Q31-B (STEM-EELS ε(ω)
+  0–50 eV on PVD Ir 0.3–2 nm) is still the one measurement** — ~0.6 orders of
+  band vs ~0.015 for the Ir 10–25 eV axis. One design change added: the ask
+  must deliver σ_2D(ω), not only a slab ε. Costed: $12–27k / 3–5 mo commercial,
+  $5–10k / 8–14 mo facility; plus four $0 actions (Z1–Z4) that should run
+  first. Central 12.64 UNCHANGED.
 - `2026-08-27-soliton-landscape-baseline.md` — Q-45 window-opening baseline
   (window 2026-08-27 → 09-12). NEGATIVE RESULT: no warp/soliton paper
   submitted or revised on arXiv since 2026-08-12 (coverage complete through
