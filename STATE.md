@@ -7,6 +7,89 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P2/Q-39 PER-ξ d_Ir(iξ) DONE (2026-08-29, CPU-only, no Docker) — THE ±1 Å
+PALETTE ASSUMPTION IS CONSERVATIVE FOR IRIDIUM BY ×1.8–×25 AT EVERY ξ ON THE
+FLOOR'S 1–35 eV SOURCE BAND, and for the first time that rests on a curve
+computed from Ir's OWN tabulated ε(iξ) rather than a swept free amplitude.**
+Energy-equivalent uniform amplitude at s = 0.7 nm (the apples-to-apples
+comparator for the palette row): **HDM native −0.5526 Å (×1.81 inside),
+LRA-jellium @1 Å −0.3467 (×2.88, = P2's row reproduced bit-exactly), LRA +
+ε_b,Ir(iξ) −0.3348 (×2.99), SRM-on-tabulated-ε −0.0407 (×24.6)** vs the
+palette's −1.0000 Å (δ_eq 0.0825 nm). **All spill-IN at every ξ from 1 to 35
+eV** (d⊥ < 0 ⟹ repo shift > 0 ⟹ |E| DOWN ⟹ floor gets WORSE) — as are both
+published Ag facets (−0.13 / −0.30 Å). Four results. **(1) Restoring Ir's real
+interband background into the LRA is a NULL** — Mortensen 2021 **Eq. (16a)**
+(the ε₊ ≠ 1 generalisation, continued to iξ in closed form here for the first
+time in this repo) agrees with the repo's Eq. (12a) baseline to
+**−6.9 %…+13.4 %** over the band (min at 8 eV = the band median 7.58 eV,
+crossover ≈18.5 eV); algebraic near-cancellation of C⊥ = 1/[1+(ε_b−1)y²]
+against (1+ε_b y²)/(1+y²). Pin R1: Eq. (16a)|ε_b=1,γ=0 ≡ `dperp_lra` to
+**3.39e-17 nm** — extension of the convention, not a fork. **(2) d⊥(iξ) can be
+EXTRACTED from the repo's own SRM machinery and it validates**: inverting the
+P2 local-shift relation on `srm_r_coeffs` in the nonretarded window gives
+**−0.0665 Å (1 eV) → −0.0124 Å (35 eV)**, and feeding that back through
+`E_flat_dpar` reproduces `E_srm_ir(0.7)` to **0.15 %** with equivalent shift
+0.003385 vs the record's `srm_shift_nm(0.7) = 0.003127` (+8.3 %) — pins
+R3/R3b. So the nonlocal correction the floor already charges IS a d-parameter
+effect, quantitatively, and it is tiny. Trap recorded: the literal k → 0 limit
+gives **zero** (the SRM correction is O(k²) there); d⊥ lives in
+ξ/c ≪ k ≪ q_s = ω_p/β = 1.27e10 m⁻¹. **(3) THIRD SIGHTING OF "IRIDIUM IS HARD
+TO SHORT"** — with ε_b forced to 1 the same extraction gives −0.780 Å ≈ the
+bare hydrodynamic −0.784 Å; Ir's ε_b(0) = 76 suppresses it **×11.8**. Same
+mechanism as tunneling-verify (junction channel) and Q-51/Q-52 (overlayer
+channel), now in the surface-response channel ⇒ **P2's dispersive tightening
+is even more Ir-specific than Q-39 said; Au keeps far more of its response.**
+**(4) The unscreened jellium row is the residual SIGN RISK, not headroom**:
+Ir's fitted conduction gas is **r_s = 3.02**, exactly the row the
+Persson–Zaremba constants (ζ = 0.8 Å, ξ_c = 0.3 Å at ħω_p = 9.07 eV) belong
+to, and it is spill-OUT below its zero crossing at 24.2 eV (+30 % |E| at the
+floor gap). Every SCREENED estimate contradicts it; it is carried visibly and
+F3-graded, never as a lever. **FLOOR IMPLICATION (record path, worst-variant
+tunneling recharged, u\* = 1.4559e7 = 12.6356 orders): reflection-plane
+half-width = ±0.307 orders (rigid ±0.1 nm) → ±0.253 (palette const 1 Å) →
+±0.089 (M1 LRA, which reproduces the committed P2 `floor_bracket`
+BIT-FOR-BIT, 12.550–12.728) → ±0.086 (M2, ε_b-corrected) → ±0.010 (M4,
+tabulated-ε).** Both material-informed rows sit INSIDE P2's — the P2
+dispersive band is not optimistic. δ_eq is flat in gap (M1 0.0288 → 0.0353 nm
+over 0.7 → 5 nm; M4 0.00338 → 0.00364), so **the reflection-plane systematic
+very nearly CANCELS in every P2 sub-nm ratio — it is not what limits the
+sub-0.7 axis; granularity still is** (P2's verdict unchanged). Band weight
+measured independently: **1–35 eV carries 83.00 % of |E_flat,Ir(0.7 nm)|,
+median ξ = 7.58 eV** (reproduces the standing 7.6 eV). **LITERATURE: no
+Feibelman d-parameter exists for iridium or tungsten, or for ANY 5d metal —
+re-confirmed on a fresh 2026 sweep** (2026 papers are formalism: Zolla
+arXiv:2605.15716 curvature generalisation, JPCC 2024 Maxwell solver, Ye
+arXiv:2406.01310; figshare 13772371 still HTTP 403 three ways — P2 §8 flag
+stands). **TWO NEW USABLE-AT-iξ SOURCES the repo did not have:** (a)
+**Zhang & Ding, PRL 134, 146901 (2025), SI Table S1** — KK-consistent
+modified-Lorentz fits to d⊥(ω) for Ag(100)/Ag(111)/Na, continued in closed
+form to `d⊥(iξ) = Σ_j (f_j + γ'_j ξ)/(ω_j² + ξ(ξ+γ_j))`, **the only published
+d⊥(iξ) curves for real metals** (P2 cited this paper only for its C_σ
+constants); (b) **Persson & Apell, PRB 27, 6058 (1983) / Persson & Zaremba,
+PRB 30, 5669 (1984)** [erratum PRB 32, 6916 (1985); the arXiv:2008.07613
+reference list misprints the volume as 40] — the universal low-ω form
+d⊥(ω) ≃ ζ + i(ω/ω_p)ξ_c ⟹ d⊥(iξ) = ζ − ξ_c(ξ/ω_p). Also flagged for
+RIG-Q31-B: **Shelden & Munday, arXiv:2601.10118 (2026)** reconstructs ε(ω)
+over 7 decades from a single Casimir force curve — a published route to the
+same ε the STEM-EELS ask exists to obtain. Script
+`scripts/t1_q39_dparam_palette.py` (`--check` now **17 pins** Q0–Q9 unchanged
++ R1–R7 PASS ~19 s; new `--perxi --json` ~7 min); artifact
+`data/artifacts/q39/ir_dperp_per_xi.json` (NEW — the committed
+`d_parameter_palette.json` is byte-identical after a full `--all --json`
+re-run, verified by `git status`); report
+`data/research/agent_reports/theorist/2026-08-29-p2-ir-dparam.md`
+(brief-specified filename). Fast suite 109 passed, 3 deselected. **Central
+12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited; Q-39's falsifier
+verdict and its pre-registered Au reopening condition unchanged. F1–F4 clean**
+(static T = 0 throughout, no sampling function, no QI claim; R6 is the
+explicit F3 direction gate — every spill-in model strictly reduces |E|).
+Process note: the first `--perxi --json` run clobbered the committed palette
+artifact because `argparse`'s `nargs="?" const=<committed path>` fired;
+caught by `git status`, restored with `git checkout`, and the per-ξ branch now
+refuses to write that path. Diary `2026-08-29-p2-ir-dparam-per-xi`
+(`diary/_index.md` dirty/owned elsewhere — line added to the working tree,
+not staged).
+
 **P1 TEST 1 DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE CASIMIR
 STRESS TENSOR HAS THE WRONG SHAPE, NOT JUST THE WRONG SIZE. Three structural
 obstructions on top of the 32.3-order magnitude gap; none is removable by
