@@ -7,6 +7,50 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-70 OXIDE/NITRIDE PASSIVATION AUDIT DONE (2026-08-29, CPU-only, no
+Docker, Opus agent) — THE GATE FIRES: A PASSIVATION COAT ON THE Ir PLATES
+IS PROTECTIVE-ONLY, NEVER GENERATIVE, AND THE CLOSURE IS FAMILY-WIDE.**
+Every 1–3 nm coat (IrO₂ / Al₂O₃ / HfO₂ / TiO₂, both faces, gap held at
+0.7 nm, record multilayer TMM — no mixing rule) is strongly negative:
+best in-range arm **IrO₂ 1 nm = −0.4927 orders**; family spans
+**−0.49…−1.19**; native-monolayer-scale IrO₂ 0.3 nm (sub-range, realism
+row) −0.2198. **The verdict does not rest on any oxide's ε: a coat of Ir
+ITSELF — the supremum over every passive coating with ε(iξ) ≤ ε_Ir(iξ)
+pointwise (pin P7: all four materials AND the generous bracket endpoints
+qualify) — loses −0.2816 orders at 1 nm (−0.6192 at 3 nm), because t\* is
+*defined* as where the last nm of period is exactly paid for; anything on
+top, metal included, is net-negative.** Channels decomposed: reflectivity
+softening (dielectrics cost 15–62 % of the SAME-GAP energy; only the Ir
+coat deepens it, E/E0 = 1.38) + period dilution (dominant: 2 t_ox against
+a 1.22 nm cell). Complement of Q-57: oxide *in* the film closed there,
+oxide *on* it closed here; the Q-70 0.3 nm row sits inside Q-57/Q-36's
+standing worst case — nothing new enters the ledger. **LITERATURE
+(2015–2026, arXiv 38-query battery + OpenAlex boolean 32, green controls
+all non-zero): NO Casimir study of a dielectric passivation coat on a
+metal at sub-10 nm gaps EXISTS** (all oxide×Casimir crossings 0–7 hits,
+none on point; nearest is GST phase-change at ≥20 nm). IrO₂'s only
+ε(iξ)-usable dataset remains Kim cond-mat/0607027 (Q-57's model,
+imported, not re-typed); 2015+ adds only vis-range SE on electrocatalytic
+IrOx. Al₂O₃ = canonical Bergström 1997 N-P (verified: 1+C_UV = n²,
+1+C_UV+C_IR = ε₀, pins P3b). HfO₂/TiO₂ have NO published ε(iξ) —
+constructed N-P with ω_UV bracketed both ways (≤0.11 orders spread,
+not load-bearing given the ceiling). **Ir–N: no data AND no material** —
+every hit is molecular Ir≡N or IrN₂/IrN₄/IrN₇ high-pressure (~47 GPa)
+work; excluded by the task's stability rider. Script
+`scripts/t1_q70_oxide_passivation.py --check` (**18 pins PASS ~50 s**,
+incl. P0 record to 1.8e-8, P2 ε_Ir-coat ≡ thicker film to 0.0e0);
+direction audit 19/19 arms u ≤ u0 (F3 clean, static T = 0, no QI
+quantity). Lit scripts `scripts/q70_lit_{arxiv,openalex}.py`; artifacts
+`data/artifacts/q70/`; report
+`data/research/agent_reports/theorist/2026-08-29-q70-oxide-passivation.md`;
+diary `2026-08-29-q70-oxide-passivation`. **TOOLING**: OpenAlex now 429s
+at 1.2 s spacing and stays blocked through 75 s AND 300 s cooldowns
+(staged retries required; final rows took a 15-min cooldown at 45 s
+spacing); and do NOT hit the arXiv API ad hoc while a battery runs on the
+same box — two mid-battery curls earned the battery a 429 stretch.
+**Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited.**
+Prior header follows:
+
 **Q-68 CRYOGENIC ε AUDIT DONE (2026-08-29, CPU-only, no Docker, Opus agent) —
 THE GATE FIRES: COOLING T1 IS COST-ONLY, NOT A PHYSICS LEVER.** Max
 **physical** enhancement of the 0.7 nm Lifshitz floor from low-temperature

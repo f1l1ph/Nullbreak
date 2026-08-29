@@ -617,6 +617,34 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-29 — Q-70 oxide/nitride passivation audit DONE (Fable, CPU-only)
+- **Gate FIRES** (pre-reg +0.05): every 1–3 nm passivation coat on the Ir
+  floor plates is strongly negative — IrO₂ 1 nm **−0.49 orders** (best),
+  family −0.49…−1.19 (IrO₂/Al₂O₃/HfO₂/TiO₂ × 1–3 nm); native-ML-scale
+  IrO₂ 0.3 nm −0.22. **Family-wide closure**: a coat of Ir ITSELF (sup
+  over all passive coats with ε ≤ ε_Ir pointwise — pin P7 covers all four
+  + bracket endpoints) still loses −0.28 @ 1 nm, because t\* already
+  prices the last nm of period. No SCUFF design warranted.
+- Lit audit (arXiv 38 q + OpenAlex 32 q, 2015–2026, green controls): NO
+  Casimir study of a dielectric coat on a metal at sub-10 nm gaps exists.
+  IrO₂ ε(iξ) = Kim cond-mat/0607027 only (Q-57's model, imported). HfO₂:
+  real-axis n,k only, no ε(iξ) anywhere → constructed + bracketed
+  (≤0.11 orders, not load-bearing). **Ir–N: no ambient-stable material
+  (IrN₂ needs ~47 GPa), no ε — non-candidate, not a data gap.**
+- MIKE relay: "We asked whether coating the plates with any stable oxide
+  or nitride could deepen the floor. No — and we proved it for the whole
+  family at once: even coating with more iridium itself loses, because
+  the cell thickness is already optimal. Coatings are corrosion
+  protection you pay ~half an order for, never a gain. The gate closed;
+  no solver time spent." Do NOT relay the constructed HfO₂/TiO₂ ε as
+  measured data — they are documented gap-fills; the verdict rests on the
+  Ir-coat ceiling, which is model-free.
+- Tooling: OpenAlex 429-blocked this box for >5 min windows twice
+  (needed 300 s → 900 s staged cooldowns); never hit the arXiv API ad hoc
+  while a battery runs (two mid-battery curls cost a 429 stretch).
+- 18 pins PASS ~50 s; 12.64 / 15.24 untouched; F1–F4 clean. Report
+  `data/research/agent_reports/theorist/2026-08-29-q70-oxide-passivation.md`.
+
 ## 2026-08-29 — P2 d-parameter floor integration DONE (Fable, CPU-only)
 - The rigid ±0.1 nm reflection-plane proxy in `scripts/t1_floor_volumetric.py`
   is retired in favour of the per-ξ Ir d⊥(iξ) curves (P2/Q-39). Default
