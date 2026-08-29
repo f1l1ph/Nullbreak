@@ -2879,4 +2879,85 @@ reasons, all now written down. No solver time spent."*
   once — check `git log` and the report path before starting, and if the work
   already exists, audit it instead of duplicating it.
 
-Last updated: 2026-08-29 by Physicist (P1-T2 independent re-verification)
+## 2026-08-29 — Q-66 interdigitated void MEASURED and CLOSED (Fable, SCUFF-EM, 5.1 h container)
+- **The last formal void in the static bound structure now has a number, and
+  it is negative.** First 3-D interlocking SCUFF-EM rows in the repo:
+  nanoscale Ir comb, Λ_x = 2.8 nm, tooth w = 0.7 nm × h = 2.8 nm, sidewall
+  gap = tip gap = 0.7 nm, half-period offset ⇒ interpenetration d_ov = 2.1 nm
+  = 3s, so **no separating plane exists** (genuinely inside N4 §2b). M-03
+  protocol verbatim (2D lattice, CC-9, GL-10 ξ, panel = gap/2,
+  `MATERIAL_BLOCKS['Ir']` untouched).
+- **X = 0.7138 = −0.1464 orders** vs local additivity (coarse mesh 0.7583,
+  drift 6.2 %). **The pre-registered +0.05 gate did not fire on ANY of three
+  references**: bulk-additive −0.1464, translucency-corrected (= Q-34's
+  `X_beyond`) −0.0784, record's volumetric currency −0.2455. The comb would
+  have to be **57 % stronger**. **Q-34 granted X_beyond = 1.15 (+0.061);
+  measured like-for-like is 0.835 (−0.078) — over-generous by 0.139 orders.**
+- **Reason: geometric suppression. Cancellation is excluded ON PRINCIPLE** —
+  at imaginary frequency every round-trip eigenvalue is real in [0,1), so
+  every facing pair contributes a non-positive log; a geometry can fail to
+  *collect* additivity but cannot cancel against it. Split: **46.5 % planar
+  wall translucency** — deep in the interlock the structure along x reads
+  Ir(0.7)|vac(0.7)|Ir(0.7)|… = **the N8 stack rotated 90°**, φ_slot = 0.8050
+  (helper validated: reproduces the frozen φ_film(t\*) = 0.6808 as 0.6784) —
+  and **53.5 % topology-specific edge deficit** (every facing patch is 1–3 gap
+  widths wide ⇒ O(s/L) fringe loss). **The only new thing interdigitation
+  brings at this scale is edges, and edges cost energy.**
+- **Depth axis measured, not argued**: marginal deep-sidewall efficiency
+  **0.8985**, structure factor climbing toward it (0.8714 → 0.8870) ⇒
+  **d_ov → ∞ asymptotes at ≈0.90, never 1.122.** |E| monotone in depth.
+- **Q-34's stereology reproduced channel by channel**: comb WINS +5.7 % on
+  energy per unit facing area (0.7 nm teeth are less translucent than the
+  record's optimal t\* = 0.52 nm film) and LOSES 46 % on packing
+  (Σ 0.4405 vs 0.8195 nm⁻¹) — "interlocking walls are lateral features, films
+  are vertical ones", now with a measurement.
+- **The brief's 1 µm-period cell was refused twice over**: arithmetic
+  (3.27e7 panels, 9.8e7 unknowns, **154 PB** matrix = 7.8 orders past the box,
+  ~8e8 years of LU; even the y-invariant reduction is 108 GB / 175 days) and
+  physics (Λ/s = 1429 ⇒ non-additivity confined to ~7e−4 of the facing area —
+  a null *by construction*, PFA territory). Ruled directly per precedent.
+- **SIDE FINDING, hand it to Q-67 and do NOT soften it:** SCUFF's **dielectric
+  two-current REGIONS path is not mesh-converged at 0.7 nm** — the flat Ir
+  pair moves **−32 %** under one mesh halving, *away* from TMM (ending at
+  0.662 of it) — while **PEC at the identical cell and mesh is +8.3 % of the
+  EXACT analytic answer** (M-03's square cell: +2.7 %). So geometry/mesh/BZ
+  are sound at the few-percent level and the M-03 Ir miss (ratio 0.6185, the
+  thing that put the floor "under review") is specific to the dielectric path
+  and refines the *wrong* way. Nobody should read that miss as evidence about
+  Lifshitz until this is understood.
+- Pre-registered G1 (rect-cell flat within ±5 % of M-03's square-cell flat)
+  **MISSED at +7.1 %** — recorded as a miss, not re-banded; the PEC control
+  identifies it as a unit-cell-shape systematic of the same sign and size that
+  cancels in the comb/flat ratio. New rule that earned itself here: **`--check`
+  pins reproducibility (numbers must not drift); it does not adjudicate physics
+  gates — those live in the artifact and the report.**
+- Ops lessons: (1) comb rows carry a **~1800 s fixed cost** from
+  periodic-Green's-function interpolation tables spanning the structure's 3-D
+  extent — 17× the flat pair's — so cost is table-bound, not memory-bound
+  (peak RSS < 50 MB); budget `a + b·N²` with a_comb ≈ 1800 s, b ≈ 0.023.
+  (2) My first cost estimate was 40 % low and would have hit the 5400 s
+  timeout 90 min into the headline row — restarting to raise it cost 5 min and
+  saved 90. (3) A PEC comb control was implemented and dry-run-validated but
+  **deliberately not run** (~2.7 h for confirmation that could not change the
+  verdict); traded for a 20-min depth-trend row that delivered the brief's
+  decomposition ask instead.
+- MIKE relay: "We built the interlocking 3-D structure that was the last thing
+  that could have beaten our floor by rearranging matter, and measured it.
+  It comes out **28 % weaker** than simply adding up its own surfaces, and a
+  quarter of an order **worse** per unit volume than the flat stack it was
+  meant to beat. Two-thirds of the reason is that the inside of an
+  interlocking comb *is* a flat stack turned on its side; the rest is that the
+  only genuinely new thing it adds is edges, and edges cost energy. The
+  headline 12.64 does not move." Do NOT relay the +5.7 % per-facet win as an
+  improvement — it is swamped by the 46 % packing loss and is the *reason* the
+  topology fails, not a lever.
+- Script `scripts/t1_q66_interdigitated.py --check` (22 pins PASS ~30 s, no
+  Docker); artifact `data/artifacts/q66/interdigitated.json`; geometry
+  `data/artifacts/q66/geo/`; report
+  `data/research/agent_reports/theorist/2026-09-15-q66-interdigitated-casimir.md`
+  (brief-specified filename, work done 2026-08-29). Commits ac1b5e0, 275628d,
+  77f23ab, bfd69a0, f7cd51f, 46d82d6, 71049b1. Fast suite 109 passed.
+  12.64 / 15.24 UNTOUCHED. F1–F4 clean (static T = 0, no QI claim; comb sits
+  2.01 orders below the same-machinery PEC bound).
+
+Last updated: 2026-08-29 by Physicist (Q-66 interdigitated void closed)
