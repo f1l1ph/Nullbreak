@@ -7,6 +7,82 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-66 DONE (2026-08-29, SCUFF-EM, 4.8 h container, Opus agent) — THE N4 §2b
+INTERDIGITATED VOID NOW HAS AN ACTUAL MEASURED NUMBER AND IT IS NEGATIVE:
+X = 0.7138, i.e. **−0.1464 ORDERS** VS LOCAL ADDITIVITY. THE PRE-REGISTERED
++0.05 GATE DID NOT FIRE ON ANY REFERENCE, SO THE LAST FORMAL VOID IN THE
+STATIC BOUND STRUCTURE IS PHYSICS-CLOSED, NOT MERELY COMPUTATIONALLY
+INFEASIBLE.** First 3-D interlocking SCUFF-EM rows in the repo. Geometry: a
+nanoscale comb (Λ_x = 2.8 nm, tooth w = 0.7 nm, depth h = 2.8 nm, sidewall gap
+s = tip gap g_t = 0.7 nm, half-period offset ⇒ interpenetration d_ov = 2.1 nm
+= 3s, so **no separating plane exists** — genuinely inside the void), Ir, M-03
+protocol verbatim (2D lattice, CC-9, GL-10 ξ on [0, 6/gap], panel = gap/2,
+`MATERIAL_BLOCKS['Ir']` untouched). Rows (E/A per footprint, 5.1 h container total): flat Ir 0.7 nm
+−1.839667e−02 · comb −2.647917e−02 (13 199 s, 192 panels/576 unknowns) ·
+coarse-mesh pair −2.716032e−02 / −4.153330e−02 · flat PEC −1.368375e+00.
+**Three references, all below the gate: bulk-additive −0.1464; translucency-
+corrected (= Q-34's `X_beyond`) −0.0784; the record's volumetric currency
+−0.2455.** To clear the gate the comb needed X ≥ 1.122 and delivered 0.714 —
+it would have to be **57 % stronger**. **Q-34's granted allowance is measured
+wrong in the unfavourable direction**: it granted X_beyond = 1.15 (+0.061
+orders); like-for-like measured 0.835 (−0.078), over-generous by 0.139 orders.
+**Mechanism, decomposed — geometric suppression, and cancellation is excluded
+on principle** (at imaginary frequency every round-trip eigenvalue is real in
+[0,1), so every facing pair contributes a non-positive log; a geometry can
+fail to *collect* additivity but cannot cancel against it). Channel 1,
+**−0.0681 orders (46.5 %), is not topology at all**: deep in the interlock the
+structure along x reads Ir(0.7)|vac(0.7)|Ir(0.7)|… — **the N8 planar
+multilayer rotated 90°** — so a sidewall pair is worth φ_slot = 0.8050 of a
+bulk pair, and granting bulk opacity to 0.7 nm walls was Q-34 §3.2's "strict
+gift". Channel 2, **−0.0784 orders (53.5 %), is the topology-specific part**:
+every facing patch is 1–3 gap widths wide, and the leading PFA correction for
+a patch of extent L at gap s is negative O(s/L) — **the only new thing
+interdigitation brings at this scale is edges, and edges cost energy**. Since
+X → 1 from below as features grow (PFA limit) and X < 1 when they are
+comparable to s, the family's supremum is 1 — no parameter choice reaches
+1.122. **The DEPTH axis is measured, not argued**: a half-height comb
+(d_ov = 0.7 nm, −2.255021e−02) plus the deep one gives a *marginal*
+deep-sidewall efficiency of **0.8985** of its own film-corrected additive
+value, and the whole-structure factor climbs toward it with depth
+(0.8714 → 0.8870) — so **d_ov → ∞ saturates at ≈0.90, still 0.22 orders short
+of the gate; deeper teeth converge below one.** |E| is monotone in depth
+(−0.0226 → −0.0415), the empirical companion to the no-cancellation argument.
+w/s, offset fraction and tip-gap ratio were NOT scanned (the sweep branch was
+gated on a gain). **Q-34's stereology is confirmed by measurement, channel by channel**:
+per unit facing area the comb WINS +5.7 % (its 0.7 nm teeth are less
+translucent than the record's optimal t\* = 0.52 nm film) and loses **46 %**
+on packing (Σ 0.4405 vs 0.8195 nm⁻¹) — "interlocking walls are lateral
+features, films are vertical ones", now with numbers. **Tractability
+(deliverable 1): the brief's nominal 1 µm-period cell is impossible, not
+merely expensive** — 3.27e7 panels, 9.8e7 unknowns, **154 PB** dense matrix
+(7.8 orders past the box) and ~8e8 years of LU; even the y-invariant reduction
+needs 108 GB and 175 days. Ruled (judgment call, logged): the nanoscale comb
+is the *honest* test, because at Λ/s = 1429 non-additivity is confined to
+~7e−4 of the facing area — the brief's scale is a null by construction, while
+at Λ = 4s every point is within ~1.5 gaps of a corner. **Side finding for
+Q-67, unfavourable to the easy story: SCUFF's DIELECTRIC path at 0.7 nm is not
+mesh-converged** — flat Ir moves −32 % under one mesh halving (−2.716e−02 at
+panel = gap → −1.840e−02 at gap/2), *away* from TMM, while **PEC** at the same
+mesh is +8.3 % of the *exact* answer (M-03 square cell +2.7 %). So the
+machinery is sound at the few-percent level and the M-03 Ir miss (0.6185) is
+specific to the two-current REGIONS path; Q-67 should not read it as evidence
+about Lifshitz yet. Pre-registered G1 (±5 % vs M-03's square-cell flat)
+**MISSED at +7.1 %** — recorded, not re-banded; the PEC control shows it is a
+unit-cell-shape systematic of the same sign/size that cancels in the ratio.
+Mesh drift on the verdict observable X is **6.2 %** against a 0.196-order
+margin. F3 held: the comb sits **2.01 orders below the same-machinery PEC
+flat pair** per unit facing area (pin P14), and every correction found —
+G1 miss, translucency, edge deficit, packing — went AGAINST the hypothesis.
+Script `scripts/t1_q66_interdigitated.py --check` = 22 pins PASS (~30 s,
+no Docker); artifact `data/artifacts/q66/interdigitated.json`; geometry
+`data/artifacts/q66/geo/`; report
+`data/research/agent_reports/theorist/2026-09-15-q66-interdigitated-casimir.md`
+(brief-specified filename; work done 2026-08-29). A PEC comb control was
+implemented and dry-run-validated but **deliberately not run** (~2.7 h for
+confirmation that cannot change the verdict). 12.64 / 15.24 UNTOUCHED — this
+removes the last reason to think the floor could be beaten by rearranging
+matter rather than by changing its optics.
+
 **P1 TEST 2 DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE
 PRE-REGISTERED CLOSURE VERDICT FIRES, ON BOTH DISJUNCTS INDEPENDENTLY, FOR ALL
 SIX ON-DISK METRIC FAMILIES: EVERY FAMILY SITS +40.4 TO +45.8 ORDERS ABOVE ITS
