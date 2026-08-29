@@ -7,6 +7,75 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-68 CRYOGENIC ε AUDIT DONE (2026-08-29, CPU-only, no Docker, Opus agent) —
+THE GATE FIRES: COOLING T1 IS COST-ONLY, NOT A PHYSICS LEVER.** Max
+**physical** enhancement of the 0.7 nm Lifshitz floor from low-temperature
+optical constants is **+3.700e-03 orders** (Au: γ → 0 *and* thermally
+contracted ω_p); Ir **+1.861e-03**; pre-registered gate was **+0.05**, so it
+fires by ×13.5. Even a deliberately 5×-exaggerated lattice contraction
+(ω_p × 1.05) only reaches +2.108e-02. **The bound is structural, not a
+material accident**: the γ → 0 limit of the Drude ε(iξ) **IS** the T = 0
+two-fluid / plasma superconductor (ε = ε_core + ω_p²/ξ², verified to 1e-13),
+so |E(γ=0)|/|E(γ=γ₀)| = **+0.0016 orders** is a strict CEILING on carrier
+freeze-out AND superconducting condensation for **any** Drude metal — no
+Nb/Ta/V ε model is required, which is fortunate because none exists. Above
+that, a **model-free bracket** (override r to |r| = 1 or 0 below ξ_s; valid
+because |r| ≤ 1 for any passive medium, so it brackets Mattis-Bardeen and
+anything else) gives **±1.08e-04 (Nb 2Δ) to ±4.01e-04 (NbTiN 2Δ) orders**.
+The RRR ladder **saturates by RRR ≈ 100**. One-line reason: at 0.7 nm the
+integrand lives at ξ ~ c/2s = 2.1e17 rad/s, **5–6 orders above every
+cryogenic energy scale** (γ, Δ_BCS, k_BT) — and T1's whole programme pushes s
+*down*, which pushes ξ_c *up*, making this lever weaker every step. **The
+Matsubara channel (the other way T enters Lifshitz) was priced too**: 300 K →
+4 K moves |E| by **+5.7e-07 (Au) / −1.2e-06 (Ir) orders**, reproducing the
+2026-08-26 finite-temperature result including its sign flip. **LITERATURE
+(2010–2026; arXiv 47 queries + OpenAlex boolean 32 + Unpaywall 10 DOIs +
+WebSearch; ADS 401 no token — 2nd time of asking): NO T < 50 K ε EXISTS FOR
+Ir, Nb, Ta OR V IN ANY MODALITY.** arXiv `iridium AND ellipsometry` = **0**,
+`iridium AND cryogenic AND optical` = **0**, `iridium AND "low temperature"
+AND optical` = **0**, `iridium AND Casimir` = **0**, `gold AND ellipsometry
+AND cryogenic` = **0**, `gold AND "optical constants" AND "4 K"` = **0**,
+`tantalum AND "optical constants"` = **0**, `vanadium AND "dielectric
+function" AND superconduct*` = **0** — all against green controls
+(`iridium` 304, `cryogenic` 4975, `Casimir` 3797, `gold AND "dielectric
+function"` 34); the two `iridium AND "4 K"` hits are **iridates, not Ir
+metal**, and every "vanadium optical constants" hit is **VO₂/V₂O₅**. The only
+T = 4.2 K dataset for any Q-68 material is **Weaver, Krafka, Lynch & Koch,
+Physik Daten (1981)** — Au (110), 0.1–4 eV, pre-window, identified as
+cryogenic only by Olmon PRB 86, 235147 (2012). **EXTERNALLY CONFIRMED THREE
+WAYS**: Bimonte PRA 99, 052507 (2019) Mattis-Bardeen ΔP/|P| = **8e-5** for
+Au–NbTiN at 100 nm (and two-fluid overestimates by **>500×**); Norte PRL 121,
+030405 (2018) measured a **null** (Bimonte: 250× below their sensitivity);
+the largest signal ever reported (arXiv:2504.10579, 2025, NbTiN at 190 nm,
+−0.65 ± 0.07 mPa ≈ 5e-4 orders) is itself flagged as anomalous. **SIDE
+FINDING (provenance)**: `data/materials/au/ordal-1987-au.txt` is partly a
+transcription of Weaver's **4.2 K** data with the temperature stripped (Olmon
+2012 fn. 18) — **checked, not assumed: harmless today** (`t1_au_eps_ixi.py`
+uses Ordal only in gate V1 below 0.06 eV, never in a spine), flagged for any
+future promotion. **DISPOSITIONS: Ir cryogenic ε CLOSED BY PHYSICS** (not a
+data-watch — even a perfect 4 K Ir dataset is bounded at ≤ +0.002 orders;
+re-open only for an eV-scale change on cooling); **Nb/Ta/V NOT added to the
+palette on cryogenic grounds** (any case must be room-T material-screen, and
+no Lifshitz-usable Ta or V metal ε set exists either — a separate hole, not
+opened here); **no SCUFF run made or warranted**. **Central 12.64 / buildable
+15.24 UNTOUCHED; no frozen doc edited. F1–F4 clean** (static T = 0 Lifshitz;
+no cycle, no cooling loop, no energy extraction; F3 exercised as gate P7 —
+all energies finite and negative, no QI quantity evaluated anywhere). Script
+`scripts/t1_q68_cryogenic_eps.py --check` (**12 gates PASS ~2 s** incl. P0
+bit-identical to `lifshitz_ref`, P1 the committed Q-9 Ir 5 nm pin, P2 PEC
+self-check, P4 the γ=0 ≡ plasma identity), `--all` ~5 min; lit scripts
+`scripts/q68_lit_{arxiv,openalex}.py`; artifacts `data/artifacts/q68/`;
+report `data/research/agent_reports/theorist/2026-08-29-q68-cryogenic-ir.md`;
+diary `2026-08-29-q68-cryogenic-eps`. **TOOLING LESSONS (cost two full
+re-runs)**: arXiv API `max_results=0` → **HTTP 500**, and retrying earns an
+**HTTP 429 IP block** — use `max_results=1`, ≥8 s spacing; **a 500 is not a
+zero**. OpenAlex `search=` is **relevance-fuzzy, not boolean** (`iridium AND
+"optical constants"` = 446 fuzzy vs **11** via
+`filter=title_and_abstract.search:`) — always use the filter form. Commits
+f0daf03, 7cedc40, 0790f79. (`diary/_index.md` carried 26 uncommitted lines
+from concurrent sessions; they were additive and are now indexed — no
+deletions.) Prior header follows:
+
 **Q-67 / M-03 DIAGNOSTICS DONE (2026-08-29, CPU-only, no Docker, Opus agent) —
 THE scuff-cas3D MISS ON SUB-nm IRIDIUM IS A ξ-QUADRATURE BUG IN THE RUNNER'S
 PROTOCOL, NOT EVIDENCE ABOUT LIFSHITZ. VERDICT (a), COMPOUNDED BY (b) AT
