@@ -2905,7 +2905,7 @@ reasons, all now written down. No solver time spent."*
   brings at this scale is edges, and edges cost energy.**
 - **Depth axis measured, not argued**: marginal deep-sidewall efficiency
   **0.8985**, structure factor climbing toward it (0.8714 → 0.8870) ⇒
-  **d_ov → ∞ asymptotes at ≈0.90, never 1.122.** |E| monotone in depth.
+  **d_ov → ∞ asymptotes at ≈0.90 (coarse mesh; fine runs 5.9 % lower ⇒ ≈0.85), never 1.122.** |E| monotone in depth.
 - **Q-34's stereology reproduced channel by channel**: comb WINS +5.7 % on
   energy per unit facing area (0.7 nm teeth are less translucent than the
   record's optimal t\* = 0.52 nm film) and LOSES 46 % on packing

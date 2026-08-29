@@ -45,7 +45,9 @@ comparable to s, the family's supremum is 1 — no parameter choice reaches
 deep-sidewall efficiency of **0.8985** of its own film-corrected additive
 value, and the whole-structure factor climbs toward it with depth
 (0.8714 → 0.8870) — so **d_ov → ∞ saturates at ≈0.90, still 0.22 orders short
-of the gate; deeper teeth converge below one.** |E| is monotone in depth
+of the gate; deeper teeth converge below one.** (Depth trend is coarse-mesh
+only; the fine mesh runs 5.9 % lower — 0.8349 vs 0.8870 — so ≈0.90 is the
+OPTIMISTIC end and the fine-mesh asymptote is ≈0.85. Stated, not hidden.) |E| is monotone in depth
 (−0.0226 → −0.0415), the empirical companion to the no-cancellation argument.
 w/s, offset fraction and tip-gap ratio were NOT scanned (the sweep branch was
 gated on a gain). **Q-34's stereology is confirmed by measurement, channel by channel**:

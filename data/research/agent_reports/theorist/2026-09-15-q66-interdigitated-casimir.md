@@ -296,6 +296,15 @@ Two readings, both load-bearing:
   short of the 1.122 the gate needs.** Making the teeth deeper cannot
   rescue the hypothesis; it converges to a value below one.
 
+**Caveat, stated because it cuts the right way and could have been hidden:**
+the depth trend is **coarse-mesh only**. At the fine mesh the same
+whole-structure film-corrected factor is **0.8349**, i.e. 5.9 % below its
+coarse-mesh value (0.8870). If that mesh shift carries to the marginal
+number, the fine-mesh asymptote is ≈ 0.85, not 0.90 — **lower, i.e. worse
+for the hypothesis**. The ≈ 0.90 figure quoted above is therefore the
+*optimistic* end of the depth extrapolation, and it is already 0.22 orders
+short of the gate.
+
 ### 3.2 The same result in the record's currency
 
 Volumetric density, all from the same machinery: `u_comb = |E_comb per
