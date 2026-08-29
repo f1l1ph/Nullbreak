@@ -1,0 +1,738 @@
+{
+ "separations_m": [
+  7e-10,
+  5e-09
+ ],
+ "gate_orders": 0.05,
+ "materials": {
+  "Au": [
+   {
+    "s_nm": 0.7,
+    "E0_Jm2": -0.011406118766524346,
+    "cases": [
+     {
+      "case": "M1 gamma/RRR, RRR=2.62",
+      "E_Jm2": -0.011432731766709066,
+      "role": "physical",
+      "d_orders": 0.0010121248739237132,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=3",
+      "E_Jm2": -0.011434818441345316,
+      "role": "physical",
+      "d_orders": 0.0010913840227455198,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=10",
+      "E_Jm2": -0.011444903101311528,
+      "role": "physical",
+      "d_orders": 0.001474230680267726,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=100",
+      "E_Jm2": -0.011448800953989561,
+      "role": "physical",
+      "d_orders": 0.0016221155242064514,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=1000",
+      "E_Jm2": -0.01144919141144216,
+      "role": "physical",
+      "d_orders": 0.0016369267368571032,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+      "E_Jm2": -0.011449234838672957,
+      "role": "physical",
+      "d_orders": 0.0016385740296879095,
+      "note": "strict ceiling on scattering freeze-out AND condensation"
+     },
+     {
+      "case": "M2 wp x (1+1.5*dL/L), dL/L=3.2e-03",
+      "E_Jm2": -0.011460597670514008,
+      "role": "physical",
+      "d_orders": 0.0020693773164455697,
+      "note": "thermal contraction, n \u221d V^-1"
+     },
+     {
+      "case": "M2b wp x 1.05 (5x-generous contraction)",
+      "E_Jm2": -0.011973334319201228,
+      "role": "generosity",
+      "d_orders": 0.02107721965898786,
+      "note": "generosity stress test"
+     },
+     {
+      "case": "MAX generous: gamma=0 AND contracted wp",
+      "E_Jm2": -0.011503712823030726,
+      "role": "physical",
+      "d_orders": 0.0037001421357002228,
+      "note": "M1 ceiling + M2 together"
+     }
+    ]
+   },
+   {
+    "s_nm": 5.0,
+    "E0_Jm2": -0.00020729313137015555,
+    "cases": [
+     {
+      "case": "M1 gamma/RRR, RRR=2.62",
+      "E_Jm2": -0.00020780483147370414,
+      "role": "physical",
+      "d_orders": 0.0010707286656112685,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=3",
+      "E_Jm2": -0.0002078454801484379,
+      "role": "physical",
+      "d_orders": 0.001155672642296505,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=10",
+      "E_Jm2": -0.00020804420126165456,
+      "role": "physical",
+      "d_orders": 0.0015707033263141293,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=100",
+      "E_Jm2": -0.00020812333242281201,
+      "role": "physical",
+      "d_orders": 0.0017358590593775864,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=1000",
+      "E_Jm2": -0.00020813161163026905,
+      "role": "physical",
+      "d_orders": 0.001753135078149108,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+      "E_Jm2": -0.0002081325591061687,
+      "role": "physical",
+      "d_orders": 0.0017551121090053684,
+      "note": "strict ceiling on scattering freeze-out AND condensation"
+     },
+     {
+      "case": "M2 wp x (1+1.5*dL/L), dL/L=3.2e-03",
+      "E_Jm2": -0.00020819906229681265,
+      "role": "physical",
+      "d_orders": 0.0018938571261335837,
+      "note": "thermal contraction, n \u221d V^-1"
+     },
+     {
+      "case": "M2b wp x 1.05 (5x-generous contraction)",
+      "E_Jm2": -0.00021669012593361205,
+      "role": "generosity",
+      "d_orders": 0.019254209935170824,
+      "note": "generosity stress test"
+     },
+     {
+      "case": "MAX generous: gamma=0 AND contracted wp",
+      "E_Jm2": -0.00020903878239268809,
+      "role": "physical",
+      "d_orders": 0.003641955008449643,
+      "note": "M1 ceiling + M2 together"
+     }
+    ]
+   }
+  ],
+  "Ir": [
+   {
+    "s_nm": 0.7,
+    "E0_Jm2": -0.027775018425711926,
+    "cases": [
+     {
+      "case": "M1 gamma/RRR, RRR=2.62",
+      "E_Jm2": -0.027839286772190875,
+      "role": "physical",
+      "d_orders": 0.0010037489657423104,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=3",
+      "E_Jm2": -0.027844450108538674,
+      "role": "physical",
+      "d_orders": 0.0010842898423464985,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=10",
+      "E_Jm2": -0.02786967619729451,
+      "role": "physical",
+      "d_orders": 0.0014775671894659516,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=100",
+      "E_Jm2": -0.027879556950073676,
+      "role": "physical",
+      "d_orders": 0.001631512139439716,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=1000",
+      "E_Jm2": -0.027880552512417982,
+      "role": "physical",
+      "d_orders": 0.001647020259374809,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+      "E_Jm2": -0.02788066356195769,
+      "role": "physical",
+      "d_orders": 0.001648750071086468,
+      "note": "strict ceiling on scattering freeze-out AND condensation"
+     },
+     {
+      "case": "M2 wp x (1+1.5*dL/L), dL/L=1.4e-03",
+      "E_Jm2": -0.027788490861439013,
+      "role": "physical",
+      "d_orders": 0.00021060601404767707,
+      "note": "thermal contraction, n \u221d V^-1"
+     },
+     {
+      "case": "M2b wp x 1.05 (5x-generous contraction)",
+      "E_Jm2": -0.028099670252772824,
+      "role": "generosity",
+      "d_orders": 0.00504686780609979,
+      "note": "generosity stress test"
+     },
+     {
+      "case": "MAX generous: gamma=0 AND contracted wp",
+      "E_Jm2": -0.02789431579558592,
+      "role": "physical",
+      "d_orders": 0.0018613575849610222,
+      "note": "M1 ceiling + M2 together"
+     }
+    ]
+   },
+   {
+    "s_nm": 5.0,
+    "E0_Jm2": -0.00041292499391696653,
+    "cases": [
+     {
+      "case": "M1 gamma/RRR, RRR=2.62",
+      "E_Jm2": -0.00041417600941625373,
+      "role": "physical",
+      "d_orders": 0.0013137683070027493,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=3",
+      "E_Jm2": -0.00041427963031401933,
+      "role": "physical",
+      "d_orders": 0.0014224089684599676,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=10",
+      "E_Jm2": -0.00041479969708921105,
+      "role": "physical",
+      "d_orders": 0.001967259510129404,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=100",
+      "E_Jm2": -0.0004150178267167238,
+      "role": "physical",
+      "d_orders": 0.002195580780848856,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma/RRR, RRR=1000",
+      "E_Jm2": -0.00041504210288289715,
+      "role": "physical",
+      "d_orders": 0.0022209837780010006,
+      "note": "Bimonte 2019 Eq.(5) convention"
+     },
+     {
+      "case": "M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+      "E_Jm2": -0.00041504506391097423,
+      "role": "physical",
+      "d_orders": 0.0022240821469581436,
+      "note": "strict ceiling on scattering freeze-out AND condensation"
+     },
+     {
+      "case": "M2 wp x (1+1.5*dL/L), dL/L=1.4e-03",
+      "E_Jm2": -0.0004131166382950427,
+      "role": "physical",
+      "d_orders": 0.00020151550269129046,
+      "note": "thermal contraction, n \u221d V^-1"
+     },
+     {
+      "case": "M2b wp x 1.05 (5x-generous contraction)",
+      "E_Jm2": -0.00041753240553835916,
+      "role": "generosity",
+      "d_orders": 0.004819016544887978,
+      "note": "generosity stress test"
+     },
+     {
+      "case": "MAX generous: gamma=0 AND contracted wp",
+      "E_Jm2": -0.0004152406588051949,
+      "role": "physical",
+      "d_orders": 0.0024287003464424205,
+      "note": "M1 ceiling + M2 together"
+     }
+    ]
+   }
+  ]
+ },
+ "bracket": {
+  "Au": {
+   "E0_Jm2": -0.011406118766524346,
+   "cuts": [
+    {
+     "cut": "Al 2Delta",
+     "E_cut_eV": 0.00036399615699301234,
+     "xi_s_rad_s": 552992734306.8462,
+     "role": "physical",
+     "E_pec_Jm2": -0.011406880110250985,
+     "E_vac_Jm2": -0.011405357420510381,
+     "d_orders_pec": 2.8987629484399575e-05,
+     "d_orders_vac": -2.898965153290919e-05
+    },
+    {
+     "cut": "Ta 2Delta",
+     "E_cut_eV": 0.0013558856847989708,
+     "xi_s_rad_s": 2059897935293.002,
+     "role": "physical",
+     "E_pec_Jm2": -0.01140932498205796,
+     "E_vac_Jm2": -0.011402912520981858,
+     "d_orders_pec": 0.00012206133166212342,
+     "d_orders_vac": -0.00012209679037650148
+    },
+    {
+     "cut": "V 2Delta",
+     "E_cut_eV": 0.0016379827064685558,
+     "xi_s_rad_s": 2488467304380.808,
+     "role": "physical",
+     "E_pec_Jm2": -0.011410008496120682,
+     "E_vac_Jm2": -0.011402228993945447,
+     "d_orders_pec": 0.00014807842686927444,
+     "d_orders_vac": -0.00014813057052554595
+    },
+    {
+     "cut": "Nb 2Delta",
+     "E_cut_eV": 0.0028058037101544703,
+     "xi_s_rad_s": 4262652326948.6064,
+     "role": "physical",
+     "E_pec_Jm2": -0.011413008976632218,
+     "E_vac_Jm2": -0.011399228431961256,
+     "d_orders_pec": 0.0002622694744186145,
+     "d_orders_vac": -0.00026243269565062467
+    },
+    {
+     "cut": "NbTiN 2Delta",
+     "E_cut_eV": 0.0043072878577506465,
+     "xi_s_rad_s": 6543747355964.347,
+     "role": "physical",
+     "E_pec_Jm2": -0.011416642729197578,
+     "E_vac_Jm2": -0.011395594533151605,
+     "d_orders_pec": 0.0004005211412771115,
+     "d_orders_vac": -0.0004009011730422932
+    },
+    {
+     "cut": "10x Nb 2Delta",
+     "E_cut_eV": 0.028058037101544704,
+     "xi_s_rad_s": 42626523269486.07,
+     "role": "generosity",
+     "E_pec_Jm2": -0.011476902378494377,
+     "E_vac_Jm2": -0.011335330925027335,
+     "d_orders_pec": 0.0026867982108264646,
+     "d_orders_vac": -0.0027036858823794294
+    },
+    {
+     "cut": "1 eV (= 11600 K; NOT cryogenic)",
+     "E_cut_eV": 1.0,
+     "xi_s_rad_s": 1519226848094064.0,
+     "role": "control",
+     "E_pec_Jm2": -0.013944135636507062,
+     "E_vac_Jm2": -0.008980573813858686,
+     "d_orders_pec": 0.08725370918824699,
+     "d_orders_vac": -0.10383380257145931
+    },
+    {
+     "cut": "10 eV (NOT cryogenic)",
+     "E_cut_eV": 10.0,
+     "xi_s_rad_s": 1.519226848094064e+16,
+     "role": "control",
+     "E_pec_Jm2": -0.05053284721308572,
+     "E_vac_Jm2": -0.0007274024166146294,
+     "d_orders_pec": 0.6464358793570762,
+     "d_orders_vac": -1.1953631498187316
+    }
+   ]
+  },
+  "Ir": {
+   "E0_Jm2": -0.027775018425711926,
+   "cuts": [
+    {
+     "cut": "Al 2Delta",
+     "E_cut_eV": 0.00036399615699301234,
+     "xi_s_rad_s": 552992734306.8462,
+     "role": "physical",
+     "E_pec_Jm2": -0.027775779772888882,
+     "E_vac_Jm2": -0.027774257083148277,
+     "d_orders_pec": 1.190437900107664e-05,
+     "d_orders_vac": -1.1904633182792686e-05
+    },
+    {
+     "cut": "Ta 2Delta",
+     "E_cut_eV": 0.0013558856847989708,
+     "xi_s_rad_s": 2059897935293.002,
+     "role": "physical",
+     "E_pec_Jm2": -0.027778224687990852,
+     "E_vac_Jm2": -0.027771812226914744,
+     "d_orders_pec": 5.0130719244200225e-05,
+     "d_orders_vac": -5.0135513788561406e-05
+    },
+    {
+     "cut": "V 2Delta",
+     "E_cut_eV": 0.0016379827064685558,
+     "xi_s_rad_s": 2488467304380.808,
+     "role": "physical",
+     "E_pec_Jm2": -0.027778908222829878,
+     "E_vac_Jm2": -0.027771128720654646,
+     "d_orders_pec": 6.081721054563863e-05,
+     "d_orders_vac": -6.082428870964214e-05
+    },
+    {
+     "cut": "Nb 2Delta",
+     "E_cut_eV": 0.0028058037101544703,
+     "xi_s_rad_s": 4262652326948.6064,
+     "role": "physical",
+     "E_pec_Jm2": -0.027781908838503705,
+     "E_vac_Jm2": -0.027768128293832742,
+     "d_orders_pec": 0.00010772619783734405,
+     "d_orders_vac": -0.00010774853233195028
+    },
+    {
+     "cut": "NbTiN 2Delta",
+     "E_cut_eV": 0.0043072878577506465,
+     "xi_s_rad_s": 6543747355964.347,
+     "role": "physical",
+     "E_pec_Jm2": -0.027785542848558067,
+     "E_vac_Jm2": -0.02776449465251209,
+     "d_orders_pec": 0.00016453033292446108,
+     "d_orders_vac": -0.00016458252623679777
+    },
+    {
+     "cut": "10x Nb 2Delta",
+     "E_cut_eV": 0.028058037101544704,
+     "xi_s_rad_s": 42626523269486.07,
+     "role": "generosity",
+     "E_pec_Jm2": -0.02784581983124444,
+     "E_vac_Jm2": -0.027704248377777397,
+     "d_orders_pec": 0.0011056531079084917,
+     "d_orders_vac": -0.0011079835673183027
+    },
+    {
+     "cut": "1 eV (= 11600 K; NOT cryogenic)",
+     "E_cut_eV": 1.0,
+     "xi_s_rad_s": 1519226848094064.0,
+     "role": "control",
+     "E_pec_Jm2": -0.03031015987201187,
+     "E_vac_Jm2": -0.025346598049363483,
+     "d_orders_pec": 0.03793387135501063,
+     "d_orders_vac": -0.039734677949712714
+    },
+    {
+     "cut": "10 eV (NOT cryogenic)",
+     "E_cut_eV": 10.0,
+     "xi_s_rad_s": 1.519226848094064e+16,
+     "role": "control",
+     "E_pec_Jm2": -0.06110790749709185,
+     "E_vac_Jm2": -0.011302462700620759,
+     "d_orders_pec": 0.3424430568160165,
+     "d_orders_vac": -0.39048127323149495
+    }
+   ]
+  }
+ },
+ "thermal": {
+  "Au": {
+   "E_T0_Jm2": -0.011406281316991805,
+   "richardson_p": 1.5475192199488934,
+   "T": [
+    {
+     "T_K": 300.0,
+     "E_Jm2": -0.011406267741463914,
+     "ratio_to_T0": 0.9999988098200006,
+     "d_orders_vs_300K": 0.0
+    },
+    {
+     "T_K": 77.0,
+     "E_Jm2": -0.011406280527851734,
+     "ratio_to_T0": 0.999999930815307,
+     "d_orders_vs_300K": 4.868423823810091e-07
+    },
+    {
+     "T_K": 20.0,
+     "E_Jm2": -0.01140628246213917,
+     "ratio_to_T0": 1.0000001003962056,
+     "d_orders_vs_300K": 5.604904297573545e-07
+    },
+    {
+     "T_K": 4.0,
+     "E_Jm2": -0.011406282620235998,
+     "ratio_to_T0": 1.0000001142567114,
+     "d_orders_vs_300K": 5.665099702918288e-07
+    }
+   ]
+  },
+  "Ir": {
+   "E_T0_Jm2": -0.02777518466435848,
+   "richardson_p": 2.012601099105509,
+   "T": [
+    {
+     "T_K": 300.0,
+     "E_Jm2": -0.027775260749467498,
+     "ratio_to_T0": 1.0000027393196458,
+     "d_orders_vs_300K": 0.0
+    },
+    {
+     "T_K": 77.0,
+     "E_Jm2": -0.027775187338251493,
+     "ratio_to_T0": 1.0000000962691353,
+     "d_orders_vs_300K": -1.1478606246705131e-06
+    },
+    {
+     "T_K": 20.0,
+     "E_Jm2": -0.027775182624134018,
+     "ratio_to_T0": 0.9999999265450622,
+     "d_orders_vs_300K": -1.2215708522691725e-06
+    },
+    {
+     "T_K": 4.0,
+     "E_Jm2": -0.02777518229953156,
+     "ratio_to_T0": 0.9999999148582828,
+     "d_orders_vs_300K": -1.2266463564595178e-06
+    }
+   ]
+  }
+ },
+ "max_enhancement_orders": 0.02107721965898786,
+ "max_enhancement_case": "Au: M2b wp x 1.05 (5x-generous contraction)",
+ "max_physical_orders": 0.0037001421357002228,
+ "max_physical_case": "Au: MAX generous: gamma=0 AND contracted wp",
+ "gate_fires": true,
+ "ranked": [
+  {
+   "d_orders": 0.02107721965898786,
+   "case": "Au: M2b wp x 1.05 (5x-generous contraction)",
+   "role": "generosity"
+  },
+  {
+   "d_orders": 0.00504686780609979,
+   "case": "Ir: M2b wp x 1.05 (5x-generous contraction)",
+   "role": "generosity"
+  },
+  {
+   "d_orders": 0.0037001421357002228,
+   "case": "Au: MAX generous: gamma=0 AND contracted wp",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0026867982108264646,
+   "case": "Au: PEC below 10x Nb 2Delta",
+   "role": "generosity"
+  },
+  {
+   "d_orders": 0.0020693773164455697,
+   "case": "Au: M2 wp x (1+1.5*dL/L), dL/L=3.2e-03",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0018613575849610222,
+   "case": "Ir: MAX generous: gamma=0 AND contracted wp",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.001648750071086468,
+   "case": "Ir: M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.001647020259374809,
+   "case": "Ir: M1 gamma/RRR, RRR=1000",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0016385740296879095,
+   "case": "Au: M1 gamma=0 (T=0 two-fluid / plasma CEILING)",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0016369267368571032,
+   "case": "Au: M1 gamma/RRR, RRR=1000",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.001631512139439716,
+   "case": "Ir: M1 gamma/RRR, RRR=100",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0016221155242064514,
+   "case": "Au: M1 gamma/RRR, RRR=100",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0014775671894659516,
+   "case": "Ir: M1 gamma/RRR, RRR=10",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.001474230680267726,
+   "case": "Au: M1 gamma/RRR, RRR=10",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0011056531079084917,
+   "case": "Ir: PEC below 10x Nb 2Delta",
+   "role": "generosity"
+  },
+  {
+   "d_orders": 0.0010913840227455198,
+   "case": "Au: M1 gamma/RRR, RRR=3",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0010842898423464985,
+   "case": "Ir: M1 gamma/RRR, RRR=3",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0010121248739237132,
+   "case": "Au: M1 gamma/RRR, RRR=2.62",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0010037489657423104,
+   "case": "Ir: M1 gamma/RRR, RRR=2.62",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0004005211412771115,
+   "case": "Au: PEC below NbTiN 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0002622694744186145,
+   "case": "Au: PEC below Nb 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.00021060601404767707,
+   "case": "Ir: M2 wp x (1+1.5*dL/L), dL/L=1.4e-03",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.00016453033292446108,
+   "case": "Ir: PEC below NbTiN 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.00014807842686927444,
+   "case": "Au: PEC below V 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.00012206133166212342,
+   "case": "Au: PEC below Ta 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.00010772619783734405,
+   "case": "Ir: PEC below Nb 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 6.081721054563863e-05,
+   "case": "Ir: PEC below V 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 5.0130719244200225e-05,
+   "case": "Ir: PEC below Ta 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 2.8987629484399575e-05,
+   "case": "Au: PEC below Al 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 1.190437900107664e-05,
+   "case": "Ir: PEC below Al 2Delta",
+   "role": "physical"
+  },
+  {
+   "d_orders": 5.665099702918288e-07,
+   "case": "Au: Matsubara T=4 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": 5.604904297573545e-07,
+   "case": "Au: Matsubara T=20 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": 4.868423823810091e-07,
+   "case": "Au: Matsubara T=77 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0,
+   "case": "Ir: Matsubara T=300 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": 0.0,
+   "case": "Au: Matsubara T=300 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": -1.1478606246705131e-06,
+   "case": "Ir: Matsubara T=77 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": -1.2215708522691725e-06,
+   "case": "Ir: Matsubara T=20 K",
+   "role": "physical"
+  },
+  {
+   "d_orders": -1.2266463564595178e-06,
+   "case": "Ir: Matsubara T=4 K",
+   "role": "physical"
+  }
+ ],
+ "controls": [
+  {
+   "d_orders": 0.6464358793570762,
+   "case": "Au: PEC below 10 eV (NOT cryogenic)"
+  },
+  {
+   "d_orders": 0.3424430568160165,
+   "case": "Ir: PEC below 10 eV (NOT cryogenic)"
+  },
+  {
+   "d_orders": 0.08725370918824699,
+   "case": "Au: PEC below 1 eV (= 11600 K; NOT cryogenic)"
+  },
+  {
+   "d_orders": 0.03793387135501063,
+   "case": "Ir: PEC below 1 eV (= 11600 K; NOT cryogenic)"
+  }
+ ]
+}

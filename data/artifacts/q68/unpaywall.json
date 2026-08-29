@@ -1,0 +1,102 @@
+[
+ {
+  "doi": "10.1364/fio.2010.fthr4",
+  "title": "Measurement Of The Optical Properties Of Gold At Cryogenic Temperatures",
+  "year": 2010,
+  "is_oa": false,
+  "oa_status": "closed",
+  "url": null,
+  "host": null,
+  "journal": "Frontiers in Optics 2010/Laser Science XXVI"
+ },
+ {
+  "doi": "10.1016/j.apsusc.2017.05.233",
+  "title": "Relationship between the electric structures calculated by the first principles calculatio",
+  "year": 2017,
+  "is_oa": false,
+  "oa_status": "closed",
+  "url": null,
+  "host": null,
+  "journal": "Applied Surface Science"
+ },
+ {
+  "doi": "10.1515/aot-2022-0016",
+  "title": "Spectroscopic ellipsometry from 10 to 700 K",
+  "year": 2022,
+  "is_oa": true,
+  "oa_status": "hybrid",
+  "url": "https://www.degruyter.com/document/doi/10.1515/aot-2022-0016/pdf",
+  "host": "publisher",
+  "journal": "Advanced Optical Technologies"
+ },
+ {
+  "doi": "10.1103/physrevlett.121.030405",
+  "title": "Platform for Measurements of the Casimir Force between Two Superconductors",
+  "year": 2018,
+  "is_oa": true,
+  "oa_status": "bronze",
+  "url": "http://link.aps.org/pdf/10.1103/PhysRevLett.121.030405",
+  "host": "publisher",
+  "journal": "Physical Review Letters"
+ },
+ {
+  "doi": "10.1103/physreva.99.052507",
+  "title": "Casimir effect between superconductors",
+  "year": 2019,
+  "is_oa": true,
+  "oa_status": "green",
+  "url": "https://arxiv.org/pdf/1902.09136",
+  "host": "repository",
+  "journal": "Physical Review A"
+ },
+ {
+  "doi": "10.1103/physrevb.86.235147",
+  "title": "Optical dielectric function of gold",
+  "year": 2012,
+  "is_oa": true,
+  "oa_status": "green",
+  "url": "https://stars.library.ucf.edu/facultybib2010/3094",
+  "host": "repository",
+  "journal": "Physical Review B"
+ },
+ {
+  "doi": "10.3390/quantum3040046",
+  "title": "Casimir Effect between Superconducting Plates in the Mixed State",
+  "year": 2021,
+  "is_oa": true,
+  "oa_status": "gold",
+  "url": "https://www.mdpi.com/2624-960X/3/4/46/pdf?version=1638197280",
+  "host": "publisher",
+  "journal": "Quantum Reports"
+ },
+ {
+  "doi": "10.1364/ao.24.004493",
+  "title": "Optical properties of fourteen metals in the infrared and far infrared: Al, Co, Cu, Au, Fe",
+  "year": 1985,
+  "is_oa": false,
+  "oa_status": "closed",
+  "url": null,
+  "host": null,
+  "journal": "Applied Optics"
+ },
+ {
+  "doi": "10.1364/ome.390421",
+  "title": "Effect of microstructure on the optical properties of sputtered iridium thin films",
+  "year": 2020,
+  "is_oa": true,
+  "oa_status": "gold",
+  "url": "https://doi.org/10.1364/ome.390421",
+  "host": "publisher",
+  "journal": "Optical Materials Express"
+ },
+ {
+  "doi": "10.1364/ome.447306",
+  "title": "Optical, structural, and functional properties of highly reflective and stable iridium mir",
+  "year": 2021,
+  "is_oa": true,
+  "oa_status": "gold",
+  "url": "https://doi.org/10.1364/ome.447306",
+  "host": "publisher",
+  "journal": "Optical Materials Express"
+ }
+]

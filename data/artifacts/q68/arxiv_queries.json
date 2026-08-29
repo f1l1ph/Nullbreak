@@ -1,0 +1,300 @@
+{
+ "source": "arXiv API",
+ "window": "submittedDate:[201001010000 TO 202612312359]",
+ "rows": [
+  {
+   "label": "CTRL all:iridium (all-time)",
+   "query": "all:iridium",
+   "hits": 318,
+   "control": true
+  },
+  {
+   "label": "CTRL all:iridium (2010-26)",
+   "query": "(all:iridium) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 304,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"optical constants\"",
+   "query": "(all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 247,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"dielectric function\"",
+   "query": "(all:\"dielectric function\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1011,
+   "control": true
+  },
+  {
+   "label": "CTRL all:cryogenic",
+   "query": "(all:cryogenic) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 4975,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"low temperature\" AND all:\"optical constants\"",
+   "query": "(all:\"low temperature\" AND all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 10,
+   "control": true
+  },
+  {
+   "label": "CTRL all:niobium",
+   "query": "(all:niobium) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 962,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"surface impedance\"",
+   "query": "(all:\"surface impedance\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 197,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"Mattis-Bardeen\"",
+   "query": "(all:\"Mattis-Bardeen\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 43,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"terahertz time-domain\"",
+   "query": "(all:\"terahertz time-domain\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 175,
+   "control": true
+  },
+  {
+   "label": "CTRL all:gold AND all:\"dielectric function\"",
+   "query": "(all:gold AND all:\"dielectric function\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 34,
+   "control": true
+  },
+  {
+   "label": "CTRL all:Casimir",
+   "query": "(all:Casimir) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 3797,
+   "control": true
+  },
+  {
+   "label": "IR-1",
+   "query": "(all:iridium AND all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "IR-2",
+   "query": "(all:iridium AND all:\"dielectric function\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IR-3",
+   "query": "(all:iridium AND all:\"refractive index\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "IR-4",
+   "query": "(all:iridium AND all:\"low temperature\" AND all:\"optical\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IR-5",
+   "query": "(all:iridium AND all:cryogenic AND all:optical) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IR-6",
+   "query": "(all:iridium AND all:ellipsometry) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IR-7",
+   "query": "(all:iridium AND all:\"4 K\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "IR-8",
+   "query": "(all:iridium AND all:Casimir) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IR-9",
+   "query": "(all:iridium AND all:\"optical conductivity\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "AU-1",
+   "query": "(all:gold AND all:\"optical constants\" AND all:\"low temperature\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "AU-2",
+   "query": "(all:gold AND all:\"dielectric function\" AND all:cryogenic) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "AU-3",
+   "query": "(all:gold AND all:ellipsometry AND all:cryogenic) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "AU-4",
+   "query": "(all:gold AND all:\"optical constants\" AND all:\"4 K\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "AU-5",
+   "query": "(all:gold AND all:Casimir AND all:\"low temperature\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "AU-6",
+   "query": "(all:\"gold film\" AND all:\"Drude\" AND all:\"low temperature\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "AU-7",
+   "query": "(all:gold AND all:\"relaxation rate\" AND all:\"residual resistivity\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "NB-1",
+   "query": "(all:niobium AND all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "NB-2",
+   "query": "(all:niobium AND all:\"dielectric function\" AND all:superconduct*) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "NB-3",
+   "query": "(all:niobium AND all:\"surface impedance\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 5,
+   "control": false
+  },
+  {
+   "label": "NB-4",
+   "query": "(all:niobium AND all:\"Mattis-Bardeen\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 3,
+   "control": false
+  },
+  {
+   "label": "NB-5",
+   "query": "(all:NbN AND all:\"terahertz\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 30,
+   "control": false
+  },
+  {
+   "label": "NB-6",
+   "query": "(all:niobium AND all:\"optical conductivity\" AND all:terahertz) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 3,
+   "control": false
+  },
+  {
+   "label": "NB-7",
+   "query": "(all:niobium AND all:Casimir) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TA-1",
+   "query": "(all:tantalum AND all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TA-2",
+   "query": "(all:tantalum AND all:\"dielectric function\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "TA-3",
+   "query": "(all:tantalum AND all:\"surface impedance\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TA-4",
+   "query": "(all:tantalum AND all:\"optical conductivity\" AND all:terahertz) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "TA-5",
+   "query": "(all:tantalum AND all:Casimir) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "V-1",
+   "query": "(all:vanadium AND all:\"optical constants\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "V-2",
+   "query": "(all:vanadium AND all:\"dielectric function\" AND all:superconduct*) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "V-3",
+   "query": "(all:vanadium AND all:\"surface impedance\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "V-4",
+   "query": "(all:vanadium AND all:\"optical conductivity\" AND all:terahertz) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "V-5",
+   "query": "(all:vanadium AND all:Casimir) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "X-1",
+   "query": "(all:Casimir AND all:superconduct* AND all:\"critical temperature\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 3,
+   "control": false
+  },
+  {
+   "label": "X-2",
+   "query": "(all:Casimir AND all:\"superconducting transition\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 6,
+   "control": false
+  },
+  {
+   "label": "X-3",
+   "query": "(all:Casimir AND all:\"temperature dependence\" AND all:\"dielectric function\") AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  },
+  {
+   "label": "X-4",
+   "query": "(all:Lifshitz AND all:cryogenic) AND submittedDate:[201001010000 TO 202612312359]",
+   "hits": 2,
+   "control": false
+  }
+ ]
+}
