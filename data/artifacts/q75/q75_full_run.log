@@ -1,0 +1,163 @@
+=== Q-75 pin battery ===
+  [PASS] P0 u_record (N8/Q-37 path): 1.455900e+07 vs 1.455900e+07 (dev 1.81e-08, tol 1e-06) 
+  [PASS] P1 eps_strained(r=1, sum_rule=True) == eps_ir bitwise 
+  [PASS] P1 eps_strained(r=1, sum_rule=False) == eps_ir bitwise 
+  [PASS] P1b eps_dilated(1,1) == eps_ir bitwise 
+  [PASS] P2 SR total strength / S0 at eps_par=-5%: 1.080278e+00 vs 1.080278e+00 (dev 0.00e+00, tol 1e-12) (= r exactly)
+  [PASS] P2 SR total strength / S0 at eps_par=-2%: 1.030635e+00 vs 1.030635e+00 (dev 0.00e+00, tol 1e-12) (= r exactly)
+  [PASS] P2 SR total strength / S0 at eps_par=+2%: 9.711333e-01 vs 9.711333e-01 (dev 1.11e-16, tol 1e-12) (= r exactly)
+  [PASS] P2 SR total strength / S0 at eps_par=+5%: 9.308284e-01 vs 9.308284e-01 (dev 2.22e-16, tol 1e-12) (= r exactly)
+  [PASS] P2b FREE arm over-creates strength (documented f-sum violation) (x1.1947 at eps_par=-5%)
+       S0^(1/2) = 42.44 eV (fit's total oscillator strength; the fit deliberately stops at the deep core, cf. Ir audit V2)
+  [PASS] P3 nominal -5%: real, >=1, monotone down, ->1 
+  [PASS] P3 nominal +5%: real, >=1, monotone down, ->1 
+  [PASS] P3 corner gr=3 -5% FREE: real, >=1, monotone down, ->1 
+  [PASS] P4 K_bi(001) = 2(1 - C12/C11): 1.154362e+00 vs 1.154362e+00 (dev 0.00e+00, tol 1e-12) 
+  [PASS] P4 K_bi(111): 1.486239e+00 vs 1.486239e+00 (dev 0.00e+00, tol 1e-12) 
+  [PASS] P4b (111) volume response exceeds (001) (1.4862 vs 1.1544; the generous one is used)
+  [PASS] P4c Voigt bulk modulus vs DAC bracket midpoint: 3.666667e+02 vs 3.495000e+02 (dev 4.91e-02, tol 6e-02) (Monteseguro/Anzellini)
+  [PASS] P5 Ir/Si(001) 45deg mismatch is sub-0.1% (+0.033 %  <- the Q-75 hypothesis's own heterofilm)
+  [PASS] P6 u monotone in eps: amp=1.02 (u/u0 = 1.014753)
+  [PASS] P6 u monotone in eps: amp=1.10 (u/u0 = 1.072835)
+  [PASS] P6 u monotone in eps: amp=0.98 (u/u0 = 0.985150)
+  [PASS] P6 u monotone in eps: amp=0.90 (u/u0 = 0.924725)
+  [PASS] P7 Delta orders log-linear in r (max resid < 2e-3) (slope +0.0276 orders per decade of r, resid 1.2e-05)
+  [PASS] P8 letting the junction feel the strained omega_p LOWERS u (u_live/u_frozen = 0.983542; frozen arm is the generous one)
+=== pin battery: ALL PASS ===
+
+=== floor elasticities  d log10(u) / d log10(parameter) ===
+  omega_p                             +0.3115
+  gamma_D (damping)                   -0.0090
+  omega_j (oscillator positions)      +0.7562
+  C_j (oscillator amplitudes)         +0.5876
+  uniform amplitude a on eps-1        +0.7396
+  uniform spectral dilation lam       +1.0517
+
+  Sum-rule-consistent strain moves lam = r^gamma and
+  a = r^(1-2 gamma) together, so
+     d(orders)/d log10(r) = E_amp + gamma (E_dil - 2 E_amp)
+     gamma = 0.67  ->  coefficient +0.4546 orders per decade of r
+     gamma = 1.67  ->  coefficient +0.0272 orders per decade of r
+     gamma = 2.00  ->  coefficient -0.1153 orders per decade of r
+     gamma = 3.00  ->  coefficient -0.5427 orders per decade of r
+  NOTE the sign: at any gamma > E_amp/(2 E_amp - E_dil) = 1.73 the coefficient is NEGATIVE, i.e.
+  sum-rule-consistent COMPRESSION makes the floor WORSE and
+  TENSION makes it (very slightly) better -- moving fixed spectral
+  weight DOWN in frequency raises eps(i xi) for xi above the
+  oscillator.  Both directions are swept below regardless.
+
+=== achievable biaxial strain for epitaxial Ir ===
+  a_Ir = 3.8390 A (fcc).  eps_par = (a_sub,eff - a_Ir)/a_Ir
+  Si(001), Ir 45deg-rotated        a_eff  3.8403 A   eps_par  +0.033 %   [Ir[110]||Si[100]]
+  SrTiO3(001) cube-on-cube         a_eff  3.9050 A   eps_par  +1.719 %   [Ir[100]||STO[100]]
+  MgO(001) cube-on-cube            a_eff  4.2117 A   eps_par  +9.708 %   [Ir[100]||MgO[100]]
+  MgO(001), Ir 45deg-rotated       a_eff  2.9781 A   eps_par -22.425 %   [Ir[110]||MgO[100]]
+
+  * Si(001) with the 45deg-rotated relation is lattice-MATCHED to
+    Ir to 3e-4.  The heterofilm named in the hypothesis therefore
+    supplies essentially ZERO strain even in the ideal case.
+  * And it is chemically unavailable: Ir on Si reacts to IrSi /
+    IrSi3 (PRB 35, 9073 (1987); Inorg. Mater. 39, 447 (2003)), so a
+    0.52 nm (2.3 ML) elemental Ir film on Si is not a stable object.
+  * Best strained option in the palette: SrTiO3 at +1.72 % (the Ir/SrTiO3/Si(001)
+    template used for diamond heteroepitaxy).
+
+  Elastic cost of strain (measured Cij, MacFarlane 1966):
+    biaxial modulus Y(001) = 635 GPa, Y(111) = 817 GPa
+    |eps_par| = 2 %  ->  sigma = 16.3 GPa biaxial (0.04 x the bulk modulus)
+    |eps_par| = 5 %  ->  sigma = 40.9 GPa biaxial (0.11 x the bulk modulus)
+  dV/V = 1.4862 * eps_par   [(111) biaxial, measured Cij]
+  Film thickness is NOT the limit: at t* = 0.5203 nm (2.3 ML) the
+  Matthews-Blakeslee critical thickness exceeds the film for any
+  mismatch in this range -- the limits are the substrate palette
+  and the material's strength, not dislocation nucleation.
+
+=== floor vs strain, record path (s = 0.7 nm, t* = 0.5203 nm) ===
+  baseline u0 = 1.4559003e+07 J/m^3  (12.6356 orders)
+
+ eps_par     dV/V   r=V0/V   u/u0 (SR)  d orders SR  u/u0 (FREE*)  d orders FREE*
+  -5.00%   -7.43%  1.08028    0.996565     -0.00149      1.136603        +0.05561
+  -3.00%   -4.46%  1.04667    0.998085     -0.00083      1.078732        +0.03291
+  -2.00%   -2.97%  1.03064    0.998770     -0.00053      1.051469        +0.02180
+  -1.00%   -1.49%  1.01509    0.999408     -0.00026      1.025242        +0.01083
+  -0.50%   -0.74%  1.00749    0.999710     -0.00013      1.012501        +0.00540
+  +0.00%   +0.00%  1.00000    1.000000     +0.00000      1.000000        +0.00000
+  +0.50%   +0.74%  0.99262    1.000279     +0.00012      0.987732        -0.00536
+  +1.00%   +1.49%  0.98536    1.000548     +0.00024      0.975691        -0.01069
+  +2.00%   +2.97%  0.97113    1.001053     +0.00046      0.952270        -0.02124
+  +3.00%   +4.46%  0.95732    1.001517     +0.00066      0.929692        -0.03166
+  +5.00%   +7.43%  0.93083    1.002328     +0.00101      0.886903        -0.05212
+  * FREE = f-sum-rule-VIOLATING generosity arm (creates electrons);
+    it is NOT a physical prediction, only a ceiling.
+  nominal exponents: gamma_ib = 5/3, Omega_p = 4/3, Omega_g = 0
+
+  named substrates (nominal exponents, SR arm):
+    Si(001), Ir 45deg-rotated        eps_par +0.033 %  -> +0.000008 orders
+    SrTiO3(001) cube-on-cube         eps_par +1.719 %  -> +0.000397 orders
+
+=== corner supremum over the strain-reachable set ===
+  |E| is monotone in eps pointwise (pin P6) and Delta orders is
+  log-linear in r (pin P7), so the sup over each box is attained
+  at a corner; every corner is evaluated explicitly.
+  realistic |eps|<=2%  SR (physical)            sup = +0.01371 orders  @ eps_par -2%, gamma_ib 0.67, Omega_p 3.00
+  realistic |eps|<=2%  FREE* (f-sum-violating)  sup = +0.04155 orders  @ eps_par -2%, gamma_ib 3.00, Omega_p 3.00
+  extreme   |eps|<=5%  SR (physical)            sup = +0.03618 orders  @ eps_par -5%, gamma_ib 0.67, Omega_p 3.00
+  extreme   |eps|<=5%  FREE* (f-sum-violating)  sup = +0.10563 orders  @ eps_par -5%, gamma_ib 3.00, Omega_p 3.00
+
+  t* re-optimised on the best corner: t* = 0.5113 nm (record 0.5203) -> +0.10567 orders
+  (control: t* re-optimised on UNSTRAINED Ir = 0.5203 nm, +0.00000 orders -- the t*-search residual)
+  net of that residual: +0.10567 orders
+
+=== inversion: what would it take to fire the gate? ===
+  Sum-rule-consistent coefficient c(gamma) = +0.7396 -0.4274 * gamma   [orders per decade of r]
+  c changes sign at gamma = 1.730: below it compression
+  helps, above it tension helps.  The nominal d-band value 5/3 =
+  1.667 sits almost exactly on that zero -- the f-sum rule very
+  nearly cancels the strain response of eps(i xi) identically.
+
+  at |eps_par| = 2 %  (|log10 r| = 0.01272):
+     need |c| >= 7.86 orders per decade of r
+     => gamma_ib >= -16.66 (tensile branch)  or  gamma_ib <= 20.12 (compressive branch)
+
+  at |eps_par| = 5 %  (|log10 r| = 0.03113):
+     need |c| >= 3.21 orders per decade of r
+     => gamma_ib >= -5.79 (tensile branch)  or  gamma_ib <= 9.25 (compressive branch)
+
+  Reference values: Harrison d-band scaling 5/3 = 1.67;
+  free-electron sp scaling 2/3; the generous bracket ceiling
+  used in the corner sup is 3.  No interband Grueneisen parameter
+  of order 6-10 has ever been reported for a metal -- it would
+  mean the 5d bandwidth changing by a factor comparable to itself
+  under a few per cent of strain.
+
+=== second channel: the strain TEMPLATE costs period ===
+  A strained film needs a substrate, and in a periodic supply
+  stack the substrate lives inside the cell.  Geometry priced:
+  [ Ir(t*) | Si(t_sub) | Ir(t*) ] | vac(s) , period = 2 t* + t_sub + s.
+
+template                            period nm      u/u0   d orders
+Si template 0.5 nm                      2.241   0.71491   -0.14575
+Si template 1 nm                        2.741   0.58236   -0.23481
+Si template 2 nm                        3.741   0.42741   -0.36915
+Si template 3 nm                        4.741   0.33801   -0.47106
+CEILING: Ir template 0.5 nm             2.241   0.78491   -0.10518
+CEILING: Ir template 2 nm               3.741   0.49823   -0.30257
+
+  Every template row is strongly negative, and the Ir-template
+  row is a model-free CEILING on the whole family (any template
+  with eps <= eps_Ir pointwise loses at least as much -- Q-70 P7).
+  This channel is INDEPENDENT of the eps channel: even if strain
+  helped the material, the thing that imposes it does not fit in
+  the cell.
+
+======================================================================
+GATE (pre-registered: FIRES at >= +0.10 orders vs the 12.6356 record)
+  sup over the PHYSICAL (f-sum-consistent) strain-reachable set : +0.03618 orders
+  sup including the f-sum-VIOLATING generosity arm              : +0.10567 orders
+  VERDICT: gate DOES NOT FIRE -- hypothesis FALSIFIED
+  Independent second closure: the strain template costs more
+  period than the eps channel could ever return (see above).
+======================================================================
+
+artifact -> data/artifacts/q75/strained_ir_floor.json
+EXIT=0

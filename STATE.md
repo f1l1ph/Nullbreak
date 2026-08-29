@@ -7,6 +7,65 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-75 BIAXIAL-STRAIN LEVER IS CLOSED BY A BOUND (2026-08-29, CPU-only, no
+Docker, Opus theorist) — GATE DOES NOT FIRE, HYPOTHESIS FALSIFIED.** The
+supremum over the whole *physical* strain-reachable set is **+0.0362 orders**
+at the deliberately-unreachable |ε∥| ≤ 5 % bracket and **+0.0137 orders** at
+the realistic |ε∥| ≤ 2 % — both under the pre-registered +0.10 gate, and both
+*inside* the record's own ±0.1411 reflection-plane band, i.e. the entire
+strain axis is smaller than the floor's existing error bar. At the nominal
+coefficients the whole ±5 % ladder moves the floor by ≤0.0015 orders.
+**Two independent structural kills, either one sufficient.** (1) *The
+hypothesis picked the one substrate that cannot strain iridium*: a_Ir·√2 =
+5.4293 Å vs a_Si = 5.43095 Å, so the 45°-rotated Ir(001)/Si(001) relation is
+matched to 3.3 parts in 10⁴ ⇒ ε∥ = +0.033 % ⇒ **+0.000008 orders**; and Ir on
+Si is chemically unavailable regardless (reacts to IrSi/IrSi₃ — PRB 35, 9073
+(1987)), so a 0.52 nm elemental-Ir film on Si is not a stable object. The best
+real option, Ir/SrTiO₃ at +1.72 %, gives +0.000397 orders. (2) *The template
+costs more period than the ε channel can ever return*: `[Ir|template|Ir]|vac`
+prices at −0.146…−0.471 orders for Si, and the model-free Ir-template ceiling
+(Q-70 P7 family bound) is still **−0.105 orders** at 0.5 nm — three times the
+best-case ε gain. **THE PHYSICS RESULT: the optical f-sum rule nearly cancels
+the strain response of ε(iξ) identically.** S(r) = r·S₀ is exact (electron
+count is conserved under strain), so a spectral dilation λ = r^γ must be paid
+for with an amplitude a = r^(1−2γ), and the floor's whole strain response
+collapses to one line — d(orders)/dlog₁₀r = **+0.7396 − 0.4274·γ_ib** (from
+the newly measured elasticities E_amp = +0.7396, E_dil = +1.0517). That
+crosses zero at γ = **1.730**, and the Harrison d-band value for Ir is 5/3 =
+**1.667**. Firing the gate would need |γ_ib| ≈ **6–9**, i.e. the 5d bandwidth
+changing by a factor comparable to itself under a few per cent of strain.
+Non-obvious corollary, reported because it inverts the naive expectation: for
+γ > 1.73 the *favourable* direction is TENSION, not compression. **F3 note:
+the only arm that touches +0.10 (+0.1057) does so by violating the exact
+Thomas–Reiche–Kuhn sum rule — at −5 % it asserts 19.5 % more optical electrons
+than iridium has — and is reported as a bug-class configuration, never as a
+result.** LITERATURE: **no measured strain-optical, piezo-optical or
+pressure-optical coefficient for Ir (or any 5d metal in usable form) exists** —
+Semantic Scholar bulk+relevance, arXiv API and web all negative; the Grüneisen
+exponents are therefore CONSTRUCTED (Harrison d-band 5/3; band-mass Ω_p = 4/3;
+free-electron 2/3) and BRACKETED to [2/3, 3], and the verdict is arranged not
+to depend on them (the bound is a corner sup, and the inversion needs 6–9).
+MEASURED inputs: Ir C₁₁/C₁₂/C₄₄ = 596/252/270 GPa (MacFarlane, Rayne & Jones,
+Phys. Lett. 20, 234 (1966)) ⇒ ΔV/V = 1.4862·ε∥ on (111), Y_bi(111) = 817 GPa;
+B₀ = 339(3) GPa (Monteseguro 2019) / 360 (Anzellini) vs Voigt 366.7 (4.9 %);
+Ir ε(iξ) of record imported BYTE-UNTOUCHED (zero strain is the bit-for-bit
+identity, pin P1 + test). Precedent noted: strained-graphene Casimir tuning
+(arXiv:1410.8172) is real but explicitly weak on metallic substrates — the
+graphene lever works because strain moves a Dirac cone through the sampling
+band; iridium's bands are 1–35 eV and strain moves them by ~10 meV/%. No SCUFF
+time spent. **12.6356 / ±0.1411 / 15.24 UNTOUCHED; F1–F4 clean.** Script
+`scripts/t1_strained_ir_floor.py` (23/23 pins PASS, 0 FAIL); tests
+`foundry/tests/test_strained_ir.py` (12 fast, 4.7 s); artifacts
+`data/artifacts/q75/` (`strained_ir_floor.json` + `q75_full_run.log`); report
+`data/research/agent_reports/theorist/2026-08-29-strained-ir-heterofilm.md`;
+diary `2026-08-29-q75-strained-ir`. **REUSABLE**: the floor's response to any
+uniform reshaping of ε(iξ) is now measured (E_amp = +0.740, E_dil = +1.052) —
+any future material-perturbation hypothesis can be pre-screened in one line
+before a floor run is scheduled. Third bound-kill in a row after Q-57 (Wiener
+mixture bound) and Q-70 (ε ≤ ε_Ir coat ceiling): a falsifier dies properly when
+you find the exact constraint the lever must respect, and the bound is cheaper
+than the sweep.
+
 **Q-73 P3 STANDING LITERATURE WATCH IS NOW SCRIPTED (2026-08-29, CPU-only, no
 Docker, one live calibration run) — THE MONTHLY SCAN'S SEARCH STEP IS A
 REPRODUCIBLE COUNT-DIFF WITH GREEN CONTROLS THAT CAN FAIL LOUDLY.** Delivered

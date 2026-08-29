@@ -1,0 +1,344 @@
+{
+ "spec": "Q-75 biaxial strain-engineered Ir/Si heterofilm",
+ "work_date": "2026-08-29",
+ "record": {
+  "s_nm": 0.7,
+  "t_nm": 0.5203,
+  "u_J_m3": 14559003.0,
+  "orders": 12.6356
+ },
+ "gate_orders": 0.1,
+ "provenance": {
+  "eps_ir_unstrained": "MEASURED -- t1_ir_eps_ixi.py spine A (Schmitt 2022/Hass 1967/Windt 1988/Henke 1993), imported byte-untouched",
+  "elastic_constants": "MEASURED -- MacFarlane, Rayne & Jones, Phys. Lett. 20, 234 (1966)",
+  "bulk_modulus_DAC": "MEASURED -- Monteseguro 2019 339(3) GPa, Anzellini 360 GPa",
+  "lattice_parameters": "MEASURED -- standard crystallographic",
+  "ir_si_interface": "MEASURED -- PRB 35, 9073 (1987) silicide formation; Inorg. Mater. 39, 447 (2003)",
+  "strain_optical_coupling": "CONSTRUCTED -- no measured piezo-optical/pressure-optical datum for Ir exists; Grueneisen exponents from Harrison d-band scaling (5/3) and free-electron scaling, bracketed to [2/3, 3]",
+  "f_sum_rule": "RIGOROUS -- S(r) = r S_0 (electron count conserved); enforced in the SR arm"
+ },
+ "check_pass": true,
+ "elasticities": {
+  "rows": [
+   {
+    "channel": "omega_p",
+    "elasticity": 0.3115164671380047
+   },
+   {
+    "channel": "gamma_D (damping)",
+    "elasticity": -0.008983399934657986
+   },
+   {
+    "channel": "omega_j (oscillator positions)",
+    "elasticity": 0.7561502017350016
+   },
+   {
+    "channel": "C_j (oscillator amplitudes)",
+    "elasticity": 0.5876168479046543
+   },
+   {
+    "channel": "uniform amplitude a on eps-1",
+    "elasticity": 0.7395638091114209
+   },
+   {
+    "channel": "uniform spectral dilation lam",
+    "elasticity": 1.0517022873007666
+   }
+  ],
+  "omega_p": 0.3115164671380047,
+  "gamma_D": -0.008983399934657986,
+  "omega_j": 0.7561502017350016,
+  "C_j": 0.5876168479046543,
+  "amp": 0.7395638091114209,
+  "dilation": 1.0517022873007666,
+  "u_ref": 14559003.263786077
+ },
+ "strain_range": {
+  "substrates": [
+   {
+    "substrate": "Si(001), Ir 45deg-rotated",
+    "a_sub_A": 5.43095,
+    "relation": "Ir[110]||Si[100]",
+    "a_eff_A": 3.84026157328508,
+    "eps_par": 0.0003286202878562785
+   },
+   {
+    "substrate": "SrTiO3(001) cube-on-cube",
+    "a_sub_A": 3.905,
+    "relation": "Ir[100]||STO[100]",
+    "a_eff_A": 3.905,
+    "eps_par": 0.017191977077363856
+   },
+   {
+    "substrate": "MgO(001) cube-on-cube",
+    "a_sub_A": 4.2117,
+    "relation": "Ir[100]||MgO[100]",
+    "a_eff_A": 4.2117,
+    "eps_par": 0.09708257358687171
+   },
+   {
+    "substrate": "MgO(001), Ir 45deg-rotated",
+    "a_sub_A": 4.2117,
+    "relation": "Ir[110]||MgO[100]",
+    "a_eff_A": 2.978121630323382,
+    "eps_par": -0.22424547269513356
+   }
+  ],
+  "K_bi_111": 1.4862385321100917,
+  "K_bi_001": 1.1543624161073827,
+  "Y_bi_111_GPa": 817.4311926605504,
+  "Y_bi_001_GPa": 634.8993288590605,
+  "eps_realistic": 0.02,
+  "eps_extreme": 0.05
+ },
+ "floor": {
+  "u0": 14559003.263786077,
+  "ladder": [
+   {
+    "eps_par": -0.05,
+    "dV_over_V": -0.07431192660550459,
+    "r": 1.0802775024777007,
+    "u_sr": 14508988.67370647,
+    "d_orders_sr": -0.0014944938476584735,
+    "u_free": 16547800.508315263,
+    "d_orders_free": 0.05560864110157956
+   },
+   {
+    "eps_par": -0.03,
+    "dV_over_V": -0.044587155963302746,
+    "r": 1.0466679469944307,
+    "u_sr": 14531118.671055011,
+    "d_orders_sr": -0.0008325859917869426,
+    "u_free": 15705260.96671423,
+    "d_orders_free": 0.03291352173068615
+   },
+   {
+    "eps_par": -0.02,
+    "dV_over_V": -0.029724770642201834,
+    "r": 1.0306354009077157,
+    "u_sr": 14541096.012759985,
+    "d_orders_sr": -0.0005344934891154074,
+    "u_free": 15308333.967969475,
+    "d_orders_free": 0.021796292737850585
+   },
+   {
+    "eps_par": -0.01,
+    "dV_over_V": -0.014862385321100917,
+    "r": 1.0150866083069474,
+    "u_sr": 14550382.754787168,
+    "d_orders_sr": -0.00025721772829954764,
+    "u_free": 14926507.15624784,
+    "d_orders_free": 0.010826557984787197
+   },
+   {
+    "eps_par": -0.005,
+    "dV_over_V": -0.007431192660550459,
+    "r": 1.0074868287272392,
+    "u_sr": 14554774.810124,
+    "d_orders_sr": -0.00012614505451484146,
+    "u_free": 14741011.423013054,
+    "d_orders_free": 0.005395647208764862
+   },
+   {
+    "eps_par": 0.0,
+    "dV_over_V": 0.0,
+    "r": 1.0,
+    "u_sr": 14559003.263786077,
+    "d_orders_sr": 7.868728158542505e-09,
+    "u_free": 14559003.263786077,
+    "d_orders_free": 7.868728158542505e-09
+   },
+   {
+    "eps_par": 0.005,
+    "dV_over_V": 0.007431192660550459,
+    "r": 0.9926236226208908,
+    "u_sr": 14563070.986899726,
+    "d_orders_sr": 0.00012133093785087548,
+    "u_free": 14380393.305667201,
+    "d_orders_free": -0.005360871303767123
+   },
+   {
+    "eps_par": 0.01,
+    "dV_over_V": 0.014862385321100917,
+    "r": 0.9853552702947026,
+    "u_sr": 14566980.784692084,
+    "d_orders_sr": 0.00023791182346614222,
+    "u_free": 14205095.06054859,
+    "d_orders_free": -0.010687491155882656
+   },
+   {
+    "eps_par": 0.02,
+    "dV_over_V": 0.029724770642201834,
+    "r": 0.9711332858161082,
+    "u_sr": 14574337.507423906,
+    "d_orders_sr": 0.00045718702050204175,
+    "u_free": 13864101.515586609,
+    "d_orders_free": -0.02123990582058736
+   },
+   {
+    "eps_par": 0.03,
+    "dV_over_V": 0.044587155963302746,
+    "r": 0.9573160021078518,
+    "u_sr": 14581094.628531998,
+    "d_orders_sr": 0.0006584929349302628,
+    "u_free": 13535384.298401132,
+    "d_orders_free": -0.031661044697538
+   },
+   {
+    "eps_par": 0.05,
+    "dV_over_V": 0.07431192660550459,
+    "r": 0.9308283518360376,
+    "u_sr": 14592890.223462997,
+    "d_orders_sr": 0.0010096799321425353,
+    "u_free": 12912420.147515258,
+    "d_orders_free": -0.05212398673584242
+   }
+  ],
+  "named": [
+   {
+    "substrate": "Si(001), Ir 45deg-rotated",
+    "eps_par": 0.0003286202878562785,
+    "r": 0.9995118302918112,
+    "u": 14559275.514897134,
+    "d_orders": 8.129032491051771e-06
+   },
+   {
+    "substrate": "SrTiO3(001) cube-on-cube",
+    "eps_par": 0.017191977077363856,
+    "r": 0.9750852280009227,
+    "u": 14572333.16427308,
+    "d_orders": 0.00039745634447247216
+   }
+  ],
+  "corners": [
+   {
+    "strain_set": "realistic |eps|<=2%",
+    "sum_rule": true,
+    "eps_par": -0.02,
+    "gamma_ib": 0.6666666666666666,
+    "Omega_p": 3.0,
+    "u": 15026102.870281074,
+    "d_orders": 0.013714722214791272
+   },
+   {
+    "strain_set": "realistic |eps|<=2%",
+    "sum_rule": false,
+    "eps_par": -0.02,
+    "gamma_ib": 3.0,
+    "Omega_p": 3.0,
+    "u": 16020787.792697363,
+    "d_orders": 0.04155223237876802
+   },
+   {
+    "strain_set": "extreme   |eps|<=5%",
+    "sum_rule": true,
+    "eps_par": -0.05,
+    "gamma_ib": 0.6666666666666666,
+    "Omega_p": 3.0,
+    "u": 15823945.235700518,
+    "d_orders": 0.0361831357028472
+   },
+   {
+    "strain_set": "extreme   |eps|<=5%",
+    "sum_rule": false,
+    "eps_par": -0.05,
+    "gamma_ib": 3.0,
+    "Omega_p": 3.0,
+    "u": 18567988.001572985,
+    "d_orders": 0.10563321128685722
+   }
+  ],
+  "reopt": {
+   "base_corner": {
+    "strain_set": "extreme   |eps|<=5%",
+    "sum_rule": false,
+    "eps_par": -0.05,
+    "gamma_ib": 3.0,
+    "Omega_p": 3.0,
+    "u": 18567988.001572985,
+    "d_orders": 0.10563321128685722
+   },
+   "t_star_nm": 0.5113448297668893,
+   "u": 18569513.61527812,
+   "d_orders": 0.10566889304169717,
+   "baseline_t_star_nm": 0.5202805847283388,
+   "baseline_d_orders": 7.907304631650111e-09,
+   "d_orders_net": 0.10566888513439254
+  }
+ },
+ "inversion": [
+  {
+   "eps_par": 0.02,
+   "label": "realistic 2%",
+   "log10_r": 0.012721160079679904,
+   "coeff_needed": 7.860918294687182,
+   "gamma_ib_tensile": -16.661049241543594,
+   "gamma_ib_compressive": 20.12160132214198
+  },
+  {
+   "eps_par": 0.05,
+   "label": "extreme 5%",
+   "log10_r": 0.03113039713173947,
+   "coeff_needed": 3.212294387919757,
+   "gamma_ib_tensile": -5.785175561481041,
+   "gamma_ib_compressive": 9.245727642079428
+  }
+ ],
+ "sup_physical_d_orders": 0.0361831357028472,
+ "sup_including_fsum_violating_d_orders": 0.10566889304169717,
+ "gate_fires": false,
+ "gate_fires_even_unphysical": true,
+ "template": {
+  "rows": [
+   {
+    "template": "Si template",
+    "t_sub_nm": 0.5,
+    "period_nm": 2.2405999999999997,
+    "u": 10408320.118887177,
+    "u_ratio": 0.7149060914614073,
+    "d_orders": -0.14575100244877132
+   },
+   {
+    "template": "Si template",
+    "t_sub_nm": 1.0,
+    "period_nm": 2.7405999999999997,
+    "u": 8478512.325786287,
+    "u_ratio": 0.5823552733775159,
+    "d_orders": -0.23481198752615018
+   },
+   {
+    "template": "Si template",
+    "t_sub_nm": 2.0,
+    "period_nm": 3.7405999999999997,
+    "u": 6222686.635324281,
+    "u_ratio": 0.4274115832367818,
+    "d_orders": -0.3691537122429595
+   },
+   {
+    "template": "Si template",
+    "t_sub_nm": 3.0,
+    "period_nm": 4.7406,
+    "u": 4921151.480186129,
+    "u_ratio": 0.3380143125887576,
+    "d_orders": -0.4710649099391577
+   },
+   {
+    "template": "CEILING: Ir template",
+    "t_sub_nm": 0.5,
+    "period_nm": 2.2405999999999997,
+    "u": 11427468.833523914,
+    "u_ratio": 0.7849073612029808,
+    "d_orders": -0.10518159789485752
+   },
+   {
+    "template": "CEILING: Ir template",
+    "t_sub_nm": 2.0,
+    "period_nm": 3.7405999999999997,
+    "u": 7253783.920027583,
+    "u_ratio": 0.49823355270965386,
+    "d_orders": -0.30256702897536697
+   }
+  ],
+  "best_d_orders": -0.10518159789485752
+ }
+}
