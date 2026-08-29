@@ -2863,5 +2863,20 @@ reasons, all now written down. No solver time spent."*
   artifact `data/artifacts/p1/demand_ceiling_test2.json`. Commits `a33a2a1`
   (agent: report+script+artifact+index), STATE+diary by main session.
   12.64/15.24 untouched.
+- **INDEPENDENT RE-VERIFICATION (2026-08-29, second Opus session).** Q-65 was
+  dispatched twice to two concurrent sessions; the second did not redo the work
+  but audited it. Recomputed from scratch, outside the script: A = 3.717796e-62
+  from CODATA ħ and exact c; log₁₀(700c²/u\*) = 12.6356 and the buildable
+  15.2407; and all six families' τ₀ = Δ/(vc), ceilings A/τ₀⁴, orders-above-
+  ceiling and Γ_ρ — **every value matches the report's table to the quoted
+  digits.** The two corrected rows were re-read straight from source JSON:
+  `poly_gamma_rsf/tiebreak_ns33.json` index 1 is indeed Γ = 1.7, rsf = 0.88,
+  `t00_min` = −3.0618708e41, and `compactness_sweep.json` rsf = 0.88 is
+  −1.5580254e41 — so Q-18's premise ("those runs logged only NEC_min") is
+  confirmed false, and the compactness ratio table (0.058 → 2.465) reproduces
+  exactly. 13 gates re-run, all PASS. **No discrepancy found; no number
+  changed.** Lesson for the queue: a task can be dispatched to two sessions at
+  once — check `git log` and the report path before starting, and if the work
+  already exists, audit it instead of duplicating it.
 
-Last updated: 2026-08-29 by main session (P1 Test 2 demand-ceiling closure)
+Last updated: 2026-08-29 by Physicist (P1-T2 independent re-verification)
