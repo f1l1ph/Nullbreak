@@ -15,6 +15,19 @@ Directional choices. Never deleted, only superseded.
 
 ## Active
 
+- [[2026-08-30-next-lever-plan]] — answer to VC COMMAND 2026-08-29T19:39Z.
+  **No supply-side lever ≥0.5 orders exists**; roadmap §0 priced every
+  identified lever at ≤0.4, and Q-51/Q-52/Q-62/Q-64/Q-66/Q-68/Q-69/Q-70 all
+  failed the +0.05 gate (best positive arm anywhere: +0.0063). P2 already
+  spent the ±0.4 metrology item — band tightened ×2.17, sign unfavourable.
+  **Next lever = prove the wall**, i.e. close M-04 on its second branch;
+  S1-B runs as the last input measurement, not as a lever (its own
+  pre-registration caps it at ≤0.25 orders against a 31.3-order
+  demand-to-supply distance). **Yes-or-no date 2026-09-12; M-04 2026-09-30.**
+  Corrects the VC's "2.36 orders remaining" — 12.64 is the remaining gap;
+  2.4–2.6 is what was banked. 12.64/15.24 untouched (Claude-decided per
+  Filip's 2026-07-31 directive).
+
 - [[2026-08-29-q67-scuff-xi-rule-ruling]] — the M-03 scuff-cas3D miss on
   sub-nm Ir is class **(a)**, a ξ-quadrature bug in the runner's protocol
   (GL-10's lowest node is 22.07 eV; 82.9 % of Ir's ξ-weight lies below it ⇒
