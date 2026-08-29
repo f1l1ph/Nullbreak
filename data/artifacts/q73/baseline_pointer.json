@@ -1,0 +1,15 @@
+{
+ "task": "Q-73",
+ "calibrated": "2026-08-29",
+ "config": "scripts/p3_watch_queries.json",
+ "config_version": "1.0",
+ "protocol": "docs/p3-literature-watch-protocol.md",
+ "rubric_of_record": "docs/lit-watch-protocol.md (Q-25, FROZEN)",
+ "baselines": {
+  "arxiv": "data/artifacts/q73/p3-arxiv-20260829T221001Z-cal.json",
+  "scholar": "data/artifacts/q73/p3-scholar-20260829T220338Z-cal.json",
+  "openalex": null
+ },
+ "openalex_status": "BLOCKED (HTTP 429 on first request, 2026-08-29; Q-70 block has not cleared). Use the scholar lane.",
+ "monthly_runner": "Q-25M"
+}

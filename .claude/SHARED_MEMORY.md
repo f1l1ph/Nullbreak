@@ -3295,4 +3295,47 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
   and the whole corrected run now costs about a third of what was budgeted.
   Nothing is verified until it runs — 12.64 is untouched."
 
-Last updated: 2026-08-30 by Physicist (Q-72 M-03 protocol fix — PEC bit-exact, Ir 0.6185→1.04)
+## 2026-08-29 — Q-73 P3 literature watch SCRIPTED (Fable, CPU-only, no Docker)
+- The monthly watch's SEARCH step is now deterministic: one versioned query
+  matrix `scripts/p3_watch_queries.json` (v1.0, 41 queries = 4 areas × 7–8
+  primary + 2–4 green controls) + `scripts/p3_watch_common.py` +
+  three lanes `scripts/p3_watch_{arxiv,openalex,scholar}.py`. Memo
+  `docs/p3-literature-watch-protocol.md`. **Companion to the FROZEN
+  `docs/lit-watch-protocol.md` (Q-25)** — that doc keeps the four areas, the
+  CLOSED/REOPENS-LEVER/MEASUREMENT-INPUT rubric and the report format; no
+  frozen doc edited. Stdlib only, no new deps.
+- **Green controls are asserted at runtime**: a control at 0 sets
+  `valid:false` and exits 2 ⇒ an empty area is INVALID (broken pipe), never
+  "no hits". Diff mode reports NEW ids AND the count delta (and flags
+  WINDOW-TRUNCATED when more arrived than `--newest` can show).
+- Calibration 2026-08-29, ~13 min: arXiv VALID (71 requests, 8 s spacing),
+  Semantic Scholar VALID (41 requests), **OpenAlex 429 on the FIRST request —
+  the Q-70 block has not cleared, so S2 is the DEFAULT journal lane on this
+  box, not a contingency.** The lane aborts on 429 rather than cooling down.
+- Expected hit ranges are MEASURED arrival rates (trailing-12-month counts):
+  (a) Ir optics λ=0.25/mo, (b) thin film 0.42, (c) QEI 1.83, (d) soliton 1.75;
+  per-query bands ⌈λ+2√λ+2⌉ are READING TRIGGERS, not findings.
+- **Validation: zero drift against two hand-run frozen baselines** — Q-45 §5.3
+  newest-hit table 9/9 exactly, P3a §1.1 exactly (`all:ellipsometry` = 561 to
+  the unit). That is what licenses using the monthly diff as signal.
+- Surprises: (1) S2 out-recalls arXiv where our error bars live (`Casimir AND
+  "sub-nanometer"` 0 vs 2; `iridium AND "dielectric function"` 0 vs 3) —
+  areas (a)/(b) are journal-dominated; (2) `"thin metal film" AND percolation
+  AND optical` newest arXiv hit is **2008** (verified absence, controls
+  green) — the Q-31 ALD bracket channel has no preprint traffic; (3) the
+  matrix surfaced **8 arXiv items in (b)/(c) not on the repo record**, left
+  UNCLASSIFIED for scan 002 (memo §5.5) — grading from titles is exactly what
+  the rubric forbids. Triage only: all seven (c) items are QNEC/ANEC, i.e.
+  null-smeared, not the timelike-worldline τ⁻⁴ falsifier.
+- MIKE relay: "The monthly literature check is now a script that runs in about
+  13 minutes and tells us what is new since last month, with built-in canaries
+  that fail loudly if a search engine breaks — so 'we found nothing' can never
+  again be confused with 'our search was broken'. It reproduces our two
+  previous hand-run scans exactly, and it already caught eight papers the
+  hand scan missed. One infrastructure note: OpenAlex is still blocking this
+  server, so the backup source is doing the work." Do NOT relay the 8 items
+  as findings — they are unread.
+- Artifacts `data/artifacts/q73/` (+ `baseline_pointer.json`); Q-25M carries a
+  one-line pointer. 12.6356 / 15.24 untouched; F1–F4 clean.
+
+Last updated: 2026-08-29 by Physicist (Q-73 P3 lit-watch scripted — calibrated, OpenAlex blocked)

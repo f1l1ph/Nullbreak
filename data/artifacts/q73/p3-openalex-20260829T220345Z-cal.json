@@ -1,0 +1,29 @@
+{
+ "run": {
+  "run_id": "p3-openalex-20260829T220345Z-cal",
+  "source": "openalex",
+  "timestamp": "2026-08-29T22:03:45Z",
+  "config_version": "1.0",
+  "valid": false,
+  "invalid_controls": [
+   "A-CTRL-1='ERR 429 blocked'"
+  ],
+  "protocol": "docs/p3-literature-watch-protocol.md (Q-73); rubric+report of record: docs/lit-watch-protocol.md (Q-25, FROZEN)",
+  "since": "2015-01-01",
+  "newest_n": 5,
+  "blocked": true,
+  "rate_since": null
+ },
+ "rows": [
+  {
+   "id": "A-CTRL-1",
+   "area": "a_ir_optics",
+   "control": true,
+   "source": "openalex",
+   "query": "iridium",
+   "count": "ERR 429 blocked",
+   "newest": [],
+   "fetched": "2026-08-29T22:03:45Z"
+  }
+ ]
+}

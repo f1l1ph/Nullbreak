@@ -1,0 +1,123 @@
+P3 Semantic Scholar watch: 41 queries, years 2015-
+A-CTRL-1   CTRL    17197  iridium
+      [2026-09-01] 10.1016/j.bioadv.2026.214907 Biosynthesis of precious metal nanoparticles using green alg
+      [2026-09-01] 10.1016/j.jinorgbio.2026.113 Ir(III) complexes for photo-activated mitochondrial G-quadru
+A-CTRL-2   CTRL     9055  ellipsometry
+      [2026-11-01] 10.1016/j.optmat.2026.118381 Deep learning assisted ellipsometry informed thickness predi
+      [2026-08-26] 10.1002/adpr.70258           Self‐Oscillation in Photochromic Thiazolothiazole‐Embedded P
+A-CTRL-3   CTRL     4291  "optical constants"
+      [2026-11-01] 10.1016/j.inoche.2026.117443 Correlating optical constants and dielectric relaxation with
+      [2026-08-24] 10.1063/5.0344660            Machine learning enhanced prediction of optical properties v
+A-CTRL-4   CTRL      216  gold + "dielectric function"
+      [2026-08-14] 10.1002/smll.202513532       Broadband and Enhanced Second-Harmonic Generation in Metalli
+      [2026-06-16] 10.15625/0868-3166/23866     Calculating Size-Dependent Hamaker Constants for Gold, Silve
+A-1                   10  iridium + "optical constants"
+      [2026-08-24] 10.35848/1347-4065/ae9dcd    Design and spectroscopic characterization of a multilayer op
+      [2026-06-23] 10.1364/oe.595748            Optical constants of Sc, V, Cr, Co, Ni, Nb, Mo, Rh, Pd, Hf, 
+A-2                    3  iridium + "dielectric function"
+      [2022-10-12] 10.21926/rpm.2204019         Optical, Charge Transport, Thermal, Magnetic, Plasmonic, and
+      [2015-01-15] 10.1016/J.MATCHEMPHYS.2014.0 Theoretical characterization of quaternary iridium based hyd
+A-3                   17  iridium + ellipsometry
+      [2026-08-24] 10.35848/1347-4065/ae9dcd    Design and spectroscopic characterization of a multilayer op
+      [2024-09-24] 10.1088/1361-6641/ad7ef3     UV-Enhanced nonlinear optoelectronic features in iridium-dop
+A-4                    4  iridium + "extreme ultraviolet"
+      [2026-06-23] 10.1364/oe.595748            Optical constants of Sc, V, Cr, Co, Ni, Nb, Mo, Rh, Pd, Hf, 
+      [2022-12-08] 10.1021/acs.jpca.2c05562     Femtosecond Extreme Ultraviolet Spectroscopy of an Iridium P
+A-5                    1  "optical constants" + "platinum group"
+      [2021] 9c1e62a49efdf70f0e96b84f32f2 On Demand available October 25-November 30, 2021 Room On Dem
+A-6                   50  Feibelman + parameters
+      [2026-08-19] arXiv:2608.18856             Perturbation theory of mesoscale plasmonic waveguide with an
+      [2026-05-15] arXiv:2605.15716             Nonlocal Optical Response and Surface Susceptibilities: A Sy
+A-7                   14  "quantum surface response"
+      [2024-09-25] arXiv:2409.16616             Broadband measurement of Feibelman’s quantum surface respons
+      [2024-03-18] arXiv:2403.11849             Nanoscale Casimir Force Softening Originated from Quantum Su
+B-CTRL-1   CTRL     5620  Casimir
+      [2026-08-27] arXiv:2608.27412             Casimir operators of $4D\,, \mathcal{N}=2$ supersymmetry in 
+      [2026-08-25] arXiv:2608.24967             Heat Transfer and Torque in Enclosing Cylindrical Configurat
+B-CTRL-2   CTRL   239498  "thin film"
+      [2026-11-15] 10.1109/LPT.2026.3723797     A CMOS Pre-Distortion Driver for 140-Gbps PAM-4 Optical Modu
+      [2026-11-01] 10.1016/j.optmat.2026.118406 Microstructure-driven plasmonic response of photo-induced si
+B-CTRL-3   CTRL     6604  "dielectric function"
+      [2026-08-26] 10.1007/s12034-026-03719-z   First-principles study on structural, electronic, optical an
+      [2026-08-26] 10.1038/s41598-026-42792-6   Goos-Hänchen shifts in reflection and transmission of gain a
+B-1                    1  Casimir + "thin film" + "dielectric function"
+      [2023-09-15] arXiv:2309.08240             Understanding ice and water film formation on soil particles
+B-2                   66  ultrathin + "dielectric function"
+      [2026-07-22] arXiv:2607.20344             Probing the temperature dependence of dielectric function of
+      [2026-06-22] 10.1088/1361-6463/ae6aab     Manipulation of optical properties and band structure engine
+B-3                    2  Casimir + "sub-nanometer"
+      [2023-04-26] 10.1039/d3nr00533j           Interfacial thermal resonance in an SiC-SiC nanogap with var
+      [2021-09-01] 10.1016/J.IJHEATMASSTRANSFER Quasi-Casimir coupling induced phonon heat transfer across a
+B-4                  109  monolayer + "dielectric function" + metal
+      [2026-08-18] 10.1088/2631-8695/ae9b5d     Substitutional-Doping-Induced Broadband Optical Absorption a
+      [2026-08-07] 10.1088/1402-4896/ae96dc     First-principles study of the structural, electronic and opt
+B-5                   28  "electron energy loss" + film + "dielectric function"
+      [2026-02-09] 10.69626/qa.2026.0001        Investigation of the Optical Properties of NaGeBr3: A Lead–F
+      [2025-04-20] 10.1002/pssb.202400689       Synergistic Investigation of the Optoelectronic and Morpholo
+B-6                   23  "metal film" + percolation + optical
+      [2025-06-18] 10.1002/adma.202506416       Liquid Bridges Mediate Crack Initiation, Propagation, and Co
+      [2025-05-04] arXiv:2505.02244             Emergent scattering regimes in disordered metasurfaces near 
+B-7                   12  Lifshitz + "thin film" + Casimir
+      [2024-08-23] arXiv:2408.13368             Phonon-assisted Casimir interactions between piezoelectric m
+      [2023-09-15] arXiv:2309.08240             Understanding ice and water film formation on soil particles
+B-8                   34  Casimir + adhesion
+      [2026-03-20] 10.1063/5.0324064            Influence of magnetic nanoparticle diameter on three-layer M
+      [2025-12-19] 10.1117/12.3092950           Attraction-repulsion transition of Casimir force in one-dime
+C-CTRL-1   CTRL     3795  "energy conditions"
+      [2026-08-27] 10.1007/s12036-026-10181-0   Composite anisotropic star model with a color-flavor-locked 
+      [2026-08-25] 10.1088/1402-4896/ae9a0d     Exploring Finslerian wormholes through observables in square
+C-CTRL-2   CTRL      187  "negative energy density"
+      [2026-08-11] 10.1142/s021988782650355x    Relativistic anisotropic models for the existence of ghost s
+      [2026-08-01] arXiv:2608.11817             Quantum Inequalities From the Second Law
+C-1                   38  "quantum energy inequality"
+      [2026-08-01] 10.1007/s00220-026-05678-2   Quantum Lp\documentclass[12pt]{minimal} \usepackage{amsmath}
+      [2026-04-05] arXiv:2604.04173             Spatial localization of relativistic quantum systems: the co
+C-2                   38  "quantum energy inequalities"
+      [2026-08-01] 10.1007/s00220-026-05678-2   Quantum Lp\documentclass[12pt]{minimal} \usepackage{amsmath}
+      [2026-04-05] arXiv:2604.04173             Spatial localization of relativistic quantum systems: the co
+C-3                   79  "quantum null energy condition"
+      [2026-08-24] 10.22323/1.509.0268          The quantum focusing conjecture and the improved quantum nul
+      [2026-07-08] arXiv:2607.07799             No off-diagonal quantum focusing for R\'enyi divergences
+C-4                    9  "quantum interest conjecture"
+      [2020-05-18] c8f5edd7f92b0bfe3b6520842488 Restoring classical energy conditions at quantized level
+      [2020-05-18] aa80a795e13b3fc733e30bcf5761 Microscopic Description of the Multiverse
+C-5                  101  "averaged null energy condition"
+      [2026-07-30] arXiv:2607.28738             Obstructions to Traversable Wormholes in Einstein-Dirac Theo
+      [2026-06-01] 10.1140/epjp/s13360-026-0790 Effects of modified Chaplygin-Jacobi gas and modified Chaply
+C-6                    4  Fewster + inequality
+      [2025-03-31] arXiv:2503.24068             A quantum energy inequality for a non-commutative QFT
+      [2022-12-14] arXiv:2212.07377             A quantum energy inequality in the Sine--Gordon model
+C-7                    2  "Ford-Roman"
+      [2026-08-01] arXiv:2608.11817             Quantum Inequalities From the Second Law
+      [2026-02-20] arXiv:2602.18023             Observer-robust energy condition verification for warp drive
+C-8                    1  "sampling function" + "negative energy"
+      [2018-06-03] arXiv:1806.01269             Testing a Quantum Inequality with a Meta-analysis of Data fo
+D-1        CTRL      186  "warp drive"
+      [2026-08-11] arXiv:2608.10800             Radiative Signatures from Warp Drives Traveling Through the 
+      [2026-08-07] arXiv:2608.08213             Exploring particle geodesics in a warp drive spacetime
+D-2                   65  "warp metric"
+      [2026-07-02] arXiv:2607.01777             Scene-Conditioned PINN-GNN for Multipath RF Maps: Cross-Scen
+      [2026-06-03] arXiv:2606.04686             Digital Quantum Reservoir Computing for ATM Time Series Pred
+D-3        CTRL      156  Alcubierre
+      [2026-08-07] arXiv:2608.08213             Exploring particle geodesics in a warp drive spacetime
+      [2026-05-03] arXiv:2605.03653             Novel Realizations of Warp Drive Spacetimes as Solutions of 
+D-4                   22  soliton + "negative energy"
+      [2026-02-12] arXiv:2602.12210             Stress stability criterion of $U(1)$ gauged non-topological 
+      [2025-11-13] 10.1007/s42985-025-00358-7   Blow-up in the 2D cubic Zakharov–Kuznetsov equation in finit
+D-5                   42  "warp bubble"
+      [2026-08-07] arXiv:2608.08213             Exploring particle geodesics in a warp drive spacetime
+      [2026-03-31] 10.61440/jmset.2026.v4.104   Overcoming the Negative Energy Density Requirements in the A
+D-6                   40  "energy conditions" + warp
+      [2026-06-21] arXiv:2606.22531             Steering a warp drive without exotic matter
+      [2026-02-18] arXiv:2602.16495             General formalism, classification, and demystification of th
+D-7                    2  "warp shell"
+      [2026-05-25] arXiv:2605.25417             On the boundary cost of source-consistent warp shells
+      [2017-10-01] 10.1088/1757-899X/245/5/0520 Method for Parametric Shaping Architectural Free Forms Roofe
+D-8                   16  "positive energy" + warp
+      [2026-06-21] arXiv:2606.22531             Steering a warp drive without exotic matter
+      [2026-05-25] arXiv:2605.25417             On the boundary cost of source-consistent warp shells
+D-9                    3  "exotic matter" + soliton
+      [2026-07-17] 10.1142/s0217984926501861    Generalized almost schouten solitons on perfect fluid spacet
+      [2025-05-24] arXiv:2505.20331             Stable soliton dark matter wormhole in non-minimally coupled
+
+wrote data/artifacts/q73/p3-scholar-20260829T220338Z-cal.json

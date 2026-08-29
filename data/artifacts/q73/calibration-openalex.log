@@ -1,0 +1,6 @@
+A-CTRL-1   HTTP 429 -- OpenAlex has blocked this box. Aborting (block is hour-scale, Q-70).
+OPENALEX BLOCKED -> run the fallback lane:
+  python scripts/p3_watch_scholar.py --outdir data/artifacts/q73
+P3 OpenAlex watch: 41 queries, since 2015-01-01
+
+wrote data/artifacts/q73/p3-openalex-20260829T220345Z-cal.json

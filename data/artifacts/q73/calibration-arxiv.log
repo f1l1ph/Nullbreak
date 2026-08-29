@@ -1,0 +1,110 @@
+P3 arXiv watch: 41 queries, spacing 8.0s, rate probe ON (window submittedDate:[202508290000 TO 202608292359])
+A-CTRL-1   CTRL      318  all:iridium
+      newest 2026-08-19 2608.18642v1 IriSig-Spoof: A Real-World Benchmark for Time-Robust Satellite RF Fing
+A-CTRL-2   CTRL      561  all:ellipsometry
+      newest 2026-08-26 2608.25599v1 Optical and magneto-optical interactions in Co-doped CeO$_2$ thin film
+A-CTRL-3   CTRL      302  all:"optical constants"
+      newest 2026-08-10 2608.09003v1 Wafer-scale monolithic integration of Ce:YIG films and magneto-optical
+A-CTRL-4   CTRL       42  all:gold AND all:"dielectric function"
+      newest 2026-01-07 2601.04452v1 Processing-Dependent Near-Field Radiative Heat Transfer at Au/SiC Inte
+A-1                    1  all:iridium AND all:"optical constants"
+      newest 2022-10-11 2210.05369v1 Linear and Nonlinear Optical Properties of Iridium Nanoparticles by At
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-2                    0  all:iridium AND all:"dielectric function"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-3                    0  all:iridium AND all:ellipsometry
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-4                    0  all:iridium AND all:"extreme ultraviolet"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-5                    0  all:"optical constants" AND all:"platinum group"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-6                   22  all:Feibelman AND all:parameters
+      newest 2026-08-19 2608.18856v1 Perturbation theory of mesoscale plasmonic waveguide with an analytica
+           rate12=3  lambda=0.25/mo  expected band 0..4
+A-7                    4  abs:"quantum surface response"
+      newest 2024-09-25 2409.16616v2 Broadband measurement of Feibelman's quantum surface response function
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-CTRL-1   CTRL     5975  all:Casimir
+      newest 2026-08-27 2608.27412v1 Casimir operators of $4D\,, \mathcal{N}=2$ supersymmetry in the harmon
+B-CTRL-2   CTRL    15113  all:"thin film"
+      newest 2026-08-27 2608.27352v1 Nonparametric multiscale modeling of boundary lubrication: hexadecane 
+B-CTRL-3   CTRL     1339  all:"dielectric function"
+      newest 2026-08-21 2608.20715v1 Dielectric Response for Light Dark Matter Direct Detection Beyond the 
+B-1                    4  all:Casimir AND all:"thin film" AND all:"dielectric function"
+      newest 2023-09-15 2309.08240v1 Understanding ice and water film formation on soil particles by combin
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-2                   11  abs:ultrathin AND abs:"dielectric function"
+      newest 2025-12-03 2512.03710v1 Tailoring the morphology of ultrathin bismuth films around percolation
+           rate12=1  lambda=0.083/mo  expected band 0..3
+B-3                    0  all:Casimir AND all:"sub-nanometer"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-4                   31  all:monolayer AND all:"dielectric function" AND all:metal
+      newest 2026-07-06 2607.05371v1 Dielectric function in WSe2
+           rate12=4  lambda=0.333/mo  expected band 0..4
+B-5                    7  all:"electron energy loss" AND all:film AND all:"dielectric function"
+      newest 2024-05-30 2405.19966v1 Influence of deposition parameters on the plasmonic properties of gold
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-6                    1  all:"thin metal film" AND all:percolation AND all:optical
+      newest 2008-08-20 0808.2739v2 Temperature and frequency dependent optical properties of ultra-thin A
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-7                    8  all:Lifshitz AND all:"thin film" AND all:Casimir
+      newest 2023-09-15 2309.08240v1 Understanding ice and water film formation on soil particles by combin
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-8                   12  all:Casimir AND all:adhesion
+      newest 2023-03-04 2303.02292v1 Fluctuation-induced dispersion forces on thin DNA films
+           rate12=0  lambda=0.0/mo  expected band 0..2
+C-CTRL-1   CTRL     3514  all:"energy conditions"
+      newest 2026-08-26 2608.26413v1 Born Geometry, Metaparticles, and an Effective Geometric Realization o
+C-CTRL-2   CTRL      262  all:"negative energy density"
+      newest 2026-08-12 2608.11817v1 Quantum Inequalities from the Second Law
+C-1                   50  all:"quantum energy inequality"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+           rate12=3  lambda=0.25/mo  expected band 0..4
+C-2                   50  all:"quantum energy inequalities"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+           rate12=3  lambda=0.25/mo  expected band 0..4
+C-3                   56  abs:"quantum null energy condition"
+      newest 2026-07-08 2607.07799v1 No off-diagonal quantum focusing for Rényi divergences
+           rate12=5  lambda=0.417/mo  expected band 0..4
+C-4                   14  abs:"quantum interest"
+      newest 2020-05-18 2005.09182v8 Restoring Classical Energy Conditions At Microscopic Level
+           rate12=0  lambda=0.0/mo  expected band 0..2
+C-5                  114  abs:"averaged null energy condition"
+      newest 2026-07-30 2607.28738v1 Obstructions to Traversable Wormholes in Einstein-Dirac Theory
+           rate12=9  lambda=0.75/mo  expected band 0..5
+C-6                   45  all:Fewster AND all:inequality
+      newest 2025-03-31 2503.24068v2 A Quantum Energy Inequality for a Non-commutative QFT
+           rate12=0  lambda=0.0/mo  expected band 0..2
+C-7                    8  all:"Ford-Roman"
+      newest 2026-08-12 2608.11817v1 Quantum Inequalities from the Second Law
+           rate12=2  lambda=0.167/mo  expected band 0..3
+C-8                    3  abs:"sampling function" AND abs:"negative energy"
+      newest 2018-06-03 1806.01269v2 Testing a Quantum Inequality with a Meta-analysis of Data from Squeeze
+           rate12=0  lambda=0.0/mo  expected band 0..2
+D-1        CTRL      120  all:"warp drive"
+      newest 2026-08-11 2608.10800v1 Radiative Signatures from Warp Drives Traveling Through the Earth's At
+D-2                   69  all:"warp metric"
+      newest 2026-07-02 2607.01777v1 Scene-Conditioned PINN-GNN for Multipath RF Maps: Cross-Scene Generati
+           rate12=5  lambda=0.417/mo  expected band 0..4
+D-3        CTRL      153  all:alcubierre
+      newest 2026-08-08 2608.08213v2 Exploring Particle Geodesics in a Warp Drive Spacetime
+D-4                   31  abs:soliton AND abs:"negative energy"
+      newest 2026-02-12 2602.12210v1 Stress stability criterion of $U(1)$ gauged non-topological solitons i
+           rate12=1  lambda=0.083/mo  expected band 0..3
+D-5                   29  abs:"warp bubble"
+      newest 2026-08-08 2608.08213v2 Exploring Particle Geodesics in a Warp Drive Spacetime
+           rate12=4  lambda=0.333/mo  expected band 0..4
+D-6                   77  abs:"energy conditions" AND abs:warp
+      newest 2026-06-21 2606.22531v3 Steering a warp drive without exotic matter
+           rate12=8  lambda=0.667/mo  expected band 0..5
+D-7                    2  all:"warp shell"
+      newest 2026-05-25 2605.25417v2 On the boundary cost of source-consistent warp shells
+           rate12=1  lambda=0.083/mo  expected band 0..3
+D-8                   10  abs:"positive energy" AND abs:warp
+      newest 2026-06-21 2606.22531v3 Steering a warp drive without exotic matter
+           rate12=2  lambda=0.167/mo  expected band 0..3
+D-9                    2  abs:"exotic matter" AND abs:soliton
+      newest 2025-05-24 2505.20331v2 Stable soliton dark matter wormhole in non-minimally coupled $f({\cal 
+           rate12=0  lambda=0.0/mo  expected band 0..2
+
+wrote data/artifacts/q73/p3-arxiv-20260829T221001Z-cal.json

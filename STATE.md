@@ -7,6 +7,76 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-73 P3 STANDING LITERATURE WATCH IS NOW SCRIPTED (2026-08-29, CPU-only, no
+Docker, one live calibration run) — THE MONTHLY SCAN'S SEARCH STEP IS A
+REPRODUCIBLE COUNT-DIFF WITH GREEN CONTROLS THAT CAN FAIL LOUDLY.** Delivered
+as the **scripted-query companion** to the FROZEN `docs/lit-watch-protocol.md`
+(Q-25) — that doc keeps the four scan areas, the CLOSED / REOPENS LEVER /
+MEASUREMENT INPUT rubric and the report format of record; **no frozen doc was
+edited**. New: `docs/p3-literature-watch-protocol.md` (memo),
+`scripts/p3_watch_queries.json` (the single-source query matrix, v1.0: **41
+queries** = 4 areas × 7–8 primary + 2–4 green controls),
+`scripts/p3_watch_common.py` (control validation, expected-band arithmetic,
+baseline diff) and three lanes `scripts/p3_watch_{arxiv,openalex,scholar}.py`.
+Stdlib only, no new dependencies. **The design rule that matters: a green
+control returning 0 marks the whole run `valid:false` and exits non-zero — an
+empty area is then INVALID (broken pipe), never "no hits".** **LIVE
+CALIBRATION 2026-08-29, ~13 min wall-clock for all three lanes** (arXiv 71
+requests at the mandated 8 s spacing / 10.5 min; Scholar 41 / 2.6 min;
+OpenAlex 1 s): **arXiv VALID** (controls `all:iridium` 318, `all:ellipsometry`
+561, `all:"optical constants"` 302, `gold AND "dielectric function"` 42,
+`all:Casimir` 5975, `all:"thin film"` 15113, `all:"dielectric function"` 1339,
+`all:"energy conditions"` 3514, `all:"negative energy density"` 262,
+`"warp drive"` 120, `alcubierre` 153 — all non-zero; the Q-68 anchors were
+2015–2026-windowed, ours are all-time, hence higher, not a discrepancy);
+**Semantic Scholar VALID** (all 8 controls green); **OpenAlex BLOCKED — HTTP
+429 on the FIRST request.** The Q-70 hour-scale block has not cleared, so the
+S2 fallback lane is the **default** on this box, not a contingency; the lane
+aborts immediately with exit 3 rather than sitting in a retry loop.
+**EXPECTED HIT RANGES (the deliverable that needed a live run)** are measured
+arrival rates from trailing-12-month counts, not guesses: **(a) Ir optics
+λ=0.25/mo · (b) thin film 0.42 · (c) QEI 1.83 · (d) soliton 1.75**, with a
+per-query band ⌈λ+2√λ+2⌉ in memo §5.2 that is a *reading trigger*, never a
+finding. **VALIDATION — the scripts reproduce two independently hand-run
+frozen baselines with ZERO drift**: the area-(d) lane returns the Q-45 §5.3
+newest-hit table **9/9 exactly** (2608.10800 · ML noise · 2608.08213 ·
+2602.12210 · 2608.08213 · 2606.22531 · 2605.25417 · 2606.22531 · 2505.20331)
+and area (a) reproduces P3a §1.1 exactly (A-1 = 1 = 2210.05369, A-2/A-3 = 0
+against live controls, `all:ellipsometry` = 561 to the unit). That is what
+licenses using the diffs as the monthly signal. **THREE SURPRISES WORTH THE
+RECORD: (1)** Semantic Scholar has real recall where arXiv has literally none
+— `Casimir AND "sub-nanometer"` 0 vs 2, `iridium AND "dielectric function"` 0
+vs 3 — so areas (a)/(b) are **journal-dominated** and an arXiv-only watch
+would systematically under-see exactly the two areas where our error bars
+live; **(2)** `"thin metal film" AND percolation AND optical` has its newest
+arXiv hit in **2008** — the channel carrying the Q-31 ALD bracket
+(−0.33…−0.52 orders) has essentially no preprint traffic (verified absence,
+controls green); **(3)** the calibration surfaced **8 arXiv items in areas
+(b)/(c) that are not on the repo record**, i.e. the scripted matrix out-recalls
+the 08-25 hand scan in area (c). They are **left UNCLASSIFIED** — classifying
+requires reading them under the frozen rubric — and handed to scan 002 as a
+pre-loaded review list (memo §5.5); triage note only: all seven (c) items are
+QNEC / quantum-focusing / ANEC results, i.e. **null**-smeared bounds, not the
+sharp-time **timelike-worldline** T₀₀ bound whose τ⁻⁴ scaling is the roadmap
+falsifier. Escalation thresholds are tied to the three §9 falsifiers (memo §6):
+(a) a **measured** ε(iξ) ≫ Ir above 100 eV → REOPENS LEVER, file a task; a
+bulk-density Ir ε₂ in 10–25 eV or 5d-metal Feibelman d-parameters →
+MEASUREMENT INPUT against the ±0.1411 P2 band; (b) film ε moving the Q-36
+one-sided-down systematic **> 0.3 orders**, or a sub-5-nm Casimir
+*measurement*; (c) REOPENS LEVER **only** for a τ-power < 4 bound on smeared
+T₀₀ on a **timelike worldline in 4D** (escalate same day) — QNEC/ANEC,
+detector-heat and non-minimal-coupling near-misses are CLOSED-with-a-note;
+(d) frozen Q-45 arms verbatim (Arm B < 20 orders escalate, < 15 same day;
+Eulerian-frame-only verification is directional, not a result). Escalation
+means **file a task**, never edit a frozen verdict. Q-25M now carries a
+one-line pointer to these scripts. Artifacts `data/artifacts/q73/` (two
+baselines, one blocked-lane receipt, three logs, `baseline_pointer.json`);
+diary `2026-08-29-q73-lit-watch-protocol`. **12.6356 / 15.24 UNTOUCHED; no new
+number of record created; no frozen doc edited. F1–F4 clean** (no extraction
+or thrust framing; a τ-power < 4 report is treated as a claim to read
+skeptically and escalate, never as a result; no date attached to any
+capability). Prior header follows:
+
 **Q-72 M-03 PROTOCOL FIX IMPLEMENTED (2026-08-30, CPU-only, no Docker, no
 solver run) — THE 2026-09-06 RE-RUN NOW HAS A ξ RULE MATCHED TO IRIDIUM, A
 GUARD THAT REFUSES A MIS-SAMPLED ROW IN ONE CPU SECOND, AND A FILM

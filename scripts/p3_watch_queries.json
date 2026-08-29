@@ -1,0 +1,120 @@
+{
+ "config_version": "1.0",
+ "created": "2026-08-29",
+ "source_task": "Q-73 (P3 standing literature watch); companion to the frozen docs/lit-watch-protocol.md (Q-25)",
+ "notes": [
+  "One query matrix, three source lanes. A query is skipped by a lane if it has no expression for that lane.",
+  "arXiv counts are ALL-TIME (deltas are the monthly signal). OpenAlex/Scholar are windowed from 2015 (their corpora are century-deep and old work is not the signal).",
+  "OpenAlex expressions are capped at 3 conjuncts (frozen 2026-08-28 method caveat: the boolean parser silently degrades above ~4).",
+  "control=true means GREEN CONTROL: it must return a non-zero count or the whole run is INVALID (broken pipe), not 'no hits'.",
+  "Area d queries D-1..D-9 are the frozen Q-45 §5.3 set, reused verbatim (see data/research/agent_reports/literature_miner/2026-08-27-soliton-landscape-baseline.md)."
+ ],
+ "areas": {
+  "a_ir_optics": {
+   "title": "Ir optical data (bulk-density eps_2 over 10-25 eV; Feibelman d-parameters for 5d metals)",
+   "falsifier": "roadmap §9: a material with eps(i xi) >> Ir above 100 eV",
+   "queries": [
+    {"id": "A-CTRL-1", "control": true, "label": "iridium (broad)",
+     "arxiv": "all:iridium", "openalex": "iridium", "scholar": "iridium"},
+    {"id": "A-CTRL-2", "control": true, "label": "ellipsometry (broad)",
+     "arxiv": "all:ellipsometry", "openalex": "ellipsometry", "scholar": "ellipsometry"},
+    {"id": "A-CTRL-3", "control": true, "label": "optical constants (broad)",
+     "arxiv": "all:\"optical constants\"", "openalex": "\"optical constants\"", "scholar": "\"optical constants\""},
+    {"id": "A-CTRL-4", "control": true, "label": "gold + dielectric function (Q-68 anchor)",
+     "arxiv": "all:gold AND all:\"dielectric function\"", "openalex": "gold AND \"dielectric function\"", "scholar": "gold + \"dielectric function\""},
+    {"id": "A-1", "control": false, "label": "Ir optical constants",
+     "arxiv": "all:iridium AND all:\"optical constants\"", "openalex": "iridium AND \"optical constants\"", "scholar": "iridium + \"optical constants\""},
+    {"id": "A-2", "control": false, "label": "Ir dielectric function",
+     "arxiv": "all:iridium AND all:\"dielectric function\"", "openalex": "iridium AND \"dielectric function\"", "scholar": "iridium + \"dielectric function\""},
+    {"id": "A-3", "control": false, "label": "Ir ellipsometry",
+     "arxiv": "all:iridium AND all:ellipsometry", "openalex": "iridium AND ellipsometry", "scholar": "iridium + ellipsometry"},
+    {"id": "A-4", "control": false, "label": "Ir in the EUV/VUV band (10-25 eV lives here)",
+     "arxiv": "all:iridium AND all:\"extreme ultraviolet\"", "openalex": "iridium AND \"extreme ultraviolet\"", "scholar": "iridium + \"extreme ultraviolet\""},
+    {"id": "A-5", "control": false, "label": "platinum-group optical constants (closure query, OpenAlex O7)",
+     "arxiv": "all:\"optical constants\" AND all:\"platinum group\"", "openalex": "\"optical constants\" AND (\"platinum group\" OR iridium OR osmium)", "scholar": "\"optical constants\" + \"platinum group\""},
+    {"id": "A-6", "control": false, "label": "Feibelman d-parameters",
+     "arxiv": "all:Feibelman AND all:parameters", "openalex": "Feibelman AND parameters", "scholar": "Feibelman + parameters"},
+    {"id": "A-7", "control": false, "label": "quantum surface response (the d-parameter measurement route)",
+     "arxiv": "abs:\"quantum surface response\"", "openalex": "\"quantum surface response\"", "scholar": "\"quantum surface response\""}
+   ]
+  },
+  "b_thinfilm": {
+   "title": "eps(i xi) of 2-4 ML metal films; sub-5-nm Casimir",
+   "falsifier": "roadmap §9 / Q-36: a measured film eps that moves the one-sided-down film systematic by >0.3 orders",
+   "queries": [
+    {"id": "B-CTRL-1", "control": true, "label": "Casimir (broad)",
+     "arxiv": "all:Casimir", "openalex": "Casimir", "scholar": "Casimir"},
+    {"id": "B-CTRL-2", "control": true, "label": "thin film (broad)",
+     "arxiv": "all:\"thin film\"", "openalex": "\"thin film\"", "scholar": "\"thin film\""},
+    {"id": "B-CTRL-3", "control": true, "label": "dielectric function (broad)",
+     "arxiv": "all:\"dielectric function\"", "openalex": "\"dielectric function\"", "scholar": "\"dielectric function\""},
+    {"id": "B-1", "control": false, "label": "Casimir x thin film x dielectric function",
+     "arxiv": "all:Casimir AND all:\"thin film\" AND all:\"dielectric function\"", "openalex": "Casimir AND \"thin film\" AND \"dielectric function\"", "scholar": "Casimir + \"thin film\" + \"dielectric function\""},
+    {"id": "B-2", "control": false, "label": "ultrathin film dielectric function",
+     "arxiv": "abs:ultrathin AND abs:\"dielectric function\"", "openalex": "ultrathin AND \"dielectric function\"", "scholar": "ultrathin + \"dielectric function\""},
+    {"id": "B-3", "control": false, "label": "sub-nanometer Casimir",
+     "arxiv": "all:Casimir AND all:\"sub-nanometer\"", "openalex": "Casimir AND \"sub-nanometer\"", "scholar": "Casimir + \"sub-nanometer\""},
+    {"id": "B-4", "control": false, "label": "monolayer metal dielectric function",
+     "arxiv": "all:monolayer AND all:\"dielectric function\" AND all:metal", "openalex": "monolayer AND \"dielectric function\" AND metal", "scholar": "monolayer + \"dielectric function\" + metal"},
+    {"id": "B-5", "control": false, "label": "EELS film dielectric function (the measurement route for 2-4 ML)",
+     "arxiv": "all:\"electron energy loss\" AND all:film AND all:\"dielectric function\"", "openalex": "\"electron energy loss\" AND film AND \"dielectric function\"", "scholar": "\"electron energy loss\" + film + \"dielectric function\""},
+    {"id": "B-6", "control": false, "label": "thin metal film percolation optics (the ALD density bracket)",
+     "arxiv": "all:\"thin metal film\" AND all:percolation AND all:optical", "openalex": "\"metal film\" AND percolation AND optical", "scholar": "\"metal film\" + percolation + optical"},
+    {"id": "B-7", "control": false, "label": "Lifshitz multilayer/thin-film Casimir",
+     "arxiv": "all:Lifshitz AND all:\"thin film\" AND all:Casimir", "openalex": "Lifshitz AND \"thin film\" AND Casimir", "scholar": "Lifshitz + \"thin film\" + Casimir"},
+    {"id": "B-8", "control": false, "label": "Casimir adhesion / contact at closest approach",
+     "arxiv": "all:Casimir AND all:adhesion", "openalex": "Casimir AND adhesion", "scholar": "Casimir + adhesion"}
+   ]
+  },
+  "c_qei": {
+   "title": "Quantum energy inequalities (anything changing the Ford-Roman tau^-4 scaling)",
+   "falsifier": "roadmap §9: a QEI result changing the tau^-4 scaling",
+   "queries": [
+    {"id": "C-CTRL-1", "control": true, "label": "energy conditions (broad)",
+     "arxiv": "all:\"energy conditions\"", "openalex": "\"energy conditions\"", "scholar": "\"energy conditions\""},
+    {"id": "C-CTRL-2", "control": true, "label": "negative energy density (broad)",
+     "arxiv": "all:\"negative energy density\"", "openalex": "\"negative energy density\"", "scholar": "\"negative energy density\""},
+    {"id": "C-1", "control": false, "label": "quantum energy inequality (singular)",
+     "arxiv": "all:\"quantum energy inequality\"", "openalex": "\"quantum energy inequality\"", "scholar": "\"quantum energy inequality\""},
+    {"id": "C-2", "control": false, "label": "quantum energy inequalities (plural)",
+     "arxiv": "all:\"quantum energy inequalities\"", "openalex": "\"quantum energy inequalities\"", "scholar": "\"quantum energy inequalities\""},
+    {"id": "C-3", "control": false, "label": "quantum null energy condition",
+     "arxiv": "abs:\"quantum null energy condition\"", "openalex": "\"quantum null energy condition\"", "scholar": "\"quantum null energy condition\""},
+    {"id": "C-4", "control": false, "label": "quantum interest (Ford-Roman follow-on)",
+     "arxiv": "abs:\"quantum interest\"", "openalex": "\"quantum interest conjecture\"", "scholar": "\"quantum interest conjecture\""},
+    {"id": "C-5", "control": false, "label": "averaged null energy condition",
+     "arxiv": "abs:\"averaged null energy condition\"", "openalex": "\"averaged null energy condition\"", "scholar": "\"averaged null energy condition\""},
+    {"id": "C-6", "control": false, "label": "Fewster-line QEI work",
+     "arxiv": "all:Fewster AND all:inequality", "openalex": "Fewster AND inequality", "scholar": "Fewster + inequality"},
+    {"id": "C-7", "control": false, "label": "Ford-Roman named bound",
+     "arxiv": "all:\"Ford-Roman\"", "openalex": "\"Ford-Roman\"", "scholar": "\"Ford-Roman\""},
+    {"id": "C-8", "control": false, "label": "sampling function x negative energy (the tau-scaling machinery)",
+     "arxiv": "abs:\"sampling function\" AND abs:\"negative energy\"", "openalex": "\"sampling function\" AND \"negative energy\"", "scholar": "\"sampling function\" + \"negative energy\""}
+   ]
+  },
+  "d_soliton": {
+   "title": "Warp / soliton literature (Q-45 §5.3 frozen query set, verbatim)",
+   "falsifier": "roadmap §9: a T2 family within ~12 orders of the N8 supply floor at its own tau (Q-45 §2.3 arms A/B/C)",
+   "queries": [
+    {"id": "D-1", "control": true, "label": "warp drive (broad; doubles as this area's green control)",
+     "arxiv": "all:\"warp drive\"", "openalex": "\"warp drive\"", "scholar": "\"warp drive\""},
+    {"id": "D-2", "control": false, "label": "warp metric (Q-45 note: ML/Ricci-soliton noise only, never a physics hit)",
+     "arxiv": "all:\"warp metric\"", "openalex": "\"warp metric\"", "scholar": "\"warp metric\""},
+    {"id": "D-3", "control": true, "label": "Alcubierre (broad; doubles as green control)",
+     "arxiv": "all:alcubierre", "openalex": "Alcubierre", "scholar": "Alcubierre"},
+    {"id": "D-4", "control": false, "label": "soliton x negative energy",
+     "arxiv": "abs:soliton AND abs:\"negative energy\"", "openalex": "soliton AND \"negative energy\"", "scholar": "soliton + \"negative energy\""},
+    {"id": "D-5", "control": false, "label": "warp bubble",
+     "arxiv": "abs:\"warp bubble\"", "openalex": "\"warp bubble\"", "scholar": "\"warp bubble\""},
+    {"id": "D-6", "control": false, "label": "energy conditions x warp",
+     "arxiv": "abs:\"energy conditions\" AND abs:warp", "openalex": "\"energy conditions\" AND warp", "scholar": "\"energy conditions\" + warp"},
+    {"id": "D-7", "control": false, "label": "warp shell (Bobrick-Martire line)",
+     "arxiv": "all:\"warp shell\"", "openalex": "\"warp shell\"", "scholar": "\"warp shell\""},
+    {"id": "D-8", "control": false, "label": "positive energy x warp",
+     "arxiv": "abs:\"positive energy\" AND abs:warp", "openalex": "\"positive energy\" AND warp", "scholar": "\"positive energy\" + warp"},
+    {"id": "D-9", "control": false, "label": "exotic matter x soliton",
+     "arxiv": "abs:\"exotic matter\" AND abs:soliton", "openalex": "\"exotic matter\" AND soliton", "scholar": "\"exotic matter\" + soliton"}
+   ]
+  }
+ }
+}
