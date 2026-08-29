@@ -1,0 +1,322 @@
+{
+ "generated_by": "scripts/t2_p1_test2_demand_ceiling.py",
+ "constants": {
+  "hbar": 1.054571817e-34,
+  "c": 299792458.0,
+  "G": 6.6743e-11,
+  "A_qi": 3.717796232968147e-62,
+  "v": 0.1,
+  "u_star_Jm3": 14559003.0,
+  "u_buildable_Jm3": 36144.0,
+  "ship_target_density_Jm3": 6.2912862511577235e+19,
+  "supply_floor_orders_below_ship": 12.635607810345274,
+  "nec_supply_pair_07nm_Jm3": 120970000.0,
+  "delta_max_self_consistent_m": 1.579412529134407e-36
+ },
+ "families": [
+  {
+   "name": "lentz_smoothed champion",
+   "rho_req": 2.2104761005853565e+40,
+   "rho_src": "data/t2_search/td_s3_candidate.json champ_static.t00_min",
+   "rho_measured": true,
+   "nec": 5.9900755067691184e+41,
+   "nec_src": "same file, champ_static.nec_min",
+   "delta_m": 0.424,
+   "delta_src": "Gaussian smoothing width smoothS (qi-analysis 1.4)",
+   "grid": "Ns=25, dx=1.25 m",
+   "tau0_s": 1.4143117636401647e-08,
+   "ceilings": {
+    "fpo": 7.526446644859609e-29,
+    "nom": 9.291909438098282e-31,
+    "strict": 1.1471493133454668e-32
+   },
+   "taus_s": {
+    "fpo": 4.714372545467215e-09,
+    "nom": 1.4143117636401647e-08,
+    "strict": 4.242935290920494e-08
+   },
+   "orders_above_ceiling": {
+    "fpo": 68.46789583646957,
+    "nom": 70.37638085534822,
+    "strict": 72.28486587422687
+   },
+   "gamma_rho_floor": 33.181354188200196,
+   "gamma_rho_buildable": 35.78644961014875,
+   "compliance_wall_m": 1.0796193076114817e-18,
+   "wall_too_thick_x": 3.927310275119526e+17,
+   "orders_nec_above_nec_supply": 33.69475461619304,
+   "nec_over_t00": 27.09857620800734
+  },
+  {
+   "name": "gen_alcubierre best",
+   "rho_req": 2.201e+39,
+   "rho_src": "docs/qi-analysis.md 1.4 authorized container eval (Ns=25, Nt=1 static); no JSON on disk",
+   "rho_measured": true,
+   "nec": 8.128e+40,
+   "nec_src": "evals.jsonl nec_min (qi-analysis 1.4)",
+   "delta_m": 4.197,
+   "delta_src": "tanh full width 4/sigma, sigma=0.953 /m",
+   "grid": "Ns=25, dx=1.25 m",
+   "tau0_s": 1.3999685075466442e-07,
+   "ceilings": {
+    "fpo": 7.839665572565085e-33,
+    "nom": 9.678599472302574e-35,
+    "strict": 1.1948888237410586e-36
+   },
+   "taus_s": {
+    "fpo": 4.666561691822147e-08,
+    "nom": 1.3999685075466442e-07,
+    "strict": 4.1999055226399326e-07
+   },
+   "orders_above_ceiling": {
+    "fpo": 71.44832250577291,
+    "nom": 73.35680752465156,
+    "strict": 75.26529254353021
+   },
+   "gamma_rho_floor": 32.17948840702851,
+   "gamma_rho_buildable": 34.78458382897706,
+   "compliance_wall_m": 1.9219278854568827e-18,
+   "wall_too_thick_x": 2.1837447865544054e+18,
+   "orders_nec_above_nec_supply": 32.82730601429173,
+   "nec_over_t00": 36.92866878691503
+  },
+  {
+   "name": "gen_alcubierre util-opt",
+   "rho_req": 2.4451446640082563e+39,
+   "rho_src": "data/t2_search/qi_winners_eval.json gen_alcubierre_utilopt.33.t00_min",
+   "rho_measured": true,
+   "nec": null,
+   "nec_src": "not logged for this optimum",
+   "delta_m": 4.197,
+   "delta_src": "[est] family-class value (same tanh wall as the row above)",
+   "grid": "Ns=33, dx=0.9375 m",
+   "tau0_s": 1.3999685075466442e-07,
+   "ceilings": {
+    "fpo": 7.839665572565085e-33,
+    "nom": 9.678599472302574e-35,
+    "strict": 1.1948888237410586e-36
+   },
+   "taus_s": {
+    "fpo": 4.666561691822147e-08,
+    "nom": 1.3999685075466442e-07,
+    "strict": 4.1999055226399326e-07
+   },
+   "orders_above_ceiling": {
+    "fpo": 71.4940070219438,
+    "nom": 73.40249204082245,
+    "strict": 75.3109770597011
+   },
+   "gamma_rho_floor": 32.2251729231994,
+   "gamma_rho_buildable": 34.83026834514795,
+   "compliance_wall_m": 1.872043598893324e-18,
+   "wall_too_thick_x": 2.241934964805892e+18,
+   "orders_nec_above_nec_supply": null,
+   "nec_over_t00": null
+  },
+  {
+   "name": "warp_shell_tov best",
+   "rho_req": 1.4628335123235273e+39,
+   "rho_src": "data/t2_search/qi_winners_eval.json warp_shell_tov.33.t00_min",
+   "rho_measured": true,
+   "nec": 8.845397803311118e+40,
+   "nec_src": "same file, warp_shell_tov.33.nec_min",
+   "delta_m": 5.386,
+   "delta_src": "Rthick of the util30-seed4 optimum",
+   "grid": "Ns=33, dx=0.9375 m",
+   "tau0_s": 1.796576216737247e-07,
+   "ceilings": {
+    "fpo": 2.8906001263409183e-33,
+    "nom": 3.5686421312850854e-35,
+    "strict": 4.405731026277882e-37
+   },
+   "taus_s": {
+    "fpo": 5.988587389124157e-08,
+    "nom": 1.796576216737247e-07,
+    "strict": 5.389728650211741e-07
+   },
+   "orders_above_ceiling": {
+    "fpo": 71.70420688378816,
+    "nom": 73.61269190266681,
+    "strict": 75.52117692154546
+   },
+   "gamma_rho_floor": 32.00206326558776,
+   "gamma_rho_buildable": 34.607158687536305,
+   "compliance_wall_m": 2.1285966455342326e-18,
+   "wall_too_thick_x": 2.530305594204405e+18,
+   "orders_nec_above_nec_supply": 32.86403968852505,
+   "nec_over_t00": 60.46756332004805
+  },
+  {
+   "name": "warp_shell_poly eos-floor",
+   "rho_req": 3.0618708376657736e+41,
+   "rho_src": "data/t2_search/poly_gamma_rsf/tiebreak_ns33.json Gamma=1.7 rsf=0.88 t00_min  [ON DISK -- replaces the Q-18 [est] 6.03e38]",
+   "rho_measured": true,
+   "nec": 5.09846376684944e+40,
+   "nec_src": "same row, nec_min (Ns=33; Q-18 quoted the Ns=21 -3.669e40)",
+   "delta_m": 5.0,
+   "delta_src": "Rthick = 5.0 m (R1 = 6 m)",
+   "grid": "Ns=33, dx=0.9375 m",
+   "tau0_s": 1.6678204759907602e-07,
+   "ceilings": {
+    "fpo": 3.892005060527947e-33,
+    "nom": 4.804944519170306e-35,
+    "strict": 5.932030270580626e-37
+   },
+   "taus_s": {
+    "fpo": 5.5594015866358675e-08,
+    "nom": 1.6678204759907602e-07,
+    "strict": 5.00346142797228e-07
+   },
+   "orders_above_ceiling": {
+    "fpo": 73.89581347013474,
+    "nom": 75.80429848901339,
+    "strict": 77.71278350789204
+   },
+   "gamma_rho_floor": 34.322855230892216,
+   "gamma_rho_buildable": 36.92795065284077,
+   "compliance_wall_m": 5.596227767987481e-19,
+   "wall_too_thick_x": 8.93458988321003e+18,
+   "orders_nec_above_nec_supply": 32.62476165660968,
+   "nec_over_t00": 0.166514658428122
+  },
+  {
+   "name": "warp_shell const-density D3",
+   "rho_req": 1.5580253772186046e+41,
+   "rho_src": "data/t2_search/compactness_sweep.json rsf=0.88 t00_min [ON DISK -- replaces the Q-18 [est] 1.02e39]",
+   "rho_measured": true,
+   "nec": 6.320869894715123e+40,
+   "nec_src": "same row, nec_min (Q-18 quoted the -6.2e40 extrapolated saturation floor)",
+   "delta_m": 5.0,
+   "delta_src": "Rthick = 5.0 m (R1 = 6 m)",
+   "grid": "Ns=21, dx=1.5 m",
+   "tau0_s": 1.6678204759907602e-07,
+   "ceilings": {
+    "fpo": 3.892005060527947e-33,
+    "nom": 4.804944519170306e-35,
+    "strict": 5.932030270580626e-37
+   },
+   "taus_s": {
+    "fpo": 5.5594015866358675e-08,
+    "nom": 1.6678204759907602e-07,
+    "strict": 5.00346142797228e-07
+   },
+   "orders_above_ceiling": {
+    "fpo": 73.60240113092858,
+    "nom": 75.51088614980723,
+    "strict": 77.41937116868588
+   },
+   "gamma_rho_floor": 34.02944289168607,
+   "gamma_rho_buildable": 36.634538313634614,
+   "compliance_wall_m": 6.625954768521367e-19,
+   "wall_too_thick_x": 7.546082300099656e+18,
+   "orders_nec_above_nec_supply": 32.71809917049458,
+   "nec_over_t00": 0.4056974929380916
+  }
+ ],
+ "q18_ledger_for_audit": {
+  "lentz_smoothed champion": [
+   2.2105e+40,
+   5.99e+41,
+   0.424
+  ],
+  "gen_alcubierre best": [
+   2.201e+39,
+   8.128e+40,
+   4.2
+  ],
+  "gen_alcubierre util-opt": [
+   2.4451e+39,
+   null,
+   4.2
+  ],
+  "warp_shell_tov best": [
+   1.4628e+39,
+   8.898e+40,
+   5.386
+  ],
+  "warp_shell_poly eos-floor": [
+   6.03e+38,
+   3.669e+40,
+   5.0
+  ],
+  "warp_shell const-density D3": [
+   1.02e+39,
+   6.2e+40,
+   5.0
+  ]
+ },
+ "robustness_floor": [
+  {
+   "abs_t00_min_Jm3": 3.656040593073056e+38,
+   "file": "data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json",
+   "json_path": "/tests/A_direct_positional/rows[2]",
+   "gamma_rho": 31.399879373541815
+  },
+  {
+   "abs_t00_min_Jm3": 3.656040593073056e+38,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/gen_alcubierre/25",
+   "gamma_rho": 31.399879373541815
+  },
+  {
+   "abs_t00_min_Jm3": 4.110810275172069e+38,
+   "file": "data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json",
+   "json_path": "/tests/A_direct_positional/rows[3]",
+   "gamma_rho": 31.45079579787258
+  },
+  {
+   "abs_t00_min_Jm3": 4.110810275172069e+38,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/gen_alcubierre/33",
+   "gamma_rho": 31.45079579787258
+  },
+  {
+   "abs_t00_min_Jm3": 1.3687248227063962e+39,
+   "file": "data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json",
+   "json_path": "/tests/A_direct_positional/rows[0]",
+   "gamma_rho": 31.973184508012597
+  },
+  {
+   "abs_t00_min_Jm3": 1.3687248227063962e+39,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/warp_shell_tov/25",
+   "gamma_rho": 31.973184508012597
+  },
+  {
+   "abs_t00_min_Jm3": 1.4628335123235273e+39,
+   "file": "data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json",
+   "json_path": "/tests/A_direct_positional/rows[1]",
+   "gamma_rho": 32.00206326558776
+  },
+  {
+   "abs_t00_min_Jm3": 1.4628335123235273e+39,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/warp_shell_tov/33",
+   "gamma_rho": 32.00206326558776
+  },
+  {
+   "abs_t00_min_Jm3": 2.1992931444249418e+39,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/gen_alcubierre_utilopt/25",
+   "gamma_rho": 32.17915148493241
+  },
+  {
+   "abs_t00_min_Jm3": 2.4451446640082563e+39,
+   "file": "data/t2_search/qi_winners_eval.json",
+   "json_path": "/gen_alcubierre_utilopt/33",
+   "gamma_rho": 32.2251729231994
+  },
+  {
+   "abs_t00_min_Jm3": 5.834215289246558e+39,
+   "file": "data/t2_search/compactness_sweep.json",
+   "json_path": "[0]",
+   "gamma_rho": 32.602850815521876
+  },
+  {
+   "abs_t00_min_Jm3": 1.0656260431620235e+40,
+   "file": "data/t2_search/boundary/poly_mshell_ext/nec_boundary_vs_bulk.json",
+   "json_path": "/tests/B_participation_volume/rows[9]",
+   "gamma_rho": 32.86447319028726
+  }
+ ]
+}

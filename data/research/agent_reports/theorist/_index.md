@@ -48,6 +48,22 @@ be added here by their author with a one-line verdict.
   binds, not O1 trace**. Script `scripts/t1_p1_n8_shape.py` (6 gate groups);
   artifact `data/artifacts/p1/tmunu_n8_shape.json`.
 
+- `2026-09-10-p1-test2-demand-ceiling.md` — **P1 Test 2**: demand triples
+  (ρ_req, τ = Δ/vc, Δ) for every on-disk T2 family vs the Ford–Roman ceiling
+  A/τ⁴ (A from `qi-analysis.md` §1.2) and vs the N8 supply floor u\*.
+  **Pre-registered verdict FIRES on both disjuncts for all six families:
+  70.4–75.8 orders above their own ceiling at their own τ₀ (bar ≥30) and
+  Γ_ρ = 32.00–34.32 above u\* (bar ≥15); nearest margin +17.0.** Correction:
+  the two Q-18 `[est]` rows (poly, const-D3) have **measured `t00_min` on
+  disk** — using it moves them **+2.706 / +2.184 orders, upward in demand**;
+  the transferred |T₀₀|/|NEC| ratio is not a constant (0.058→2.465 across the
+  D3 compactness sweep, 0.0135–6.01 repo-wide). No positive-energy-soliton
+  row exists on disk (ρ_req = 0 is not representable); Natário and
+  modified_time excluded for lack of a logged T₀₀. Also flags that
+  **12.64 = log₁₀(700c²/u\*) is a supply-vs-ship-target number, not a
+  demand/supply ratio**. Script `scripts/t2_p1_test2_demand_ceiling.py`
+  (13 gates); artifact `data/artifacts/p1/demand_ceiling_test2.json`.
+
 Earlier reports (not yet summarised here):
 `2026-08-06`…`2026-08-27` Ir promotion / N3 nonlocal / N4 interdigitated /
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /
