@@ -3026,4 +3026,63 @@ reasons, all now written down. No solver time spent."*
   (dispatcher-specified filename, work done 2026-08-29). Fast suite 109 passed.
   12.64 / 15.24 UNTOUCHED. F1–F4 clean (static T = 0; no QI claim anywhere).
 
-Last updated: 2026-08-29 by Physicist (Q-67 M-03 diagnostics — ξ-quadrature verdict)
+## 2026-08-29 — Q-68 cryogenic ε audit: GATE FIRES, cooling is cost-only (Physicist, CPU-only)
+- Question: do low-temperature (T < 50 K) optical constants of **Ir (the metal),
+  Au, Nb, Ta, V** deepen the 0.7 nm Lifshitz floor? Pre-registered gate
+  **+0.05 orders**.
+- **VERDICT: GATE FIRES.** Max *physical* enhancement at 0.7 nm is
+  **+3.700e-03 orders** (Au: γ → 0 plus thermally-contracted ω_p); Ir
+  **+1.861e-03**. Even a deliberately 5×-exaggerated lattice contraction only
+  reaches +2.108e-02. **Cryogenic operation is COST-ONLY** — it buys noise
+  floor, cleanliness and drift margin, not energy density.
+- **Why it is structural, not a material accident**: the γ → 0 limit of the
+  Drude ε(iξ) IS the T = 0 two-fluid/plasma superconductor
+  (ε = ε_core + ω_p²/ξ², verified to 1e-13). So |E(γ=0)|/|E(γ=γ₀)| =
+  **+0.0016 orders** is a strict CEILING on scattering freeze-out *and*
+  superconducting condensation for any Drude metal — no Nb/Ta/V ε model
+  required. Above that, a model-free PEC/vacuum bracket below the real BCS
+  gaps gives **±1.1e-04 (Nb) to ±4.0e-04 (NbTiN) orders**. Reason in one line:
+  at 0.7 nm the integrand lives at ξ ~ c/2s = 2.1e17 rad/s, which is 10⁵–10⁶
+  above every cryogenic energy scale (γ, Δ_BCS).
+- **The Matsubara channel was priced too** (the other way T enters Lifshitz):
+  300 K → 4 K moves |E| by **~1e-6 orders**, reproducing the 2026-08-26
+  finite-temperature result including its material-dependent sign flip.
+- **Literature (2010–2026, arXiv + OpenAlex + Unpaywall + WebSearch; ADS 401,
+  no token — 2nd time of asking)**: `iridium AND ellipsometry` = **0**,
+  `iridium AND "low temperature" AND optical` = **0**, `gold AND ellipsometry
+  AND cryogenic` = **0**, `tantalum AND "optical constants"` = **0**,
+  `vanadium AND "dielectric function" AND superconduct*` = **0** — all with
+  green controls (`iridium` 304, `cryogenic` 4975, `Casimir` 3797). **No
+  T < 50 K ε exists for Ir, Nb, Ta or V in any modality.** The only 4.2 K
+  dataset for any Q-68 material is **Weaver et al. 1981** (Au, 0.1–4 eV),
+  pre-window and identified as cryogenic only by Olmon 2012.
+- **Externally confirmed by the experiments**: Bimonte PRA 99, 052507 (2019)
+  gives ΔP/|P| = 8e-5 across the SC transition of a Au–NbTiN cavity at 100 nm;
+  Norte PRL 121, 030405 (2018) measured a **null**; the largest signal anywhere
+  (arXiv:2504.10579, 2025, NbTiN at 190 nm) is ~1e-3 fractional ≈ 5e-4 orders.
+- **Side finding (provenance)**: `data/materials/au/ordal-1987-au.txt` is partly
+  a transcription of Weaver's **4.2 K** data with the temperature stripped
+  (Olmon 2012 fn. 18). Harmless today — `t1_au_eps_ixi.py` uses Ordal only in
+  gate V1, never in a spine — but flagged for any future promotion.
+- **Dispositions**: Ir cryogenic ε **CLOSED by physics** (not a data-watch);
+  Nb/Ta/V **not** added to the palette on cryogenic grounds; no SCUFF run made
+  or warranted; **12.64 / 15.24 UNTOUCHED**; no frozen doc edited.
+- MIKE relay (one line): "We asked whether running the device cold makes the
+  effect stronger. It does not — at most four thousandths of one order of
+  magnitude, against a gap of thirty. Cooling is worth paying for as
+  engineering (quieter, cleaner, more stable) but it is not a physics lever,
+  and we can now prove that without needing data nobody has measured."
+- Script `scripts/t1_q68_cryogenic_eps.py --check` (12 gates PASS ~2 s),
+  `--all` ~5 min; lit scripts `scripts/q68_lit_{arxiv,openalex}.py`; artifacts
+  `data/artifacts/q68/`; report
+  `data/research/agent_reports/theorist/2026-08-29-q68-cryogenic-ir.md`.
+  F1–F4 clean (static T = 0 Lifshitz; no cycle, no cooling loop, no QI claim;
+  F3 exercised as gate P7).
+- **Tooling lessons (cost the audit two full re-runs)**: (1) arXiv API
+  `max_results=0` returns **HTTP 500**, and retrying earns an **HTTP 429 IP
+  block** — use `max_results=1` and ≥8 s spacing; a 500 is NOT a zero.
+  (2) OpenAlex `search=` is relevance-fuzzy, **not boolean** — `iridium AND
+  "optical constants"` gives 446 fuzzy vs 11 with
+  `filter=title_and_abstract.search:`. Always use the filter form.
+
+Last updated: 2026-08-29 by Physicist (Q-68 cryogenic ε — gate fires, cost-only)

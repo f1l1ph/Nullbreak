@@ -81,6 +81,28 @@ be added here by their author with a one-line verdict.
   (0.131 wide), record 12.636 inside. Script `scripts/t1_q67_m03_diag.py`
   (8 pins); artifacts `data/artifacts/m03/q67_*`.
 
+- `2026-08-29-q68-cryogenic-ir.md` — **Q-68**: do low-temperature (T < 50 K)
+  optical constants of Ir/Au/Nb/Ta/V deepen the 0.7 nm Lifshitz floor?
+  **GATE FIRES — cryogenic operation is COST-ONLY.** Max *physical*
+  enhancement **+3.700e-03 orders** (Au, γ → 0 plus contracted ω_p); Ir
+  +1.861e-03; gate was +0.05. Structural reason: **the γ → 0 limit of the
+  Drude ε(iξ) IS the T = 0 two-fluid/plasma superconductor**, so
+  |E(γ=0)|/|E(γ=γ₀)| = **+0.0016 orders** is a strict ceiling on scattering
+  freeze-out *and* condensation for any Drude metal — no Nb/Ta/V ε model
+  needed. A model-free PEC/vacuum bracket below the real BCS gaps gives
+  ±1.1e-04 (Nb) to ±4.0e-04 (NbTiN) orders. Matsubara channel priced too:
+  300 K → 4 K moves |E| by ~1e-6 orders. **Literature: no T < 50 K ε exists
+  for Ir, Nb, Ta or V in any modality** (arXiv `iridium AND ellipsometry` = 0,
+  `gold AND ellipsometry AND cryogenic` = 0, controls green); the only 4.2 K
+  dataset for any Q-68 material is **Weaver 1981** (Au, 0.1–4 eV, pre-window).
+  Confirmed externally by Bimonte PRA 99, 052507 (ΔP/|P| = 8e-5 at 100 nm)
+  and the Norte 2018 null result. **Side finding:**
+  `data/materials/au/ordal-1987-au.txt` is partly a transcription of Weaver's
+  4.2 K data with the temperature stripped (Olmon 2012 fn. 18) — harmless
+  today (Ordal is used only in gate V1, never in a spine), flagged for any
+  future promotion. Script `scripts/t1_q68_cryogenic_eps.py` (12 gates);
+  artifacts `data/artifacts/q68/`.
+
 Earlier reports (not yet summarised here):
 `2026-08-06`…`2026-08-27` Ir promotion / N3 nonlocal / N4 interdigitated /
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /
