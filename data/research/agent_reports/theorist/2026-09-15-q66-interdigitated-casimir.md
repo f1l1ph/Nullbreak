@@ -235,20 +235,231 @@ artifact's `src` field.
 
 ## 3. Results
 
-*(pending — fine-mesh comb in flight)*
+All rows: `nullbreak/scuffem:latest`, one container at a time, `--rm`.
+Energies are per unit **footprint** (cell area Λ_x Λ_y = 1.96 nm²).
+
+| row | panels | unknowns | E/A_footprint (J/m²) | wall (s) | panel-int. warn |
+|---|---|---|---|---|---|
+| `flat_ir_0p7_coarse` (panel 0.70 nm) | 16 | 48 | **−2.716032e−02** | 158.2 | 0 |
+| `flat_ir_0p7` (panel 0.35 nm) | 64 | 192 | **−1.839667e−02** | 945.3 | 0 |
+| `flat_pec_0p7` (panel 0.35 nm) | 64 | 96 | **−1.368375e+00** | 638.0 | 0 |
+| `comb_d21_coarse` (panel 0.70 nm) | 48 | 144 | **−4.153330e−02** | 2284.0 | 23 |
+| `comb_d21` (panel 0.35 nm) | 192 | 576 | **−2.647917e−02** | 13199.0 | 135 |
+
+Container wall time for the measured set: **17 224 s ≈ 4.8 h** (peak RSS
+< 50 MB — this is a table-construction-bound problem, not a memory-bound
+one). ξ-tail fractions 7e−06 … 5e−05 (G3-class check: the ξ grid is not
+truncating the integral).
+
+### 3.1 The headline ratio
+
+Local additivity for this comb predicts **2.0165 × the flat pair per unit
+footprint** (§2.4). Measured:
+
+| mesh | E_comb / E_flat | E_localadd / E_flat | **X** | **gain = log10 X** | verdict |
+|---|---|---|---|---|---|
+| panel 0.70 nm | 1.5292 | 2.0165 | **0.7583** | **−0.1201** | null |
+| panel 0.35 nm | 1.4393 | 2.0165 | **0.7138** | **−0.1464** | null |
+
+**Mesh drift on the observable that carries the verdict: X changes by
+6.2 % between the two meshes** (0.7583 → 0.7138), against a verdict margin
+of 0.196 orders. The absolute flat energy moves by −32 % over the same
+refinement (§6.2) — the ratio is 5× more stable than either number in it,
+which is the whole reason the protocol was built as a ratio.
+
+### 3.2 The same result in the record's currency
+
+Volumetric density, all from the same machinery: `u_comb = |E_comb per
+footprint| / z_repeat` with z_repeat = H + 2t\* = 4.5406 nm (the comb pair
+plus a record-thin Ir backing on each side — generous), versus
+`u_planar = |E_flat| · φ_film / (t\* + s)`:
+
+| φ_film convention | u_comb / u_planar | orders |
+|---|---|---|
+| record 0.6808 (isolated Ir(t\*) film pair, Q-34 §3.2) | 0.5682 | **−0.2455** |
+| stack 0.7295 (infinite Ir(t\*)/vac alternation) | 0.5303 | −0.2755 |
+
+**The interdigitated comb is a quarter of an order WORSE per unit volume
+than the planar stack it was supposed to beat**, and the decomposition is
+exactly the one Q-34 §3.1 predicted from stereology:
+
+| channel | comb | planar record | ratio |
+|---|---|---|---|
+| energy per unit facing area at 0.7 nm | 1.3240e−02 J/m² | 1.2524e−02 J/m² | **1.057** |
+| facing area per unit volume Σ | 0.4405 nm⁻¹ | 0.8195 nm⁻¹ | **0.5375** |
+| product (volumetric density) | — | — | **0.568** |
+
+So the comb **wins +5.7 % on per-facet energy** — its 0.7 nm teeth are
+thicker, hence less translucent, than the record's optimal t\* = 0.52 nm
+film — and **loses 46 % on packing**, because a self-supporting finger is a
+*lateral* feature while a film is a *vertical* one. Q-34 wrote that
+sentence from a stereological bound; this is the measurement.
 
 ## 4. Verdict
 
-*(pending)*
+**Pre-registered falsifier: "no gain > +0.05 orders closes this formal
+void." It fires, on every reference, with margin.**
 
-## 5. Why (cancellation vs geometric suppression)
+| reference | measured gain | gate | fired? |
+|---|---|---|---|
+| bulk-opaque local additivity (the brief's flat-pair-at-same-gap) | **−0.1464** | +0.05 | no |
+| translucency-corrected local additivity (= Q-34's `X_beyond`) | **−0.0784** | +0.05 | no |
+| the record's volumetric floor (12.6356 planar) | **−0.2455** | +0.05 | no |
 
-*(pending)*
+To clear the gate the comb would have had to deliver **X ≥ 1.122**; it
+delivered **0.714**, i.e. it would need to be **57 % stronger**.
+
+**Q-34's granted allowance is measured to be wrong in the unfavourable
+direction.** Q-34 granted `X_beyond = 1.15` (+0.061 orders) and called the
+realizable interlocking ceiling +0.061. The like-for-like measured value is
+**0.835 (−0.078 orders)** — over-generous by a factor 1.38, i.e. **0.139
+orders**. The void's worth is not merely capped below the escalation bar;
+**it is negative**. Both Q-34 closure branches (prediction < +0.3 orders;
+unmeshable at the brief's scale) are now joined by a third: *measured, at
+the one scale where the effect could be large, the topology loses.*
+
+**The N4 §2b interdigitated void is physics-closed, not merely
+computationally infeasible.** That is the pre-registered wording and it is
+what the data support. `12.6356` and `15.2407` are untouched — nothing here
+moves the floor; it removes the last reason to think the floor could be
+beaten by rearranging matter rather than by changing its optics.
+
+## 5. Why: geometric suppression, not cancellation
+
+The brief asks which. **It is suppression, and cancellation is excluded on
+principle, not just empirically.**
+
+* **Cancellation is not available.** At imaginary frequency the A–B
+  interaction is `E = (ħ/2π)∫dξ ∫_BZ d²k log det(1 − 𝕄_A 𝕄_B)`, and for
+  two passive dispersive bodies every eigenvalue of the round-trip
+  operator is real and in [0,1). Each mode contributes a log of a number
+  ≤ 1, i.e. a **strictly non-positive** contribution. There is no phase,
+  no interference channel, and therefore no facing pair whose contribution
+  can subtract from another's. A geometry can only fail to *collect* the
+  additive estimate; it cannot cancel against it. (This is also why every
+  row here is negative and monotone.)
+* **Channel 1 — planar wall translucency: −0.0681 orders (46.5 % of the
+  shortfall).** Deep inside the interlock, along x, the structure reads
+  `… Ir(0.7) | vac(0.7) | Ir(0.7) | vac(0.7) …`. **That is the N8 planar
+  multilayer stack rotated 90°.** A sidewall pair therefore does *not* see
+  two half-spaces; it sees one gap of an alternating stack, worth
+  `φ_slot = 0.8050` of the bulk pair (computed by TMM on the model of
+  record; the same helper reproduces the frozen record's
+  φ_film(t\*) = 0.6808 as 0.6784, pin P18). Granting bulk opacity to
+  0.7 nm walls — which Q-34 §3.2 flagged as "a strict gift" — is worth
+  0.85497 of the whole additive estimate. **This channel is not topology
+  at all; it is planar physics the N8 record already charges itself.**
+* **Channel 2 — edge/fringe deficit: −0.0784 orders (53.5 %), and this is
+  the topology-specific part.** After translucency is charged, the comb
+  still delivers only **0.835** of local additivity. Every facing patch in
+  this structure is 0.7–2.1 nm wide, i.e. **1–3 gap widths**; none of them
+  is in the plane-parallel limit. The leading correction to PFA for a
+  facing patch of transverse extent L at gap s is negative and O(s/L)
+  (field lines spread at the patch edge, so the outermost ~s of every
+  facet is worth less than the interior). With L/s = 1 at the tooth tips
+  and L/s = 3 on the sidewalls, a 17 % deficit is precisely the expected
+  size. **The only new thing an interdigitated topology brings at this
+  scale is edges, and edges cost energy — they do not deliver it.**
+* **Why no parameter choice rescues it.** The deficit is a *boundary*
+  effect: X → 1 from below as every feature grows large compared with s
+  (the PFA limit, which is exactly the brief's 1 µm-period regime, §1.3),
+  and X < 1 whenever features are comparable to s. The family's supremum
+  is therefore **1, approached from below** — while the hypothesis needs
+  X > 1.122. This is a family-wide statement about the sign of the leading
+  correction plus a measurement at the point where it is largest; it is
+  not a proof, and §6.1 says so.
 
 ## 6. Known limits
 
-*(pending)*
+1. **One geometry, not a sweep.** w = s = g_t = 0.7 nm, d_ov = 3s, one
+   offset (half-period, the maximal-interlock choice). The gate is missed
+   by 0.20 orders, and §5's sign argument covers the family, but no
+   parameter scan was run — the brief's sweep branch was gated on a gain
+   and no gain exists. The one extra axis that would sharpen §5 is a
+   depth trend (d_ov = 0.7 vs 2.1) giving the *marginal* sidewall
+   efficiency, which separates "the tips are bad" from "the whole slot is
+   bad"; it is implemented (`comb_d07`, `comb_d07_coarse`,
+   `marginal_sidewall_*` in the analysis) and costs ~0.6 h (coarse) or
+   ~1.9 h (fine) of container time. Not run inside this task's budget.
+2. **SCUFF's dielectric absolute number is NOT mesh-converged at 0.7 nm,
+   and this is a finding in its own right (hand it to Q-67).** The flat Ir
+   pair moves −32 % under one mesh halving (−2.716e−02 at panel = gap →
+   −1.840e−02 at panel = gap/2), i.e. **away** from the TMM reference
+   −2.7775e−02, ending at 0.662 of it. Meanwhile the **PEC** flat at the
+   same panel size is +8.3 % of the *exact* analytic answer, and M-03's PEC
+   at a square cell was +2.7 %. So the geometry/mesh/BZ machinery is sound
+   at the few-percent level and **the large M-03 Ir miss (ratio 0.6185) is
+   specific to the dielectric two-current REGIONS path**, where it is
+   strongly mesh-dependent and refines the *wrong* way. Nothing in Q-66's
+   verdict depends on the absolute number (everything is a matched-mesh
+   ratio, and the two meshes agree on X to 6.2 %), but Q-67 should not
+   treat the M-03 Ir miss as evidence about Lifshitz until this is
+   understood.
+3. **Rectangular unit cell costs accuracy.** The pre-registered G1 band
+   (±5 % vs M-03's square-cell flat) **MISSED at +7.1 %**; the PEC control
+   shows the same cell is +8.3 % on an exactly known answer versus +2.7 %
+   for a square cell. Same sign, same size, applies to comb and flat
+   alike, cancels in the ratio. Recorded as a miss, not re-banded.
+4. **Numerical warnings.** The fine comb logged 135 "panel integration
+   irregularities" (flat rows: 0; coarse comb: 23) and 19 359 Ewald
+   "loss of precision" notices at panel-pair separations r ≈ 1e−4 µm —
+   catastrophic cancellations shedding ~6 of 16 digits in
+   `GLongRealSpace` (the flat PEC row logs 2 430 of the same class, so it
+   is a small-unit-cell property, not a comb pathology). Uncontrolled in
+   the sense that no per-warning error bound exists; bounded in practice by
+   the 6.2 % coarse-vs-fine agreement on X.
+5. **BZ quadrature.** CC-9, as in M-03. SCUFF's own error estimate on the
+   first ξ node is 7.5 % (comb) and 2.9 % (PEC flat) — but its estimator is
+   very conservative: on the R1 PEC precedent it reported ~21 % where the
+   true error versus the analytic answer was 2.7 %. Not independently
+   converged here; a CC-11/13 trend row was not affordable.
+6. **The base↔base term** (H = 3.5 nm facing, ~2 % of the additive
+   reference) is the measured 0.7 nm flat row rescaled by the TMM gap
+   ratio 0.03306, not its own SCUFF row (`flat_ir_3p5` is implemented and
+   queued but was not needed for the verdict). A 30 % error there moves X
+   by 0.6 %.
+7. **T = 0, static, no SRM/tunneling.** The N2/N3/N3b reflection-plane and
+   tunneling corrections of the record are planar-path theory layers; they
+   apply on both sides of the ratio and are not modelled here.
+8. **Min feature waived laterally.** 0.7 nm teeth are ~3 monolayers. This
+   is a physics probe of the bound, not a fab proposal (§0.5).
+9. **Mechanics not charged, and it is one-sided in the hypothesis's
+   favour.** A cantilevered 0.7 nm finger at a 0.7 nm gap has essentially
+   no restoring stiffness against jump-to-contact (2γ_Ir ≈ 5.2–6.2 J/m²,
+   N8/Q-34 §3.2). The realizable gap floor for this topology is plausibly
+   *above* 0.7 nm, which would make the measured result worse, not better.
 
 ## 7. F1–F4
 
-*(pending)*
+* **F1** — nothing is extracted. Every number is the static T = 0
+  ground-state interaction energy of a fixed configuration; no cycle, no
+  work output, no energy source is claimed.
+* **F2** — no thrust of any kind is computed or implied.
+* **F3** — **no quantum-inequality claim attaches, and the structural bound
+  was checked rather than assumed.** These are static Casimir
+  configurations: Ford–Roman worldline sampling does not apply (same
+  standing verdict as T1-02/Q-34). The one hard bound that *does* apply —
+  a real material cannot beat a perfect reflector at the same
+  geometry — was measured with the same machinery: the comb delivers
+  **−1.3240e−02 J/m² per unit facing area against the PEC flat pair's
+  −1.368e+00 J/m²**, i.e. **2.01 orders below the perfect-reflector
+  ceiling** (pin P14, PASS on both meshes). Nothing in this task produced
+  a number that exceeds a bound; every correction found — the G1 miss, the
+  translucency charge, the edge deficit, the packing loss — went **against**
+  the hypothesis, which is the direction F3 discipline predicts and the
+  opposite of what a bug usually looks like.
+* **F4** — no dates, no milestones, no "portal by" anything. The output is
+  a closed lever.
+
+## 8. Repro
+
+```
+python scripts/t1_q66_interdigitated.py --check     # pins P1-P20, ~30 s, no Docker
+python scripts/t1_q66_interdigitated.py --dry-run   # writes data/artifacts/q66/geo/
+python scripts/t1_q66_interdigitated.py --go        # SCUFF rows (one container)
+python scripts/t1_q66_interdigitated.py --reanalyse # recompute from the artifact
+```
+
+Artifact `data/artifacts/q66/interdigitated.json` carries every protocol
+field, per-row wall time, warning counts, BZ error estimates and the full
+facing-pair ledger with a `src` tag on each term.
