@@ -64,6 +64,23 @@ be added here by their author with a one-line verdict.
   demand/supply ratio**. Script `scripts/t2_p1_test2_demand_ceiling.py`
   (13 gates); artifact `data/artifacts/p1/demand_ceiling_test2.json`.
 
+- `2026-09-12-q67-m03-diagnostics.md` — **Q-67 / M-03**: is the sub-nm Ir
+  Lifshitz curve sound, and what class of failure is the SCUFF miss?
+  **Verdict (a): a ξ-quadrature bug in the runner's protocol, plus a
+  coarse-mesh error that masked it — not the Lifshitz model.** For Ir at
+  0.7 nm **82.9 %** of the ξ-weight sits below GL-10's lowest node (22.07 eV)
+  vs **8.6 %** for PEC ⇒ quadrature factors 0.6292 (Ir) vs 1.0001 (PEC); with
+  that charged, both fine-mesh flat-Ir rows (M-03 and Q-66, different cells)
+  agree to −1.7 %/+5.3 %, inside the PEC control's own +8.3 %. **Revises the
+  Q-66 side finding**: the −32 % mesh drift is convergence *onto* the
+  as-configured protocol's answer, not a broken dielectric path. Lifshitz
+  shows **no inflection** over [0.5, 1.0] nm (p 2.072→2.033, zero curvature
+  sign changes); the softening is the N3b tunneling charge, which SCUFF does
+  not model. Ir has **no tunneling stall above 0.20 nm** on any of 9 rungs
+  (Au: 0.40/0.70). ε-input band on u\*(0.7): **12.533–12.664 orders**
+  (0.131 wide), record 12.636 inside. Script `scripts/t1_q67_m03_diag.py`
+  (8 pins); artifacts `data/artifacts/m03/q67_*`.
+
 Earlier reports (not yet summarised here):
 `2026-08-06`…`2026-08-27` Ir promotion / N3 nonlocal / N4 interdigitated /
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /

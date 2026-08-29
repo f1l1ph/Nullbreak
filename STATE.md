@@ -7,6 +7,69 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-67 / M-03 DIAGNOSTICS DONE (2026-08-29, CPU-only, no Docker, Opus agent) —
+THE scuff-cas3D MISS ON SUB-nm IRIDIUM IS A ξ-QUADRATURE BUG IN THE RUNNER'S
+PROTOCOL, NOT EVIDENCE ABOUT LIFSHITZ. VERDICT (a), COMPOUNDED BY (b) AT
+COARSE MESH; (c) IS STRUCTURALLY EXCLUDED.** The runner's rule is GL-10 on
+[0, 6c/s]; at 0.7 nm the lowest node is **22.07 eV** and **82.9 % of iridium's
+ξ-integrand weight lies BELOW it** — for PEC in the same cell only **8.6 %**
+does. Same rule, same mesh: quadrature factor **Ir 0.6292 vs PEC 1.0001**
+(Ir at GL-32 → 1.0033). The rule was inherited from the PEC validation, i.e.
+validated on the one material for which it happens to be exact. **With that
+factor charged, the two FINE-mesh flat-Ir rows on record agree**: M-03
+(square cell, panel 0.35 nm) **0.983** and Q-66 (rect cell, panel 0.35 nm)
+**1.053** of prediction — mean +1.8 %, spread 7.1 % = exactly the Q-66 G1
+cell-shape systematic, and inside the PEC control's own +8.3 %. **The
+COARSE-mesh row is the outlier at +55 %: its apparent 0.978 agreement with
+TMM was two errors cancelling** (a mesh 1.55× high against a ξ-rule 0.63×
+low). **THIS SUPERSEDES THE Q-66 SIDE FINDING BELOW**: the −32 % mesh drift
+is real but is the dielectric path converging *onto* the correct answer **of
+the protocol as configured** — the two-current REGIONS path is not broken,
+the ξ-rule is. **(c) is excluded on structure, not on evidence**: for a flat
+pair scuff-cas3D and the TMM reference solve the *identical* boundary-value
+problem and are fed the *same* ε (`MATERIAL_BLOCKS['Ir']`, pinned < 1e-4 to
+`lifshitz_ref.EPS['Ir']` by `foundry/tests/test_ir_dielectric.py`), so an ε or
+model error moves both sides and cancels in the ratio — a flat-pair ratio
+*cannot* carry information about Lifshitz extrapolation. (Counterfactual
+sizing only: faking 0.6185 by ε alone needs χ × 0.493, and would drag the
+reference with it.) **No inflection below 0.7 nm**: over s ∈ [0.5, 1.0] nm the
+local exponent p = −dln|E|/dln s moves **2.072 → 2.033** (−1.9 %), monotone,
+**zero curvature sign changes**, |E| strictly growing — a straight line on
+log-log paper next to a factor-0.62 miss. The strong softening (p 2.043 →
+0.975) is **entirely the N3b tunneling charge, which SCUFF does not model**;
+the curve SCUFF must reproduce is the bare local one. **Tunneling thresholds
+do NOT align**: N3b's Au stall reproduces at 0.40 / none / 0.70 nm, while
+**iridium has no stall above 0.20 nm on any of 9 rungs** (F = 0.9569 at
+0.7 nm, 0.7532 at 0.5, 0.5931 at 0.4) — Lifshitz grows straight through the
+whole Au window, and 0.20 nm is outside the continuum limit so nothing below
+it is quotable. **ε-input band on u\*(0.7 nm), six variants through the record
+path: 1.365e7–1.845e7 J/m³ = 12.533–12.664 orders (width 0.131); the record's
+12.636 sits inside, 0.028 from the pessimistic edge. NOTHING MOVES.** New
+content: **ξ_c = 141 eV is the wrong place to audit** — every variant agrees
+there to ±2.9 % (Windt 1988 / PTB OCDB 2026 / Henke 1993 to **0.9 %**) and only
+**0.24 %** of the 0.7 nm energy sits above ξ_c (median 7.6 eV); the band is
+driven by the low-ξ/f-sum end. Also **spine A and spine B are not independent
+at ξ_c** (both take Windt above 100 eV) — the OCDB and Henke swaps are the
+first genuine probes of that decade and cost −0.001 / −0.004 orders. The
+film-quality axis (χ-scaled Schmitt-ALD / Paul rows) is a **separate**
+12.673–13.221 band already carried by Q-31/Q-36 — **do not add the two**.
+**PROTOCOL ASK for the next SCUFF re-run:** choose the ξ-rule from the target
+*material's* own measured ξ-weight, not from the PEC validation, and add a
+pre-flight guard that refuses a dielectric row when >~10 % of the CPU-side
+ξ-weight falls below the rule's lowest node (seconds of CPU; would have caught
+M-03 before 5 h of container time). Film rows additionally need the
+self-energy term or a two-gap difference (M-03 forensics) — both fixes, or the
+re-run fails again, worse. **M-03 ITSELF REMAINS OPEN**: what is closed is
+"does the SCUFF miss mean iridium/Lifshitz is wrong below 1 nm?" — no, and it
+structurally could not have said so; the 3-D BEM verification of the floor
+cell is still owed. Script `scripts/t1_q67_m03_diag.py --check` = 8 pins PASS
+(~60 s, no Docker), `--all` ~5 min; artifacts
+`data/artifacts/m03/q67_m03_diagnostics.json` + `q67_eflat_ir_sub_nm.png`;
+report `data/research/agent_reports/theorist/2026-09-12-q67-m03-diagnostics.md`
+(dispatcher-specified filename; work done 2026-08-29). Fast suite 109 passed.
+**12.64 / 15.24 UNTOUCHED. F1–F4 clean — static T = 0 throughout, no sampling
+time, no QI quantity, no QI claim.**
+
 **Q-66 DONE (2026-08-29, SCUFF-EM, 4.8 h container, Opus agent) — THE N4 §2b
 INTERDIGITATED VOID NOW HAS AN ACTUAL MEASURED NUMBER AND IT IS NEGATIVE:
 X = 0.7138, i.e. **−0.1464 ORDERS** VS LOCAL ADDITIVITY. THE PRE-REGISTERED
@@ -68,7 +131,10 @@ panel = gap → −1.840e−02 at gap/2), *away* from TMM, while **PEC** at the 
 mesh is +8.3 % of the *exact* answer (M-03 square cell +2.7 %). So the
 machinery is sound at the few-percent level and the M-03 Ir miss (0.6185) is
 specific to the two-current REGIONS path; Q-67 should not read it as evidence
-about Lifshitz yet. Pre-registered G1 (±5 % vs M-03's square-cell flat)
+about Lifshitz yet. **[SUPERSEDED 2026-08-29 by the Q-67 block at the top of
+this file: the −32 % is the mesh converging onto the correct answer of the
+as-configured GL-10 ξ-rule (Ir factor 0.6292), not a two-current-path defect.
+Charge the quadrature and both fine-mesh rows agree to −1.7 %/+5.3 %.]** Pre-registered G1 (±5 % vs M-03's square-cell flat)
 **MISSED at +7.1 %** — recorded, not re-banded; the PEC control shows it is a
 unit-cell-shape systematic of the same sign/size that cancels in the ratio.
 Mesh drift on the verdict observable X is **6.2 %** against a 0.196-order
