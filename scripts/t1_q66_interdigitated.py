@@ -490,7 +490,7 @@ def analyse(rows):
                                        if SLOT.get("phi_slot") else None),
                 "extra_sidewall_nm_per_period": 2.0 * (2.1 - 0.7)}
     # Q-34 stereology cross-check: facing area per volume, comb vs planar
-    for cname in ("comb_d07", "comb_d21"):
+    for cname in ("comb_d07", "comb_d21", "comb_d21_coarse", "comb_pec_d21"):
         if cname not in out:
             continue
         row = ROW_BY_NAME[cname]
@@ -504,6 +504,24 @@ def analyse(rows):
             "sigma_planar_per_nm": 1.0 / (S_NM + T_STAR_NM),
             "ratio": sigma * (S_NM + T_STAR_NM),
             "z_repeat_nm": z_rep}
+        # volumetric density in the RECORD's currency, same machinery:
+        #   u_comb   = |E_comb(footprint)| / z_repeat
+        #   u_planar = |E_flat_scuff(0.7)| * phi_film / (t* + s)
+        # phi_film is quoted two ways: the frozen record value 0.6808
+        # (isolated symmetric Ir(t*) film pair) and the infinite-alternation
+        # value phi_stack(t*) = 0.7295 (more generous to the planar stack).
+        e_flat, _ = flat_at(rows, 0.7, row["panel_nm"],
+                            row.get("material", "Ir"))
+        if e_flat:
+            r_e = (rows[cname]["energy_per_footprint_J_m2"] / e_flat)
+            vol = {"E_comb_over_E_flat": r_e,
+                   "u_comb_per_u_flatpair_per_m": 1.0 / (z_rep * 1e-9)}
+            for tag, phi_f in (("record_0.6808", 0.6808),
+                               ("stack_0.7295", 0.7295)):
+                r_u = r_e * (T_STAR_NM + S_NM) / (z_rep * phi_f)
+                vol[f"u_comb_over_u_planar[{tag}]"] = r_u
+                vol[f"orders[{tag}]"] = math.log10(r_u)
+            out[cname]["volumetric"] = vol
     return out
 
 
