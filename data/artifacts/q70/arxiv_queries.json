@@ -1,0 +1,234 @@
+{
+ "source": "arXiv API",
+ "window": "submittedDate:[201501010000 TO 202612312359]",
+ "rows": [
+  {
+   "label": "CTRL all:Casimir",
+   "query": "(all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 2587,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"optical constants\"",
+   "query": "(all:\"optical constants\") AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 216,
+   "control": true
+  },
+  {
+   "label": "CTRL all:iridium",
+   "query": "(all:iridium) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 223,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"iridium oxide\" (all-time)",
+   "query": "all:\"iridium oxide\"",
+   "hits": 60,
+   "control": true
+  },
+  {
+   "label": "CTRL all:Al2O3",
+   "query": "(all:Al2O3) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 475,
+   "control": true
+  },
+  {
+   "label": "CTRL all:HfO2",
+   "query": "(all:HfO2) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 195,
+   "control": true
+  },
+  {
+   "label": "CTRL all:TiO2 AND all:\"optical\"",
+   "query": "(all:TiO2 AND all:optical) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 145,
+   "control": true
+  },
+  {
+   "label": "CTRL all:\"atomic layer deposition\"",
+   "query": "(all:\"atomic layer deposition\") AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 322,
+   "control": true
+  },
+  {
+   "label": "CTRL all:nitride",
+   "query": "(all:nitride) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 4647,
+   "control": true
+  },
+  {
+   "label": "CTRL all:Hamaker",
+   "query": "(all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 110,
+   "control": true
+  },
+  {
+   "label": "OX-1",
+   "query": "(all:oxide AND all:Casimir AND all:\"thin film\") AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "OX-2",
+   "query": "(all:oxide AND all:Casimir AND all:coating) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "OX-3",
+   "query": "(all:nitride AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 7,
+   "control": false
+  },
+  {
+   "label": "OX-4",
+   "query": "(all:Casimir AND all:passivation) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 15,
+   "control": false
+  },
+  {
+   "label": "OX-5",
+   "query": "(all:Casimir AND all:overlayer) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "OX-6",
+   "query": "(all:Hamaker AND all:oxide AND all:\"thin film\") AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "IRO-1",
+   "query": "all:\"iridium oxide\" AND all:\"optical constants\"",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IRO-2",
+   "query": "all:\"iridium oxide\" AND all:\"dielectric function\"",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IRO-3",
+   "query": "all:\"iridium oxide\" AND all:ellipsometry",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IRO-4",
+   "query": "all:\"iridium oxide\" AND all:Casimir",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IRO-5",
+   "query": "all:IrO2 AND all:\"optical conductivity\"",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "IRN-1",
+   "query": "all:\"iridium nitride\"",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "IRN-2",
+   "query": "all:IrN AND all:nitride",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "IRN-3",
+   "query": "all:iridium AND all:nitride AND all:optical",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "ALO-1",
+   "query": "(all:Al2O3 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "ALO-2",
+   "query": "(all:alumina AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "ALO-3",
+   "query": "(all:Al2O3 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "ALO-4",
+   "query": "(all:Al2O3 AND all:\"dielectric function\" AND all:ellipsometry) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "HFO-1",
+   "query": "(all:HfO2 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "HFO-2",
+   "query": "(all:HfO2 AND all:\"optical constants\") AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "HFO-3",
+   "query": "(all:hafnia AND all:ellipsometry) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  },
+  {
+   "label": "HFO-4",
+   "query": "(all:HfO2 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TIO-1",
+   "query": "(all:TiO2 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TIO-2",
+   "query": "(all:\"titanium dioxide\" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "TIO-3",
+   "query": "(all:TiO2 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "XM-1",
+   "query": "(all:oxide AND all:metal AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 3,
+   "control": false
+  },
+  {
+   "label": "XM-2",
+   "query": "(all:\"native oxide\" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 0,
+   "control": false
+  },
+  {
+   "label": "XM-3",
+   "query": "(all:\"oxide layer\" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]",
+   "hits": 1,
+   "control": false
+  }
+ ]
+}

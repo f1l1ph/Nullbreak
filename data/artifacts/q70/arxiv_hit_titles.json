@@ -1,0 +1,168 @@
+{
+ "OX-2": [
+  {
+   "arxiv": "2511.07618v2",
+   "title": "Nanorod Pair Complexes Manipulated via Magnetic Casimir Forces"
+  }
+ ],
+ "OX-3": [
+  {
+   "arxiv": "2511.19276v1",
+   "title": "Constraining Yukawa-type interaction and coupling constant of axionlike particles to nucleons from recent measurement of the Casimir-Polder interaction"
+  },
+  {
+   "arxiv": "2110.11123v1",
+   "title": "Intermediate-range Casimir-Polder interaction probed by high-order slow atom diffraction"
+  },
+  {
+   "arxiv": "2407.14077v1",
+   "title": "Measurement of Casimir-Polder interaction for slow atoms through a material grating"
+  },
+  {
+   "arxiv": "2509.08336v1",
+   "title": "Atomic diffraction by patterned holes in hexagonal boron nitride: a comparison between semi-classical and quantum computational models"
+  },
+  {
+   "arxiv": "2203.09998v1",
+   "title": "Casimir-Polder interactions of Rydberg atoms with graphene-based van der Waals heterostructures"
+  },
+  {
+   "arxiv": "2209.06123v1",
+   "title": "Role of long-range van der Waals interaction in the coefficient of static friction"
+  },
+  {
+   "arxiv": "1703.08396v1",
+   "title": "The Universality of Thermal Transport in Amorphous Nanowires at Low Temperatures"
+  }
+ ],
+ "OX-4": [
+  {
+   "arxiv": "1807.05491v1",
+   "title": "Inhomogeneity-Induced Casimir Transport of Nanoparticles"
+  },
+  {
+   "arxiv": "2310.19728v1",
+   "title": "Trace expressions and associated limits for equilibrium Casimir torque"
+  },
+  {
+   "arxiv": "1804.05784v5",
+   "title": "Statistical mechanics of $d$-dimensional flows and cylindrically reduced passive scalars"
+  },
+  {
+   "arxiv": "2207.13646v1",
+   "title": "Trace Expressions and Associated Limits for Non-Equilibrium Casimir Torque"
+  },
+  {
+   "arxiv": "2109.15155v3",
+   "title": "A critical discussion of different methods and models in Casimir effect"
+  },
+  {
+   "arxiv": "1902.05415v1",
+   "title": "Driven active matter: fluctuations and a hydrodynamic instability"
+  },
+  {
+   "arxiv": "1801.06820v1",
+   "title": "Fluctuations, renormalizations, and a convective instability in driven wet active matter"
+  },
+  {
+   "arxiv": "1601.00368v2",
+   "title": "Near-field Nanoscopy of Thermal Evanescent Waves on Metals"
+  },
+  {
+   "arxiv": "2412.03327v2",
+   "title": "Propulsion force and heat transfer for nonreciprocal nanoparticles"
+  },
+  {
+   "arxiv": "1912.07623v2",
+   "title": "Bodies in an Interacting Active Fluid: Far-Field Influence of a Single Body and Interaction Between Two Bodies"
+  },
+  {
+   "arxiv": "1505.06876v6",
+   "title": "Fluctuation Spectra and Force Generation in Non-equilibrium Systems"
+  },
+  {
+   "arxiv": "2202.06102v1",
+   "title": "Overdamped Lattice Dynamics of Sedimenting Active Cosserat Crystals"
+  },
+  {
+   "arxiv": "2209.04168v1",
+   "title": "Playing with Active Matter"
+  },
+  {
+   "arxiv": "2503.17278v1",
+   "title": "Universal fluctuation spectrum of Vlasov-Poisson turbulence"
+  },
+  {
+   "arxiv": "1711.11323v2",
+   "title": "Non-equilibrium forces following quenches in active and thermal matter"
+  }
+ ],
+ "OX-5": [
+  {
+   "arxiv": "1705.03223v2",
+   "title": "Universal experimental test for the role of free charge carriers in thermal Casimir effect within a micrometer separation range"
+  }
+ ],
+ "OX-6": [
+  {
+   "arxiv": "2304.07902v1",
+   "title": "Origin of filaments in finite-time in Newtonian and non-Newtonian thin-films"
+  }
+ ],
+ "IRO-5": [
+  {
+   "arxiv": "1602.06090v1",
+   "title": "Optical anisotropy of the Jeff = 1/2 Mott insulator Sr2IrO4"
+  }
+ ],
+ "IRN-2": [
+  {
+   "arxiv": "1902.09249v1",
+   "title": "High-pressure synthesis of ultraincompressible hard rhenium nitride pernitride Re$_{2}$(N$_{2}$)N$_{2}$ stable at ambient conditions"
+  }
+ ],
+ "ALO-2": [
+  {
+   "arxiv": "2501.09614v1",
+   "title": "Exploring the wettability of liquid iron on refractory oxides with sessile drop technique and density-functional derived Hamaker constants"
+  }
+ ],
+ "ALO-4": [
+  {
+   "arxiv": "2301.05683v1",
+   "title": "Morphology and Optical Properties of Thin Cd3As2 Films of a Dirac Semimetal Compound"
+  }
+ ],
+ "HFO-2": [
+  {
+   "arxiv": "2011.04956v1",
+   "title": "PRISA: a simple software for determining refractive index, extinction co-efficient, dispersion energy, band gap, and thickness of semiconductor and dielectric thin films"
+  }
+ ],
+ "HFO-3": [
+  {
+   "arxiv": "1811.02362v1",
+   "title": "Optical vs electronic gap of hafnia by ab initio Bethe-Salpeter equation"
+  }
+ ],
+ "XM-1": [
+  {
+   "arxiv": "2207.02305v1",
+   "title": "Electrically switchable Casimir forces using transparent conductive oxides"
+  },
+  {
+   "arxiv": "1807.07271v1",
+   "title": "Graphene may help to solve the Casimir conundrum in indium tin oxide systems"
+  },
+  {
+   "arxiv": "2501.09614v1",
+   "title": "Exploring the wettability of liquid iron on refractory oxides with sessile drop technique and density-functional derived Hamaker constants"
+  }
+ ],
+ "XM-3": [
+  {
+   "arxiv": "2207.02305v1",
+   "title": "Electrically switchable Casimir forces using transparent conductive oxides"
+  }
+ ]
+}

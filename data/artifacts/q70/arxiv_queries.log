@@ -1,0 +1,39 @@
+CTRL all:Casimir CTRL    2587  (all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:"optical constants" CTRL     216  (all:"optical constants") AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:iridium CTRL     223  (all:iridium) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:"iridium oxide" (all-time) CTRL      60  all:"iridium oxide"
+CTRL all:Al2O3 CTRL     475  (all:Al2O3) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:HfO2 CTRL     195  (all:HfO2) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:TiO2 AND all:"optical" CTRL     145  (all:TiO2 AND all:optical) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:"atomic layer deposition" CTRL     322  (all:"atomic layer deposition") AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:nitride CTRL    4647  (all:nitride) AND submittedDate:[201501010000 TO 202612312359]
+CTRL all:Hamaker CTRL     110  (all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]
+OX-1                    0  (all:oxide AND all:Casimir AND all:"thin film") AND submittedDate:[201501010000 TO 202612312359]
+OX-2                    1  (all:oxide AND all:Casimir AND all:coating) AND submittedDate:[201501010000 TO 202612312359]
+OX-3                    7  (all:nitride AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+OX-4                   15  (all:Casimir AND all:passivation) AND submittedDate:[201501010000 TO 202612312359]
+OX-5                    1  (all:Casimir AND all:overlayer) AND submittedDate:[201501010000 TO 202612312359]
+OX-6                    1  (all:Hamaker AND all:oxide AND all:"thin film") AND submittedDate:[201501010000 TO 202612312359]
+IRO-1                   0  all:"iridium oxide" AND all:"optical constants"
+IRO-2                   0  all:"iridium oxide" AND all:"dielectric function"
+IRO-3             ERR HTTP Error 429: Too Many Requests  all:"iridium oxide" AND all:ellipsometry
+IRO-4                   0  all:"iridium oxide" AND all:Casimir
+IRO-5                   1  all:IrO2 AND all:"optical conductivity"
+IRN-1                   0  all:"iridium nitride"
+IRN-2                   1  all:IrN AND all:nitride
+IRN-3                   0  all:iridium AND all:nitride AND all:optical
+ALO-1                   0  (all:Al2O3 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+ALO-2                   1  (all:alumina AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+ALO-3                   0  (all:Al2O3 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]
+ALO-4                   1  (all:Al2O3 AND all:"dielectric function" AND all:ellipsometry) AND submittedDate:[201501010000 TO 202612312359]
+HFO-1                   0  (all:HfO2 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+HFO-2                   1  (all:HfO2 AND all:"optical constants") AND submittedDate:[201501010000 TO 202612312359]
+HFO-3                   1  (all:hafnia AND all:ellipsometry) AND submittedDate:[201501010000 TO 202612312359]
+HFO-4                   0  (all:HfO2 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]
+TIO-1                   0  (all:TiO2 AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+TIO-2                   0  (all:"titanium dioxide" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+TIO-3                   0  (all:TiO2 AND all:Hamaker) AND submittedDate:[201501010000 TO 202612312359]
+XM-1                    3  (all:oxide AND all:metal AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+XM-2                    0  (all:"native oxide" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+XM-3                    1  (all:"oxide layer" AND all:Casimir) AND submittedDate:[201501010000 TO 202612312359]
+IRO-3 re-query (post-battery, 429 cleared): 0  all:"iridium oxide" AND all:ellipsometry
