@@ -7,6 +7,62 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-71 NEXT-LEVER DECISION MEMO DELIVERED (2026-08-30, CPU-only, no Docker,
+no solver run — synthesis of the frozen record) — VERDICT: PROVE THE WALL.
+M-04 (2026-09-30) CLOSES ON ITS SECOND BRANCH.** Answer to VC command
+`data/vc/commands/2026-08-29T19:39Z.md` (Friday-EOB, one page, one choice,
+one date). **(1) NO SUPPLY-SIDE LEVER ≥0.5 ORDERS EXISTS.** Roadmap §0 had
+priced every identified lever at ≤0.4 (metamaterials, nonlocality,
+driven/dynamic, vacuum-state prep closed by theorem); seven hypotheses have
+since run against the +0.05 gate and **none passed** — Q-51/Q-52 (2D metal,
+semiconductor), Q-62 (FM proximity −0.131), Q-64 (superconductors), Q-66
+(interdigitated −0.146, the only formal void §9 left open), Q-68 (cryogenic
++0.0037), Q-69 (2D doping +0.0002…+0.0063), Q-70 (oxide/nitride −0.49…−1.19,
+Ir-coat ceiling −0.28). **Largest positive arm anywhere: +0.0063 orders**,
+two orders under a 0.5 bar. Q-67 closed the converse worry (M-03 miss = our
+ξ-quadrature bug, not evidence against the floor). **Roadmap §9's OTHER
+supply PURSUE row is already SPENT and ADVERSE**: P2 d-parameter integration
+retired the ±0.4 reflection-plane item, tightening ×2.17 (±0.3064 → ±0.1411)
+with all four screened models putting the floor **0.079–0.140 orders
+DEEPER** — error bar bought, not headroom. Survivor = sub-0.7 nm bracket
+(+0.4 [calc], uncertified, <2 Ir atomic diameters, −46 % image-force risk);
+theorem ceiling stays 1.85 orders (perfect mirror, needs 24× Ir electron
+density). **(2) S1-B IS DEMOTED FROM LEVER TO LAST INPUT MEASUREMENT** —
+runs to completion, **2026-09-12 kill date honored**. Its own
+pre-registration caps success at paired lever **L ≤ 0.25 orders** with the
+mission-relevant threshold at **prob ≈ 0**; Γ_ρ = 31.28–31.69 across the
+V_min ladder; exact λ-scaling loses **2:1** (one order of total energy costs
+two of density); Q-65 generalises (+17.0…+19.3 above floor, +40.4…+45.8
+above own-τ Ford–Roman ceiling, least-demanding on-disk config 31.40).
+**HONEST COMBINED UPSIDE < 0.5 ORDERS against 12.64 = under 4 % of the
+distance.** **(3) GAP-ARITHMETIC CORRECTION (load-bearing for the relay):
+the VC brief's "remaining gap: 2.36 orders" (lines 12/43/66) is INVERTED —
+12.64 IS THE REMAINING GAP** (12.6356 = log₁₀(700·c²/u\*), the floor's
+distance *below* the ship target; Q-65 brief correction, gate G3); the
+2.4–2.6 orders are what was **banked** moving buildable 15.24 → floor 12.64.
+Riders: floor not buildable (roadmap §1.2 c2), and the stack's Ir rest-mass
+exceeds |ρ_Casimir| by 13.8 orders (c1) — a component, not a net. Any plan
+sized against "2.36" is ~5× too small. **TIMELINE COMMITTED**: 09-05 S1-B
+container complete (buffer 09-09, backstop 09-16) · 09-06→09-15 M-03
+corrected 3-D SCUFF re-run with the Q-67 protocol fix (floor not "certified
+in 3-D BEM" until it lands) · **09-12 THE YES-OR-NO DATE** (S1-B report +
+S1-D crossing chart + S1-B kill date) · 09-30 M-04 branch two. **SCHEDULE
+RISK SURFACED**: S1-B B1/B2 were committed for 08-28 and
+`data/t2_search/demand/` **does not exist on disk** — no container output
+yet; plus the pre-registered **N-1c confound** (Ns=33 resolves R_min =
+10.31 m > family R_v ≤ 10.0 m ⇒ null only at **Ns ≥ 51**, more container
+time than budgeted). Memo commits to delivering 09-12 on data in hand,
+labelled — **the date does not move.** Three named falsifiers carried
+forward (roadmap §9): a material with ε(iξ) ≫ Ir above 100 eV; a QEI result
+changing the τ⁻⁴ scaling; a T2 family within ~12 orders of the floor at its
+own τ. Memo `decisions/2026-08-30-next-lever-plan.md` (indexed ACTIVE);
+diary `2026-08-30-next-lever-plan`; commit ead3018. **Central 12.64 /
+buildable 15.24 UNTOUCHED; no frozen doc edited; no new number of record
+created. F1–F4 clean** (no extraction framing, no reactionless claim, no
+QI-violating result asserted — Ford–Roman used as the hard constraint it is;
+no date attached to a portal, F4). Feeds Filip's Path A/B/C strategic memo
+due 2026-09-02. Prior header follows:
+
 **Q-70 OXIDE/NITRIDE PASSIVATION AUDIT DONE (2026-08-29, CPU-only, no
 Docker, Opus agent) — THE GATE FIRES: A PASSIVATION COAT ON THE Ir PLATES
 IS PROTECTIVE-ONLY, NEVER GENERATIVE, AND THE CLOSURE IS FAMILY-WIDE.**

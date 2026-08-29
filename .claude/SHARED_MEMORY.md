@@ -3166,3 +3166,63 @@ Last updated: 2026-08-29 by Physicist (Q-68 cryogenic ε — gate fires, cost-on
   floor's energy lives at 1-35 eV. Gate fails, headline 12.64 unchanged,
   and the whole 2D-coating lever is now closed from three independent
   directions."
+
+## 2026-08-30 — Q-71 next-lever decision memo: PROVE THE WALL (Fable, CPU-only)
+- **STATUS: VC command 2026-08-29T19:39Z ANSWERED, ahead of the Friday-EOB
+  deadline.** Memo `decisions/2026-08-30-next-lever-plan.md` (indexed
+  ACTIVE), diary `2026-08-30-next-lever-plan`, commit ead3018. No solver
+  run, no new number of record; pure synthesis of the frozen record.
+- **VERDICT: prove the wall — close M-04 (2026-09-30) on its SECOND branch**
+  ("an explicit proof the static wall holds", roadmap §0). Branch one (>=1
+  order of certified headroom) is empirically dead. **S1-B demoted from
+  lever to last input measurement**, runs to completion, 2026-09-12 kill
+  date honored. The VC asked for ONE choice and got one.
+- **(1) No supply-side lever >=0.5 orders.** Roadmap §0 priced all at <=0.4;
+  seven post-roadmap hypotheses all failed the +0.05 gate (Q-51/Q-52, Q-62
+  -0.131, Q-64, Q-66 -0.146, Q-68 +0.0037, Q-69 +0.0002..+0.0063, Q-70
+  -0.49..-1.19). **Best positive arm anywhere = +0.0063 orders.**
+- **The thing worth remembering: roadmap §9's P2 row is ALREADY SPENT and it
+  went AGAINST us.** The d-parameter integration retired the +-0.4
+  reflection-plane item (band +-0.3064 -> +-0.1411, x2.17) with all four
+  screened models putting the floor 0.079-0.140 orders DEEPER. Do not quote
+  "+-0.4 orders of metrology headroom" again — it is error bar, spent, and
+  adverse. Only sub-0.7 nm bracket survives (+0.4, uncertified, risky).
+- **(2) S1-B**: Gamma_rho 31.28-31.69 across the V_min ladder; own
+  pre-registration caps success at paired lever L <= 0.25 orders, mission
+  threshold prob ~ 0; lambda-scaling loses 2:1. Q-65 generalises: all six
+  on-disk families +17.0..+19.3 above floor, +40.4..+45.8 above own-tau
+  Ford-Roman ceiling. Combined honest upside both sides **< 0.5 orders**
+  against 12.64 = under 4 % of the distance.
+- **(3) GAP ARITHMETIC — MIKE, DO NOT RELAY THE VC'S NUMBER.** The brief says
+  "remaining gap: 2.36 orders" three times (lines 12/43/66) and it is
+  **inverted**. 12.64 IS the remaining gap (= log10(700c^2/u*), the floor's
+  distance BELOW the ship target; Q-65 correction, gate G3). The 2.4-2.6 is
+  what was **banked** going buildable 15.24 -> floor 12.64. Riders: the
+  floor is not buildable, and the stack's Ir rest-mass exceeds
+  |rho_Casimir| by 13.8 orders — component, not net. A plan sized against
+  "2.36" is ~5x too small; that matters for the cash runway.
+- **Dates now on the record**: 09-05 S1-B container complete (buffer 09-09,
+  backstop 09-16) · 09-06->09-15 M-03 corrected 3-D SCUFF re-run (Q-72 fix,
+  Q-32 launch; the floor is NOT "certified in 3-D BEM" until it lands) ·
+  **09-12 the yes-or-no date** · 09-30 M-04 branch two. Feeds Filip's Path
+  A/B/C memo due 2026-09-02.
+- **Risk flagged up front, not discovered later**: S1-B B1/B2 were committed
+  for 08-28 and `data/t2_search/demand/` does not exist on disk (no
+  container output yet); plus pre-registered N-1c (Ns=33 resolves R_min
+  10.31 m > R_v <= 10.0 m ⇒ null only at Ns >= 51 = more container time
+  than budgeted). Memo commits to answering 09-12 on data in hand, labelled
+  — the date does not move.
+- 12.64 / 15.24 untouched, no frozen doc edited. F1-F4 clean (Ford-Roman
+  used as the hard constraint it is; no extraction, no reactionless, no
+  portal date).
+- MIKE RELAY (one line): "We are done hunting for a bigger Casimir effect —
+  seven more ideas were tested and priced this week and the best one is
+  worth six thousandths of an order, so the next deliverable is not a lever
+  but the proof that the wall is real, which is what the September 30
+  milestone was always allowed to be. The soliton campaign still runs, but
+  as the last measurement feeding that proof rather than as a hope, and it
+  gets a hard yes-or-no on September 12. One correction to pass upward: the
+  investor brief has the gap upside down — 12.64 orders is what is LEFT, not
+  2.36; the 2.36 is what we already closed."
+
+Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
