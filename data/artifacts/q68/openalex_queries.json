@@ -1,0 +1,1425 @@
+{
+ "source": "OpenAlex",
+ "years": "2010-2026",
+ "rows": [
+  {
+   "label": "CTRL-1",
+   "search": "iridium",
+   "count": 30611,
+   "control": true,
+   "top": [
+    {
+     "title": "Dehydrogenation and Related Reactions Catalyzed by Iridium Pincer Complexes",
+     "year": 2011,
+     "doi": "https://doi.org/10.1021/cr1003503",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 1030
+    },
+    {
+     "title": "Iridium-Catalyzed Asymmetric Allylic Substitution Reactions",
+     "year": 2018,
+     "doi": "https://doi.org/10.1021/acs.chemrev.8b00506",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 822
+    },
+    {
+     "title": "Mechanistically Driven Development of Iridium Catalysts for Asymmetric Allylic Substitution",
+     "year": 2010,
+     "doi": "https://doi.org/10.1021/ar100047x",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 717
+    },
+    {
+     "title": "Light\u2010Induced Water Splitting with Hematite: Improved Nanostructure and Iridium Oxide Catalysis",
+     "year": 2010,
+     "doi": "https://doi.org/10.1002/anie.201003110",
+     "oa_status": "green",
+     "oa_url": "http://infoscience.epfl.ch/record/172396",
+     "cited_by": 1000
+    },
+    {
+     "title": "Kitaev-Heisenberg Model on a Honeycomb Lattice: Possible Exotic Phases in Iridium Oxides A2IrO3",
+     "year": 2010,
+     "doi": "https://doi.org/10.1103/physrevlett.105.027204",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1004.2964",
+     "cited_by": 1075
+    },
+    {
+     "title": "Mesoporous Metallic Iridium Nanosheets",
+     "year": 2018,
+     "doi": "https://doi.org/10.1021/jacs.8b05206",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 444
+    },
+    {
+     "title": "Non-iridium-based electrocatalyst for durable acidic oxygen evolution reaction in proton exchange membrane water electrolysis",
+     "year": 2022,
+     "doi": "https://doi.org/10.1038/s41563-022-01380-5",
+     "oa_status": "green",
+     "oa_url": "https://www.osti.gov/servlets/purl/2427991",
+     "cited_by": 972
+    },
+    {
+     "title": "The electronic structure of iridium and its oxides",
+     "year": 2015,
+     "doi": "https://doi.org/10.1002/sia.5895",
+     "oa_status": "green",
+     "oa_url": "http://hdl.handle.net/11858/00-001M-0000-0029-1A41-B",
+     "cited_by": 454
+    }
+   ]
+  },
+  {
+   "label": "CTRL-2",
+   "search": "\"optical constants\"",
+   "count": 7422,
+   "control": true,
+   "top": [
+    {
+     "title": "Refractiveindex.info database of optical constants",
+     "year": 2024,
+     "doi": "https://doi.org/10.1038/s41597-023-02898-2",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41597-023-02898-2.pdf",
+     "cited_by": 681
+    },
+    {
+     "title": "Optical constants of Cu, Ag, and Au revisited",
+     "year": 2015,
+     "doi": "https://doi.org/10.1364/ao.54.000477",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 610
+    },
+    {
+     "title": "Optical constants of graphene measured by spectroscopic ellipsometry",
+     "year": 2010,
+     "doi": "https://doi.org/10.1063/1.3475393",
+     "oa_status": "bronze",
+     "oa_url": "https://pubs.aip.org/aip/apl/article-pdf/doi/10.1063/1.3475393/14437087/091904_1_online.pdf",
+     "cited_by": 419
+    },
+    {
+     "title": "Optical constants and structural properties of thin gold films",
+     "year": 2017,
+     "doi": "https://doi.org/10.1364/oe.25.025574",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/oe.25.025574",
+     "cited_by": 394
+    },
+    {
+     "title": "Self-consistent optical constants of SiO_2 and Ta_2O_5 films",
+     "year": 2016,
+     "doi": "https://doi.org/10.1364/ome.6.003622",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.6.003622",
+     "cited_by": 323
+    },
+    {
+     "title": "Realistic Silver Optical Constants for Plasmonics",
+     "year": 2016,
+     "doi": "https://doi.org/10.1038/srep30605",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/srep30605.pdf",
+     "cited_by": 142
+    },
+    {
+     "title": "Nanoporous Thermochromic VO 2 Films with Low Optical Constants, Enhanced Luminous Transmittance and Thermochromic Properties",
+     "year": 2011,
+     "doi": "https://doi.org/10.1021/am1011172",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 274
+    },
+    {
+     "title": "Optical Constants of Inorganic Glasses",
+     "year": 2020,
+     "doi": "https://doi.org/10.1201/9780367811020",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 101
+    }
+   ]
+  },
+  {
+   "label": "CTRL-3",
+   "search": "\"dielectric function\" AND cryogenic",
+   "count": 19,
+   "control": true,
+   "top": [
+    {
+     "title": "Temperature Dependence of the Dielectric Function of Monolayer MoSe2",
+     "year": 2018,
+     "doi": "https://doi.org/10.1038/s41598-018-21508-5",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41598-018-21508-5.pdf",
+     "cited_by": 25
+    },
+    {
+     "title": "Determining the optical and polaritonic properties of isotopically pure hBN using cryogenic FTIR micro-spectroscopy",
+     "year": 2025,
+     "doi": "https://doi.org/10.1063/5.0248232",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 8
+    },
+    {
+     "title": "Cryogenic Nano-Imaging of Excitons in a Monolayer Semiconductor",
+     "year": 2025,
+     "doi": "https://doi.org/10.1021/acs.nanolett.5c02293",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2503.12690",
+     "cited_by": 2
+    },
+    {
+     "title": "Significant decrease of the optical losses in the coupling between colloidal CdSe/CdS nanocrystals and a flat gold film at cryogenic temperature",
+     "year": 2017,
+     "doi": "https://doi.org/10.1103/physrevb.96.195416",
+     "oa_status": "green",
+     "oa_url": "https://hal.science/hal-02353144/document",
+     "cited_by": 3
+    },
+    {
+     "title": "Spectroscopic ellipsometry from 10 to 700 K",
+     "year": 2022,
+     "doi": "https://doi.org/10.1515/aot-2022-0016",
+     "oa_status": "hybrid",
+     "oa_url": "https://www.degruyter.com/document/doi/10.1515/aot-2022-0016/pdf",
+     "cited_by": 21
+    },
+    {
+     "title": "Visible pump\u2013mid infrared pump\u2013broadband probe: Development and characterization of a three-pulse setup for single-shot ultrafast spectroscopy at 50 k",
+     "year": 2020,
+     "doi": "https://doi.org/10.1063/5.0016362",
+     "oa_status": "bronze",
+     "oa_url": "https://aip.scitation.org/doi/pdf/10.1063/5.0016362",
+     "cited_by": 10
+    },
+    {
+     "title": "Characterizing dielectric properties of ultra-thin films using superconducting coplanar microwave resonators",
+     "year": 2019,
+     "doi": "https://doi.org/10.1063/1.5116904",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1906.12247",
+     "cited_by": 9
+    },
+    {
+     "title": "Spectroscopic Ellipsometry Study of the Temperature Dependences of the Optical and Exciton Properties of MoS2 and WS2 Monolayers",
+     "year": 2024,
+     "doi": "https://doi.org/10.3390/ma17225455",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/1996-1944/17/22/5455/pdf?version=1731056151",
+     "cited_by": 5
+    }
+   ]
+  },
+  {
+   "label": "CTRL-4",
+   "search": "Casimir AND temperature",
+   "count": 1868,
+   "control": true,
+   "top": [
+    {
+     "title": "Finite-temperature Casimir effect for graphene",
+     "year": 2011,
+     "doi": "https://doi.org/10.1103/physrevb.84.035446",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1102.1757",
+     "cited_by": 226
+    },
+    {
+     "title": "The Casimir effect in microstructured geometries",
+     "year": 2011,
+     "doi": "https://doi.org/10.1038/nphoton.2011.39",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 476
+    },
+    {
+     "title": "Observation of the thermal Casimir force",
+     "year": 2011,
+     "doi": "https://doi.org/10.1038/nphys1909",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1011.5219",
+     "cited_by": 337
+    },
+    {
+     "title": "Room-temperature phonon boundary scattering below the Casimir limit",
+     "year": 2011,
+     "doi": "https://doi.org/10.1103/physrevb.84.115450",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 75
+    },
+    {
+     "title": "Trace formulas for nonequilibrium Casimir interactions, heat radiation, and heat transfer for arbitrary objects",
+     "year": 2012,
+     "doi": "https://doi.org/10.1103/physrevb.86.115423",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.86.115423",
+     "cited_by": 215
+    },
+    {
+     "title": "Effect of finite temperature and uniaxial anisotropy on the Casimir effect with three-dimensional topological insulators",
+     "year": 2011,
+     "doi": "https://doi.org/10.1103/physrevb.84.045119",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1102.0455",
+     "cited_by": 82
+    },
+    {
+     "title": "Achieving a Strongly Temperature-Dependent Casimir Effect",
+     "year": 2010,
+     "doi": "https://doi.org/10.1103/physrevlett.105.060401",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1004.2733",
+     "cited_by": 43
+    },
+    {
+     "title": "Temperature dependence of the Casimir force",
+     "year": 2013,
+     "doi": "https://doi.org/10.1088/0143-0807/35/1/015012",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1312.5174",
+     "cited_by": 30
+    }
+   ]
+  },
+  {
+   "label": "CTRL-5",
+   "search": "\"Mattis-Bardeen\"",
+   "count": 125,
+   "control": true,
+   "top": [
+    {
+     "title": "Application of the Mattis-Bardeen theory in strongly disordered superconductors",
+     "year": 2017,
+     "doi": "https://doi.org/10.1103/physrevb.96.144507",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.96.144507",
+     "cited_by": 33
+    },
+    {
+     "title": "Measurement of energy decay in superconducting qubits from nonequilibrium quasiparticles",
+     "year": 2011,
+     "doi": "https://doi.org/10.1103/physrevb.84.024501",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1101.0862",
+     "cited_by": 99
+    },
+    {
+     "title": "Unprecedented quality factors at accelerating gradients up to 45 MVm\u22121in niobium superconducting resonators via low temperature nitrogen infusion",
+     "year": 2017,
+     "doi": "https://doi.org/10.1088/1361-6668/aa7afe",
+     "oa_status": "hybrid",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/1361-6668/aa7afe/pdf",
+     "cited_by": 161
+    },
+    {
+     "title": "A titanium-nitride near-infrared kinetic inductance photon-counting detector and its anomalous electrodynamics",
+     "year": 2012,
+     "doi": "https://doi.org/10.1063/1.4756916",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1208.0871",
+     "cited_by": 91
+    },
+    {
+     "title": "Effect of interstitial impurities on the field dependent microwave surface resistance of niobium",
+     "year": 2016,
+     "doi": "https://doi.org/10.1063/1.4960801",
+     "oa_status": "hybrid",
+     "oa_url": "https://aip.scitation.org/doi/pdf/10.1063/1.4960801",
+     "cited_by": 46
+    },
+    {
+     "title": "Nonlinear optical response of collective modes in multiband superconductors assisted by nonmagnetic impurities",
+     "year": 2019,
+     "doi": "https://doi.org/10.1103/physrevb.99.224510",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1902.01104",
+     "cited_by": 78
+    },
+    {
+     "title": "RF Conductivity and Surface Impedance of a Superconductor Taking into Account the Complex Superconducting gap Energy",
+     "year": 2012,
+     "doi": "https://doi.org/10.1016/j.phpro.2012.06.166",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.1016/j.phpro.2012.06.166",
+     "cited_by": 15
+    },
+    {
+     "title": "Contribution of Quasiparticles in the Subgap States to the Surface Impedance of Superconductors",
+     "year": 2013,
+     "doi": "https://doi.org/10.1109/tasc.2013.2240761",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 14
+    }
+   ]
+  },
+  {
+   "label": "OA-IR-1",
+   "search": "iridium AND \"optical constants\"",
+   "count": 11,
+   "control": false,
+   "top": [
+    {
+     "title": "Epitaxy of iridium on SrTiO3/Si (001): A promising scalable substrate for diamond heteroepitaxy",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.diamond.2016.03.018",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 39
+    },
+    {
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles Grown via Atomic Layer Deposition",
+     "year": 2023,
+     "doi": "https://doi.org/10.3390/coatings13040787",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2079-6412/13/4/787/pdf?version=1681870525",
+     "cited_by": 15
+    },
+    {
+     "title": "Advanced Studies on the Effect of Transition Metal Doped Iridium (IV) Oxide (IrO2) Nano Thin Films in Cancer Cells, Tissues and Tumors under Synchrotr",
+     "year": 2021,
+     "doi": "https://doi.org/10.36811/ijho.2021.110015",
+     "oa_status": "gold",
+     "oa_url": "https://www.raftpubs.com//pdf/ijho_raft1015.pdf",
+     "cited_by": 26
+    },
+    {
+     "title": "Interdisciplinary approach to iridium (iv) oxide (IrO2) nanoparticles as weapons against cancer under synchrotron and synchrocyclotron radiations",
+     "year": 2021,
+     "doi": "https://doi.org/10.14419/ijac.v9i2.31658",
+     "oa_status": "diamond",
+     "oa_url": "https://www.sciencepubco.com/index.php/IJAC/article/download/31658/16739",
+     "cited_by": 4
+    },
+    {
+     "title": "Morphological, surface and optical properties of spin-coated IrOx films; influence of spin speed, annealing and (Cr, La) codoping",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.ceramint.2019.01.156",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 18
+    },
+    {
+     "title": "Iridium (IV) Oxide (IrO2) Nanoparticles and Cancers",
+     "year": 2021,
+     "doi": "https://doi.org/10.11648/j.ajpc.20211004.11",
+     "oa_status": "diamond",
+     "oa_url": "https://article.sciencepublishinggroup.com/pdf/10.11648.j.ajpc.20211004.11.pdf",
+     "cited_by": 0
+    },
+    {
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles by Atomic Layer deposition",
+     "year": 2022,
+     "doi": "https://doi.org/10.48550/arxiv.2210.05369",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2210.05369",
+     "cited_by": 0
+    },
+    {
+     "title": "Design and spectroscopic characterization of a multilayer optical cavity structure for iridium optical transition-edge sensors",
+     "year": 2026,
+     "doi": "https://doi.org/10.35848/1347-4065/ae9dcd",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.35848/1347-4065/ae9dcd",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-IR-2",
+   "search": "iridium AND \"dielectric function\"",
+   "count": 4,
+   "control": false,
+   "top": [
+    {
+     "title": "Theoretical characterization of quaternary iridium based hydrides NaAeIrH6 (Ae = Ca, Ba and Sr)",
+     "year": 2014,
+     "doi": "https://doi.org/10.1016/j.matchemphys.2014.09.040",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 4
+    },
+    {
+     "title": "Optical, Charge Transport, Thermal, Magnetic, Plasmonic, and Quantum Mechanical Properties of Iridium",
+     "year": 2022,
+     "doi": "https://doi.org/10.21926/rpm.2204019",
+     "oa_status": "hybrid",
+     "oa_url": "https://www.lidsen.com/journals/rpm/rpm-04-04-019/rpm.2204019.pdf",
+     "cited_by": 1
+    },
+    {
+     "title": "Investigating the optoelectronic and thermoelectric nature of IrSbX (X = S, Se, and Te) TMC's semiconductors: By employing the accurate modified Becke",
+     "year": 2022,
+     "doi": "https://doi.org/10.1016/j.mssp.2022.106577",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 16
+    },
+    {
+     "title": "Spectroscopic ellipsometry of iridium oxides and iron pnictides",
+     "year": 2014,
+     "doi": "https://doi.org/10.18419/opus-6859",
+     "oa_status": "green",
+     "oa_url": "http://elib.uni-stuttgart.de/handle/11682/6876",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-IR-3",
+   "search": "iridium AND \"optical constants\" AND cryogenic",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "OA-IR-4",
+   "search": "iridium AND ellipsometry AND \"low temperature\"",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "OA-IR-5",
+   "search": "iridium AND \"optical conductivity\"",
+   "count": 10,
+   "control": false,
+   "top": [
+    {
+     "title": "Single-crystal growth and optical conductivity of SrPt 2 As 2 superconductors",
+     "year": 2012,
+     "doi": "https://doi.org/10.1103/physrevb.85.184520",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1204.5984",
+     "cited_by": 16
+    },
+    {
+     "title": "Exploring the morphology, optical and electrical properties of nickel oxide thin films under lead and iridium doping",
+     "year": 2020,
+     "doi": "https://doi.org/10.1016/j.physb.2020.412601",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 23
+    },
+    {
+     "title": "Kitaev magnetism in honeycomb RuCl3 with intermediate spin-orbit coupling",
+     "year": 2015,
+     "doi": "https://doi.org/10.1103/physrevb.91.241110",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1411.6623",
+     "cited_by": 321
+    },
+    {
+     "title": "Insulating Nature of Iridium Oxide Ca5Ir3O12 Probed by Synchrotron-Radiation-Based Infrared Spectroscopy",
+     "year": 2023,
+     "doi": "https://doi.org/10.7566/jpsj.92.064705",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.7566/jpsj.92.064705",
+     "cited_by": 5
+    },
+    {
+     "title": "Theoretical characterization of quaternary iridium based hydrides NaAeIrH6 (Ae = Ca, Ba and Sr)",
+     "year": 2014,
+     "doi": "https://doi.org/10.1016/j.matchemphys.2014.09.040",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 4
+    },
+    {
+     "title": "Role of annealing on morphological, linear and nonlinear properties of nanoparticle of Tris [2-phenylpyridinato-C2, N] Iridium III films prepared by e",
+     "year": 2020,
+     "doi": "https://doi.org/10.1016/j.physleta.2020.126738",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 6
+    },
+    {
+     "title": "Structural, optical, elastic, thermoelectric and thermodynamic properties of the IrMn material: A DFT study",
+     "year": 2023,
+     "doi": "https://doi.org/10.1142/s0217984924500659",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 13
+    },
+    {
+     "title": "First-principles calculations to investigate mechanical, electronic, optical, and thermodynamic properties of Zr-based ternary compounds",
+     "year": 2023,
+     "doi": "https://doi.org/10.1016/j.jmrt.2023.01.085",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1016/j.jmrt.2023.01.085",
+     "cited_by": 11
+    }
+   ]
+  },
+  {
+   "label": "OA-AU-1",
+   "search": "gold AND \"optical constants\" AND cryogenic",
+   "count": 3,
+   "control": false,
+   "top": [
+    {
+     "title": "Optical constants of electroplated gold from spectroscopic ellipsometry",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.apsusc.2017.03.126",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 11
+    },
+    {
+     "title": "Measurement Of The Optical Properties Of Gold At Cryogenic Temperatures",
+     "year": 2010,
+     "doi": "https://doi.org/10.1364/fio.2010.fthr4",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 2
+    },
+    {
+     "title": "Investigation of metal cluster production with the Matrix Assembly Cluster Source and chemical deposition of gold nanoparticles in porous silicon for ",
+     "year": 2019,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-AU-2",
+   "search": "gold AND \"dielectric function\" AND \"low temperature\"",
+   "count": 2,
+   "control": false,
+   "top": [
+    {
+     "title": "Chemically synthesized Au\u2013Fe3O4nanostructures with controlled optical and magnetic properties",
+     "year": 2014,
+     "doi": "https://doi.org/10.1088/0022-3727/48/3/035502",
+     "oa_status": "bronze",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/0022-3727/48/3/035502/pdf",
+     "cited_by": 23
+    },
+    {
+     "title": "Prediction of Surface Plasmon Resonsnce and More Accurate Representation of Absorption Features Both Below and Above the Bandgap in ZnO Nanorods array",
+     "year": 2021,
+     "doi": "https://doi.org/10.21203/rs.3.rs-855043/v1",
+     "oa_status": "green",
+     "oa_url": "https://www.researchsquare.com/article/rs-855043/latest.pdf",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-AU-3",
+   "search": "\"gold film\" AND \"Drude\" AND cryogenic",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Optical constants of electroplated gold from spectroscopic ellipsometry",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.apsusc.2017.03.126",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 11
+    }
+   ]
+  },
+  {
+   "label": "OA-AU-4",
+   "search": "gold AND ellipsometry AND \"4 K\"",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "OA-NB-1",
+   "search": "niobium AND \"optical constants\"",
+   "count": 34,
+   "control": false,
+   "top": [
+    {
+     "title": "Optical constants of DC sputtering derived ITO, TiO2 and TiO2:Nb thin films characterized by spectrophotometry and spectroscopic ellipsometry for opto",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.jnoncrysol.2017.04.027",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1710.04814",
+     "cited_by": 86
+    },
+    {
+     "title": "Optical constants of e-beam evaporated and annealed Nb 2 O 5 thin films with varying thickness",
+     "year": 2016,
+     "doi": "https://doi.org/10.1088/0022-3727/49/26/265304",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 13
+    },
+    {
+     "title": "Color change mechanism of niobium oxide thin film with incidental light angle and applied voltage",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.tsf.2016.02.011",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 20
+    },
+    {
+     "title": "Fabrication and Characterization of High-Quality Epitaxial Nanocolumnar Niobium Films with Abrupt Interfaces on YSZ(001)",
+     "year": 2022,
+     "doi": "https://doi.org/10.1021/acs.jpcc.1c08738",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 10
+    },
+    {
+     "title": "Zeolites from fly ash embedded in a thin niobium oxide matrix for optical and sensing applications",
+     "year": 2019,
+     "doi": "https://doi.org/10.1088/1742-6596/1186/1/012024",
+     "oa_status": "diamond",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/1742-6596/1186/1/012024/pdf",
+     "cited_by": 7
+    },
+    {
+     "title": "Effects of preparation conditions on the optical properties of niobium oxide thin films",
+     "year": 2019,
+     "doi": "https://doi.org/10.1080/24701556.2019.1661462",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 3
+    },
+    {
+     "title": "Wide spectral range optical characterization of niobium pentoxide ( Nb 2 O 5 ) films by universal dispersion model",
+     "year": 2024,
+     "doi": "https://doi.org/10.1016/j.optmat.2024.116133",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 6
+    },
+    {
+     "title": "Optical constants and thickness determination of La 2/3 Sr 1/3 MnO3 thin films on Nb:SrTiO3 substrates by spectro-ellipsometry: Combination of optical",
+     "year": 2024,
+     "doi": "https://doi.org/10.1016/j.apsusc.2024.160489",
+     "oa_status": "green",
+     "oa_url": "https://hal.science/hal-04701288/document",
+     "cited_by": 2
+    }
+   ]
+  },
+  {
+   "label": "OA-NB-2",
+   "search": "niobium AND \"dielectric function\" AND superconducting",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Metamaterial superconductors",
+     "year": 2018,
+     "doi": "https://doi.org/10.1515/nanoph-2017-0115",
+     "oa_status": "gold",
+     "oa_url": "https://www.degruyter.com/downloadpdf/journals/nanoph/7/5/article-p795.pdf",
+     "cited_by": 17
+    }
+   ]
+  },
+  {
+   "label": "OA-NB-3",
+   "search": "niobium AND \"surface impedance\" AND terahertz",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "OA-NB-4",
+   "search": "niobium AND \"optical conductivity\" AND superconducting",
+   "count": 10,
+   "control": false,
+   "top": [
+    {
+     "title": "Electrodynamics of the Superconducting State in Ultra-Thin Films at THz Frequencies",
+     "year": 2013,
+     "doi": "https://doi.org/10.1109/tthz.2013.2255047",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1302.6155",
+     "cited_by": 65
+    },
+    {
+     "title": "Optical and Tunneling Studies of Energy Gap in Superconducting Niobium Nitride Films",
+     "year": 2020,
+     "doi": "https://doi.org/10.1007/s10909-019-02324-1",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 11
+    },
+    {
+     "title": "Effects of niobium doping on the charge density wave and electronic correlations in the kagome metal Cs(V1\u2212xNbx)3Sb5",
+     "year": 2023,
+     "doi": "https://doi.org/10.1103/physrevb.107.125124",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2303.06915",
+     "cited_by": 20
+    },
+    {
+     "title": "Terahertz electrodynamics and superconducting energy gap of NbN",
+     "year": 2017,
+     "doi": "https://doi.org/10.3938/jkps.71.571",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 5
+    },
+    {
+     "title": "Numerical modeling of SNSPD absorption utilizing optical conductivity with quantum corrections",
+     "year": 2024,
+     "doi": "https://doi.org/10.1007/s11082-024-07614-x",
+     "oa_status": "hybrid",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/s11082-024-07614-x.pdf",
+     "cited_by": 1
+    },
+    {
+     "title": "Optical investigation of niobium properties: Electrical- and physical constants",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.physc.2017.05.008",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 1
+    },
+    {
+     "title": "Numerical modeling of SNSPD absorption utilizing optical conductivity with quantum corrections",
+     "year": 2024,
+     "doi": "https://doi.org/10.48550/arxiv.2408.00623",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2408.00623",
+     "cited_by": 0
+    },
+    {
+     "title": "Electrodynamics Analysis and Optical Constant Evaluation of Superconducting Ultra-Thin Films in Terahertz Applications",
+     "year": 2026,
+     "doi": "https://doi.org/10.58257/ijprems52571",
+     "oa_status": "bronze",
+     "oa_url": "https://doi.org/10.58257/ijprems52571",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-TA-1",
+   "search": "tantalum AND \"optical constants\"",
+   "count": 33,
+   "control": false,
+   "top": [
+    {
+     "title": "Determination of optical constants of tantalum oxide thin film deposited by electron beam evaporation",
+     "year": 2018,
+     "doi": "https://doi.org/10.1016/j.matpr.2017.11.629",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 10
+    },
+    {
+     "title": "Comparison of structural, mechanical and optical properties of tantalum hemicarbide with tantalum monocarbide: ab initio calculations",
+     "year": 2019,
+     "doi": "https://doi.org/10.1088/2399-6528/ab2223",
+     "oa_status": "gold",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/2399-6528/ab2223/pdf",
+     "cited_by": 26
+    },
+    {
+     "title": "Fabrication and estimation of optical constants of hydrophobic Ta2O5 thin films",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.ijleo.2019.163697",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 13
+    },
+    {
+     "title": "Nested Sampling aided determination of tantalum optical constants in the EUV spectral range",
+     "year": 2022,
+     "doi": "https://doi.org/10.1364/ao.472556",
+     "oa_status": "green",
+     "oa_url": "https://lirias.kuleuven.be/retrieve/459d22c9-8c2b-4049-8eea-5c391772aed5",
+     "cited_by": 4
+    },
+    {
+     "title": "Synthesis and ameliorating the microstructure and optical features of tantalum carbide nanostructures doped PVA/PVP for versatile optoelectronics devi",
+     "year": 2025,
+     "doi": "https://doi.org/10.1007/s12596-025-02479-z",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 28
+    },
+    {
+     "title": "EFFECTS OF TEMPERATURE AND SPUTTERING POWER ON THE MORPHOLOGY AND OPTICAL CONSTANTS OF THIN TANTALUM FILMS",
+     "year": 2012,
+     "doi": "https://doi.org/10.1142/s0218625x12500394",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 2
+    },
+    {
+     "title": "The Thickness Dependence of Optical Constants of Ultrathin Iron Films",
+     "year": 2013,
+     "doi": "https://doi.org/10.1088/0256-307x/30/2/027801",
+     "oa_status": "bronze",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/0256-307X/30/2/027801/pdf",
+     "cited_by": 5
+    },
+    {
+     "title": "Tunability of the optical constants of tantalum-cobalt alloy thin films in the extreme ultraviolet",
+     "year": 2022,
+     "doi": "https://doi.org/10.1364/ome.474887",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.474887",
+     "cited_by": 1
+    }
+   ]
+  },
+  {
+   "label": "OA-TA-2",
+   "search": "tantalum AND \"optical conductivity\" AND superconducting",
+   "count": 3,
+   "control": false,
+   "top": [
+    {
+     "title": "Electrodynamics of the Superconducting State in Ultra-Thin Films at THz Frequencies",
+     "year": 2013,
+     "doi": "https://doi.org/10.1109/tthz.2013.2255047",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1302.6155",
+     "cited_by": 65
+    },
+    {
+     "title": "Surface-resistance measurements using superconducting stripline resonators",
+     "year": 2014,
+     "doi": "https://doi.org/10.1063/1.4856475",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1309.5331",
+     "cited_by": 35
+    },
+    {
+     "title": "Electrodynamics Analysis and Optical Constant Evaluation of Superconducting Ultra-Thin Films in Terahertz Applications",
+     "year": 2026,
+     "doi": "https://doi.org/10.58257/ijprems52571",
+     "oa_status": "bronze",
+     "oa_url": "https://doi.org/10.58257/ijprems52571",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-TA-3",
+   "search": "tantalum AND \"surface impedance\" AND terahertz",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "OA-V-1",
+   "search": "vanadium AND \"optical constants\"",
+   "count": 79,
+   "control": false,
+   "top": [
+    {
+     "title": "Thermally tunable optical constants of vanadium dioxide thin films measured by spectroscopic ellipsometry",
+     "year": 2010,
+     "doi": "https://doi.org/10.1016/j.optcom.2010.10.009",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 212
+    },
+    {
+     "title": "Optical properties of vanadium oxides-an analysis",
+     "year": 2013,
+     "doi": "https://doi.org/10.1007/s10853-013-7433-3",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 116
+    },
+    {
+     "title": "Tracking the optical constants of porous vanadium dioxide thin films during metal\u2013insulator transition: Influence of processing conditions on their ap",
+     "year": 2021,
+     "doi": "https://doi.org/10.1016/j.apsusc.2021.152228",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1016/j.apsusc.2021.152228",
+     "cited_by": 29
+    },
+    {
+     "title": "Optical constants of pulsed RF magnetron sputtered nanocolumner V2O5 coating",
+     "year": 2015,
+     "doi": "https://doi.org/10.1016/j.physb.2015.09.017",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 20
+    },
+    {
+     "title": "Determining Optical Constants of Sol-Gel Vanadium Pentoxide Thin Films using Transmittance and Reflectance Spectra",
+     "year": 2019,
+     "doi": "https://doi.org/10.18689/ijpsr-1000108",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.18689/ijpsr-1000108",
+     "cited_by": 8
+    },
+    {
+     "title": "Temperature-dependent optical constants of vanadium dioxide thin films deposited on polar dielectrics",
+     "year": 2024,
+     "doi": "https://doi.org/10.1016/j.optmat.2024.115733",
+     "oa_status": "green",
+     "oa_url": "https://www.osti.gov/pages/servlets/purl/2406674",
+     "cited_by": 5
+    },
+    {
+     "title": "Study of vanadium doping effects on structural, opto-thermal and optical properties of sprayed ZnO semiconductor layers",
+     "year": 2013,
+     "doi": "https://doi.org/10.1016/j.ijleo.2012.11.074",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 40
+    },
+    {
+     "title": "Experimental measurements of optical constants of metals in the two-temperature state",
+     "year": 2016,
+     "doi": "https://doi.org/10.1134/s0018151x1606002x",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 9
+    }
+   ]
+  },
+  {
+   "label": "OA-V-2",
+   "search": "vanadium AND \"optical conductivity\" AND superconducting",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Topological Insulators: Materials \u2013 Fundamental Properties \u2013 Devices",
+     "year": 2021,
+     "doi": "https://doi.org/10.1002/pssb.202000594",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-V-3",
+   "search": "vanadium AND \"surface impedance\" AND superconducting",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "High-kinetic inductance additive manufactured superconducting microwave cavity",
+     "year": 2017,
+     "doi": "https://doi.org/10.1063/1.5000241",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1063/1.5000241",
+     "cited_by": 8
+    }
+   ]
+  },
+  {
+   "label": "OA-X-1",
+   "search": "Casimir AND superconducting AND transition",
+   "count": 78,
+   "control": false,
+   "top": [
+    {
+     "title": "Platform for Measurements of the Casimir Force between Two Superconductors",
+     "year": 2018,
+     "doi": "https://doi.org/10.1103/physrevlett.121.030405",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevLett.121.030405",
+     "cited_by": 50
+    },
+    {
+     "title": "Casimir effect between superconductors",
+     "year": 2019,
+     "doi": "https://doi.org/10.1103/physreva.99.052507",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1902.09136",
+     "cited_by": 17
+    },
+    {
+     "title": "Results of Measuring the Influence of Casimir Energy on Superconducting Phase Transitions",
+     "year": 2012,
+     "doi": "https://doi.org/10.1007/s10948-012-1767-y",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 15
+    },
+    {
+     "title": "Casimir forces out of thermal equilibrium near a superconducting transition",
+     "year": 2022,
+     "doi": "https://doi.org/10.1038/s41598-022-06866-5",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41598-022-06866-5.pdf",
+     "cited_by": 11
+    },
+    {
+     "title": "Temperature dependence of the Casimir force between a superconductor and a magnetodielectric",
+     "year": 2012,
+     "doi": "https://doi.org/10.1103/physreva.86.022520",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 13
+    },
+    {
+     "title": "Casimir forces and high- Tc superconductors",
+     "year": 2019,
+     "doi": "https://doi.org/10.1103/physreva.100.042504",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1906.07898",
+     "cited_by": 10
+    },
+    {
+     "title": "Proposal to measure the Casimir effect across the superconducting transition",
+     "year": 2025,
+     "doi": "https://doi.org/10.1103/physrevb.111.174512",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 3
+    },
+    {
+     "title": "Casimir energy for two and three superconducting coupled cavities: Numerical calculations",
+     "year": 2017,
+     "doi": "https://doi.org/10.1140/epjp/i2017-11750-y",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1701.04335",
+     "cited_by": 7
+    }
+   ]
+  },
+  {
+   "label": "OA-X-2",
+   "search": "Casimir AND \"temperature dependence\" AND \"optical properties\"",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Temperature-dependent dielectric function of calcium fluoride: From a compact functional form to atom-surface interactions",
+     "year": 2026,
+     "doi": "https://doi.org/10.1103/cc27-c6zr",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2509.07240",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-X-3",
+   "search": "\"optical constants\" AND metal AND \"temperature dependence\"",
+   "count": 14,
+   "control": false,
+   "top": [
+    {
+     "title": "Thermally tunable optical constants of vanadium dioxide thin films measured by spectroscopic ellipsometry",
+     "year": 2010,
+     "doi": "https://doi.org/10.1016/j.optcom.2010.10.009",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 212
+    },
+    {
+     "title": "Temperature dependence of optical constants of La0.7Sr0.3MnO3 thin films",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.apsusc.2017.02.061",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 7
+    },
+    {
+     "title": "Quantifying Temperature Dependence of Electronic Band Gaps and Optical Properties in SnO2 and SnO via First-Principles Simulations",
+     "year": 2021,
+     "doi": "https://doi.org/10.1021/acs.jpcc.1c05716",
+     "oa_status": "green",
+     "oa_url": "https://www.osti.gov/biblio/1827361",
+     "cited_by": 22
+    },
+    {
+     "title": "Temperature-dependent optical properties of gold thin films",
+     "year": 2016,
+     "doi": "https://doi.org/10.1364/ome.6.002776",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.6.002776",
+     "cited_by": 195
+    },
+    {
+     "title": "Structural, elastic, electronic, thermodynamic, and optical properties of layered BaPd2As2 pnictide superconductor: A first principles investigation",
+     "year": 2018,
+     "doi": "https://doi.org/10.1016/j.jallcom.2018.12.021",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 94
+    },
+    {
+     "title": "Spectroscopic ellipsometry from 10 to 700 K",
+     "year": 2022,
+     "doi": "https://doi.org/10.1515/aot-2022-0016",
+     "oa_status": "hybrid",
+     "oa_url": "https://www.degruyter.com/document/doi/10.1515/aot-2022-0016/pdf",
+     "cited_by": 21
+    },
+    {
+     "title": "Synthesis and characterization of nanoparticle thin films of a-(PbSe)100\u2212xCdx lead chalcogenides",
+     "year": 2013,
+     "doi": "https://doi.org/10.1186/1556-276x-8-148",
+     "oa_status": "gold",
+     "oa_url": "https://link.springer.com/content/pdf/10.1186/1556-276X-8-148.pdf",
+     "cited_by": 40
+    },
+    {
+     "title": "The effect of temperature dependences on optical properties of PMN-PZT nano-powders",
+     "year": 2010,
+     "doi": "https://doi.org/10.1007/s12596-010-0019-4",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-X-4",
+   "search": "Casimir AND superconducting AND cavity",
+   "count": 145,
+   "control": false,
+   "top": [
+    {
+     "title": "Dynamical Casimir effect in superconducting microwave circuits",
+     "year": 2010,
+     "doi": "https://doi.org/10.1103/physreva.82.052509",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevA.82.052509",
+     "cited_by": 200
+    },
+    {
+     "title": "Dynamical Casimir effect in a Josephson metamaterial",
+     "year": 2013,
+     "doi": "https://doi.org/10.1073/pnas.1212705110",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1111.5608",
+     "cited_by": 359
+    },
+    {
+     "title": "Dynamical Casimir Effect Entangles Artificial Atoms",
+     "year": 2014,
+     "doi": "https://doi.org/10.1103/physrevlett.113.093602",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevLett.113.093602",
+     "cited_by": 169
+    },
+    {
+     "title": "Platform for Measurements of the Casimir Force between Two Superconductors",
+     "year": 2018,
+     "doi": "https://doi.org/10.1103/physrevlett.121.030405",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevLett.121.030405",
+     "cited_by": 50
+    },
+    {
+     "title": "Photon Generation in an Electromagnetic Cavity with a Time-Dependent Boundary",
+     "year": 2010,
+     "doi": "https://doi.org/10.1103/physrevlett.105.233907",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1006.2540",
+     "cited_by": 158
+    },
+    {
+     "title": "Quantum circuit analog of the dynamical Casimir effect",
+     "year": 2011,
+     "doi": "https://doi.org/10.1103/physrevb.84.174521",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 66
+    },
+    {
+     "title": "Dynamical Casimir effect in a double tunable superconducting circuit",
+     "year": 2018,
+     "doi": "https://doi.org/10.1103/physreva.98.022512",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevA.98.022512",
+     "cited_by": 14
+    },
+    {
+     "title": "Dynamical Casimir effect in superconducting circuits: A numerical approach",
+     "year": 2016,
+     "doi": "https://doi.org/10.1103/physreva.93.032501",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1511.07371",
+     "cited_by": 14
+    }
+   ]
+  },
+  {
+   "label": "OA-X-5",
+   "search": "\"Casimir energy\" AND superconductor",
+   "count": 36,
+   "control": false,
+   "top": [
+    {
+     "title": "Results of Measuring the Influence of Casimir Energy on Superconducting Phase Transitions",
+     "year": 2012,
+     "doi": "https://doi.org/10.1007/s10948-012-1767-y",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 15
+    },
+    {
+     "title": "Correlation among the effective mass (m\u204e), \u03bb and T of superconducting cuprates in a Casimir energy scenario",
+     "year": 2018,
+     "doi": "https://doi.org/10.1016/j.physleta.2018.04.001",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 17
+    },
+    {
+     "title": "A system for probing Casimir energy corrections to the condensation energy",
+     "year": 2020,
+     "doi": "https://doi.org/10.1038/s41378-020-00221-2",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41378-020-00221-2.pdf",
+     "cited_by": 14
+    },
+    {
+     "title": "Casimir energy for two and three superconducting coupled cavities: Numerical calculations",
+     "year": 2017,
+     "doi": "https://doi.org/10.1140/epjp/i2017-11750-y",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1701.04335",
+     "cited_by": 7
+    },
+    {
+     "title": "Casimir energy in terms of boundary quantum field theory: The QED case",
+     "year": 2020,
+     "doi": "https://doi.org/10.1103/physrevd.102.016026",
+     "oa_status": "hybrid",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevD.102.016026",
+     "cited_by": 17
+    },
+    {
+     "title": "Casimir energy for N superconducting cavities: a model for the YBCO (GdBCO) sample to be used in the Archimedes experiment",
+     "year": 2022,
+     "doi": "https://doi.org/10.1140/epjp/s13360-022-03025-7",
+     "oa_status": "hybrid",
+     "oa_url": "https://link.springer.com/content/pdf/10.1140/epjp/s13360-022-03025-7.pdf",
+     "cited_by": 8
+    },
+    {
+     "title": "Uniaxial pressure derivatives of the critical temperature in Casimir energy-induced superconductivity",
+     "year": 2025,
+     "doi": "https://doi.org/10.1140/epjb/s10051-025-00958-7",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 10
+    },
+    {
+     "title": "Searching for the Casimir Energy",
+     "year": 2020,
+     "doi": "https://doi.org/10.48550/arxiv.2004.13771",
+     "oa_status": "green",
+     "oa_url": "http://arxiv.org/abs/2004.13771v1",
+     "cited_by": 4
+    }
+   ]
+  },
+  {
+   "label": "OA-X-6",
+   "search": "ellipsometry AND cryogenic AND metal",
+   "count": 3,
+   "control": false,
+   "top": [
+    {
+     "title": "Spectroscopic ellipsometry from 10 to 700 K",
+     "year": 2022,
+     "doi": "https://doi.org/10.1515/aot-2022-0016",
+     "oa_status": "hybrid",
+     "oa_url": "https://www.degruyter.com/document/doi/10.1515/aot-2022-0016/pdf",
+     "cited_by": 21
+    },
+    {
+     "title": "Spectroscopic Ellipsometry and Cryogenic Capability",
+     "year": 2014,
+     "doi": null,
+     "oa_status": "green",
+     "oa_url": "https://publish.wm.edu/cgi/viewcontent.cgi?article=1012&context=honorstheses",
+     "cited_by": 0
+    },
+    {
+     "title": "Focus on materials, semiconductors, vacuum, and cryogenics",
+     "year": 2019,
+     "doi": "https://doi.org/10.1063/pt.3.4209",
+     "oa_status": "bronze",
+     "oa_url": "https://physicstoday.scitation.org/doi/pdf/10.1063/PT.3.4209",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OA-X-7",
+   "search": "\"optical properties\" AND \"liquid helium\" AND film",
+   "count": 7,
+   "control": false,
+   "top": [
+    {
+     "title": "Structures, optical properties, and electrical transport processes of SnO2 films with oxygen deficiencies",
+     "year": 2013,
+     "doi": "https://doi.org/10.1002/pssb.201349086",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1302.1075",
+     "cited_by": 31
+    },
+    {
+     "title": "Photoexcitation dynamics in solution-processed formamidinium lead iodide perovskite thin films for solar cell applications",
+     "year": 2015,
+     "doi": "https://doi.org/10.1038/lsa.2016.56",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/lsa201656.pdf",
+     "cited_by": 238
+    },
+    {
+     "title": "Towards the evaluation of defects in MoS 2 using cryogenic photoluminescence spectroscopy",
+     "year": 2019,
+     "doi": "https://doi.org/10.1039/c9nr07246b",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.rsc.org/en/content/articlepdf/2020/nr/c9nr07246b",
+     "cited_by": 66
+    },
+    {
+     "title": "Observation of Core Phonon in Electron\u2013Phonon Coupling in Au25 Nanoclusters",
+     "year": 2021,
+     "doi": "https://doi.org/10.1021/acs.jpclett.1c00050",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 41
+    },
+    {
+     "title": "Colossal Cryogenic Electro\u2010Optic Response Through Metastability in Strained BaTiO 3 Thin Films",
+     "year": 2025,
+     "doi": "https://doi.org/10.1002/adma.202507564",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1002/adma.202507564",
+     "cited_by": 1
+    },
+    {
+     "title": "Optical Properties and Low-Dimensional Systems of IV-VI Semiconductors",
+     "year": 2021,
+     "doi": "https://doi.org/10.1201/9780203749081-7",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "title": "Resonant Enhancement of Light Induced Superconductivity in K3C60",
+     "year": 2024,
+     "doi": null,
+     "oa_status": "green",
+     "oa_url": "https://hdl.handle.net/21.11116/0000-0011-2C09-3",
+     "cited_by": 0
+    }
+   ]
+  }
+ ]
+}
