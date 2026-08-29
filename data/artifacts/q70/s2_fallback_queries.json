@@ -1,0 +1,152 @@
+{
+ "source": "Semantic Scholar bulk search (title+abstract, boolean), fallback for OpenAlex 429-blocked rows",
+ "years": "2015-2026",
+ "rows": {
+  "HFO-4": {
+   "query": "HfO2 + ellipsometry + \"dielectric function\"",
+   "total": 4,
+   "top": [
+    {
+     "year": 2015,
+     "title": "Effect of Al addition in HfO2 on the optical properties of the dielectrics using spectroscopy ellipsometry"
+    },
+    {
+     "year": 2017,
+     "title": "Investigation of Cody\u2013Lorentz and Tauc\u2013Lorentz Models in Characterizing Dielectric Function of (HfO2)x(ZrO2)1\u2013"
+    },
+    {
+     "year": 2017,
+     "title": "Investigation of Cody\u2013Lorentz and Tauc\u2013Lorentz Models in Characterizing Dielectric Function of (HfO2)x(ZrO2)1\u2013"
+    },
+    {
+     "year": 2018,
+     "title": "Substrate effect on the dielectric constant of TiN films grown by plasma enhanced atomic layer deposition"
+    }
+   ]
+  },
+  "TIO-1": {
+   "query": "Casimir + TiO2",
+   "total": 1,
+   "top": [
+    {
+     "year": 2015,
+     "title": "Ultrathin nanosheet induced repulsive Casimir force with two transition points"
+    }
+   ]
+  },
+  "TIO-2": {
+   "query": "Casimir + \"titanium dioxide\"",
+   "total": 0,
+   "top": []
+  },
+  "TIO-3": {
+   "query": "TiO2 + Hamaker",
+   "total": 11,
+   "top": [
+    {
+     "year": 2022,
+     "title": "Predicting the Rate Coefficients of Attachment and Detachment of Colloids in Saturated Porous Media"
+    },
+    {
+     "year": 2021,
+     "title": "Emulsions stabilized by highly hydrophilic TiO2 nanoparticles via van der Waals attraction."
+    },
+    {
+     "year": 2025,
+     "title": "The good colloidal stability and the aggregation kinetics of sol\u2013gel pyrochlore-type Y2Ti2O7 nanoparticle dope"
+    },
+    {
+     "year": 2016,
+     "title": "Pickup velocity of nanoparticles"
+    },
+    {
+     "year": 2015,
+     "title": "Minimum pickup velocity (Upu) of nanoparticles in gas\u2013solid pneumatic conveying"
+    },
+    {
+     "year": 2018,
+     "title": "DC-EPD of nanoceramic particles accelerated via anodic dissolution in organic media"
+    }
+   ]
+  },
+  "X-1": {
+   "query": "\"imaginary frequency\" + \"dielectric function\" + Casimir",
+   "total": 0,
+   "top": []
+  },
+  "X-2": {
+   "query": "Lifshitz + oxide + metal",
+   "total": 42,
+   "top": [
+    {
+     "year": 2018,
+     "title": "On the Dynamics of Transverse Domain Walls in Ferromagnetic Heterostructures with Nonlinear Dissipative Effect"
+    },
+    {
+     "year": 2019,
+     "title": "Diluted Oxide Interfaces with Tunable Ground States"
+    },
+    {
+     "year": 2016,
+     "title": "Local probe investigation of emergent phenomena in complex oxide heterointerfaces"
+    },
+    {
+     "year": 2022,
+     "title": "Method of simulating hybrid STT-MTJ/CMOS circuits based on MATLAB/Simulink"
+    },
+    {
+     "year": 2018,
+     "title": "Abstracts of Posters Imaging Large Superfluid Helium Droplets"
+    },
+    {
+     "year": 2017,
+     "title": "Two-magnon scattering in the 5d all-in-all-out pyrochlore magnet Cd2Os2O7"
+    }
+   ]
+  },
+  "X-3": {
+   "query": "Casimir + multilayer + coating",
+   "total": 2,
+   "top": [
+    {
+     "year": 2019,
+     "title": "Comparison of Casimir forces and electrostatics from conductive SiC-Si/C and Ru surfaces"
+    },
+    {
+     "year": 2016,
+     "title": "Enhancing Casimir repulsion via topological insulator multilayers"
+    }
+   ]
+  },
+  "CTRL": {
+   "query": "Casimir",
+   "total": 5620,
+   "top": [
+    {
+     "year": 2021,
+     "title": "Vacuum Interaction of Crossed Cosmic Strings"
+    },
+    {
+     "year": 2016,
+     "title": "The Casimir Effect Fallacy: Casimir's Zero Point Energy has Infinite Mass, is not Conserved, and is Falsely ba"
+    },
+    {
+     "year": 2016,
+     "title": "Fabrication and microanalysis of 3D-shell-like chiral nanostructure based on micro-sphere assembled technology"
+    },
+    {
+     "year": 2021,
+     "title": "TWO FINDS OF THE PODILLIA HALF-GROSZES IN LVIV REGION"
+    },
+    {
+     "year": 2015,
+     "title": "Nonzero- point Casimir Force Between Nano Devices"
+    },
+    {
+     "year": 2021,
+     "title": "Revealing polymerization kinetics with colloidal dipatch particles \u201d"
+    }
+   ]
+  }
+ }
+}

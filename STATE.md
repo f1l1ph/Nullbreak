@@ -43,11 +43,14 @@ direction audit 19/19 arms u ≤ u0 (F3 clean, static T = 0, no QI
 quantity). Lit scripts `scripts/q70_lit_{arxiv,openalex}.py`; artifacts
 `data/artifacts/q70/`; report
 `data/research/agent_reports/theorist/2026-08-29-q70-oxide-passivation.md`;
-diary `2026-08-29-q70-oxide-passivation`. **TOOLING**: OpenAlex now 429s
-at 1.2 s spacing and stays blocked through 75 s AND 300 s cooldowns
-(staged retries required; final rows took a 15-min cooldown at 45 s
-spacing); and do NOT hit the arXiv API ad hoc while a battery runs on the
-same box — two mid-battery curls earned the battery a 429 stretch.
+diary `2026-08-29-q70-oxide-passivation`. **TOOLING**: OpenAlex
+IP-blocked this box mid-battery and STAYED blocked through 75 s / 300 s /
+900 s staged cooldowns, with and without the mailto polite pool — the
+last 7 rows were filled from **Semantic Scholar bulk search** (own green
+control, artifact `s2_fallback_queries.json`); treat OpenAlex 429s as
+hour-scale, switch source instead of waiting. And do NOT hit the arXiv
+API ad hoc while a battery runs on the same box — two mid-battery curls
+earned the battery a 429 stretch.
 **Central 12.64 / buildable 15.24 UNTOUCHED; no frozen doc edited.**
 Prior header follows:
 

@@ -1106,49 +1106,63 @@
    "search": "HfO2 AND ellipsometry AND \"dielectric function\"",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 4
   },
   {
    "label": "TIO-1",
    "search": "Casimir AND TiO2",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 1
   },
   {
    "label": "TIO-2",
    "search": "Casimir AND \"titanium dioxide\"",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 0
   },
   {
    "label": "TIO-3",
    "search": "TiO2 AND Hamaker",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 11
   },
   {
    "label": "X-1",
    "search": "\"imaginary frequency\" AND \"dielectric function\" AND Casimir",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 0
   },
   {
    "label": "X-2",
    "search": "Lifshitz AND oxide AND metal",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 42
   },
   {
    "label": "X-3",
    "search": "Casimir AND multilayer AND coating",
    "count": "ERR HTTP Error 429: Too Many Requests",
    "control": false,
-   "top": []
+   "top": [],
+   "note": "OpenAlex 429 IP-block persisted through 75/300/900 s staged retries; count taken from Semantic Scholar bulk search fallback, see s2_fallback_queries.json",
+   "s2_fallback_total": 2
   }
  ]
 }

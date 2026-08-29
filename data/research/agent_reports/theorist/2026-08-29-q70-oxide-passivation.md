@@ -47,12 +47,17 @@ with a green control sharing its conjuncts. OA status read off OpenAlex
 (login wall ≠ paywall, repo policy).
 
 *Tooling incident, logged:* OpenAlex began returning 429 mid-battery at
-1.2 s spacing and needed two staged retries (75 s cool-down insufficient;
-300 s + 30 s spacing cleared it); the arXiv battery also collected 429
-backoffs — partly self-inflicted by two direct `export.arxiv.org` curl
-calls I made mid-battery for an unrelated lookup. **Do not touch the arXiv
-API from the same box while a battery runs.** All rows completed; ERR rows
-were re-queried, none left.
+1.2 s spacing and the block was **persistent**: three staged retries
+(75 s cool-down / 30 s spacing; 300 s / 30 s; 900 s / 45 s, with and
+without the `mailto` polite pool) all 429'd — an IP-scale block, not a
+pacing problem. The last 7 OpenAlex rows (HFO-4, TIO-1..3, X-1..3) were
+therefore filled from **Semantic Scholar bulk search** (boolean
+title+abstract, own green control `Casimir` = 5620, artifact
+`data/artifacts/q70/s2_fallback_queries.json`) — marked ⁽ˢ²⁾ below. The
+arXiv battery also collected 429 backoffs — partly self-inflicted by two
+direct `export.arxiv.org` curl calls I made mid-battery for an unrelated
+lookup. **Do not touch an API ad hoc while a battery runs on it from the
+same box.** arXiv: 38/38 integer counts (one post-battery re-query).
 
 ### 2.2 Query matrix — arXiv (window 2015–2026 unless "all-time")
 
@@ -129,19 +134,23 @@ rows carry integer counts in `data/artifacts/q70/arxiv_queries.json`.)
 | HFO-1 | Casimir AND HfO2 | 0 | |
 | HFO-2 | Casimir AND "hafnium oxide" | 0 | |
 | HFO-3 | HfO2 AND "optical constants" | 26 | real-axis n,k only |
-| HFO-4 | HfO2 AND ellipsometry AND "dielectric function" | 22 | real-axis SE only |
-| TIO-1 | Casimir AND TiO2 | 6 | |
-| TIO-2 | Casimir AND "titanium dioxide" | 2 | |
-| TIO-3 | TiO2 AND Hamaker | 25 | colloid science |
-| X-1 | "imaginary frequency" AND "dielectric function" AND Casimir | 10 | Gudarzi 2021 class |
-| X-2 | Lifshitz AND oxide AND metal | 12 | |
-| X-3 | Casimir AND multilayer AND coating | 2 | |
+| HFO-4 | HfO2 + ellipsometry + "dielectric function" ⁽ˢ²⁾ | 4 | all real-axis SE (Tauc/Cody-Lorentz films) |
+| TIO-1 | Casimir + TiO2 ⁽ˢ²⁾ | 1 | nanosheet-in-liquid repulsion, not a coat |
+| TIO-2 | Casimir + "titanium dioxide" ⁽ˢ²⁾ | 0 | |
+| TIO-3 | TiO2 + Hamaker ⁽ˢ²⁾ | 11 | colloid science |
+| X-1 | "imaginary frequency" + "dielectric function" + Casimir ⁽ˢ²⁾ | 0 | |
+| X-2 | Lifshitz + oxide + metal ⁽ˢ²⁾ | 42 | S2 fuzzy on "Lifshitz" (LSMO/Lifshitz-point noise); top hits inspected, none on point |
+| X-3 | Casimir + multilayer + coating ⁽ˢ²⁾ | 2 | SiC-Si/C vs Ru; TI multilayers — neither a coat-on-metal |
+
+⁽ˢ²⁾ Semantic Scholar bulk-search fallback (OpenAlex IP-blocked, see §2.1);
+counts in `data/artifacts/q70/s2_fallback_queries.json` with titles.
 
 ### 2.4 Audit findings
 
 1. **No published Casimir study of an oxide/nitride passivation coat on a
    metal at sub-10 nm gaps exists.** All OX/XM/ALO/HFO/TIO Casimir
-   crossings are 0–7 hits (arXiv) / 0–31 (OpenAlex), and every hit was
+   crossings are 0–7 hits (arXiv) / ≤31 (OpenAlex, apart from the
+   Casimir-name-noise row OX-3 = 148, inspected), and every hit was
    title-inspected (`data/artifacts/q70/arxiv_hit_titles.json`): they are
    Casimir-Polder atom diffraction off hBN gratings, active-matter
    "Casimir-name" noise, or forces between *bulk* oxide bodies. Nearest

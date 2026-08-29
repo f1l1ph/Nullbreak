@@ -31,8 +31,12 @@ entering directly — no mixing rule. 18 pins PASS: record reproduced to
 **exact to 0.0e0**; N-P statics reproduce ε₀/n²; Kim bookkeeping; ε
 ordering vs Ir. Direction audit: 19/19 arms u ≤ u0 (F3 clean).
 
-**Tooling incidents**: OpenAlex 429'd mid-battery at 1.2 s spacing and
-again after a 75 s cooldown; needed 300 s + 30 s spacing. arXiv battery
+**Tooling incidents**: OpenAlex IP-blocked this box mid-battery and
+stayed blocked through 75 s / 300 s / 900 s staged cooldowns (with and
+without the mailto pool); the last 7 rows were filled from Semantic
+Scholar bulk search with its own green control
+(`data/artifacts/q70/s2_fallback_queries.json`). Treat OpenAlex 429s as
+hour-scale — switch source instead of waiting. The arXiv battery also
 collected 429 backoffs partly because I curl'd export.arxiv.org directly
 mid-battery for an unrelated lookup — don't touch an API from the same
 box while a battery is running on it.

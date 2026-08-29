@@ -639,9 +639,12 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   no solver time spent." Do NOT relay the constructed HfO₂/TiO₂ ε as
   measured data — they are documented gap-fills; the verdict rests on the
   Ir-coat ceiling, which is model-free.
-- Tooling: OpenAlex 429-blocked this box for >5 min windows twice
-  (needed 300 s → 900 s staged cooldowns); never hit the arXiv API ad hoc
-  while a battery runs (two mid-battery curls cost a 429 stretch).
+- Tooling: OpenAlex IP-blocked this box mid-battery and stayed blocked
+  through 75/300/900 s staged cooldowns (mailto pool or not) — last 7
+  rows filled via Semantic Scholar bulk search (own green control).
+  Treat OpenAlex 429s as hour-scale: switch source, don't wait. Never
+  hit the arXiv API ad hoc while a battery runs (two mid-battery curls
+  cost a 429 stretch).
 - 18 pins PASS ~50 s; 12.64 / 15.24 untouched; F1–F4 clean. Report
   `data/research/agent_reports/theorist/2026-08-29-q70-oxide-passivation.md`.
 
