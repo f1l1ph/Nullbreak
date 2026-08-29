@@ -1,0 +1,28 @@
+LATTICE
+	VECTOR 0.0028 0.0
+	VECTOR 0.0 0.0007
+ENDLATTICE
+MATERIAL IRIDIUM
+    wp = 1.36301e+16;
+    gamma = 3.39944e+14;
+    c1 = 55.6627;
+    w1 = 1.03892e+15;
+    c2 = 17.067;
+    w2 = 4.14677e+15;
+    c3 = 2.05994;
+    w3 = 2.12911e+16;
+    c4 = 0.218806;
+    w4 = 1.10776e+17;
+    Eps(w) = 1 - wp^2/(w*(w+i*gamma)) + c1/(1-(w/w1)^2) + c2/(1-(w/w2)^2) + c3/(1-(w/w3)^2) + c4/(1-(w/w4)^2);
+ENDMATERIAL
+REGION UpperSlab MATERIAL Iridium
+REGION Gap       MATERIAL Vacuum
+REGION LowerSlab MATERIAL Iridium
+SURFACE LowerSurface
+	MESHFILE comb_lo.msh
+	REGIONS LowerSlab Gap
+ENDOBJECT
+SURFACE UpperSurface
+	MESHFILE comb_up.msh
+	REGIONS UpperSlab Gap
+ENDOBJECT
