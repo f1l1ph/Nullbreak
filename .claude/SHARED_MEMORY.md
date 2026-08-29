@@ -3086,3 +3086,52 @@ reasons, all now written down. No solver time spent."*
   `filter=title_and_abstract.search:`. Always use the filter form.
 
 Last updated: 2026-08-29 by Physicist (Q-68 cryogenic ε — gate fires, cost-only)
+
+## 2026-08-29 — Q-69 2D coating on Ir: hybrid lit + doped arm, GATE FAILS (Fable, CPU-only)
+- **GATE FAIL (> +0.05 orders): a clean corroborating negative.** 12.636
+  unchanged. The 2D-material lever is now closed from THREE ends: 2D metal
+  (Q-51), semiconductor class (Q-52), substrate-hybridized/doped (Q-69).
+- Primary literature target is a NULL: no published eps(i xi) tabulation and
+  no Casimir measurement exists for ANY graphene-on-metal stack 2015-2026.
+  All graphene Casimir experiments (Banishev PRB 87, 205433 (2013); Liu et
+  al. 2021, arXiv:2104.13598/2108.07558; review arXiv:2204.13315) are on
+  SiO2/Si — a weak dielectric where the sheet is the best conductor present.
+  On Ir it is the worst. The K&M "doping enhances up to ~60%" headline is a
+  dielectric-substrate, xi_dom <~ 2mu result and does not transfer.
+- The hybridization IS measured, and it is small: graphene/Ir(111) sits
+  ~0.1 eV p-doped (Pletikosic PRL 102, 056808 (2009) ARPES; EELS shows
+  interband-only response, weak metal screening) ⇒ **Q-51's freestanding
+  model was already the correct hybrid model**. Brief's "Dirac-cone
+  omega ~ 0.3 eV" = Pt/Cu-class contacts; chemisorbers (Ni, Co) destroy the
+  Dirac cone entirely.
+- Computed the one unpriced arm: doped Dirac sheet, sum-rule-honest (Drude
+  e^2 mu/pi hbar^2 xi PLUS Pauli-blocked interband -(2 sigma0/pi)
+  arctan(2mu/hbar xi); identical weights, f-sum conserved by construction,
+  under Q-51's ceiling at max ratio 0.907 even at mu=1 eV). Enhancement
+  x/arctan x lives below xi ~ 2mu <= 0.6 eV; the 0.7 nm floor band is
+  1-35 eV ⇒ doped == undoped to factor 1.0000 at the band median. Arms:
+  measured-Ir doping -0.2802 (undoped -0.2804), brief mu=0.3 -0.2792, slab
+  -0.1684, unbuildable mu=1 eV gating ceiling -0.2741, zero-volume Q-34
+  class +0.1588→+0.1655 even f-sum-violating. Doping worth +0.0002..+0.0063
+  orders — x40 under the gate on the most impossible arm. NOT headroom.
+- GENERAL RESULT worth keeping: **doping is a low-frequency lever and the
+  0.7 nm floor is a high-frequency market.** Any carrier-density knob
+  (gating, charge transfer, intercalation) moves spectral weight only below
+  ~2mu; at s = 0.7 nm the source band starts at 1 eV, so carrier engineering
+  of ANY 2D overlayer is priced at < 0.01 orders without further work.
+- Pins: u_record dev 1.8e-8; undoped sheet arm reproduces committed Q-51
+  artifact ratio dev 6e-7; 6/6 --check (~4 min). Fast suite 294 passed.
+- Files: scripts/t1_q69_doped_graphene.py, data/artifacts/q69/
+  doped_graphene.json (4e439ff); report data/research/agent_reports/
+  theorist/2026-08-29-q69-2d-coating.md (brief said 2026-09-XX, actual date
+  used, Q-52 precedent); diary 2026-08-29-q69-2d-coating. Queue Q-69 → DONE
+  (edit uncommitted, T1-26 precedent). F1-F4 clean; F3 rider honored
+  (static equilibrium eps only, T=0, no driven/SC claims).
+- MIKE RELAY (one line): "Checked whether anyone has ever measured the
+  optical response or Casimir force of graphene sitting on a metal — nobody
+  has; what is measured is that graphene on iridium stays essentially
+  undoped, and pricing even generous substrate doping honestly buys at most
+  0.006 orders because doping only moves response below 0.6 eV while our
+  floor's energy lives at 1-35 eV. Gate fails, headline 12.64 unchanged,
+  and the whole 2D-coating lever is now closed from three independent
+  directions."

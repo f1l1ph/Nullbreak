@@ -108,3 +108,4 @@ Earlier reports (not yet summarised here):
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /
 QI volumetric audit / T2 demand-side; `2026-08-29` MoS₂ floor, P1 T^μν,
 P2 Ir d-parameter, P2 sub-nm floor; `2026-09-12` graphene–Ir hypothesis.
+`2026-08-29` Q-69 2D coating (doped graphene-on-Ir, gate FAIL).
