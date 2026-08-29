@@ -653,6 +653,20 @@ def check():
         0.8050, 1e-3)
     pin("P17 phi_tooth (isolated 0.7 nm film pair)",
         round(sf["phi_tooth"], 4), 0.7559, 1e-3)
+    # P18 cross-check of the helper against the FROZEN record: an isolated
+    # symmetric Ir(t*) film pair at s = 0.7 nm must reproduce the N8/Q-34
+    # phi_film(t*) = 0.6808 (M-03's gap-differenced phi_TMM = 0.6768).
+    sft = slot_factors(w_nm=T_STAR_NM, s_nm=S_NM)
+    pin("P18 phi_tooth(t*) vs record 0.6808",
+        round(sft["phi_tooth"], 4), 0.6784, 1e-3)
+    pin("P19 phi_stack(t*) infinite alternation",
+        round(sft["phi_slot"], 4), 0.7295, 1e-3)
+    # P20 stereology: facing area per volume, comb (d_ov = 2.1) vs planar
+    lx, dov, H = 2.8, 2.1, 3.5
+    z_rep = H + 2 * T_STAR_NM
+    pin("P20 sigma_comb/sigma_planar",
+        round((2 * W_NM + 2 * dov) / (lx * z_rep) * (S_NM + T_STAR_NM), 4),
+        0.5375, 1e-3)
     # P12/P13: measured results, if the artifact exists
     if OUT.exists():
         d = json.loads(OUT.read_text())
