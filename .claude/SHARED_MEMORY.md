@@ -3226,3 +3226,73 @@ Last updated: 2026-08-29 by Physicist (Q-68 cryogenic ε — gate fires, cost-on
   2.36; the 2.36 is what we already closed."
 
 Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
+
+## 2026-08-30 — Q-72 M-03 protocol fix implemented (Physicist, CPU-only)
+- **The 2026-09-06 M-03 re-run is now prepared.** Q-67's diagnosis (the miss
+  is our ξ-rule, not iridium) is turned into code: `scripts/t1_xi_rule.py`
+  (13 pins, ~9 s), new row set **v4** in `scripts/t1_m03_scuff.py`, prereg
+  `scripts/t1_m03_v4_calc.py` → `data/artifacts/m03_scuff_v4/prereg_calc.json`,
+  tests `foundry/tests/test_xi_rule.py` (12, 4.3 s). No Docker, no solver run.
+- **(a) Material-weighted nodes**: GL-n applied in u = W(ξ)/W(∞), the target
+  material's own cumulative ξ-weight, instead of a fixed fraction of 6c/s.
+  Ir at 0.7 nm now samples 0.146→81.6 eV (was 22.1→1669 eV).
+- **(b) Pre-flight guard** (`--preflight`, ~0.5 s/row, zero Docker): refuses
+  on >10 % ξ-weight below the lowest node or >2 % quadrature deviation. Run
+  against M-03 **as executed** it refuses flat_ir (83.0 %, factor 0.6291),
+  both film rows and — conservatively — flat_au_50; run against the **frozen
+  v3 GL-32 set it refuses all six rows** (19–20 % below). `--set v3 --go` now
+  needs `--force`. That is intentional: v3 would fail again.
+- **(c) Two-gap difference** kept from v3 (FIX 1 E_int+2E_self, FIX 2
+  Δ = E(0.7)−E(7.0)) and made safe under the new rule — far row pinned to the
+  near row's grid node-for-node, asserted in pre-flight, recorded per row.
+  Differenced self-free energy integrates to 0.99984 (legacy GL-32: 1.00233).
+- **PEC bit-exact YES.** `rule="auto"` keeps the legacy grid wherever the
+  guard passes; PEC passes (8.61 % below, factor 0.99992) ⇒ nodes, weights and
+  the literal `xi.dat` text unchanged. The v4 PEC row is a free byte-for-byte
+  regression check (P0 = 1.0317 = frozen v1 prediction; projected = recorded
+  1.0271). Margin is 1.4 points — a deliberate design choice, pinned twice.
+- **Ir miss 0.6185 → 1.0374 predicted / 1.0624 projected** (film vs corrected
+  ref 0.6271 → 0.9836 / 1.0344), from on-disk data only.
+- **TWO RESULTS WORTH REMEMBERING.** (1) **Raising n is not the fix**:
+  v3's GL-32 still leaves 19.3 % of the Ir weight below its lowest node and
+  scores 0.9785 on the CC-9 Ir integrand, vs **0.9988 for material GL-10** —
+  so the corrected set is more accurate at **0.31× the container time**
+  (n=10, not 32). (2) **v3's 1.0163 looked good for the wrong reason**: a
+  −2.1 % ξ error was partly cancelling the +4.6 % CC-9 BZ factor. Q-67's own
+  lesson 2, found inside the fix for lesson 1.
+- **F3 discipline on the overshoot**: +3.7 % predicted decomposes as ξ
+  −0.02 % / CC-9 BZ +4.6 % / mesh −0.7 %; the PEC control at the same cell,
+  mesh and rule overshoots identically with an exact ξ rule; CC-11/CC-13 trend
+  rows predict 1.0108 → **1.0011**. Not a bug, and not an energy claim in
+  either direction — the corrected result says SCUFF ≈ Lifshitz.
+- **Trap for the window**: the runner's `g3_ok` (`xi_top_frac < 1e-3`) is a
+  LEGACY-rule gate. Under the material rule the top node is the 98.7 % weight
+  quantile so the diagnostic sits at ~5e-3 **by design**. `grade()` is now
+  rule-aware and the expected values are pre-registered — do not read a 5e-3
+  as a failure.
+- **Lesson (cost one minute instead of a run)**: pin new machinery against
+  *another report's published digits* before pinning it against itself. My
+  first `--check` reproduced none of Q-67's numbers because I built the grid
+  from the PERIOD (0.0014 µm) where the runner uses the GAP (0.0007) in
+  `xi_max = 6/gap_um`. A self-consistency pin would have passed.
+- M-03 stays **OPEN on substance** (3-D BEM verification of the floor cell
+  still owes a container run). **12.6356 / 15.24 UNTOUCHED**, no frozen doc
+  edited (v1 prereg + v3 corrected design intact; v4 is additive). F1–F4 clean
+  (static T = 0, no sampling time, no QI claim).
+- Report `data/research/agent_reports/theorist/2026-08-30-q67-m03-protocol-fix.md`;
+  diary `2026-08-30-q72-m03-protocol-fix`. Foundry fast suite 121 passed, repo
+  fast suite 178 passed. TASK_QUEUE Q-72 → DONE (edit left UNCOMMITTED —
+  the file carries another session's in-flight Q-71/Q-73/Q-75 additions;
+  Q-69 precedent).
+- MIKE RELAY (one line): "The September solver re-run is ready: we replaced
+  the frequency-sampling rule that broke the last one with a rule built from
+  iridium's own spectrum, added a one-second check that refuses to start a
+  run that would be sampled wrongly — it rejects both the old protocol and
+  the previously-planned replacement — and the perfect-mirror control comes
+  out byte-for-byte identical, so the fix cannot have moved any number of
+  record. The iridium disagreement goes from 62 % of theory to about 104 %,
+  the residual is a known geometry-quadrature setting that converges away,
+  and the whole corrected run now costs about a third of what was budgeted.
+  Nothing is verified until it runs — 12.64 is untouched."
+
+Last updated: 2026-08-30 by Physicist (Q-72 M-03 protocol fix — PEC bit-exact, Ir 0.6185→1.04)

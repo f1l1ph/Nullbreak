@@ -7,6 +7,59 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-72 M-03 PROTOCOL FIX IMPLEMENTED (2026-08-30, CPU-only, no Docker, no
+solver run) — THE 2026-09-06 RE-RUN NOW HAS A ξ RULE MATCHED TO IRIDIUM, A
+GUARD THAT REFUSES A MIS-SAMPLED ROW IN ONE CPU SECOND, AND A FILM
+OBSERVABLE WHOSE SELF-ENERGIES CANCEL EXACTLY.** Implements Q-67 §4b/§4e/§6
+plus the Q-28 forensics §5.4 fixes. **(a) Material-weighted node placement**
+(`scripts/t1_xi_rule.py`): GL-n is applied in the *target material's own*
+cumulative ξ-weight coordinate u = W(ξ)/W(∞), not on a fixed fraction of
+6c/s. Graded against the 2-D-periodic CC-9 integrand SCUFF actually returns
+(not the integrand the rule was built from): legacy GL-10 **0.5815** on Ir /
+0.9925 on PEC, frozen-v3 GL-32 0.9785, **material GL-10 0.9988 on both**.
+Accuracy is flat in n ⇒ the corrected set uses **n = 10, not 32** — better ξ
+accuracy at **0.31× the container time** of the frozen v3 plan. **(b)
+Pre-flight guard** (`--preflight` on the runner, ~0.5 s/row, zero Docker):
+refuses on >10 % of the ξ-weight below the lowest node (Q-67's threshold) or
+>2 % quadrature deviation. Run against the M-03 protocol *as executed* it
+REFUSES flat_ir (83.0 % below, factor 0.6291), both film rows and — as a
+conservative catch — flat_au_50; run against the **frozen v3 GL-32 set it
+refuses all six rows** at 19–20 % below. It would have stopped 2026-08-25
+before the container started. **(c) Two-gap difference** kept from v3 (FIX 1
+E_int + 2 E_self; FIX 2 Δ = E(0.7) − E(7.0)) and made safe under the new
+rule: the far row is pinned to the near row's grid node-for-node, asserted
+in pre-flight and recorded per-row (`grids_identical`); the differenced
+self-free energy integrates to **0.99984** vs 1.00233 for legacy GL-32.
+**VALIDATION — PEC exact-match YES**: `rule="auto"` keeps the legacy grid
+whenever the guard passes, PEC passes (8.61 % below, factor 0.99992), so
+nodes, weights and the literal `xi.dat` text are **bit-identical**; the v4
+PEC row is a free byte-for-byte regression check (P0 = 1.0317 = the frozen
+v1 prediction; projected measured = the recorded 1.0271). **Ir miss 0.6185 →
+1.0374 predicted / 1.0624 projected** (film row vs corrected ref 0.6271 →
+0.9836 / 1.0344), both past the ≥0.95 bar, from on-disk data only. **The
++3.7 % overshoot was investigated, not waved through** (F3 discipline): it
+decomposes as ξ −0.02 % / CC-9 BZ **+4.6 %** / mesh −0.7 %; the PEC control
+at the same cell, mesh and rule overshoots the same way with an exact ξ rule
+(pred 1.0317, meas 1.0271); and the CC-11/CC-13 trend rows predict
+1.0108 → **1.0011**. Also caught: the runner's `g3_ok` (`xi_top_frac < 1e-3`)
+is a legacy-rule gate that would fire spuriously under the material rule
+(top node = 98.7 % quantile ⇒ ~5e-3 by design) — `grade()` is now rule-aware
+and the expected values are pre-registered. New row set **v4** (7 rows,
+pre-registered in `data/artifacts/m03_scuff_v4/prereg_calc.json`, frozen v1
+prereg and v3 corrected design UNTOUCHED); v3 remains runnable behind
+`--force`. Pins: `t1_xi_rule --check` 13 PASS (~9 s, reproduces Q-67 §4b
+0.829/0.086 and 0.6292/1.0001 from scratch), `t1_m03_v4_calc --check` 7 PASS
+(V1a: fed legacy GL-32 nodes the new machinery reproduces the frozen v3
+prediction 1.0163 to 1e-12 ⇒ v4 differs from v3 *only* in placement), new
+`foundry/tests/test_xi_rule.py` 12 tests / 4.3 s, foundry fast suite 121
+passed, repo fast suite 178 passed. **M-03 stays OPEN on substance — this is
+protocol preparation, not verification. 12.6356 / 15.24 UNTOUCHED; no frozen
+doc edited. F1–F4 clean** (static T = 0 equilibrium Casimir; no sampling
+time, no cycle, no QI claim; the corrected result says SCUFF ≈ Lifshitz, it
+deepens nothing). Report
+`data/research/agent_reports/theorist/2026-08-30-q67-m03-protocol-fix.md`;
+diary `2026-08-30-q72-m03-protocol-fix`. Prior header follows:
+
 **Q-71 NEXT-LEVER DECISION MEMO DELIVERED (2026-08-30, CPU-only, no Docker,
 no solver run — synthesis of the frozen record) — VERDICT: PROVE THE WALL.
 M-04 (2026-09-30) CLOSES ON ITS SECOND BRANCH.** Answer to VC command

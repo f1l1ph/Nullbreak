@@ -103,6 +103,23 @@ be added here by their author with a one-line verdict.
   future promotion. Script `scripts/t1_q68_cryogenic_eps.py` (12 gates);
   artifacts `data/artifacts/q68/`.
 
+- `2026-08-30-q67-m03-protocol-fix.md` — **Q-72**: implements the Q-67 fix
+  in the M-03 runner ahead of the 2026-09-06 window. (a) ξ nodes placed by
+  GL-n in the *target material's own* cumulative-weight coordinate; (b) a
+  ~0.5 s pre-flight guard that refuses a row with >10 % of the ξ-weight below
+  its lowest node (it refuses the M-03 protocol as executed **and** the frozen
+  v3 GL-32 set); (c) the two-gap film difference pinned to a shared grid so
+  the slab self-energies cancel exactly. **PEC reproduces bit-for-bit**
+  (nodes, weights, `xi.dat` bytes) because `rule="auto"` keeps the legacy grid
+  wherever it passes; **Ir 0.6185 → 1.0374 predicted / 1.0624 projected**.
+  Raising n is not the fix: GL-32 scores 0.9785 on the CC-9 Ir integrand vs
+  **0.9988 for material GL-10**, so the corrected set costs 0.31× the v3 plan.
+  Overshoot decomposed (CC-9 BZ +4.6 %, PEC control shows it too, CC-13 trend
+  → 1.0011), F3 clean. M-03 still OPEN on substance. Module
+  `scripts/t1_xi_rule.py` (13 pins), prereg `scripts/t1_m03_v4_calc.py`
+  (7 pins) → `data/artifacts/m03_scuff_v4/prereg_calc.json`; row set `v4` in
+  `scripts/t1_m03_scuff.py`; tests `foundry/tests/test_xi_rule.py`.
+
 Earlier reports (not yet summarised here):
 `2026-08-06`…`2026-08-27` Ir promotion / N3 nonlocal / N4 interdigitated /
 Q-34 / Q-37 adhesion / tunneling-verify / Q-42 NEC boundary-vs-bulk /
