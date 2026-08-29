@@ -1,0 +1,110 @@
+{
+ "spec": "Q-69 doped graphene-on-Ir overlayer",
+ "work_date": "2026-08-29",
+ "mu_ev": {
+  "measured_ir": 0.1,
+  "brief": 0.3,
+  "gating": 1.0
+ },
+ "chi_table": [
+  {
+   "ev": 0.1,
+   "boost_mu01": 1.3444795337045128,
+   "boost_mu03": 2.7727178315456587,
+   "boost_mu10": 8.130318913936735,
+   "ir_over_doped03": 4.1455011565051105
+  },
+  {
+   "ev": 0.3,
+   "boost_mu01": 1.0286207645528596,
+   "boost_mu03": 1.3248871265525046,
+   "boost_mu10": 2.908585732828521,
+   "ir_over_doped03": 5.543089922846967
+  },
+  {
+   "ev": 0.6,
+   "boost_mu01": 1.0039381472734692,
+   "boost_mu03": 1.0729701457243974,
+   "boost_mu10": 1.698491202470283,
+   "ir_over_doped03": 4.710473641961439
+  },
+  {
+   "ev": 1.0,
+   "boost_mu01": 1.0008269417979336,
+   "boost_mu03": 1.0189182876648715,
+   "boost_mu10": 1.283536375240814,
+   "ir_over_doped03": 3.6569911449986594
+  },
+  {
+   "ev": 7.6,
+   "boost_mu01": 1.000001692782229,
+   "boost_mu03": 1.0000455539181,
+   "boost_mu10": 1.0016264397201005,
+   "ir_over_doped03": 1.3707926343307406
+  },
+  {
+   "ev": 15.0,
+   "boost_mu01": 1.0000002678726423,
+   "boost_mu03": 1.0000072263984117,
+   "boost_mu10": 1.0002650801499173,
+   "ir_over_doped03": 1.2934316261632144
+  },
+  {
+   "ev": 31.2,
+   "boost_mu01": 1.0000000453286744,
+   "boost_mu03": 1.0000012236329436,
+   "boost_mu10": 1.0000452183891975,
+   "ir_over_doped03": 1.442216758733843
+  }
+ ],
+ "floor": {
+  "u0": 15944324.038609881,
+  "arms": [
+   {
+    "arm": "D1 sheet @ 0.338 nm, mu = 0.1 eV (measured gr/Ir(111))",
+    "u_ratio": 0.524595910284013,
+    "d_orders": -0.28017509946432523,
+    "klass": "physical",
+    "orders_on_record_path": 12.916175099464324
+   },
+   {
+    "arm": "D2 sheet @ 0.338 nm, mu = 0.3 eV (brief / Pt-class)",
+    "u_ratio": 0.5258043045619178,
+    "d_orders": -0.27917586280965667,
+    "klass": "physical",
+    "orders_on_record_path": 12.915175862809656
+   },
+   {
+    "arm": "D3 slab 0.335 nm on each face, mu = 0.3 eV",
+    "u_ratio": 0.678612387192233,
+    "d_orders": -0.16837821713397041,
+    "klass": "physical",
+    "orders_on_record_path": 12.80437821713397
+   },
+   {
+    "arm": "D4 sheet @ standoff, mu = 1.0 eV (gating record, unbuildable)",
+    "u_ratio": 0.531928005102914,
+    "d_orders": -0.27414714421318803,
+    "klass": "ceiling",
+    "orders_on_record_path": 12.910147144213187
+   },
+   {
+    "arm": "D5 zero-volume zero-standoff sheet, mu = 0.3 eV",
+    "u_ratio": 1.4415284137185496,
+    "d_orders": 0.158823207112406,
+    "klass": "ceiling",
+    "orders_on_record_path": 12.477176792887594
+   },
+   {
+    "arm": "D6 same, mu = 1.0 eV, blocking OFF (f-sum-violating)",
+    "u_ratio": 1.463993973566814,
+    "d_orders": 0.1655392889818914,
+    "klass": "ceiling",
+    "orders_on_record_path": 12.470460711018108
+   }
+  ],
+  "gate_pass": false,
+  "best_physical_d_orders": -0.16837821713397041
+ },
+ "gate_pass": false
+}
