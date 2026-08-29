@@ -617,6 +617,67 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-29 — Q-75 biaxial-strain Ir lever DONE (Fable, CPU-only)
+- **Gate DOES NOT fire (pre-reg +0.10). Hypothesis FALSIFIED; strain axis
+  closed by a BOUND, not a ladder.** Sup over the whole *physical*
+  (f-sum-consistent) strain-reachable set = **+0.0362 orders** at the
+  unreachable |ε∥| ≤ 5 % bracket, **+0.0137** at realistic |ε∥| ≤ 2 % —
+  both under the gate and INSIDE the record's own ±0.1411 band. Nominal
+  coefficients: the whole ±5 % ladder moves the floor ≤0.0015 orders.
+- **The physics: the optical f-sum rule nearly cancels the strain response
+  identically.** S(r) = r·S₀ is exact (electrons are conserved), so a
+  spectral dilation λ = r^γ must be paid for with amplitude a = r^(1−2γ),
+  and the whole response collapses to d(orders)/dlog₁₀r = **+0.7396 −
+  0.4274·γ_ib** (new measured elasticities E_amp = +0.7396, E_dil =
+  +1.0517). Zero at γ = 1.730; Harrison d-band value for Ir is 5/3 =
+  1.667. Firing the gate needs |γ_ib| ≈ 6–9. Sign surprise: above
+  γ = 1.73 the favourable direction is TENSION, not compression.
+- **Two structural kills, neither needing the ε model.** (1) Ir is
+  lattice-MATCHED to Si: a_Ir√2 = 5.4293 Å vs a_Si = 5.43095 Å ⇒ the
+  45°-rotated relation is matched to 3.3e-4 ⇒ ε∥ = +0.033 % ⇒
+  **+0.000008 orders**; and Ir/Si is chemically unavailable anyway (reacts
+  to IrSi/IrSi₃, PRB 35, 9073 (1987)). Best real option Ir/SrTiO₃ at
+  +1.72 % → +0.000397. (2) The strain TEMPLATE costs period: Si template
+  −0.146…−0.471 orders; model-free Ir-template ceiling (Q-70 P7 bound)
+  still **−0.105** at 0.5 nm — 3× the best-case ε gain.
+- **F3 handled explicitly**: the only arm touching +0.10 (+0.1057) violates
+  Thomas–Reiche–Kuhn (creates 19.5 % more optical electrons at −5 %) and is
+  labelled `FREE*` bug-class everywhere, never excluded quietly.
+- **LIT**: no measured strain-optical / piezo-optical / pressure-optical
+  coefficient for Ir (or any 5d metal in usable form) exists — S2
+  bulk+relevance, arXiv API, web all negative. Grüneisen exponents are
+  CONSTRUCTED (Harrison d-band 5/3, band-mass Ω_p = 4/3, free-electron 2/3)
+  and bracketed [2/3, 3]; the verdict is arranged not to depend on them.
+  MEASURED: Ir C₁₁/C₁₂/C₄₄ = 596/252/270 GPa (MacFarlane, Rayne & Jones,
+  Phys. Lett. 20, 234 (1966)) ⇒ ΔV/V = 1.4862·ε∥ on (111); B₀ = 339(3)
+  (Monteseguro 2019) / 360 (Anzellini) vs Voigt 366.7. Precedent:
+  strained-graphene Casimir tuning (arXiv:1410.8172) is real but the paper
+  itself says the effect is weak on metallic substrates.
+- MIKE relay: "We asked whether stretching or squeezing the iridium films
+  could deepen the floor. No — and the reason is a conservation law, not a
+  modelling choice: straining a metal cannot create electrons, so making
+  the bands stiffer costs exactly what it gains. Worse, the hypothesis
+  named silicon, and iridium happens to be lattice-matched to silicon to
+  three parts in ten thousand — it is the one substrate that cannot strain
+  it, and it eats the film into a silicide anyway. Third lever closed with
+  a bound this month." Do NOT relay the +0.1057 number as a near-miss — it
+  violates an exact sum rule; the physical ceiling is +0.036.
+- **REUSABLE**: E_amp = +0.740, E_dil = +1.052 now pre-screen ANY future
+  "perturb the material" hypothesis in one line before a floor run is
+  scheduled. Third bound-kill in a row (Q-57 Wiener bound, Q-70 ε ≤ ε_Ir
+  coat ceiling, Q-75 f-sum rule).
+- **TOOLING**: Semantic Scholar's *bulk* endpoint returns 0 for
+  natural-language queries (needs boolean/phrase syntax) — use
+  `/paper/search` for relevance, but it 429s hard; back off or switch.
+  OpenAlex not attempted (Q-70/Q-73 block still assumed live). arXiv PDF +
+  `pdftotext` remains the reliable spine (used for arXiv:2401.12894, Ir
+  elastic/Grüneisen tables).
+- 23/23 pins PASS, 12 fast tests (4.7 s), repo fast suite 133 passed.
+  12.6356 / ±0.1411 / 15.24 untouched; F1–F4 clean. Commit `d2abb0b`.
+  Script `scripts/t1_strained_ir_floor.py`; report
+  `data/research/agent_reports/theorist/2026-08-29-strained-ir-heterofilm.md`;
+  artifacts `data/artifacts/q75/`; diary `2026-08-29-q75-strained-ir`.
+
 ## 2026-08-29 — Q-70 oxide/nitride passivation audit DONE (Fable, CPU-only)
 - **Gate FIRES** (pre-reg +0.05): every 1–3 nm passivation coat on the Ir
   floor plates is strongly negative — IrO₂ 1 nm **−0.49 orders** (best),
