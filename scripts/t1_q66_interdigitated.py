@@ -217,6 +217,7 @@ ROWS = [
     flat_row("flat_ir_0p7_coarse", 0.7, PANEL_COARSE_NM),
     flat_row("flat_ir_0p7", 0.7, PANEL_FINE_NM),
     comb_row("comb_d07", 1.4, PANEL_FINE_NM),
+    comb_row("comb_d07_coarse", 1.4, PANEL_COARSE_NM),
     comb_row("comb_d21", 2.8, PANEL_FINE_NM),
     flat_row("flat_ir_3p5", 3.5, PANEL_FINE_NM),   # base<->base far facing, H
     flat_row("flat_ir_2p1", 2.1, PANEL_FINE_NM),   # H for the d_ov = 0.7 comb
@@ -408,7 +409,8 @@ def analyse(rows):
         r = rows["flat_ir_0p7"]["energy_per_footprint_J_m2"] / M03_FLAT_IR_0P7
         out["G1_flat_vs_m03"] = {"ratio": r, "pass": bool(abs(r - 1.0) < 0.05),
                                  "note": "lattice-shape invariance of E/A"}
-    for cname in ("comb_d07", "comb_d21", "comb_d21_coarse", "comb_pec_d21"):
+    for cname in ("comb_d07", "comb_d07_coarse", "comb_d21", "comb_d21_coarse",
+                  "comb_pec_d21"):
         if cname not in rows:
             continue
         row = ROW_BY_NAME[cname]
@@ -474,16 +476,21 @@ def analyse(rows):
                                  / out["comb_d21"]["X_meas"])}
     # marginal deep-sidewall efficiency: (d21 - d07) isolates the 2.8 nm of
     # EXTRA interlocked sidewall, tips and cell footprint being identical.
-    if {"comb_d07", "comb_d21"} <= set(out) and {"comb_d07", "comb_d21"} <= rows.keys():
+    for tag, shallow, deep, panel in (
+            ("marginal_sidewall_fine", "comb_d07", "comb_d21", PANEL_FINE_NM),
+            ("marginal_sidewall_coarse", "comb_d07_coarse", "comb_d21_coarse",
+             PANEL_COARSE_NM)):
+        if not {shallow, deep} <= rows.keys():
+            continue
         lx = 2.0 * (W_NM + S_NM)
-        d_meas = (rows["comb_d21"]["energy_per_footprint_J_m2"]
-                  - rows["comb_d07"]["energy_per_footprint_J_m2"])
-        e07, _ = flat_at(rows, 0.7, PANEL_FINE_NM)
-        e21, _ = flat_at(rows, 2.1, PANEL_FINE_NM)
-        e35, _ = flat_at(rows, 3.5, PANEL_FINE_NM)
+        d_meas = (rows[deep]["energy_per_footprint_J_m2"]
+                  - rows[shallow]["energy_per_footprint_J_m2"])
+        e07, _ = flat_at(rows, 0.7, panel)
+        e21, _ = flat_at(rows, 2.1, panel)
+        e35, _ = flat_at(rows, 3.5, panel)
         if None not in (e07, e21, e35):
             d_add = (2.0 * (2.1 - 0.7) * e07 + 2.0 * S_NM * (e35 - e21)) / lx
-            out["marginal_sidewall"] = {
+            out[tag] = {
                 "dE_meas_J_m2": d_meas, "dE_localadd_J_m2": d_add,
                 "efficiency_vs_bulk": d_meas / d_add,
                 "efficiency_vs_film": (d_meas / d_add / SLOT["phi_slot"]
@@ -698,12 +705,22 @@ def check():
                 1.0710, 1e-3)
             print(f"        prereg +-5% band verdict: "
                   f"{'PASS' if a['G1_flat_vs_m03']['pass'] else 'MISS'}")
-        for c in ("comb_d07", "comb_d21"):
+        # P13: the headline numbers, pinned so they cannot drift silently
+        HEAD = {"comb_d21": (0.7138, -0.1464),
+                "comb_d21_coarse": (0.7583, -0.1201)}
+        for c, (xp, gp) in HEAD.items():
             if c in a and a[c].get("gain_orders") is not None:
-                g = a[c]["gain_orders"]
-                fired = g > GATE_ORDERS
-                print(f"  [INFO] P13 {c}: X={a[c]['X_meas']:.4f} "
-                      f"gain={g:+.4f} orders  gate_fired={fired}")
+                pin(f"P13 {c} X_meas", round(a[c]["X_meas"], 4), xp, 1e-3)
+                pin(f"P13 {c} gain [orders]",
+                    round(a[c]["gain_orders"], 4), gp, 1e-2)
+                print(f"        gate(+{GATE_ORDERS}) fired: "
+                      f"{a[c]['gain_orders'] > GATE_ORDERS}")
+        for c in ("comb_d07", "comb_d07_coarse", "comb_d21",
+                  "comb_d21_coarse", "comb_pec_d21"):
+            if c in a and a[c].get("gain_orders") is not None:
+                if c not in HEAD:
+                    print(f"  [INFO] {c}: X={a[c]['X_meas']:.4f} "
+                          f"gain={a[c]['gain_orders']:+.4f} orders")
                 if "G3_per_facing_vs_PEC" in a[c]:
                     p = a[c]["G3_per_facing_vs_PEC"]["pass"]
                     print(f"  [{'PASS' if p else 'FAIL'}] P14 {c} F3/PEC bound")
