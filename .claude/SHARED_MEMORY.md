@@ -2837,4 +2837,31 @@ reasons, all now written down. No solver time spent."*
   M1 is enforced as CI gate G6, max |E|/|E_PEC| = 0.0220).
 - **RECOMMENDATION: close Q-62, no container time on ferromagnets.**
 
-Last updated: 2026-08-29 by Physicist (Q-62 FM-proximity null)
+## P1 Test 2 — demand vs Ford–Roman ceiling — DONE (2026-08-29, Opus agent)
+
+- **Pre-registered closure verdict FIRES on both disjuncts independently for
+  all six on-disk metric families: the dynamic path is CLOSED.** Every family
+  is +40.4…+45.8 orders above its Ford–Roman ceiling A/τ⁴ at its own τ
+  (τ-robust: ±1 decade in τ shifts only ±1.9 orders) AND +17.0…+19.3 orders
+  above the N8 supply floor (bars were ≥30 / ≥15). Least-demanding config
+  anywhere on disk (all 119 logged `t00_min` scanned): 31.40 orders above u*,
+  still +16.4 over the bar. Positive-energy solitons: no on-disk data —
+  reported absent, not fabricated.
+- **Brief correction (relay to Filip): "N8 supply floor 12.64 orders" is NOT a
+  demand/supply ratio.** 12.6356 = log₁₀(700c²/u*) — the supply floor's
+  distance below the SHIP target. The actual demand/supply ratios are
+  Γ_ρ = 32.0–34.3.
+- **Two frozen Q-18 ledger rows were wrong, both optimistic:** polytrope and
+  const-D3 T₀₀ were `[est]` via a transferred |T₀₀|/|NEC| ratio, but both
+  runs DID log `t00_min`; measured values are +2.706/+2.184 orders MORE
+  demanding. The ratio tracks compactness (0.058→2.465) — new rule: a
+  transfer constant must be shown constant along the axis it is transferred.
+- F3 clean (the one saturation-looking number, static floor meets ceiling at
+  cτ = 2.13 nm, is structural coincidence per caveat L4, not near-violation).
+  Report `data/research/agent_reports/theorist/2026-09-10-p1-test2-demand-ceiling.md`;
+  script `scripts/t2_p1_test2_demand_ceiling.py --check` (13 gates PASS, ~2 s);
+  artifact `data/artifacts/p1/demand_ceiling_test2.json`. Commits `a33a2a1`
+  (agent: report+script+artifact+index), STATE+diary by main session.
+  12.64/15.24 untouched.
+
+Last updated: 2026-08-29 by main session (P1 Test 2 demand-ceiling closure)

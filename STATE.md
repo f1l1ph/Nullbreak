@@ -7,6 +7,48 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**P1 TEST 2 DONE (2026-08-29, CPU-only, no Docker, Opus agent) — THE
+PRE-REGISTERED CLOSURE VERDICT FIRES, ON BOTH DISJUNCTS INDEPENDENTLY, FOR ALL
+SIX ON-DISK METRIC FAMILIES: EVERY FAMILY SITS +40.4 TO +45.8 ORDERS ABOVE ITS
+FORD–ROMAN CEILING AT ITS OWN τ AND +17.0 TO +19.3 ORDERS ABOVE THE N8 SUPPLY
+FLOOR. NO SUPPLY-SIDE LEVER EXISTS; THE DYNAMIC PATH IS CLOSED.** Constants:
+A = 3.717796e-62 J·s⁴/m³ (qi-analysis §1.2), v = 0.1c, u* = 1.4559003e7 J/m³.
+Demand table (ρ_req J/m³ · τ₀ s · orders above ceiling at τ₀ · Γ_ρ vs u*):
+lentz_smoothed champion 2.2105e40 · 1.414e-8 · 70.4 · **33.18**;
+gen_alcubierre best 2.2010e39 · 1.400e-7 · 73.4 · 32.18; gen_alcubierre
+util-opt 2.4451e39 · 1.400e-7 · 73.4 · 32.23; warp_shell_tov best 1.4628e39 ·
+1.797e-7 · 73.6 · 32.00; warp_shell_poly eos-floor **(corrected)** 3.0619e41 ·
+1.668e-7 · 75.8 · 34.32; const-density D3 **(corrected)** 1.5580e41 · 1.668e-7
+· 75.5 · 34.03. Positive-energy soliton: **no on-disk data** (ρ_req = 0 not
+representable as a ratio). Ceiling margins ±1 decade in τ shift only ±1.9
+orders — the verdict is τ-robust. The least-demanding configuration anywhere
+on disk (all 119 logged `t00_min` scanned) is 31.40 orders above u*, still
++16.4 over the bar. **Brief correction (load-bearing): 12.64 is NOT a
+demand/supply ratio** — 12.6356 = log₁₀(700c²/u*), the supply floor's distance
+below the SHIP target (verified vs the P1 N8-stack report, reproduced by gate
+G3); the actual demand/supply ratios are Γ_ρ = 32.0–34.3. **Two frozen Q-18
+ledger rows were wrong, both optimistic:** polytrope and const-D3 T₀₀ were
+marked `[est]` on the premise "runs logged only NEC_min", but
+`poly_gamma_rsf/tiebreak_ns33.json` and `compactness_sweep.json` DO log
+`t00_min` — measured values move those rows **+2.706 and +2.184 orders upward
+in demand**. Mechanism: |T₀₀|/|NEC| is not a family constant, it tracks
+compactness (0.058→2.465 across the D3 sweep; 0.0135–6.01 repo-wide), and was
+transferred from a diffuse shell onto two near-Buchdahl ones. New rule: **a
+quantity used as a transfer constant must be shown constant on the axis it is
+transferred along.** F3 held — every correction found went the unfavourable
+way; the one saturation-looking number (static floor meets its ceiling at
+cτ = 2.13 nm ≈ 3× the gap) is diagnosed in caveat L4 as structural coincidence
+(FR bounds Minkowski-vacuum worldline samples, not a static Casimir ground
+state), not a near-violation. Known limits: `gen_alcubierre best` has no file
+backing (container-eval number, qi-analysis §1.4 only); Natário and
+modified_time excluded for lack of a logged T₀₀ rather than given a
+manufactured one. Script `scripts/t2_p1_test2_demand_ceiling.py --check` = 13
+gates all PASS ~2 s (G2 reproduces the committed Q-18 ledger dev 0.00e+00; G4
+pins five on-disk `t00_min` dev 0.00e+00); artifact
+`data/artifacts/p1/demand_ceiling_test2.json`; report
+`data/research/agent_reports/theorist/2026-09-10-p1-test2-demand-ceiling.md`.
+Committed a33a2a1. 12.64/15.24 untouched.
+
 **Q-62 FM-PROXIMITY HYPOTHESIS IS A CLEAN NULL (2026-08-29, CPU-only, no
 Docker, Opus agent) — AN Ir/Fe BILAYER NEAR T_C IS −0.131 ORDERS AT 0.7 nm (A
 26 % LOSS); THE PRE-REGISTERED +0.05 GATE DID NOT FIRE AND NO SCUFF-EM POINT
