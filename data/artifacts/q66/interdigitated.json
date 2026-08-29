@@ -1,0 +1,340 @@
+{
+  "task": "Q-66",
+  "prereg": "gate = +0.05 orders on log10(X_meas)",
+  "started": "2026-08-29T14:28:29+00:00",
+  "protocol_note": "M-03/sweep-001 legacy: 2D lattice, CC-9 BZ, GL-10 xi on [0, 6/min_gap], panel = gap/2, MATERIAL_BLOCKS['Ir'] verbatim",
+  "rows": {
+    "comb_d21_coarse": {
+      "energy_cell_scuff": -2.5747383379466764,
+      "energy_per_footprint_J_m2": -0.041533298548435196,
+      "xi_top_frac": 4.431505654955911e-05,
+      "scuff_warnings": 23,
+      "peak_rss_gb": null,
+      "wall_s": 2284.0,
+      "panels_est": 48,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.7,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    },
+    "flat_ir_0p7_coarse": {
+      "energy_cell_scuff": -1.6837265696188395,
+      "energy_per_footprint_J_m2": -0.027160320433058393,
+      "xi_top_frac": 4.4128394862942516e-05,
+      "scuff_warnings": 0,
+      "peak_rss_gb": null,
+      "wall_s": 158.2,
+      "panels_est": 16,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.7,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    },
+    "flat_ir_0p7": {
+      "energy_cell_scuff": -1.1404492310854628,
+      "energy_per_footprint_J_m2": -0.018396672662193785,
+      "xi_top_frac": 7.162236128303989e-06,
+      "scuff_warnings": 0,
+      "peak_rss_gb": null,
+      "wall_s": 945.3,
+      "panels_est": 64,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.35,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    },
+    "flat_pec_0p7": {
+      "energy_cell_scuff": -84.82851292900722,
+      "energy_per_footprint_J_m2": -1.368375147476139,
+      "xi_top_frac": 5.5154571407342064e-05,
+      "scuff_warnings": 0,
+      "ewald_precision_warnings": 2430,
+      "bz_err_rel_first_node": 0.029083842337463455,
+      "bz_err_rel_max": 0.547721259944444,
+      "peak_rss_gb": null,
+      "wall_s": 638.0,
+      "panels_est": 64,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.35,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    },
+    "comb_d21": {
+      "energy_cell_scuff": -1.6415006486908377,
+      "energy_per_footprint_J_m2": -0.026479170914080887,
+      "xi_top_frac": 9.057611933479627e-06,
+      "scuff_warnings": 135,
+      "ewald_precision_warnings": 19359,
+      "bz_err_rel_first_node": 0.0752616448710866,
+      "bz_err_rel_max": 1.5292019572076343,
+      "peak_rss_gb": null,
+      "wall_s": 13199.0,
+      "panels_est": 192,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.35,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    },
+    "comb_d07_coarse": {
+      "energy_cell_scuff": -1.397936175034526,
+      "energy_per_footprint_J_m2": -0.022550213997927813,
+      "xi_top_frac": 2.3209152176982483e-05,
+      "scuff_warnings": 9,
+      "ewald_precision_warnings": 19602,
+      "bz_err_rel_first_node": 0.10875061555392256,
+      "bz_err_rel_max": 1.8572074493500192,
+      "peak_rss_gb": null,
+      "wall_s": 1174.8,
+      "panels_est": 32,
+      "panels_reported": [],
+      "protocol": {
+        "lattice": "2D",
+        "lx_nm": 2.8,
+        "ly_nm": 0.7,
+        "panel_nm": 0.7,
+        "bzi_order": 9,
+        "n_xi": 10,
+        "xi_max": 8571.42857142857,
+        "min_gap_nm": 0.7,
+        "material": "Ir (MATERIAL_BLOCKS['Ir'], verbatim)",
+        "image": "nullbreak/scuffem:latest"
+      }
+    }
+  },
+  "analysis": {
+    "slot_translucency": {
+      "E_bulk_pair_J_m2": -0.027775175386790505,
+      "E_slot_stack_J_m2": -0.022359639791035276,
+      "E_tooth_pair_J_m2": -0.020996205641317302,
+      "phi_slot": 0.8050224518715088,
+      "phi_tooth": 0.7559342235981995,
+      "n_period": 8,
+      "w_nm": 0.7,
+      "s_nm": 0.7
+    },
+    "G1_flat_vs_m03": {
+      "ratio": 1.0709595435032788,
+      "pass": false,
+      "note": "lattice-shape invariance of E/A"
+    },
+    "comb_d07_coarse": {
+      "E_meas_per_footprint_J_m2": -0.022550213997927813,
+      "E_localadd_per_footprint_J_m2": -0.028526208408080074,
+      "terms": [
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 0.9799999999999999,
+          "tag": "tip<->base",
+          "E_flat_J_m2": -0.027160320433058393,
+          "src": "flat_ir_0p7_coarse",
+          "contrib_J_m2": -0.013580160216529196
+        },
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 0.9799999999999999,
+          "tag": "interlocked sidewalls",
+          "E_flat_J_m2": -0.027160320433058393,
+          "src": "flat_ir_0p7_coarse",
+          "contrib_J_m2": -0.013580160216529196
+        },
+        {
+          "gap_nm": 2.0999999999999996,
+          "area_nm2": 0.9799999999999999,
+          "tag": "base<->base across the slot",
+          "E_flat_J_m2": -0.0027317759500433657,
+          "src": "flat_ir_0p7_coarse*ref(2.0999999999999996/0.7)=0.10058",
+          "contrib_J_m2": -0.0013658879750216828
+        }
+      ],
+      "missing_gaps_nm": [],
+      "X_meas": 0.7905086324595612,
+      "gain_orders": -0.10209338315228747,
+      "facing_area_at_min_gap_nm2": 1.9599999999999997,
+      "cell_footprint_nm2": 1.9599999999999997,
+      "d_ov_nm": 0.7,
+      "E_localadd_film_per_footprint_J_m2": -0.025878382065869135,
+      "X_vs_film_reference": 0.8713919572147122,
+      "translucency_share": 0.9071791699642445,
+      "verdict": "NULL \u2014 below the +0.05-order gate",
+      "G3_per_facing_vs_PEC": {
+        "E_per_facing_J_m2": -0.022550213997927813,
+        "PEC_flat_0p7_J_m2": -1.368375147476139,
+        "pass": true
+      }
+    },
+    "comb_d21": {
+      "E_meas_per_footprint_J_m2": -0.026479170914080887,
+      "E_localadd_per_footprint_J_m2": -0.037097434507458275,
+      "terms": [
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 0.9799999999999999,
+          "tag": "tip<->base",
+          "E_flat_J_m2": -0.018396672662193785,
+          "src": "flat_ir_0p7",
+          "contrib_J_m2": -0.009198336331096893
+        },
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 2.9399999999999995,
+          "tag": "interlocked sidewalls",
+          "E_flat_J_m2": -0.018396672662193785,
+          "src": "flat_ir_0p7",
+          "contrib_J_m2": -0.027595008993290676
+        },
+        {
+          "gap_nm": 3.5,
+          "area_nm2": 0.9799999999999999,
+          "tag": "base<->base across the slot",
+          "E_flat_J_m2": -0.0006081783661414086,
+          "src": "flat_ir_0p7*ref(3.5/0.7)=0.03306",
+          "contrib_J_m2": -0.0003040891830707043
+        }
+      ],
+      "missing_gaps_nm": [],
+      "X_meas": 0.7137736413755881,
+      "gain_orders": -0.14643949394900238,
+      "facing_area_at_min_gap_nm2": 3.9199999999999995,
+      "cell_footprint_nm2": 1.9599999999999997,
+      "d_ov_nm": 2.0999999999999996,
+      "E_localadd_film_per_footprint_J_m2": -0.031717027313362796,
+      "X_vs_film_reference": 0.8348566419061874,
+      "translucency_share": 0.85496551808687,
+      "verdict": "NULL \u2014 below the +0.05-order gate",
+      "G3_per_facing_vs_PEC": {
+        "E_per_facing_J_m2": -0.013239585457040444,
+        "PEC_flat_0p7_J_m2": -1.368375147476139,
+        "pass": true
+      },
+      "stereology": {
+        "sigma_comb_per_nm": 0.4404734629681038,
+        "sigma_planar_per_nm": 0.8194811461759592,
+        "ratio": 0.537502863883491,
+        "z_repeat_nm": 4.54056865656133
+      },
+      "volumetric": {
+        "E_comb_over_E_flat": 1.4393456577882748,
+        "u_comb_per_u_flatpair_per_m": 220236731.4840519,
+        "u_comb_over_u_planar[record_0.6808]": 0.5681936054490783,
+        "orders[record_0.6808]": -0.24550365821217934,
+        "u_comb_over_u_planar[stack_0.7295]": 0.5302621063601541,
+        "orders[stack_0.7295]": -0.27550940736511836
+      }
+    },
+    "comb_d21_coarse": {
+      "E_meas_per_footprint_J_m2": -0.041533298548435196,
+      "E_localadd_per_footprint_J_m2": -0.05476958942350457,
+      "terms": [
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 0.9799999999999999,
+          "tag": "tip<->base",
+          "E_flat_J_m2": -0.027160320433058393,
+          "src": "flat_ir_0p7_coarse",
+          "contrib_J_m2": -0.013580160216529196
+        },
+        {
+          "gap_nm": 0.7,
+          "area_nm2": 2.9399999999999995,
+          "tag": "interlocked sidewalls",
+          "E_flat_J_m2": -0.027160320433058393,
+          "src": "flat_ir_0p7_coarse",
+          "contrib_J_m2": -0.04074048064958759
+        },
+        {
+          "gap_nm": 3.5,
+          "area_nm2": 0.9799999999999999,
+          "tag": "base<->base across the slot",
+          "E_flat_J_m2": -0.0008978971147755788,
+          "src": "flat_ir_0p7_coarse*ref(3.5/0.7)=0.03306",
+          "contrib_J_m2": -0.0004489485573877894
+        }
+      ],
+      "missing_gaps_nm": [],
+      "X_meas": 0.758327732334817,
+      "gain_orders": -0.12014306140793594,
+      "facing_area_at_min_gap_nm2": 3.9199999999999995,
+      "cell_footprint_nm2": 1.9599999999999997,
+      "d_ov_nm": 2.0999999999999996,
+      "E_localadd_film_per_footprint_J_m2": -0.04682611039687174,
+      "X_vs_film_reference": 0.8869687914802734,
+      "translucency_share": 0.8549655180868699,
+      "verdict": "NULL \u2014 below the +0.05-order gate",
+      "G3_per_facing_vs_PEC": {
+        "E_per_facing_J_m2": -0.020766649274217598,
+        "PEC_flat_0p7_J_m2": -1.368375147476139,
+        "pass": true
+      },
+      "stereology": {
+        "sigma_comb_per_nm": 0.4404734629681038,
+        "sigma_planar_per_nm": 0.8194811461759592,
+        "ratio": 0.537502863883491,
+        "z_repeat_nm": 4.54056865656133
+      },
+      "volumetric": {
+        "E_comb_over_E_flat": 1.529190299900977,
+        "u_comb_per_u_flatpair_per_m": 220236731.4840519,
+        "u_comb_over_u_planar[record_0.6808]": 0.6036605211660031,
+        "orders[record_0.6808]": -0.2192072256711129,
+        "u_comb_over_u_planar[stack_0.7295]": 0.5633613198215419,
+        "orders[stack_0.7295]": -0.24921297482405194
+      }
+    },
+    "mesh_drift_X": {
+      "coarse_over_fine": 1.0624204767121466
+    },
+    "marginal_sidewall_coarse": {
+      "dE_meas_J_m2": -0.018983084550507383,
+      "dE_localadd_J_m2": -0.026243381015424505,
+      "efficiency_vs_bulk": 0.7233475191077745,
+      "efficiency_vs_film": 0.898543285875,
+      "extra_sidewall_nm_per_period": 2.8000000000000003
+    }
+  },
+  "finished": "2026-08-29T14:48:04+00:00"
+}

@@ -707,7 +707,8 @@ def check():
                   f"{'PASS' if a['G1_flat_vs_m03']['pass'] else 'MISS'}")
         # P13: the headline numbers, pinned so they cannot drift silently
         HEAD = {"comb_d21": (0.7138, -0.1464),
-                "comb_d21_coarse": (0.7583, -0.1201)}
+                "comb_d21_coarse": (0.7583, -0.1201),
+                "comb_d07_coarse": (0.7905, -0.1021)}
         for c, (xp, gp) in HEAD.items():
             if c in a and a[c].get("gain_orders") is not None:
                 pin(f"P13 {c} X_meas", round(a[c]["X_meas"], 4), xp, 1e-3)
@@ -725,6 +726,10 @@ def check():
                     p = a[c]["G3_per_facing_vs_PEC"]["pass"]
                     print(f"  [{'PASS' if p else 'FAIL'}] P14 {c} F3/PEC bound")
                     ok &= p
+        if "marginal_sidewall_coarse" in a:
+            m = a["marginal_sidewall_coarse"]
+            pin("P21 marginal deep-sidewall efficiency vs film ref",
+                round(m["efficiency_vs_film"], 4), 0.8985, 1e-3)
     else:
         print("  [INFO] no artifact yet — P12-P14 skipped")
     print("ALL PASS" if ok else "FAILURES")

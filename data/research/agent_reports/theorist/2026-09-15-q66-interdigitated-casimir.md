@@ -7,7 +7,8 @@ filename_date: 2026-09-15
 script: scripts/t1_q66_interdigitated.py (--check pins, ~30 s)
 artifact: data/artifacts/q66/interdigitated.json
 geometry: data/artifacts/q66/geo/
-status: DRAFT — fine-mesh row in flight
+status: delivered — falsifier FIRES, void physics-closed
+container_wall_s: 18399.3
 ---
 
 # Q-66: the interdigitated void, measured
@@ -243,10 +244,11 @@ Energies are per unit **footprint** (cell area Λ_x Λ_y = 1.96 nm²).
 | `flat_ir_0p7_coarse` (panel 0.70 nm) | 16 | 48 | **−2.716032e−02** | 158.2 | 0 |
 | `flat_ir_0p7` (panel 0.35 nm) | 64 | 192 | **−1.839667e−02** | 945.3 | 0 |
 | `flat_pec_0p7` (panel 0.35 nm) | 64 | 96 | **−1.368375e+00** | 638.0 | 0 |
+| `comb_d07_coarse` (d_ov = 0.7 nm) | 32 | 96 | **−2.255021e−02** | 1174.8 | 9 |
 | `comb_d21_coarse` (panel 0.70 nm) | 48 | 144 | **−4.153330e−02** | 2284.0 | 23 |
 | `comb_d21` (panel 0.35 nm) | 192 | 576 | **−2.647917e−02** | 13199.0 | 135 |
 
-Container wall time for the measured set: **17 224 s ≈ 4.8 h** (peak RSS
+Container wall time for the measured set: **18 399 s ≈ 5.1 h** (peak RSS
 < 50 MB — this is a table-construction-bound problem, not a memory-bound
 one). ξ-tail fractions 7e−06 … 5e−05 (G3-class check: the ξ grid is not
 truncating the integral).
@@ -266,6 +268,33 @@ footprint** (§2.4). Measured:
 of 0.196 orders. The absolute flat energy moves by −32 % over the same
 refinement (§6.2) — the ratio is 5× more stable than either number in it,
 which is the whole reason the protocol was built as a ratio.
+
+### 3.1a Depth trend and the marginal deep-sidewall efficiency
+
+A second comb at half the tooth height (d_ov = 0.7 nm = s instead of 3s)
+isolates the *incremental* interlocked sidewall: tips, footprint, cell and
+protocol are identical, only 2.8 nm of extra sidewall per period is added.
+(Coarse mesh; both rows share it, so the mesh systematic cancels.)
+
+| row | d_ov | E/A_footprint | X (bulk ref) | X (film-corrected ref) |
+|---|---|---|---|---|
+| `comb_d07_coarse` | 0.7 nm | −2.255021e−02 | 0.7905 | 0.8714 |
+| `comb_d21_coarse` | 2.1 nm | −4.153330e−02 | 0.7583 | **0.8870** |
+| **increment** | +1.4 nm | −1.898308e−02 | **0.7233** | **0.8985** |
+
+Two readings, both load-bearing:
+
+* **|E| grows monotonically with interlock depth** (−0.0226 → −0.0415).
+  Nothing anywhere in the family changes sign — the empirical companion to
+  the no-cancellation argument in §5.
+* **The marginal deep-sidewall runs at 0.8985 of its own (film-corrected)
+  additive value**, and the whole-structure film-corrected factor *rises*
+  toward it with depth (0.8714 → 0.8870). So the deep-slot channel is
+  **not** an efficient region that the tips are dragging down: it is itself
+  ~10 % suppressed, and it is the asymptote. **Extrapolating the depth axis
+  to d_ov → ∞ saturates the topology factor at ≈ 0.90 — still 0.22 orders
+  short of the 1.122 the gate needs.** Making the teeth deeper cannot
+  rescue the hypothesis; it converges to a value below one.
 
 ### 3.2 The same result in the record's currency
 
@@ -360,27 +389,31 @@ principle, not just empirically.**
   and L/s = 3 on the sidewalls, a 17 % deficit is precisely the expected
   size. **The only new thing an interdigitated topology brings at this
   scale is edges, and edges cost energy — they do not deliver it.**
-* **Why no parameter choice rescues it.** The deficit is a *boundary*
-  effect: X → 1 from below as every feature grows large compared with s
-  (the PFA limit, which is exactly the brief's 1 µm-period regime, §1.3),
-  and X < 1 whenever features are comparable to s. The family's supremum
-  is therefore **1, approached from below** — while the hypothesis needs
-  X > 1.122. This is a family-wide statement about the sign of the leading
-  correction plus a measurement at the point where it is largest; it is
-  not a proof, and §6.1 says so.
+* **Why no parameter choice rescues it — and one axis is now measured, not
+  argued.** The deficit is a *boundary* effect: X → 1 from below as every
+  feature grows large compared with s (the PFA limit, which is exactly the
+  brief's 1 µm-period regime, §1.3), and X < 1 whenever features are
+  comparable to s. The family's supremum is therefore **1, approached from
+  below**, while the hypothesis needs X > 1.122. On the **tooth-depth**
+  axis this is no longer an argument: §3.1a measures the marginal
+  deep-sidewall efficiency at **0.8985**, and the whole-structure factor
+  climbing toward it (0.8714 → 0.8870) identifies that as the d_ov → ∞
+  asymptote. **Deeper teeth converge to ≈ 0.90, not past 1.122.** The
+  remaining axes (w/s, offset fraction, aspect) were not scanned — the
+  brief gated the sweep on a gain, and there is none — so the family-wide
+  claim still rests on the sign of the leading correction plus two measured
+  points. §6.1 says so.
 
 ## 6. Known limits
 
-1. **One geometry, not a sweep.** w = s = g_t = 0.7 nm, d_ov = 3s, one
-   offset (half-period, the maximal-interlock choice). The gate is missed
-   by 0.20 orders, and §5's sign argument covers the family, but no
-   parameter scan was run — the brief's sweep branch was gated on a gain
-   and no gain exists. The one extra axis that would sharpen §5 is a
-   depth trend (d_ov = 0.7 vs 2.1) giving the *marginal* sidewall
-   efficiency, which separates "the tips are bad" from "the whole slot is
-   bad"; it is implemented (`comb_d07`, `comb_d07_coarse`,
-   `marginal_sidewall_*` in the analysis) and costs ~0.6 h (coarse) or
-   ~1.9 h (fine) of container time. Not run inside this task's budget.
+1. **Two depths, one aspect ratio — not a sweep.** w = s = g_t = 0.7 nm,
+   one offset (half-period, the maximal-interlock choice), d_ov ∈ {0.7,
+   2.1} nm. The depth axis is measured and asymptotes at ≈ 0.90 (§3.1a);
+   the **w/s ratio, the offset fraction and the tip-gap-to-sidewall-gap
+   ratio were not scanned**. The brief's sweep branch was gated on a gain
+   and there is none, so this was a deliberate stop, not an oversight. The
+   depth trend is coarse-mesh only (the fine `comb_d07` row costs ~1.9 h
+   and would not change a 0.20-order verdict).
 2. **SCUFF's dielectric absolute number is NOT mesh-converged at 0.7 nm,
    and this is a finding in its own right (hand it to Q-67).** The flat Ir
    pair moves −32 % under one mesh halving (−2.716e−02 at panel = gap →
@@ -401,7 +434,7 @@ principle, not just empirically.**
    for a square cell. Same sign, same size, applies to comb and flat
    alike, cancels in the ratio. Recorded as a miss, not re-banded.
 4. **Numerical warnings.** The fine comb logged 135 "panel integration
-   irregularities" (flat rows: 0; coarse comb: 23) and 19 359 Ewald
+   irregularities" (flat rows: 0; coarse combs: 9 and 23) and 19 359 Ewald
    "loss of precision" notices at panel-pair separations r ≈ 1e−4 µm —
    catastrophic cancellations shedding ~6 of 16 digits in
    `GLongRealSpace` (the flat PEC row logs 2 430 of the same class, so it
@@ -454,7 +487,7 @@ principle, not just empirically.**
 ## 8. Repro
 
 ```
-python scripts/t1_q66_interdigitated.py --check     # pins P1-P20, ~30 s, no Docker
+python scripts/t1_q66_interdigitated.py --check     # pins P1-P21, ~30 s, no Docker
 python scripts/t1_q66_interdigitated.py --dry-run   # writes data/artifacts/q66/geo/
 python scripts/t1_q66_interdigitated.py --go        # SCUFF rows (one container)
 python scripts/t1_q66_interdigitated.py --reanalyse # recompute from the artifact
