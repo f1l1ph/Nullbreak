@@ -1,0 +1,367 @@
+{
+  "protocol": {
+    "gap_near_nm": 0.7,
+    "gap_far_nm": 7.0,
+    "t_star_nm": 0.5202843282806653,
+    "period_um_fixed": 0.0014,
+    "xi_rule": "material-weighted GL-10 (t1_xi_rule.build, rule=auto); PEC control keeps legacy GL-10",
+    "bzi": "CC-9 (trend rows CC-11/CC-13)",
+    "mesh_residual": 0.993077443681717,
+    "fix1": "film rows graded against E_int + 2 E_self",
+    "fix2": "delta = E(0.7) - E(7.0) on a SHARED xi grid"
+  },
+  "grids": {
+    "flat_pec": {
+      "rule_used": "legacy",
+      "xi_scuff": [
+        111.82916349783538,
+        578.2998570472091,
+        1373.958993004181,
+        2428.3054537317976,
+        3647.6814043644376,
+        4923.7471670641335,
+        6143.123117696773,
+        7197.4695784243895,
+        7993.128714381362,
+        8459.599407930735
+      ],
+      "w_scuff": [
+        285.7343327515206,
+        640.505782073916,
+        938.9415536399229,
+        1154.0002256142707,
+        1266.532391634655,
+        1266.532391634655,
+        1154.0002256142707,
+        938.9415536399229,
+        640.505782073916,
+        285.7343327515206
+      ],
+      "xi_eV": [
+        22.067466304811205,
+        114.11703539849373,
+        271.1259999981935,
+        479.1822374585944,
+        719.8040650912741,
+        971.6126035826117,
+        1212.2344312152914,
+        1420.2906686756921,
+        1577.299633275392,
+        1669.3492023690744
+      ],
+      "guard": {
+        "label": "flat_pec_0p7_v4 [legacy]",
+        "material": "PEC",
+        "gap_nm": 0.7,
+        "film_t_nm": null,
+        "self_term": false,
+        "n_xi": 10,
+        "weight_below_lowest_node": 0.08612147875512595,
+        "weight_above_highest_node": 4.675965031475382e-05,
+        "quad_factor_vs_dense_planar": 0.999916615431363,
+        "E_dense_planar_J_m2": -1.2637361831652028,
+        "xi_lowest_eV": 22.067466304811205,
+        "xi_highest_eV": 1669.3492023690744,
+        "xi_lowest_scuff": 111.82916349783538,
+        "low_freq_caution": false,
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "flat_ir": {
+      "rule_used": "material",
+      "xi_scuff": [
+        0.7398668771314574,
+        3.8740995050857947,
+        9.55935821957159,
+        18.116857821899693,
+        30.384682478945397,
+        48.087576337486475,
+        74.40604808147592,
+        116.79504790670883,
+        197.9292016451117,
+        413.27430813912343
+      ],
+      "w_scuff": [
+        1.8919598774071826,
+        4.38290483494286,
+        7.037508591226422,
+        10.209350537343685,
+        14.609190269199335,
+        21.283604676406068,
+        32.45245077247123,
+        55.528091119361385,
+        118.44546241820252,
+        393.69890449747516
+      ],
+      "xi_eV": [
+        0.1459993696676481,
+        0.7644835892170592,
+        1.8863667473476127,
+        3.5750347854615345,
+        5.995868482012688,
+        9.489214953557799,
+        14.682690163768546,
+        23.04739393226344,
+        39.057754269316604,
+        81.55222291080446
+      ],
+      "guard": {
+        "label": "flat_ir_0p7_v4 [material]",
+        "material": "Ir",
+        "gap_nm": 0.7,
+        "film_t_nm": null,
+        "self_term": false,
+        "n_xi": 10,
+        "weight_below_lowest_node": 0.013046735741414127,
+        "weight_above_highest_node": 0.01304673574141424,
+        "quad_factor_vs_dense_planar": 0.9998308462701403,
+        "E_dense_planar_J_m2": -0.02777886654388652,
+        "xi_lowest_eV": 0.1459993696676481,
+        "xi_highest_eV": 81.55222291080446,
+        "xi_lowest_scuff": 0.7398668771314574,
+        "low_freq_caution": false,
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "film_near": {
+      "rule_used": "material",
+      "xi_scuff": [
+        0.6937290921175938,
+        3.655456273011002,
+        9.10210785124123,
+        17.41941210749395,
+        29.494740492557593,
+        47.12352303509291,
+        73.6286882168119,
+        116.84279837318157,
+        201.0042109595623,
+        430.31764842342113
+      ],
+      "w_scuff": [
+        1.7768679090498003,
+        4.164952475084335,
+        6.789496686317956,
+        9.98464860017901,
+        14.460042433041448,
+        21.310426990833413,
+        32.852681755009684,
+        56.980813347243426,
+        124.05403258505481,
+        424.8680386577271
+      ],
+      "xi_eV": [
+        0.1368949108276983,
+        0.7213382950409215,
+        1.7961366429599674,
+        3.43740646633008,
+        5.820254499187628,
+        9.29897644062263,
+        14.529292229959287,
+        23.056816624671814,
+        39.664551837242016,
+        84.9154183929244
+      ],
+      "guard": {
+        "label": "film_ir_0p7_n4_v4 [material]",
+        "material": "Ir",
+        "gap_nm": 0.7,
+        "film_t_nm": 0.5202843282806653,
+        "self_term": true,
+        "n_xi": 10,
+        "weight_below_lowest_node": 0.013046735741414128,
+        "weight_above_highest_node": 0.013046735741414128,
+        "quad_factor_vs_dense_planar": 0.9998403982267452,
+        "E_dense_planar_J_m2": -0.12009588202569703,
+        "xi_lowest_eV": 0.1368949108276983,
+        "xi_highest_eV": 84.9154183929244,
+        "xi_lowest_scuff": 0.6937290921175938,
+        "low_freq_caution": false,
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "film_far": {
+      "rule_used": "material",
+      "xi_scuff": [
+        0.6937290921175938,
+        3.655456273011002,
+        9.10210785124123,
+        17.41941210749395,
+        29.494740492557593,
+        47.12352303509291,
+        73.6286882168119,
+        116.84279837318157,
+        201.0042109595623,
+        430.31764842342113
+      ],
+      "w_scuff": [
+        1.7768679090498003,
+        4.164952475084335,
+        6.789496686317956,
+        9.98464860017901,
+        14.460042433041448,
+        21.310426990833413,
+        32.852681755009684,
+        56.980813347243426,
+        124.05403258505481,
+        424.8680386577271
+      ],
+      "xi_eV": [
+        0.1368949108276983,
+        0.7213382950409215,
+        1.7961366429599674,
+        3.43740646633008,
+        5.820254499187628,
+        9.29897644062263,
+        14.529292229959287,
+        23.056816624671814,
+        39.664551837242016,
+        84.9154183929244
+      ],
+      "guard": {
+        "label": "film_ir_far7_n4_v4 [material]",
+        "material": "Ir",
+        "gap_nm": 0.7,
+        "film_t_nm": 0.5202843282806653,
+        "self_term": true,
+        "n_xi": 10,
+        "weight_below_lowest_node": 0.013046735741414128,
+        "weight_above_highest_node": 0.013046735741414128,
+        "quad_factor_vs_dense_planar": 0.9998403982267452,
+        "E_dense_planar_J_m2": -0.12009588202569703,
+        "xi_lowest_eV": 0.1368949108276983,
+        "xi_highest_eV": 84.9154183929244,
+        "xi_lowest_scuff": 0.6937290921175938,
+        "low_freq_caution": false,
+        "ok": true,
+        "reasons": []
+      }
+    }
+  },
+  "references": {
+    "E_ref_pec_J_m2": -1.263555,
+    "E_ref_flat_J_m2": -0.02777127,
+    "E_ref_film_interaction_J_m2": -0.01883971,
+    "E_self_slab_J_m2": -0.05061750029712894,
+    "E_ref_film_corrected_J_m2": -0.12007471059425788,
+    "E_ref_film_far_corrected_J_m2": -0.1012792957842818,
+    "E_int_far_J_m2": -4.429519002390699e-05,
+    "dE_ref_J_m2": -0.018795414809976093
+  },
+  "model_totals_J_m2": {
+    "pec_cc9": -1.3127288609318721,
+    "flat_cc9": -0.029010672515402985,
+    "film_near_cc9": -0.11893293117631848,
+    "film_far_cc9": -0.10163799162122791,
+    "flat_cc11": -0.028267063299861374,
+    "flat_cc13": -0.02799466950989176
+  },
+  "predictions": {
+    "P0_pec_over_ref": {
+      "center": 1.0317,
+      "ci": [
+        0.9286,
+        1.1349
+      ],
+      "note": "legacy grid: identical container input to the M-03 row of record (measured 1.0271)"
+    },
+    "P1_flat_over_ref": {
+      "center": 1.0374,
+      "ci": [
+        0.9337,
+        1.1411
+      ]
+    },
+    "P2_film_over_corrected_ref": {
+      "center": 0.9836,
+      "ci": [
+        0.8853,
+        1.082
+      ]
+    },
+    "P2f_film_far_over_corrected_ref": {
+      "center": 0.9966,
+      "ci": [
+        0.8969,
+        1.0963
+      ]
+    },
+    "P3_delta_over_dE_ref": {
+      "center": 0.9138,
+      "ci": [
+        0.8224,
+        1.0052
+      ]
+    },
+    "P4_phi_delta_over_flat": {
+      "center": 0.5962,
+      "ci": [
+        0.5365,
+        0.6558
+      ],
+      "phi_tmm": 0.6768
+    },
+    "P5_mesh_drift_n6_n4": {
+      "center": 1.0,
+      "ci": [
+        0.9,
+        1.1
+      ]
+    },
+    "P6_bz_trend": {
+      "cc11_over_cc9": 0.9744,
+      "cc13_over_cc9": 0.965,
+      "note": "informational, non-blocking"
+    },
+    "P7_xi_top_frac": {
+      "flat_pec_0p7_v4": 7.9e-05,
+      "flat_ir_0p7_v4": 0.004802,
+      "film_ir_0p7_n4_v4": 0.004177,
+      "note": "expected values of the runner's G3 diagnostic; the material rule sits ~5e-3 BY CONSTRUCTION (last GL node = 98.7 % weight quantile), so the legacy 1e-3 gate does not apply"
+    }
+  },
+  "v3_comparison": {
+    "v3_P1_flat": 1.0163,
+    "v4_P1_flat": 1.0374,
+    "v3_P3_delta": 0.9205,
+    "v4_P3_delta": 0.9138,
+    "v3_n_xi": 32,
+    "v4_n_xi": 10,
+    "container_cost_ratio": 0.312,
+    "note": "v3's GL-32 integrates the CC-9 Ir integrand to 0.9785; the v4 material GL-10 reaches 0.9988 at 0.31x the xi nodes.  v3's P1 = 1.0163 looked closer to 1 only because a -2.1 % xi error partly cancelled the +4.6 % CC-9 BZ factor (Q-67 section 6, lesson 2)."
+  },
+  "m03_projection": {
+    "flat_pec_0p7": {
+      "row_v4": "flat_pec_0p7_v4",
+      "E_ref_J_m2": -1.263555,
+      "pred_old_rule": 1.03172511007549,
+      "measured": 1.027144215936357,
+      "residual_meas_over_pred": 0.9955599664150873,
+      "pred_new_rule": 1.03172511007549,
+      "projected_measured": 1.027144215936357,
+      "grid_identical_to_recorded_row": true
+    },
+    "flat_ir_0p7": {
+      "row_v4": "flat_ir_0p7_v4",
+      "E_ref_J_m2": -0.02777127,
+      "pred_old_rule": 0.6039949488987538,
+      "measured": 0.6185438238312742,
+      "residual_meas_over_pred": 1.0240877427187873,
+      "pred_new_rule": 1.0373974435120845,
+      "projected_measured": 1.0623860062285313,
+      "grid_identical_to_recorded_row": false
+    },
+    "film_ir_0p7_n4": {
+      "row_v4": "film_ir_0p7_n4_v4",
+      "E_ref_J_m2": -0.12007471,
+      "pred_old_rule": 0.5963636580814156,
+      "measured": 0.6271372622772271,
+      "residual_meas_over_pred": 1.051602078327198,
+      "pred_new_rule": 0.9836343661554705,
+      "projected_measured": 1.0343919437631488,
+      "grid_identical_to_recorded_row": false
+    }
+  }
+}

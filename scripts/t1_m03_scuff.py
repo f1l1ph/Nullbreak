@@ -34,6 +34,7 @@ sys.path.insert(0, str(REPO / "foundry" / "src"))
 from run_t1_sweep import (HBAR, C, UM, MATERIAL_BLOCKS, MATERIAL_NAMES,   # noqa: E402
                           SCUFF_IMAGE, plate_geo)
 import run_t1_sweep as s1                                                 # noqa: E402
+import t1_xi_rule as xr                                                   # noqa: E402
 from run_feasibility_batch import container_busy                          # noqa: E402
 
 PREREG_CALC = REPO / "data" / "artifacts" / "t1_m03_prereg_calc.json"
@@ -84,6 +85,30 @@ PREREG = {
                  "ci": [0.8285, 1.0126]},
     "phi_v3": {"pred": 0.6130, "ci": [0.5517, 0.6743], "phi_tmm": 0.6768},
     "bz_trend_v3": {"cc11_over_cc9": 0.9824, "cc13_over_cc9": 0.9774},
+    # v4 corrected set (Q-67 protocol fix; scripts/t1_m03_v4_calc.py ->
+    # data/artifacts/m03_scuff_v4/prereg_calc.json). FIX 1 + FIX 2 from v3
+    # are unchanged; what changes is the xi NODE PLACEMENT: material-weighted
+    # GL-10 (t1_xi_rule, rule="auto"), which keeps the PEC control on the
+    # legacy grid bit-for-bit and moves every Ir row onto iridium's own
+    # xi-weight. The far film row shares the near row's grid exactly, so the
+    # slab self-energies still cancel in delta_v4.
+    "flat_pec_0p7_v4": {"E_ref": -1.263555e0, "pred": 1.0317,
+                        "ci": [0.9286, 1.1349]},
+    "flat_ir_0p7_v4": {"E_ref": -2.777127e-2, "pred": 1.0374,
+                       "ci": [0.9337, 1.1411]},
+    "film_ir_far7_n4_v4": {"E_ref": -1.0127930e-1, "pred": 0.9966,
+                           "ci": [0.8969, 1.0963]},
+    "film_ir_0p7_n4_v4": {"E_ref": -1.2007471e-1, "pred": 0.9836,
+                          "ci": [0.8853, 1.0820]},
+    "film_ir_0p7_n6_v4": {"E_ref": -1.2007471e-1, "pred": 0.9836, "ci": None},
+    "flat_ir_0p7_v4_cc11": {"E_ref": -2.777127e-2, "pred": 1.0108,
+                            "ci": None},
+    "flat_ir_0p7_v4_cc13": {"E_ref": -2.777127e-2, "pred": 1.0011,
+                            "ci": None},
+    "delta_v4": {"dE_ref": -1.8795415e-2, "pred": 0.9138,
+                 "ci": [0.8224, 1.0052]},
+    "phi_v4": {"pred": 0.5962, "ci": [0.5365, 0.6558], "phi_tmm": 0.6768},
+    "bz_trend_v4": {"cc11_over_cc9": 0.9744, "cc13_over_cc9": 0.9650},
 }
 
 # v3 dispatch window (Q-29 schedule): S1-C3 2026-08-27 + S1-B through
@@ -129,9 +154,36 @@ ROW_SETS = {
         ("flat_ir_0p7_v3_cc13", "Ir", 0.7, False, 4, 21600, False,
          {"xi_n": 32, "bzi_order": 13}),
     ],
+    # v4 (Q-67 corrected run). Same rows as v3 plus the PEC control, but the
+    # xi rule is chosen per material by t1_xi_rule (rule="auto"):
+    #   flat_pec_0p7_v4  -> LEGACY GL-10, byte-identical container input to
+    #                       the M-03 row of record (free regression check)
+    #   every Ir row     -> material-weighted GL-10 (guard refuses legacy)
+    # n_xi drops 32 -> 10 vs v3: the material rule is flat in n (0.9976 vs
+    # 0.9785 for legacy GL-32 against the CC-9 Ir integrand), so the whole
+    # set costs ~0.31x the container time of v3.
+    "v4": [
+        ("flat_pec_0p7_v4", "PEC", 0.7, False, 4, 3600, True,
+         {"xi_rule": "auto"}),
+        ("flat_ir_0p7_v4", "Ir", 0.7, False, 4, 7200, True,
+         {"xi_rule": "auto"}),
+        ("film_ir_far7_n4_v4", "Ir", 7.0, True, 4, 14400, False,
+         {"xi_rule": "auto", "period_um": 0.0014,
+          "xi_max": 6.0 / 0.0007, "weight_gap_nm": 0.7}),
+        ("film_ir_0p7_n4_v4", "Ir", 0.7, True, 4, 14400, False,
+         {"xi_rule": "auto"}),
+        ("film_ir_0p7_n6_v4", "Ir", 0.7, True, 6, 28800, False,
+         {"xi_rule": "auto"}),
+        ("flat_ir_0p7_v4_cc11", "Ir", 0.7, False, 4, 14400, False,
+         {"xi_rule": "auto", "bzi_order": 11}),
+        ("flat_ir_0p7_v4_cc13", "Ir", 0.7, False, 4, 14400, False,
+         {"xi_rule": "auto", "bzi_order": 13}),
+    ],
 }
 OUT_BY_SET = {"v3": REPO / "data" / "artifacts" / "m03_scuff_corrected"
-                     / "t1_m03_scuff_v3.json"}
+                     / "t1_m03_scuff_v3.json",
+              "v4": REPO / "data" / "artifacts" / "m03_scuff_v4"
+                     / "t1_m03_scuff_v4.json"}
 ROWS = ROW_SETS["v1"]
 
 
@@ -237,9 +289,29 @@ def save_failure_log(wd: Path, name: str) -> Path:
     return dst
 
 
+def build_grid(name, material, gap_nm, film, xi_n=N_XI, film_t_nm=T_STAR_NM,
+               xi_max=None, xi_rule="legacy", weight_gap_nm=None,
+               guard=True, **_ignored):
+    """The row's xi grid + its pre-flight guard (Q-67 fix (a) and (b)).
+
+    xi_rule="legacy" reproduces the inherited GL-n on [0, 6/gap_um] bit for
+    bit; "auto" keeps that grid only if the guard passes on it (PEC does),
+    otherwise places the nodes by the material's own xi-weight."""
+    gap_um = gap_nm / 1000.0
+    if xi_max is None:
+        xi_max = 6.0 / gap_um
+    return xr.build(material, gap_um, xi_n, xi_max_scuff=xi_max,
+                    rule=xi_rule,
+                    film_t_um=(film_t_nm / 1000.0) if film else None,
+                    weight_gap_um=(None if weight_gap_nm is None
+                                   else weight_gap_nm / 1000.0),
+                    with_guard=guard, label=name)
+
+
 def run_row(name, material, gap_nm, film, mesh_n, timeout,
             xi_n=N_XI, variant="A", film_t_nm=T_STAR_NM,
-            period_um=None, xi_max=None, bzi_order=None):
+            period_um=None, xi_max=None, bzi_order=None,
+            xi_rule="legacy", weight_gap_nm=None, guard=True):
     gap_um = gap_nm / 1000.0
     if period_um is None:
         period_um = 2.0 * gap_um
@@ -248,9 +320,15 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout,
         xi_max = 6.0 / gap_um
     if bzi_order is None:
         bzi_order = BZI_ORDER
-    nodes, w = np.polynomial.legendre.leggauss(xi_n)
-    xi = 0.5 * xi_max * (nodes + 1.0)
-    w = 0.5 * xi_max * w
+    grid = build_grid(name, material, gap_nm, film, xi_n, film_t_nm, xi_max,
+                      xi_rule, weight_gap_nm, guard)
+    xi, w = grid["xi"], grid["w"]
+    gd = grid.get("guard")
+    if guard and gd is not None and not gd["ok"]:
+        raise RuntimeError(
+            f"{name}: PRE-FLIGHT GUARD REFUSED this row before any container "
+            f"time was spent (Q-67 protocol fix). Reasons: "
+            + "; ".join(gd["reasons"]))
 
     geo = plate_geo(period_um).replace(f"N = {s1.MESH_N};", f"N = {mesh_n};")
     assert f"N = {mesh_n};" in geo
@@ -314,7 +392,50 @@ def run_row(name, material, gap_nm, film, mesh_n, timeout,
                          "bzi_order": bzi_order, "n_xi": xi_n,
                          "regions_variant": variant,
                          "xi_max": xi_max, "film_t_um": film_t_um,
+                         "xi_rule": grid["rule_used"],
+                         "weight_gap_nm": weight_gap_nm,
+                         "xi_nodes_scuff": [float(x) for x in xi],
+                         "guard": gd,
                          "lattice": "2D", "image": SCUFF_IMAGE}}
+
+
+def preflight(rows_spec) -> int:
+    """Q-67 fix (b): validate every row's xi rule BEFORE any container time.
+
+    Seconds of CPU. A refusal here is the whole point: the M-03 run of
+    2026-08-25 spent ~5 h of container time on rows this check rejects."""
+    print("pre-flight xi-rule guard (no Docker):")
+    ok, grids = True, {}
+    for name, mat, gap, film, mesh_n, timeout, ab, opts in rows_spec:
+        g = build_grid(name, mat, gap, film,
+                       xi_n=opts.get("xi_n", N_XI),
+                       film_t_nm=opts.get("film_t_nm", T_STAR_NM),
+                       xi_max=opts.get("xi_max"),
+                       xi_rule=opts.get("xi_rule", "legacy"),
+                       weight_gap_nm=opts.get("weight_gap_nm"),
+                       guard=True)
+        grids[name] = g
+        gd = g["guard"]
+        ok &= bool(gd is None or gd["ok"])
+        print(f"  {name:<22} rule={g['rule_used']:<9} "
+              f"below={gd['weight_below_lowest_node']:.4f} "
+              f"quad={gd['quad_factor_vs_dense_planar']:.5f} "
+              f"xi_lo={gd['xi_lowest_eV']:.3f} eV "
+              f"({gd['xi_lowest_scuff']:.2f} scuff)  "
+              f"{'PASS' if gd['ok'] else 'REFUSE'}")
+        for r in gd["reasons"]:
+            print(f"      -> {r}")
+    # FIX-2 precondition: the two-gap pair must share the grid exactly
+    for near, far in (("film_ir_0p7_n4_v3", "film_ir_far7_n4_v3"),
+                      ("film_ir_0p7_n4_v4", "film_ir_far7_n4_v4")):
+        if {near, far} <= grids.keys():
+            same = (np.array_equal(grids[near]["xi"], grids[far]["xi"])
+                    and np.array_equal(grids[near]["w"], grids[far]["w"]))
+            ok &= bool(same)
+            print(f"  two-gap pair shares the xi grid exactly: "
+                  f"{'YES' if same else 'NO — self terms will NOT cancel'}")
+    print(f"pre-flight: {'ALL ROWS OK' if ok else 'REFUSED — fix the rule'}")
+    return 0 if ok else 1
 
 
 def dry_run(rows_spec) -> int:
@@ -352,10 +473,24 @@ def grade(rows: dict) -> dict:
     for name in rows:
         p = PREREG[name]
         ratio = rows[name]["energy_per_area_J_m2"] / p["E_ref"]
+        # G3 is a LEGACY-RULE gate: it asks whether the top of a
+        # [0, 6c/s] grid is deep enough in the tail.  Under the
+        # material-weighted rule the highest node is the 98.7 % weight
+        # quantile by construction, so the diagnostic sits ~5e-3 and the
+        # 1e-3 threshold is meaningless (Q-67 fix; the CPU-side
+        # weight_above_highest_node in the guard replaces it).
+        rule = rows[name].get("protocol", {}).get("xi_rule", "legacy")
+        gd = rows[name].get("protocol", {}).get("guard")
+        thr = 1e-3 if rule == "legacy" else 2e-2
+        g3 = bool(rows[name]["xi_top_frac"] < thr)
+        if rule != "legacy" and gd is not None:
+            g3 = g3 and bool(gd["weight_above_highest_node"]
+                             <= xr.MAX_WEIGHT_ABOVE)
         g[name] = {"ratio_vs_ref": ratio,
                    "ci_hit": (None if p["ci"] is None else
                               bool(p["ci"][0] <= ratio <= p["ci"][1])),
-                   "g3_ok": bool(rows[name]["xi_top_frac"] < 1e-3),
+                   "g3_ok": g3, "g3_threshold": thr, "xi_rule": rule,
+                   "guard_ok": (None if gd is None else gd["ok"]),
                    "warnings": rows[name]["scuff_warnings"]}
     for tag, num, den in (("phi", "film_ir_0p7_n4", "flat_ir_0p7"),
                           ("phi_gl32", "film_ir_0p7_n4_gl32", "flat_ir_0p7_gl32")):
@@ -369,38 +504,58 @@ def grade(rows: dict) -> dict:
                           ("mesh_drift_gl32", "film_ir_0p7_n6_gl32",
                            "film_ir_0p7_n4_gl32"),
                           ("mesh_drift_v3", "film_ir_0p7_n6_v3",
-                           "film_ir_0p7_n4_v3")):
+                           "film_ir_0p7_n4_v3"),
+                          ("mesh_drift_v4", "film_ir_0p7_n6_v4",
+                           "film_ir_0p7_n4_v4")):
         if num in rows and den in rows:
             drift = (rows[num]["energy_per_area_J_m2"]
                      / rows[den]["energy_per_area_J_m2"])
             lo, hi = PREREG["mesh_drift_ci"]
             g[tag] = {"value": drift, "ci_hit": bool(lo <= drift <= hi)}
-    # v3 FIX-2 observables: gap-differenced film energy (self terms cancel)
-    # and the directly-measured phi
-    if {"film_ir_0p7_n4_v3", "film_ir_far7_n4_v3"} <= rows.keys():
-        d_e = (rows["film_ir_0p7_n4_v3"]["energy_per_area_J_m2"]
-               - rows["film_ir_far7_n4_v3"]["energy_per_area_J_m2"])
-        p = PREREG["delta_v3"]
-        ratio = d_e / p["dE_ref"]
-        g["delta_v3"] = {"dE_J_m2": d_e, "ratio_vs_ref": ratio,
-                         "pred": p["pred"],
-                         "ci_hit": bool(p["ci"][0] <= ratio <= p["ci"][1])}
-        if "flat_ir_0p7_v3" in rows:
-            phi = d_e / rows["flat_ir_0p7_v3"]["energy_per_area_J_m2"]
-            p = PREREG["phi_v3"]
-            g["phi_v3"] = {"value": phi, "pred": p["pred"],
-                           "phi_tmm": p["phi_tmm"],
-                           "ci_hit": bool(p["ci"][0] <= phi <= p["ci"][1])}
-    # v3 BZ-order trend on the flat row (informational, non-blocking)
-    if "flat_ir_0p7_v3" in rows:
-        for tag, key in (("cc11_over_cc9", "flat_ir_0p7_v3_cc11"),
-                         ("cc13_over_cc9", "flat_ir_0p7_v3_cc13")):
-            if key in rows:
-                g.setdefault("bz_trend_v3", {})[tag] = {
-                    "value": (rows[key]["energy_per_area_J_m2"]
-                              / rows["flat_ir_0p7_v3"]["energy_per_area_J_m2"]),
-                    "pred": PREREG["bz_trend_v3"][tag]}
+    # v3/v4 FIX-2 observables: gap-differenced film energy (self terms cancel
+    # exactly because the far row shares the near row's xi grid) and the
+    # directly-measured phi
+    for v, near, far, flat in (("v3", "film_ir_0p7_n4_v3",
+                                "film_ir_far7_n4_v3", "flat_ir_0p7_v3"),
+                               ("v4", "film_ir_0p7_n4_v4",
+                                "film_ir_far7_n4_v4", "flat_ir_0p7_v4")):
+        if {near, far} <= rows.keys():
+            d_e = (rows[near]["energy_per_area_J_m2"]
+                   - rows[far]["energy_per_area_J_m2"])
+            p = PREREG[f"delta_{v}"]
+            ratio = d_e / p["dE_ref"]
+            g[f"delta_{v}"] = {"dE_J_m2": d_e, "ratio_vs_ref": ratio,
+                               "pred": p["pred"],
+                               "ci_hit": bool(p["ci"][0] <= ratio
+                                              <= p["ci"][1]),
+                               "grids_identical": _same_grid(rows, near, far)}
+            if flat in rows:
+                phi = d_e / rows[flat]["energy_per_area_J_m2"]
+                p = PREREG[f"phi_{v}"]
+                g[f"phi_{v}"] = {"value": phi, "pred": p["pred"],
+                                 "phi_tmm": p["phi_tmm"],
+                                 "ci_hit": bool(p["ci"][0] <= phi
+                                                <= p["ci"][1])}
+        # BZ-order trend on the flat row (informational, non-blocking)
+        if flat in rows:
+            for tag, key in (("cc11_over_cc9", f"{flat}_cc11"),
+                             ("cc13_over_cc9", f"{flat}_cc13")):
+                if key in rows:
+                    g.setdefault(f"bz_trend_{v}", {})[tag] = {
+                        "value": (rows[key]["energy_per_area_J_m2"]
+                                  / rows[flat]["energy_per_area_J_m2"]),
+                        "pred": PREREG[f"bz_trend_{v}"][tag]}
     return g
+
+
+def _same_grid(rows, a, b) -> bool | None:
+    """FIX-2 precondition: the two gaps must have been integrated on the
+    IDENTICAL xi grid, or the slab self-energies do not cancel."""
+    na = rows[a].get("protocol", {}).get("xi_nodes_scuff")
+    nb = rows[b].get("protocol", {}).get("xi_nodes_scuff")
+    if na is None or nb is None:
+        return None
+    return na == nb
 
 
 def main() -> int:
@@ -414,21 +569,32 @@ def main() -> int:
     ap.add_argument("--variant", default=None, choices=["A", "B"],
                     help="film REGIONS variant override (v2 rows)")
     ap.add_argument("--force", action="store_true",
-                    help="bypass the v3 not-before/pidfile window gate")
+                    help="bypass the v3/v4 not-before/pidfile window gate")
+    ap.add_argument("--preflight", action="store_true",
+                    help="Q-67 xi-rule guard only: seconds of CPU, no Docker")
     args = ap.parse_args()
     rows_spec = ROW_SETS[args.set]
     if args.variant:
         rows_spec = [(n, m, gp, f, mn, to, ab,
                       {**o, **({"variant": args.variant} if f else {})})
                      for n, m, gp, f, mn, to, ab, o in rows_spec]
+    if args.preflight:
+        return preflight(rows_spec)
     if args.dry_run or not args.go:
-        return dry_run(rows_spec)
+        rc = dry_run(rows_spec)
+        preflight(rows_spec)          # informational here; blocking under --go
+        return rc
 
     busy = container_busy()
     if busy:
         raise SystemExit(f"container owned by pid {busy[0]} ({busy[1]})")
+    # Q-67 fix (b): never spend container time on a row whose xi rule the
+    # cheap guard already rejects.
+    if preflight(rows_spec) != 0 and not args.force:
+        raise SystemExit("pre-flight xi-rule guard refused a row; --force "
+                         "overrides (and records the refusal in the artifact)")
     out_path = OUT_BY_SET.get(args.set, OUT)
-    if args.set == "v3" and not args.force:
+    if args.set in ("v3", "v4") and not args.force:
         today = datetime.now(timezone.utc).date().isoformat()
         if today < V3_NOT_BEFORE:
             raise SystemExit(f"v3 window opens {V3_NOT_BEFORE} (after S1-C3 "
@@ -441,9 +607,10 @@ def main() -> int:
     PIDFILE.parent.mkdir(parents=True, exist_ok=True)
     PIDFILE.write_text(str(os.getpid()))
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    result = {"prereg": ("docs/t1-m03-scuff-corrected-design.md"
-                         if args.set == "v3" else
-                         "docs/t1-m03-scuff-prereg.md"),
+    result = {"prereg": {"v3": "docs/t1-m03-scuff-corrected-design.md",
+                         "v4": "data/research/agent_reports/theorist/"
+                               "2026-08-30-q67-m03-protocol-fix.md"}.get(
+                             args.set, "docs/t1-m03-scuff-prereg.md"),
               "t_star_nm": T_STAR_NM,
               "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     rows, aborted = {}, None
