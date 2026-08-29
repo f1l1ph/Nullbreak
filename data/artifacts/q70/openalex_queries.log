@@ -1,0 +1,98 @@
+CTRL-1     CTRL    12476  Casimir
+      [2016] green    Materials perspective on Casimir and van der Waals interactions
+      [2016] closed   Repulsive Casimir and Casimir-Polder Forces
+      [2019] diamond  Casimir wormholes
+      [2020] gold     Fifty Years of the Dynamical Casimir Effect
+CTRL-2     CTRL     5285  "optical constants"
+      [2024] gold     Refractiveindex.info database of optical constants
+      [2015] closed   Optical constants of Cu, Ag, and Au revisited
+      [2017] gold     Optical constants and structural properties of thin gold films
+      [2016] gold     Self-consistent optical constants of SiO_2 and Ta_2O_5 films
+CTRL-3     CTRL     1904  "iridium oxide"
+      [2019] closed   Breaking Long-Range Order in Iridium Oxide by Alkali Ion for Efficient Water Oxidation
+      [2015] hybrid   The electronic structure of iridium oxide electrodes active in water splitting
+      [2021] closed   Torsion strained iridium oxide for efficient acidic water oxidation in proton exchange membrane
+      [2024] closed   Atomically dispersed hexavalent iridium oxide from MnO 2 reduction for oxygen evolution catalys
+CTRL-4     CTRL      107  "atomic layer deposition" AND iridium
+      [2016] closed   Nucleation and Conformality of Iridium and Iridium Oxide Thin Films Grown by Atomic Layer Depos
+      [2017] hybrid   Area-Selective Atomic Layer Deposition of Metal Oxides on Noble Metals through Catalytic Oxygen
+      [2018] green    Towards sub-micrometer high aspect ratio X-ray gratings by atomic layer deposition of iridium
+      [2018] hybrid   Highly Reversible Water Oxidation at Ordered Nanoporous Iridium Electrodes Based on an Original
+CTRL-5     CTRL       69  Casimir AND "thin film"
+      [2019] green    Stable Casimir equilibria and quantum trapping
+      [2021] bronze   Casimir and electrostatic forces from Bi2Se3 thin films of varying thickness
+      [2015] green    Repulsive Casimir force between Weyl semimetals
+      [2015] green    Anisotropic contribution to the van der Waals and the Casimir-Polder energies for CO2 and CH4 m
+IRO-1                  1  "iridium oxide" AND "optical constants"
+      [2019] closed   Morphological, surface and optical properties of spin-coated IrOx films; influence of spin spee
+IRO-2                  0  "iridium oxide" AND "dielectric function"
+IRO-3                  6  "iridium oxide" AND ellipsometry
+      [2020] hybrid   Assessing Optical and Electrical Properties of Highly Active IrO x Catalysts for the Electroche
+      [2019] closed   In-operando spectroscopic ellipsometry studies of IrO2 dynamic instabilities: Guide to in-situ 
+      [2018] closed   Spectroscopic ellipsometry for the determination of thickness and porosity of mesoporous metal 
+      [2020] green    Assessing Optical and Electrical Properties of Highly Active IrO x Catalysts for the Electroche
+IRO-4                  0  "iridium oxide" AND Casimir
+IRO-5                  1  "iridium oxide" AND "refractive index"
+      [2023] bronze   Characterization of Different Metal Oxides Thin Films Deposited by Spin Coating Technique
+IRN-1                  5  "iridium nitride"
+      [2021] closed   IrN4 and IrN7 as potential high-energy-density materials
+      [2019] closed   Beyond Oxides: Nitride as a Ligand in a Neutral IrIXNO3 Molecule Bearing a Transition Metal at 
+      [2024] diamond  Ultrasonic Interactions with Microstructural Defects in Platinum Group Metal Nitrides
+      [2025] green    Terminal Nitride Complexes of Bis(iminoxolene) Iridium
+IRN-2                 30  iridium AND nitride AND synthesis
+      [2017] green    Stabilization of Single Metal Atoms on Graphitic Carbon Nitride
+      [2022] green    Ammonia synthesis by photocatalytic hydrogenation of a N2-derived molybdenum nitride
+      [2025] closed   Lattice‐Matched Iridium on Vanadium Nitride as Efficient Hydrogen Electrocatalyst
+      [2017] green    Microanalysis of single-layer hexagonal boron nitride islands on Ir(111)
+IRN-3                  3  IrN2 AND "high pressure"
+      [2015] closed   Structure, mechanical, electronic, and thermodynamic properties of marcasite‐structure TMN2 (TM
+      [2017] green    Microbeam Hard X-ray Photoemission Study on Platinum-Group Metal Pernitrides
+      [2018] bronze   In situ synchrotron high-pressure laser heating experiments
+OX-1                   1  Casimir AND oxide AND coating
+      [2019] closed   Micro Vs. Nano: Impact of Particle Size on the Processing of Si Anode Slurries
+OX-2                   6  Casimir AND oxide AND "thin film"
+      [2019] green    Casimir–Lifshitz Force Based Optical Resonators
+      [2019] closed   A displacement-energy model of studying the delaminating behavior of multi-layer REBCO coated c
+      [2025] green    Crystallization and oxidation effects on Casimir forces from phase-change Ge 2 Sb 2 Te 5 thin f
+      [2020] diamond  Optical Resonators based on Casimir Forces -INVITED
+OX-3                 148  Casimir AND passivation
+      [2019] green    Stable Casimir equilibria and quantum trapping
+      [2016] gold     Noise-mediated Casimir-like pulse interaction mechanism in lasers
+      [2022] green    Trace expressions and associated limits for nonequilibrium Casimir torque
+      [2016] green    Tunable Stable Levitation Based on Casimir Interaction between Nanostructures
+OX-4                   1  Casimir AND "native oxide"
+      [2019] closed   Micro Vs. Nano: Impact of Particle Size on the Processing of Si Anode Slurries
+OX-5                  31  Casimir AND nitride
+      [2021] green    Intermediate-Range Casimir-Polder Interaction Probed by High-Order Slow Atom Diffraction
+      [2020] closed   Enhancement of Casimir friction between graphene-covered hyperbolic materials
+      [2024] gold     Casimir interaction driven by hyperbolic polaritons
+      [2022] gold     Modulation of Casimir Force between Graphene-Covered Hyperbolic Materials
+ALO-1                  3  Casimir AND Al2O3
+      [2018] green    Casimir-Lifshitz forces and torques
+      [2026] green    Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlle
+      [2026] green    Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlle
+ALO-2                  6  Casimir AND alumina
+      [2025] hybrid   Exploring Wettability of Liquid Iron on Refractory Oxides with the Sessile Drop Technique and D
+      [2025] green    Impact of metal oxidation on ice growth and melting
+      [2026] green    Probing a Prediction of Stochastic Electrodynamics: An Experimental Design for Detecting Casimi
+      [2026] green    Probing a Prediction of Stochastic Electrodynamics: An Experimental Design for Detecting Casimi
+ALO-3                  0  Al2O3 AND "dielectric function" AND "imaginary frequency"
+ALO-4                 12  alumina AND Hamaker
+      [2025] hybrid   Exploring Wettability of Liquid Iron on Refractory Oxides with the Sessile Drop Technique and D
+      [2019] closed   The influence of nanobubbles on the interaction forces between alumina particles and ceramic fo
+      [2019] diamond  Aggregation and Stability of Iron Oxide and Alumina Nanoparticles: Influences of pH and Humic A
+      [2015] closed   PTFE Tribology and the Role of Mechanochemistry in the Development of Protective Surface Films
+HFO-1                  0  Casimir AND HfO2
+HFO-2                  0  Casimir AND "hafnium oxide"
+HFO-3                 26  HfO2 AND "optical constants"
+      [2018] gold     Investigation of HfO2 Thin Films on Si by X-ray Photoelectron Spectroscopy, Rutherford Backscat
+      [2015] closed   Effect of oxygen/argon gas ratio on the structure and optical properties of sputter-deposited n
+      [2023] gold     Heterostructure Films of SiO2 and HfO2 for High-Power Laser Optics Prepared by Plasma-Enhanced 
+      [2015] closed   HfO2/SiO2 multilayer enhanced aluminum alloy-based dual-wavelength high reflective optics
+HFO-4           ERR HTTP Error 429: Too Many Requests  HfO2 AND ellipsometry AND "dielectric function"
+TIO-1           ERR HTTP Error 429: Too Many Requests  Casimir AND TiO2
+TIO-2           ERR HTTP Error 429: Too Many Requests  Casimir AND "titanium dioxide"
+TIO-3           ERR HTTP Error 429: Too Many Requests  TiO2 AND Hamaker
+X-1             ERR HTTP Error 429: Too Many Requests  "imaginary frequency" AND "dielectric function" AND Casimir
+X-2             ERR HTTP Error 429: Too Many Requests  Lifshitz AND oxide AND metal
+X-3             ERR HTTP Error 429: Too Many Requests  Casimir AND multilayer AND coating

@@ -1,0 +1,350 @@
+{
+ "spec": "Q-70 oxide/nitride passivation layers on Ir",
+ "work_date": "2026-08-29",
+ "record": {
+  "s_nm": 0.7,
+  "t_nm": 0.5203,
+  "u_J_m3": 14559003.0,
+  "orders": 12.636
+ },
+ "materials": {
+  "IrO2": "measured -- Kim cond-mat/0607027 via Q-57 eps_ox",
+  "Al2O3": {
+   "C_IR": 7.03,
+   "w_IR_rads": 100000000000000.0,
+   "C_UV": 2.072,
+   "w_UV_rads": 2e+16,
+   "source": "Bergstrom 1997"
+  },
+  "TiO2": {
+   "C_IR": 106.8,
+   "w_IR_rads": 100000000000000.0,
+   "C_UV": 6.2,
+   "w_UV_eV": 5.24,
+   "bracket_eV": [
+    3.6,
+    6.6
+   ],
+   "source": "constructed (DeVore/Parker/WD)"
+  },
+  "HfO2": {
+   "C_IR": 13.0,
+   "w_IR_rads": 60000000000000.0,
+   "C_UV": 3.0,
+   "w_UV_eV": 7.5,
+   "bracket_eV": [
+    5.7,
+    9.5
+   ],
+   "source": "constructed (film ellipsometry anchors)"
+  },
+  "Ir-N": "no arm -- no ambient-stable iridium nitride; no eps data (lit audit)"
+ },
+ "check_pass": true,
+ "eps_table": [
+  {
+   "xi_eV": 0.5,
+   "ir": 278.5324338109851,
+   "iro2": 43.78919493730668,
+   "al2o3": 3.188800935691969,
+   "hfo2": 4.067347855623467,
+   "tio2": 8.963834932841365
+  },
+  {
+   "xi_eV": 1.0,
+   "ir": 101.84234045305902,
+   "iro2": 18.52465673858595,
+   "al2o3": 3.0904493668711477,
+   "hfo2": 3.967847988446101,
+   "tio2": 7.442965218225865
+  },
+  {
+   "xi_eV": 2.0,
+   "ir": 38.27278889408025,
+   "iro2": 9.553312703752963,
+   "al2o3": 3.0328742354678946,
+   "hfo2": 3.8058982304370845,
+   "tio2": 6.527219598714208
+  },
+  {
+   "xi_eV": 4.0,
+   "ir": 14.892368838541428,
+   "iro2": 5.758324859313585,
+   "al2o3": 2.898815462911506,
+   "hfo2": 3.336907597749472,
+   "tio2": 4.946234327883837
+  },
+  {
+   "xi_eV": 7.6,
+   "ir": 6.559782833759623,
+   "iro2": 3.7055393000532733,
+   "al2o3": 2.554672367435841,
+   "hfo2": 2.480484443159215,
+   "tio2": 3.0056879859674575
+  },
+  {
+   "xi_eV": 15.0,
+   "ir": 3.185288255192653,
+   "iro2": 2.2636375982691415,
+   "al2o3": 1.901792148981928,
+   "hfo2": 1.6000901386053297,
+   "tio2": 1.67637663197385
+  },
+  {
+   "xi_eV": 31.2,
+   "ir": 1.7693675731169853,
+   "iro2": 1.4144087346984662,
+   "al2o3": 1.313228858415406,
+   "hfo2": 1.163905110512982,
+   "tio2": 1.1705599085344385
+  },
+  {
+   "xi_eV": 100.0,
+   "ir": 1.1389955240314003,
+   "iro2": 1.0466936062090546,
+   "al2o3": 1.035308069162155,
+   "hfo2": 1.0167826372063251,
+   "tio2": 1.0170233799740585
+  }
+ ],
+ "floor": {
+  "u0": 15944324.038609881,
+  "e0": -0.019456858624315638,
+  "arms": [
+   {
+    "arm": "IrO2 (Kim, measured) 0.3 nm [native-ML scale, sub-task-range]",
+    "tox_nm": 0.3,
+    "period_nm": 1.8203,
+    "E_add": -0.017496016553903728,
+    "E_ratio": 0.8992210352003378,
+    "u": 9611611.577159658,
+    "u_ratio": 0.6028233968329243,
+    "d_orders": -0.21980990015594024,
+    "grade": "measured",
+    "orders_on_record_path": 12.85580990015594
+   },
+   {
+    "arm": "IrO2 (Kim, measured) 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.016511889969247247,
+    "E_ratio": 0.8486411032771753,
+    "u": 5127438.427863008,
+    "u_ratio": 0.3215839326550747,
+    "d_orders": -0.4927056581000708,
+    "grade": "measured",
+    "orders_on_record_path": 13.12870565810007
+   },
+   {
+    "arm": "IrO2 (Kim, measured) 2 nm",
+    "tox_nm": 2.0,
+    "period_nm": 5.2203,
+    "E_add": -0.01629599615164228,
+    "E_ratio": 0.8375450768438455,
+    "u": 3121658.9375404245,
+    "u_ratio": 0.19578496585877145,
+    "d_orders": -0.7082206603125364,
+    "grade": "measured",
+    "orders_on_record_path": 13.344220660312535
+   },
+   {
+    "arm": "IrO2 (Kim, measured) 3 nm",
+    "tox_nm": 3.0,
+    "period_nm": 7.2203,
+    "E_add": -0.016253090251985545,
+    "E_ratio": 0.8353398956023519,
+    "u": 2251027.0005381415,
+    "u_ratio": 0.14118045989827985,
+    "d_orders": -0.8502254077147375,
+    "grade": "measured",
+    "orders_on_record_path": 13.486225407714738
+   },
+   {
+    "arm": "Al2O3 (Bergstrom NP) 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.00936624514018464,
+    "E_ratio": 0.48138526989549335,
+    "u": 2908500.80433023,
+    "u_ratio": 0.18241606212261918,
+    "d_orders": -0.7389369237702127,
+    "grade": "canonical-NP",
+    "orders_on_record_path": 13.374936923770212
+   },
+   {
+    "arm": "Al2O3 (Bergstrom NP) 2 nm",
+    "tox_nm": 2.0,
+    "period_nm": 5.2203,
+    "E_add": -0.008461281767954036,
+    "E_ratio": 0.43487399129167736,
+    "u": 1620842.052746784,
+    "u_ratio": 0.10165636679371566,
+    "d_orders": -0.9928654160737772,
+    "grade": "canonical-NP",
+    "orders_on_record_path": 13.628865416073776
+   },
+   {
+    "arm": "Al2O3 (Bergstrom NP) 3 nm",
+    "tox_nm": 3.0,
+    "period_nm": 7.2203,
+    "E_add": -0.008230103427922368,
+    "E_ratio": 0.42299240524043474,
+    "u": 1139856.1594286065,
+    "u_ratio": 0.07148977634099726,
+    "d_orders": -1.14575606164171,
+    "grade": "canonical-NP",
+    "orders_on_record_path": 13.781756061641708
+   },
+   {
+    "arm": "HfO2 (constructed NP) 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.008499585614571807,
+    "E_ratio": 0.43684264652823757,
+    "u": 2639376.9569828296,
+    "u_ratio": 0.1655370870907705,
+    "d_orders": -0.7811046912269078,
+    "grade": "constructed",
+    "orders_on_record_path": 13.417104691226907
+   },
+   {
+    "arm": "HfO2 (constructed NP) 2 nm",
+    "tox_nm": 2.0,
+    "period_nm": 5.2203,
+    "E_add": -0.007597220979910045,
+    "E_ratio": 0.3904649320119765,
+    "u": 1455322.6787560186,
+    "u_ratio": 0.0912752823658056,
+    "d_orders": -1.0396468148589628,
+    "grade": "constructed",
+    "orders_on_record_path": 13.675646814858961
+   },
+   {
+    "arm": "HfO2 (constructed NP) 3 nm",
+    "tox_nm": 3.0,
+    "period_nm": 7.2203,
+    "E_add": -0.007368962851417026,
+    "E_ratio": 0.37873343244668906,
+    "u": 1020589.5671117578,
+    "u_ratio": 0.0640095851439268,
+    "d_orders": -1.1937549875251474,
+    "grade": "constructed",
+    "orders_on_record_path": 13.829754987525147
+   },
+   {
+    "arm": "TiO2 (constructed NP) 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.011527581566804022,
+    "E_ratio": 0.5924687941350288,
+    "u": 3579660.7666378976,
+    "u_ratio": 0.22451003617146714,
+    "d_orders": -0.6487642401552474,
+    "grade": "constructed",
+    "orders_on_record_path": 13.284764240155246
+   },
+   {
+    "arm": "TiO2 (constructed NP) 2 nm",
+    "tox_nm": 2.0,
+    "period_nm": 5.2203,
+    "E_add": -0.010917013692713756,
+    "E_ratio": 0.5610881953508434,
+    "u": 2091261.7460134006,
+    "u_ratio": 0.1311602637370715,
+    "d_orders": -0.8821977187224066,
+    "grade": "constructed",
+    "orders_on_record_path": 13.518197718722405
+   },
+   {
+    "arm": "TiO2 (constructed NP) 3 nm",
+    "tox_nm": 3.0,
+    "period_nm": 7.2203,
+    "E_add": -0.010768920019149886,
+    "E_ratio": 0.5534768087224391,
+    "u": 1491478.1960790944,
+    "u_ratio": 0.09354289291081982,
+    "d_orders": -1.0289892032132948,
+    "grade": "constructed",
+    "orders_on_record_path": 13.664989203213294
+   },
+   {
+    "arm": "TiO2 omega_UV=6.6 eV hi 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.013921676813412593,
+    "E_ratio": 0.7155151343914473,
+    "u": 4323099.342735954,
+    "u_ratio": 0.2711371979312123,
+    "d_orders": -0.5668108964805537,
+    "grade": "bracket",
+    "orders_on_record_path": 13.202810896480553
+   },
+   {
+    "arm": "TiO2 omega_UV=3.6 eV lo 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.008557438003751422,
+    "E_ratio": 0.4398160139302762,
+    "u": 2657341.863724318,
+    "u_ratio": 0.1666638144890588,
+    "d_orders": -0.7781586825572165,
+    "grade": "bracket",
+    "orders_on_record_path": 13.414158682557217
+   },
+   {
+    "arm": "HfO2 omega_UV=9.5 eV hi 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.010231627619413552,
+    "E_ratio": 0.5258622584956687,
+    "u": 3177228.09036846,
+    "u_ratio": 0.1992701655256543,
+    "d_orders": -0.7005577184469245,
+    "grade": "bracket",
+    "orders_on_record_path": 13.336557718446924
+   },
+   {
+    "arm": "HfO2 omega_UV=5.7 eV lo 1 nm",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.006885497061147402,
+    "E_ratio": 0.35388534162151203,
+    "u": 2138153.917693197,
+    "u_ratio": 0.1341012583860917,
+    "d_orders": -0.8725671467750116,
+    "grade": "bracket",
+    "orders_on_record_path": 13.508567146775011
+   },
+   {
+    "arm": "CEILING Ir-coat 1 nm (sup over eps<=eps_Ir)",
+    "tox_nm": 1.0,
+    "period_nm": 3.2203,
+    "E_add": -0.026849421945096635,
+    "E_ratio": 1.3799463964620866,
+    "u": 8337553.005961132,
+    "u_ratio": 0.5229166809311816,
+    "d_orders": -0.28156750404753705,
+    "grade": "ceiling",
+    "orders_on_record_path": 12.917567504047536
+   },
+   {
+    "arm": "CEILING Ir-coat 3 nm",
+    "tox_nm": 3.0,
+    "period_nm": 7.2203,
+    "E_add": -0.027663782217046597,
+    "E_ratio": 1.4218010600372353,
+    "u": 3831389.584511252,
+    "u_ratio": 0.24029802550634158,
+    "d_orders": -0.6192497977155482,
+    "grade": "ceiling",
+    "orders_on_record_path": 13.255249797715548
+   }
+  ],
+  "gate_fires": true,
+  "best_arm": "IrO2 (Kim, measured) 0.3 nm [native-ML scale, sub-task-range]",
+  "best_d_orders": -0.21980990015594024,
+  "ceiling_d_orders": -0.28156750404753705,
+  "direction_audit_pass": true
+ },
+ "gate_fires": true
+}

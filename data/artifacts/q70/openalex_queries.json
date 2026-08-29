@@ -1,0 +1,1154 @@
+{
+ "source": "OpenAlex",
+ "years": "2015-2026",
+ "rows": [
+  {
+   "label": "CTRL-1",
+   "search": "Casimir",
+   "count": 12476,
+   "control": true,
+   "top": [
+    {
+     "title": "Materials perspective on Casimir and van der Waals interactions",
+     "year": 2016,
+     "doi": "https://doi.org/10.1103/revmodphys.88.045003",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1509.03338",
+     "cited_by": 402
+    },
+    {
+     "title": "Repulsive Casimir and Casimir-Polder Forces",
+     "year": 2016,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 143
+    },
+    {
+     "title": "Casimir wormholes",
+     "year": 2019,
+     "doi": "https://doi.org/10.1140/epjc/s10052-019-7468-y",
+     "oa_status": "diamond",
+     "oa_url": "https://link.springer.com/content/pdf/10.1140/epjc/s10052-019-7468-y.pdf",
+     "cited_by": 155
+    },
+    {
+     "title": "Fifty Years of the Dynamical Casimir Effect",
+     "year": 2020,
+     "doi": "https://doi.org/10.3390/physics2010007",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2624-8174/2/1/7/pdf?version=1582516573",
+     "cited_by": 180
+    },
+    {
+     "title": "Measurement of the Casimir torque",
+     "year": 2018,
+     "doi": "https://doi.org/10.1038/s41586-018-0777-8",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 120
+    },
+    {
+     "title": "The Casimir energy in curved space and its supersymmetric counterpart",
+     "year": 2015,
+     "doi": "https://doi.org/10.1007/jhep07(2015)043",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.1007/jhep07(2015)043",
+     "cited_by": 174
+    },
+    {
+     "title": "Cavity Casimir-Polder Forces and Their Effects in Ground-State Chemical Reactivity",
+     "year": 2019,
+     "doi": "https://doi.org/10.1103/physrevx.9.021057",
+     "oa_status": "gold",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevX.9.021057",
+     "cited_by": 217
+    },
+    {
+     "title": "Isoelectronic determination of the thermal Casimir force",
+     "year": 2016,
+     "doi": "https://doi.org/10.1103/physrevb.93.184434",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.93.184434",
+     "cited_by": 136
+    }
+   ]
+  },
+  {
+   "label": "CTRL-2",
+   "search": "\"optical constants\"",
+   "count": 5285,
+   "control": true,
+   "top": [
+    {
+     "title": "Refractiveindex.info database of optical constants",
+     "year": 2024,
+     "doi": "https://doi.org/10.1038/s41597-023-02898-2",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41597-023-02898-2.pdf",
+     "cited_by": 681
+    },
+    {
+     "title": "Optical constants of Cu, Ag, and Au revisited",
+     "year": 2015,
+     "doi": "https://doi.org/10.1364/ao.54.000477",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 610
+    },
+    {
+     "title": "Optical constants and structural properties of thin gold films",
+     "year": 2017,
+     "doi": "https://doi.org/10.1364/oe.25.025574",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/oe.25.025574",
+     "cited_by": 394
+    },
+    {
+     "title": "Self-consistent optical constants of SiO_2 and Ta_2O_5 films",
+     "year": 2016,
+     "doi": "https://doi.org/10.1364/ome.6.003622",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.6.003622",
+     "cited_by": 323
+    },
+    {
+     "title": "Realistic Silver Optical Constants for Plasmonics",
+     "year": 2016,
+     "doi": "https://doi.org/10.1038/srep30605",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/srep30605.pdf",
+     "cited_by": 142
+    },
+    {
+     "title": "Optical Constants of Inorganic Glasses",
+     "year": 2020,
+     "doi": "https://doi.org/10.1201/9780367811020",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 101
+    },
+    {
+     "title": "Controlling the optical constants of PVC nanocomposite films for optoelectronic applications",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.synthmet.2016.07.006",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 157
+    },
+    {
+     "title": "Spectral optical constants of ethanol and isopropanol from ultraviolet to far infrared",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.optmat.2016.06.041",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 172
+    }
+   ]
+  },
+  {
+   "label": "CTRL-3",
+   "search": "\"iridium oxide\"",
+   "count": 1904,
+   "control": true,
+   "top": [
+    {
+     "title": "Breaking Long-Range Order in Iridium Oxide by Alkali Ion for Efficient Water Oxidation",
+     "year": 2019,
+     "doi": "https://doi.org/10.1021/jacs.8b11456",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 547
+    },
+    {
+     "title": "The electronic structure of iridium oxide electrodes active in water splitting",
+     "year": 2015,
+     "doi": "https://doi.org/10.1039/c5cp06997a",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.rsc.org/en/content/articlepdf/2016/cp/c5cp06997a",
+     "cited_by": 422
+    },
+    {
+     "title": "Torsion strained iridium oxide for efficient acidic water oxidation in proton exchange membrane electrolyzers",
+     "year": 2021,
+     "doi": "https://doi.org/10.1038/s41565-021-00986-1",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 557
+    },
+    {
+     "title": "Atomically dispersed hexavalent iridium oxide from MnO 2 reduction for oxygen evolution catalysis",
+     "year": 2024,
+     "doi": "https://doi.org/10.1126/science.adg5193",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 437
+    },
+    {
+     "title": "Iridium Oxide for the Oxygen Evolution Reaction: Correlation between Particle Size, Morphology, and the Surface Hydroxo Layer from Operando XAS",
+     "year": 2016,
+     "doi": "https://doi.org/10.1021/acs.chemmater.6b02625",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 494
+    },
+    {
+     "title": "Balancing activity, stability and conductivity of nanoporous core-shell iridium/iridium oxide oxygen evolution catalysts",
+     "year": 2017,
+     "doi": "https://doi.org/10.1038/s41467-017-01734-7",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41467-017-01734-7.pdf",
+     "cited_by": 363
+    },
+    {
+     "title": "Low\u2010Coordinate Iridium Oxide Confined on Graphitic Carbon Nitride for Highly Efficient Oxygen Evolution",
+     "year": 2019,
+     "doi": "https://doi.org/10.1002/anie.201907017",
+     "oa_status": "green",
+     "oa_url": "https://figshare.com/articles/journal_contribution/Low-Coordinate_Iridium_Oxide_Confined_on_Graphitic_Carbon_Nitride_for_Highly_Efficient_Oxygen_Evolution/27783765",
+     "cited_by": 300
+    },
+    {
+     "title": "Oxygen evolution activity and stability of iridium in acidic media. Part 2. \u2013 Electrochemically grown hydrous iridium oxide",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.jelechem.2016.05.015",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 331
+    }
+   ]
+  },
+  {
+   "label": "CTRL-4",
+   "search": "\"atomic layer deposition\" AND iridium",
+   "count": 107,
+   "control": true,
+   "top": [
+    {
+     "title": "Nucleation and Conformality of Iridium and Iridium Oxide Thin Films Grown by Atomic Layer Deposition",
+     "year": 2016,
+     "doi": "https://doi.org/10.1021/acs.langmuir.6b03007",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 44
+    },
+    {
+     "title": "Area-Selective Atomic Layer Deposition of Metal Oxides on Noble Metals through Catalytic Oxygen Activation",
+     "year": 2017,
+     "doi": "https://doi.org/10.1021/acs.chemmater.7b03818",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acs.chemmater.7b03818",
+     "cited_by": 119
+    },
+    {
+     "title": "Towards sub-micrometer high aspect ratio X-ray gratings by atomic layer deposition of iridium",
+     "year": 2018,
+     "doi": "https://doi.org/10.1016/j.mee.2018.01.027",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1810.12129",
+     "cited_by": 46
+    },
+    {
+     "title": "Highly Reversible Water Oxidation at Ordered Nanoporous Iridium Electrodes Based on an Original Atomic Layer Deposition",
+     "year": 2018,
+     "doi": "https://doi.org/10.1002/celc.201800152",
+     "oa_status": "hybrid",
+     "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/celc.201800152",
+     "cited_by": 38
+    },
+    {
+     "title": "Atomic Layer Deposition of Iridium Thin Films Using Sequential Oxygen and Hydrogen Pulses",
+     "year": 2016,
+     "doi": "https://doi.org/10.1021/acs.jpcc.6b04461",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 31
+    },
+    {
+     "title": "Atomic Layer Deposition of Iridium Using a Tricarbonyl Cyclopropenyl Precursor and Oxygen",
+     "year": 2022,
+     "doi": "https://doi.org/10.1021/acs.chemmater.1c03142",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 25
+    },
+    {
+     "title": "PEM water electrolysis cells with catalyst coating by atomic layer deposition",
+     "year": 2021,
+     "doi": "https://doi.org/10.1016/j.ijhydene.2021.09.153",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 49
+    },
+    {
+     "title": "Tuning the properties of metal\u2013organic framework nodes as supports of single-site iridium catalysts: node modification by atomic layer deposition of a",
+     "year": 2017,
+     "doi": "https://doi.org/10.1039/c7fd00031f",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 39
+    }
+   ]
+  },
+  {
+   "label": "CTRL-5",
+   "search": "Casimir AND \"thin film\"",
+   "count": 69,
+   "control": true,
+   "top": [
+    {
+     "title": "Stable Casimir equilibria and quantum trapping",
+     "year": 2019,
+     "doi": "https://doi.org/10.1126/science.aax0916",
+     "oa_status": "green",
+     "oa_url": "https://escholarship.org/content/qt8pm1r2jh/qt8pm1r2jh.pdf",
+     "cited_by": 114
+    },
+    {
+     "title": "Casimir and electrostatic forces from Bi2Se3 thin films of varying thickness",
+     "year": 2021,
+     "doi": "https://doi.org/10.1103/physrevb.103.l161102",
+     "oa_status": "bronze",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.103.L161102",
+     "cited_by": 17
+    },
+    {
+     "title": "Repulsive Casimir force between Weyl semimetals",
+     "year": 2015,
+     "doi": "https://doi.org/10.1103/physrevb.91.235115",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1501.07659",
+     "cited_by": 58
+    },
+    {
+     "title": "Anisotropic contribution to the van der Waals and the Casimir-Polder energies for CO2 and CH4 molecules near surfaces and thin films",
+     "year": 2015,
+     "doi": "https://doi.org/10.1103/physreva.92.052704",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1506.01673",
+     "cited_by": 16
+    },
+    {
+     "title": "Magnonic Casimir Effect in Ferrimagnets",
+     "year": 2023,
+     "doi": "https://doi.org/10.1103/physrevlett.130.096702",
+     "oa_status": "hybrid",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevLett.130.096702",
+     "cited_by": 21
+    },
+    {
+     "title": "Casimir\u2013Lifshitz Force Based Optical Resonators",
+     "year": 2019,
+     "doi": "https://doi.org/10.1021/acs.jpclett.9b02030",
+     "oa_status": "green",
+     "oa_url": "https://hdl.handle.net/11441/142715",
+     "cited_by": 26
+    },
+    {
+     "title": "Low-temperature behavior of the Casimir free energy and entropy of metallic films",
+     "year": 2017,
+     "doi": "https://doi.org/10.1103/physreva.95.012130",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1702.01708",
+     "cited_by": 33
+    },
+    {
+     "title": "Nanolevitation Phenomena in Real Plane-Parallel Systems Due to the Balance between Casimir and Gravity Forces",
+     "year": 2015,
+     "doi": "https://doi.org/10.1021/jp511851z",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/jp511851z?ref=article_openPDF",
+     "cited_by": 36
+    }
+   ]
+  },
+  {
+   "label": "IRO-1",
+   "search": "\"iridium oxide\" AND \"optical constants\"",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Morphological, surface and optical properties of spin-coated IrOx films; influence of spin speed, annealing and (Cr, La) codoping",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.ceramint.2019.01.156",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 18
+    }
+   ]
+  },
+  {
+   "label": "IRO-2",
+   "search": "\"iridium oxide\" AND \"dielectric function\"",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "IRO-3",
+   "search": "\"iridium oxide\" AND ellipsometry",
+   "count": 6,
+   "control": false,
+   "top": [
+    {
+     "title": "Assessing Optical and Electrical Properties of Highly Active IrO x Catalysts for the Electrochemical Oxygen Evolution Reaction via Spectroscopic Ellip",
+     "year": 2020,
+     "doi": "https://doi.org/10.1021/acscatal.0c03800",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.acs.org/doi/pdf/10.1021/acscatal.0c03800",
+     "cited_by": 34
+    },
+    {
+     "title": "In-operando spectroscopic ellipsometry studies of IrO2 dynamic instabilities: Guide to in-situ growth of pyrochlore iridate thin films",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.cap.2019.01.007",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 13
+    },
+    {
+     "title": "Spectroscopic ellipsometry for the determination of thickness and porosity of mesoporous metal oxide films",
+     "year": 2018,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "title": "Assessing Optical and Electrical Properties of Highly Active IrO x Catalysts for the Electrochemical Oxygen Evolution Reaction via Spectroscopic Ellip",
+     "year": 2020,
+     "doi": null,
+     "oa_status": "green",
+     "oa_url": "https://www.helmholtz-berlin.de/pubbin/oai_publication?VT=1ID=113595",
+     "cited_by": 0
+    },
+    {
+     "title": "Spectroscopic ellipsometric analysis of elemental composition and porosity of mesoporous iridium-titanium mixed oxide thin films for electrocatalytic ",
+     "year": 2019,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "title": "Correlative analysis of mesoporous thin IrOx-TiOx mixed oxide films for understanding the impact of synthesis conditions",
+     "year": 2019,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "IRO-4",
+   "search": "\"iridium oxide\" AND Casimir",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "IRO-5",
+   "search": "\"iridium oxide\" AND \"refractive index\"",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Characterization of Different Metal Oxides Thin Films Deposited by Spin Coating Technique",
+     "year": 2023,
+     "doi": "https://doi.org/10.21608/ifjsis.2023.301867",
+     "oa_status": "bronze",
+     "oa_url": "https://lfjsis.journals.ekb.eg/article_301867_7949cfd633be4bbf4853db7fa55710d6.pdf",
+     "cited_by": 5
+    }
+   ]
+  },
+  {
+   "label": "IRN-1",
+   "search": "\"iridium nitride\"",
+   "count": 5,
+   "control": false,
+   "top": [
+    {
+     "title": "IrN4 and IrN7 as potential high-energy-density materials",
+     "year": 2021,
+     "doi": "https://doi.org/10.1063/5.0036832",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 15
+    },
+    {
+     "title": "Beyond Oxides: Nitride as a Ligand in a Neutral IrIXNO3 Molecule Bearing a Transition Metal at High Oxidation State",
+     "year": 2019,
+     "doi": "https://doi.org/10.1002/chem.201902142",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 7
+    },
+    {
+     "title": "Ultrasonic Interactions with Microstructural Defects in Platinum Group Metal Nitrides",
+     "year": 2024,
+     "doi": "https://doi.org/10.1595/205651325x17236415666329",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.1595/205651325x17236415666329",
+     "cited_by": 3
+    },
+    {
+     "title": "Terminal Nitride Complexes of Bis(iminoxolene) Iridium",
+     "year": 2025,
+     "doi": "https://doi.org/10.7274/29429864.v1",
+     "oa_status": "green",
+     "oa_url": "https://figshare.com/articles/dataset/Terminal_Nitride_Complexes_of_Bis_iminoxolene_Iridium/29429864",
+     "cited_by": 0
+    },
+    {
+     "title": "Metal-Ligand Multiple Bonds",
+     "year": 2021,
+     "doi": "https://doi.org/10.17169/refubium-31105",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.17169/refubium-31105",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "IRN-2",
+   "search": "iridium AND nitride AND synthesis",
+   "count": 30,
+   "control": false,
+   "top": [
+    {
+     "title": "Stabilization of Single Metal Atoms on Graphitic Carbon Nitride",
+     "year": 2017,
+     "doi": "https://doi.org/10.1002/adfm.201605785",
+     "oa_status": "green",
+     "oa_url": "http://hdl.handle.net/20.500.11850/128087",
+     "cited_by": 360
+    },
+    {
+     "title": "Ammonia synthesis by photocatalytic hydrogenation of a N2-derived molybdenum nitride",
+     "year": 2022,
+     "doi": "https://doi.org/10.1038/s44160-022-00044-1",
+     "oa_status": "green",
+     "oa_url": "https://www.osti.gov/biblio/1987945",
+     "cited_by": 49
+    },
+    {
+     "title": "Lattice\u2010Matched Iridium on Vanadium Nitride as Efficient Hydrogen Electrocatalyst",
+     "year": 2025,
+     "doi": "https://doi.org/10.1002/adma.202508994",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 24
+    },
+    {
+     "title": "Microanalysis of single-layer hexagonal boron nitride islands on Ir(111)",
+     "year": 2017,
+     "doi": "https://doi.org/10.1016/j.apsusc.2017.05.155",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1706.00239",
+     "cited_by": 41
+    },
+    {
+     "title": "Equilibrium shape of single-layer hexagonal boron nitride islands on iridium",
+     "year": 2019,
+     "doi": "https://doi.org/10.1038/s41598-019-56000-1",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41598-019-56000-1.pdf",
+     "cited_by": 9
+    },
+    {
+     "title": "Photodriven Ammonia Synthesis from N2 and H2: Recycling of a Molecular Molybdenum Nitride",
+     "year": 2025,
+     "doi": "https://doi.org/10.1021/jacs.4c14966",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 16
+    },
+    {
+     "title": "Remarkable Activity of Potassium-Modified Carbon Nitride for Heterogeneous Photocatalytic Decarboxylative Alkyl/Acyl Radical Addition and Reductive Di",
+     "year": 2021,
+     "doi": "https://doi.org/10.1021/acssuschemeng.0c08771",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 65
+    },
+    {
+     "title": "Boron Nitride- and Carbon-Supported Iridium\u2013Iron Catalysts for Synthesizing Mono-Alcohols from Biomass-Derived Vicinal Diols",
+     "year": 2023,
+     "doi": "https://doi.org/10.1021/acscatal.3c01440",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 11
+    }
+   ]
+  },
+  {
+   "label": "IRN-3",
+   "search": "IrN2 AND \"high pressure\"",
+   "count": 3,
+   "control": false,
+   "top": [
+    {
+     "title": "Structure, mechanical, electronic, and thermodynamic properties of marcasite\u2010structure TMN2 (TM = Ru, Rh, Os, and Ir) under high pressure: A first\u2010pri",
+     "year": 2015,
+     "doi": "https://doi.org/10.1002/pssb.201552545",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 6
+    },
+    {
+     "title": "Microbeam Hard X-ray Photoemission Study on Platinum-Group Metal Pernitrides",
+     "year": 2017,
+     "doi": "https://doi.org/10.7566/jpsj.86.064804",
+     "oa_status": "green",
+     "oa_url": "https://nagoya.repo.nii.ac.jp/record/24798/files/67989_repo_soda.pdf",
+     "cited_by": 8
+    },
+    {
+     "title": "In situ synchrotron high-pressure laser heating experiments",
+     "year": 2018,
+     "doi": "https://doi.org/10.1107/s0108767318095909",
+     "oa_status": "bronze",
+     "oa_url": "http://journals.iucr.org/a/issues/2018/a1/00/a56959/a56959.pdf",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OX-1",
+   "search": "Casimir AND oxide AND coating",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Micro Vs. Nano: Impact of Particle Size on the Processing of Si Anode Slurries",
+     "year": 2019,
+     "doi": "https://doi.org/10.1149/ma2019-03/2/125",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OX-2",
+   "search": "Casimir AND oxide AND \"thin film\"",
+   "count": 6,
+   "control": false,
+   "top": [
+    {
+     "title": "Casimir\u2013Lifshitz Force Based Optical Resonators",
+     "year": 2019,
+     "doi": "https://doi.org/10.1021/acs.jpclett.9b02030",
+     "oa_status": "green",
+     "oa_url": "https://hdl.handle.net/11441/142715",
+     "cited_by": 26
+    },
+    {
+     "title": "A displacement-energy model of studying the delaminating behavior of multi-layer REBCO coated conductor tapes",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.physc.2019.02.008",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 22
+    },
+    {
+     "title": "Crystallization and oxidation effects on Casimir forces from phase-change Ge 2 Sb 2 Te 5 thin films",
+     "year": 2025,
+     "doi": "https://doi.org/10.1103/zlvn-r3jy",
+     "oa_status": "green",
+     "oa_url": "https://research.rug.nl/en/publications/fdbb87cb-fd4e-4cb2-9a11-1faff9a25fad",
+     "cited_by": 0
+    },
+    {
+     "title": "Optical Resonators based on Casimir Forces -INVITED",
+     "year": 2020,
+     "doi": "https://doi.org/10.1051/epjconf/202023810003",
+     "oa_status": "diamond",
+     "oa_url": "https://www.epj-conferences.org/articles/epjconf/pdf/2020/14/epjconf_eosam2020_10003.pdf",
+     "cited_by": 0
+    },
+    {
+     "title": "Ultrathin nanosheet induced repulsive Casimir force with two transition points",
+     "year": 2015,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "title": "First principles study of oxide semiconductors for solar energy applications",
+     "year": 2015,
+     "doi": null,
+     "oa_status": "green",
+     "oa_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-165070",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OX-3",
+   "search": "Casimir AND passivation",
+   "count": 148,
+   "control": false,
+   "top": [
+    {
+     "title": "Stable Casimir equilibria and quantum trapping",
+     "year": 2019,
+     "doi": "https://doi.org/10.1126/science.aax0916",
+     "oa_status": "green",
+     "oa_url": "https://escholarship.org/content/qt8pm1r2jh/qt8pm1r2jh.pdf",
+     "cited_by": 114
+    },
+    {
+     "title": "Noise-mediated Casimir-like pulse interaction mechanism in lasers",
+     "year": 2016,
+     "doi": "https://doi.org/10.1364/optica.3.000189",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/optica.3.000189",
+     "cited_by": 98
+    },
+    {
+     "title": "Trace expressions and associated limits for nonequilibrium Casimir torque",
+     "year": 2022,
+     "doi": "https://doi.org/10.1103/physreva.106.042222",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2207.13646",
+     "cited_by": 16
+    },
+    {
+     "title": "Tunable Stable Levitation Based on Casimir Interaction between Nanostructures",
+     "year": 2016,
+     "doi": "https://doi.org/10.1103/physrevapplied.5.034004",
+     "oa_status": "green",
+     "oa_url": "https://www.osti.gov/biblio/1241411",
+     "cited_by": 16
+    },
+    {
+     "title": "Inhomogeneity-Induced Casimir Transport of Nanoparticles",
+     "year": 2018,
+     "doi": "https://doi.org/10.1103/physrevlett.121.130401",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1705.09526",
+     "cited_by": 11
+    },
+    {
+     "title": "A critical discussion of different methods and models in Casimir effect",
+     "year": 2022,
+     "doi": "https://doi.org/10.1088/2399-6528/ac499f",
+     "oa_status": "gold",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/2399-6528/ac499f/pdf",
+     "cited_by": 7
+    },
+    {
+     "title": "Analytical qualitative modeling of passive and active metamaterials [Invited]",
+     "year": 2017,
+     "doi": "https://doi.org/10.1364/josab.34.001597",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 8
+    },
+    {
+     "title": "Trace expressions and associated limits for equilibrium Casimir torque",
+     "year": 2024,
+     "doi": "https://doi.org/10.1103/physreva.109.012813",
+     "oa_status": "green",
+     "oa_url": "https://resolver.sub.uni-goettingen.de/purl?gro-2/142622",
+     "cited_by": 3
+    }
+   ]
+  },
+  {
+   "label": "OX-4",
+   "search": "Casimir AND \"native oxide\"",
+   "count": 1,
+   "control": false,
+   "top": [
+    {
+     "title": "Micro Vs. Nano: Impact of Particle Size on the Processing of Si Anode Slurries",
+     "year": 2019,
+     "doi": "https://doi.org/10.1149/ma2019-03/2/125",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "OX-5",
+   "search": "Casimir AND nitride",
+   "count": 31,
+   "control": false,
+   "top": [
+    {
+     "title": "Intermediate-Range Casimir-Polder Interaction Probed by High-Order Slow Atom Diffraction",
+     "year": 2021,
+     "doi": "https://doi.org/10.1103/physrevlett.127.170402",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2110.11123",
+     "cited_by": 22
+    },
+    {
+     "title": "Enhancement of Casimir friction between graphene-covered hyperbolic materials",
+     "year": 2020,
+     "doi": "https://doi.org/10.1016/j.physleta.2020.127006",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 8
+    },
+    {
+     "title": "Casimir interaction driven by hyperbolic polaritons",
+     "year": 2024,
+     "doi": "https://doi.org/10.1515/nanoph-2024-0065",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1515/nanoph-2024-0065",
+     "cited_by": 5
+    },
+    {
+     "title": "Modulation of Casimir Force between Graphene-Covered Hyperbolic Materials",
+     "year": 2022,
+     "doi": "https://doi.org/10.3390/nano12132168",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2079-4991/12/13/2168/pdf?version=1656090527",
+     "cited_by": 7
+    },
+    {
+     "title": "Measurement of Casimir-Polder interaction for slow atoms through a material grating",
+     "year": 2025,
+     "doi": "https://doi.org/10.1103/physrevresearch.7.013232",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1103/physrevresearch.7.013232",
+     "cited_by": 7
+    },
+    {
+     "title": "Casimir-Polder interactions of S -state Rydberg atoms with graphene",
+     "year": 2023,
+     "doi": "https://doi.org/10.1103/physreva.107.043308",
+     "oa_status": "hybrid",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevA.107.043308",
+     "cited_by": 5
+    },
+    {
+     "title": "Casimir forces exerted by epsilon-near-zero hyperbolic materials",
+     "year": 2020,
+     "doi": "https://doi.org/10.1038/s41598-020-73995-0",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41598-020-73995-0.pdf",
+     "cited_by": 5
+    },
+    {
+     "title": "Measurement of Casimir-Polder interaction for slow atoms through a material grating",
+     "year": 2024,
+     "doi": "https://doi.org/10.48550/arxiv.2407.14077",
+     "oa_status": "green",
+     "oa_url": "https://hal.science/hal-04651562v1/file/paper_arxiv.pdf",
+     "cited_by": 1
+    }
+   ]
+  },
+  {
+   "label": "ALO-1",
+   "search": "Casimir AND Al2O3",
+   "count": 3,
+   "control": false,
+   "top": [
+    {
+     "title": "Casimir-Lifshitz forces and torques",
+     "year": 2018,
+     "doi": "https://doi.org/10.13016/m21n7xr06",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.13016/m21n7xr06",
+     "cited_by": 0
+    },
+    {
+     "title": "Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlled Negative Energy Density Generation",
+     "year": 2026,
+     "doi": "https://doi.org/10.5281/zenodo.20537687",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.20537687",
+     "cited_by": 0
+    },
+    {
+     "title": "Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlled Negative Energy Density Generation",
+     "year": 2026,
+     "doi": "https://doi.org/10.5281/zenodo.20537688",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.20537688",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "ALO-2",
+   "search": "Casimir AND alumina",
+   "count": 6,
+   "control": false,
+   "top": [
+    {
+     "title": "Exploring Wettability of Liquid Iron on Refractory Oxides with the Sessile Drop Technique and Density Functional-Derived Hamaker Constants",
+     "year": 2025,
+     "doi": "https://doi.org/10.1021/acsami.4c21877",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1021/acsami.4c21877",
+     "cited_by": 6
+    },
+    {
+     "title": "Impact of metal oxidation on ice growth and melting",
+     "year": 2025,
+     "doi": "https://doi.org/10.1103/physrevb.111.085407",
+     "oa_status": "green",
+     "oa_url": "http://hdl.handle.net/10261/381964",
+     "cited_by": 3
+    },
+    {
+     "title": "Probing a Prediction of Stochastic Electrodynamics: An Experimental Design for Detecting Casimir-Cavity-Induced Orbital Energy Shifts in Noble Gases",
+     "year": 2026,
+     "doi": "https://doi.org/10.5281/zenodo.19562749",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.19562749",
+     "cited_by": 0
+    },
+    {
+     "title": "Probing a Prediction of Stochastic Electrodynamics: An Experimental Design for Detecting Casimir-Cavity-Induced Orbital Energy Shifts in Noble Gases",
+     "year": 2026,
+     "doi": "https://doi.org/10.5281/zenodo.19562748",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.19562748",
+     "cited_by": 0
+    },
+    {
+     "title": "PROJECT: T.E.S.S.E.R.A.C.T.",
+     "year": 2026,
+     "doi": "https://doi.org/10.17605/osf.io/x3p9g",
+     "oa_status": "green",
+     "oa_url": "https://osf.io/x3p9g",
+     "cited_by": 0
+    },
+    {
+     "title": "Exploring the wettability of liquid iron on refractory oxides with sessile drop technique and density-functional derived Hamaker constants",
+     "year": 2025,
+     "doi": "https://doi.org/10.48550/arxiv.2501.09614",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2501.09614",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "ALO-3",
+   "search": "Al2O3 AND \"dielectric function\" AND \"imaginary frequency\"",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "ALO-4",
+   "search": "alumina AND Hamaker",
+   "count": 12,
+   "control": false,
+   "top": [
+    {
+     "title": "Exploring Wettability of Liquid Iron on Refractory Oxides with the Sessile Drop Technique and Density Functional-Derived Hamaker Constants",
+     "year": 2025,
+     "doi": "https://doi.org/10.1021/acsami.4c21877",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1021/acsami.4c21877",
+     "cited_by": 6
+    },
+    {
+     "title": "The influence of nanobubbles on the interaction forces between alumina particles and ceramic foam filters",
+     "year": 2019,
+     "doi": "https://doi.org/10.1016/j.powtec.2019.08.077",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 10
+    },
+    {
+     "title": "Aggregation and Stability of Iron Oxide and Alumina Nanoparticles: Influences of pH and Humic Acid Concentration",
+     "year": 2019,
+     "doi": "https://doi.org/10.17576/jsm-2019-4802-22",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.17576/jsm-2019-4802-22",
+     "cited_by": 12
+    },
+    {
+     "title": "PTFE Tribology and the Role of Mechanochemistry in the Development of Protective Surface Films",
+     "year": 2015,
+     "doi": "https://doi.org/10.1021/acs.macromol.5b00452",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 331
+    },
+    {
+     "title": "Mathematical Modeling on the Growth and Removal of Non-metallic Inclusions in the Molten Steel in a Two-Strand Continuous Casting Tundish",
+     "year": 2016,
+     "doi": "https://doi.org/10.1007/s11663-016-0743-5",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 94
+    },
+    {
+     "title": "Peculiarities of coagulation of the pseudohydrophilic colloids: Aggregate stability of the positively charged \u03b3-Al2O3 hydrosol in NaCl solutions",
+     "year": 2016,
+     "doi": "https://doi.org/10.1016/j.colsurfa.2016.12.021",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 10
+    },
+    {
+     "title": "A New Method for Determining Hamaker Constants of Solids Based on the Dynamic Approach Behavior of an Atomic Force Microscope",
+     "year": 2017,
+     "doi": null,
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "title": "Exploring the wettability of liquid iron on refractory oxides with sessile drop technique and density-functional derived Hamaker constants",
+     "year": 2025,
+     "doi": "https://doi.org/10.48550/arxiv.2501.09614",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2501.09614",
+     "cited_by": 0
+    }
+   ]
+  },
+  {
+   "label": "HFO-1",
+   "search": "Casimir AND HfO2",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "HFO-2",
+   "search": "Casimir AND \"hafnium oxide\"",
+   "count": 0,
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "HFO-3",
+   "search": "HfO2 AND \"optical constants\"",
+   "count": 26,
+   "control": false,
+   "top": [
+    {
+     "title": "Investigation of HfO2 Thin Films on Si by X-ray Photoelectron Spectroscopy, Rutherford Backscattering, Grazing Incidence X-ray Diffraction and Variabl",
+     "year": 2018,
+     "doi": "https://doi.org/10.3390/cryst8060248",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2073-4352/8/6/248/pdf?version=1528769551",
+     "cited_by": 102
+    },
+    {
+     "title": "Effect of oxygen/argon gas ratio on the structure and optical properties of sputter-deposited nanocrystalline HfO2 thin films",
+     "year": 2015,
+     "doi": "https://doi.org/10.1016/j.ceramint.2014.12.141",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 30
+    },
+    {
+     "title": "Heterostructure Films of SiO2 and HfO2 for High-Power Laser Optics Prepared by Plasma-Enhanced Atomic Layer Deposition",
+     "year": 2023,
+     "doi": "https://doi.org/10.3390/coatings13020278",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2079-6412/13/2/278/pdf?version=1676368033",
+     "cited_by": 21
+    },
+    {
+     "title": "HfO2/SiO2 multilayer enhanced aluminum alloy-based dual-wavelength high reflective optics",
+     "year": 2015,
+     "doi": "https://doi.org/10.1016/j.tsf.2015.04.032",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 16
+    },
+    {
+     "title": "Study on the composite dispersion model of optical constants of metal-oxide films in the range from ultraviolet to near infrared",
+     "year": 2018,
+     "doi": "https://doi.org/10.1016/j.ijleo.2018.05.019",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 6
+    },
+    {
+     "title": "Deposition temperature dependent optical and electrical properties of ALD HfO2 gate dielectrics pretreated with tetrakisethylmethylamino hafnium",
+     "year": 2015,
+     "doi": "https://doi.org/10.1016/j.materresbull.2015.06.016",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 8
+    },
+    {
+     "title": "HfO2-based nanostructured thin-films (i.e., low-e coatings) with robust optical performance and energy efficiency",
+     "year": 2022,
+     "doi": "https://doi.org/10.1007/s40097-022-00485-2",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 9
+    },
+    {
+     "title": "Effects of Dy on structural, morphology, optical, and resistive switching properties of HfO2 thin films",
+     "year": 2024,
+     "doi": "https://doi.org/10.1016/j.tsf.2024.140278",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 5
+    }
+   ]
+  },
+  {
+   "label": "HFO-4",
+   "search": "HfO2 AND ellipsometry AND \"dielectric function\"",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "TIO-1",
+   "search": "Casimir AND TiO2",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "TIO-2",
+   "search": "Casimir AND \"titanium dioxide\"",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "TIO-3",
+   "search": "TiO2 AND Hamaker",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "X-1",
+   "search": "\"imaginary frequency\" AND \"dielectric function\" AND Casimir",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "X-2",
+   "search": "Lifshitz AND oxide AND metal",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  },
+  {
+   "label": "X-3",
+   "search": "Casimir AND multilayer AND coating",
+   "count": "ERR HTTP Error 429: Too Many Requests",
+   "control": false,
+   "top": []
+  }
+ ]
+}
