@@ -15,6 +15,19 @@ Directional choices. Never deleted, only superseded.
 
 ## Active
 
+- [[2026-08-29-q67-scuff-xi-rule-ruling]] — the M-03 scuff-cas3D miss on
+  sub-nm Ir is class **(a)**, a ξ-quadrature bug in the runner's protocol
+  (GL-10's lowest node is 22.07 eV; 82.9 % of Ir's ξ-weight lies below it ⇒
+  factor 0.6292, vs PEC 1.0001), compounded by **(b)** at coarse mesh; class
+  **(c)** "Lifshitz extrapolates too far" is **structurally excluded** because
+  SCUFF and the TMM reference consume the same ε and cancel it in the ratio.
+  **Q-66's "dielectric path not mesh-converged" reading is SUPERSEDED** — the
+  mesh converges onto the as-configured protocol's answer. Binding protocol
+  change: pick the ξ-rule from the target material's own ξ-weight and refuse a
+  dielectric row when >~10 % of the weight falls below the rule's lowest node.
+  M-03 itself stays OPEN; 12.64/15.24 untouched (Claude-decided per Filip's
+  2026-07-31 directive).
+
 - [[2026-07-31-t1-23-g8-fail-ruling]] — run-001 G8-FAIL (dev 10.42%) does
   NOT block downstream use; η=84.541 (ny16) is provisional number of
   record pending an ny32 confirm (Claude-decided per Filip's directive).
