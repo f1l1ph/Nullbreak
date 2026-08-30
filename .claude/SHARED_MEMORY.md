@@ -168,6 +168,11 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   frozen 7.58 eV median); Q-81 carries the same 140 eV premise and needs
   its falsifier restated before dispatch. Rulings live in the queue entries
   and STATE.md; reports in agent_reports/theorist/.
+  FOURTH refusal same day: Q-84 (S1-D chart) dispatched gated on S1-B data
+  that does not exist (data/t2_search/demand/ absent; S1-B runs 08-28→09-05),
+  duplicates Q-37, and its frozen title "no crossing by Sept 12" pre-registers
+  the conclusion — refused; consolidated with Q-37 for the 09-06→09-12 window
+  with an outcome-neutral working title. Ruling in the Q-84 queue entry.
 - **`pytest foundry/tests/` LAUNCHES A SCUFF-EM DOCKER CONTAINER.**
   `test_r1_scuff.py::test_scuff_vs_analytic_parallel_plates` is
   `@pytest.mark.slow` but is NOT deselected by default, and
