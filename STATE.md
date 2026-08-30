@@ -7,6 +7,81 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-82 HYPERBOLIC / ANISOTROPIC OPTICAL ENGINEERING (2026-08-30, CPU-only, no
+Docker, Physicist Opus) — VERDICT FALSIFIED, AXIS CLOSED BY A BOUND, AND THE
+BOUND IS CLASS-LEVEL.** Dispatched with the falsifier RESTATED (third
+repetition of the Q-80/Q-81 "ξ_c = 141 eV" brief artifact, plus the 4.129e-4
+record misattributed to 0.7 nm — both pre-corrected in the queue; this work
+followed the restated version). **The physics: hyperbolicity does not exist on
+the imaginary axis.** Hyperbolic dispersion means Re ε_∥ and Re ε_⊥ have
+opposite signs — a REAL-axis property. After the Wick rotation every passive
+ε(iξ) is real, ≥ 1 and monotone decreasing (Herglotz), so the hyperbolic band,
+the hyperboloid isofrequency surface and the large-k mode divergence are all
+absent from the Lifshitz integrand. What survives is plain uniaxial anisotropy
+entering r_TM through **Y_TM = sqrt(ε_o ε_e)/sqrt(ε_e ξ²/c² + k²)**, which is
+increasing in BOTH components — so at a fixed component ceiling the admittance
+is MAXIMISED when the material is isotropic. **Anisotropy is a strict loss, not
+a lever.** The multilayer surface admittance then obeys a Riccati /
+transmission-line recursion Y ← Y_j(Y + Y_jT)/(Y_j + YT), T = tanh(κ_j t_j),
+which always returns a value BETWEEN Y_j and Y, so any stack is squeezed
+between its min and max layer and **|E_stack| ≤ |E| of the pointwise-best
+constituent**, retardation included. **NUMBERS: supremum over the ENTIRE design
+space (any layer count / thickness / ordering / fill / substrate / orientation
+of {Au, Si, SiO₂, hBN, Ir}) = +0.00014 orders at s = 5 nm, +0.00004 at
+0.7 nm — gate was 0.5, missed by ×3600.** Best real candidate −0.0096 (5 nm) /
+−0.0009 (0.7 nm, LOCAL), and both are degenerate "HMM that is really bulk Ir"
+stacks that asymptote to bulk Ir FROM BELOW because at s ≤ 5 nm the evanescent
+field cannot see past the first 5 nm layer. Best genuinely hyperbolic design
+(Au/SiO₂ 15/5 nm ×8 on Ir) −0.1914 / −0.2542; hBN at a rigorous kill bound
+−0.1092 / −0.1150; hBN's hyperbolic bands sit at 0.093–0.200 eV, TWO DECADES
+below the band centroid, where Ir's Drude ε ≈ 2.5e3 wins ×350. Period count
+saturates at N = 4–8 (N = 1→16 spans 0.014 orders); fill ratio worth 0.020
+orders and points BACKWARDS; substrate irrelevant (2e−5). **COROLLARY (direct
+input to Q-83/M-04, recommend citing report §4 as a named lemma): this bounds
+the whole class "FLAT 1-D STRUCTURING OF THE GAP-FACING SURFACE" — periodic,
+aperiodic and graded multilayers, arbitrary coatings (Q-51/Q-52/Q-70 fall out
+as special cases), HMMs, any uniaxial crystal. For flat geometries the T1
+supply lever is a MATERIAL problem, not a STRUCTURING problem. Only lateral
+structuring (Q-66/Q-78) remains, bounded separately.** METHOD: layer-resolved
+Lifshitz TMM as required (EMT invalid here by 2.30 / 3.15 orders of its own
+gap ≳ 100×period criterion, Hu 2023 DOI 10.1063/5.0168064); EMT error vs exact
+TMM MEASURED for the first time at −10.1 % / −11.3 % (understates |E|), because
+the real stack shows the gap a slab of pure Au the near field cannot see past.
+NEW TOOL, reusable: a **two-constraint kill bound** (f-sum + measured static ε,
+kernel concave in u = 1/ω², Jensen ⇒ ε(iξ) ≤ 1 + ω_p²/(ξ² + ω_p²/(ε(0)−1)),
+tight) — gives a rigorous ε(iξ) ceiling from density + valence count + one
+measured number, no ε₂ table needed. LIT: the one on-topic paper, Hu/Wu/Liu/
+Huang, Nanophotonics 13(16), 2983 (2024), DOI 10.1515/nanoph-2024-0065, gold
+OA, read in FULL — its "remarkable enhancement" is in-band-vs-out-of-band
+spectral density at d = 50 nm on the REAL axis with NO metal baseline, and its
+repulsive lobes are spectral structure, not a repulsive total; **the 2026-08-03
+frozen negative (no HMM Casimir enhancement vs a same-gap bulk-metal baseline
+exists) SURVIVES and is stronger.** Hu et al., JAP 138, 213103 (2025), OA,
+independently states our band weighting ("at d = 10 nm the force is dominated
+by the UV while its modulation is determined by the IR"). TechRxiv
+10.36227/techrxiv.176287934 re-encountered, re-rejected F1. Magnetic-
+metamaterial leg closed with no computation: μ → 1 above ~THz (Landau &
+Lifshitz ECM §79; Merlin PNAS 106, 1693 (2009)), our band is 4–6 decades above,
+and a repulsive μ term is the wrong direction anyway. Band weighting
+INDEPENDENTLY RE-DERIVED from a fresh code path and matches the frozen
+Q-36/Q-80 forensics to the digit (0.7 nm: median 7.58 eV, 90 % below 31.22 eV,
+1–35 eV = 83.0 %, >141 eV = 0.24 %); NEW 5 nm row: median 5.43 eV, 90 % below
+19.09 eV, 86.4 % in band. Honest exception recorded: Au beats Ir below
+0.602 eV (γ_Au 6.4× smaller) and that window carries 5.3 / 7.1 % of the
+integral — not negligible — but both metals are already near-perfect mirrors
+there (max r_env − r_Ir = 2.1e−3), which is why the bound collapses to 1e−4
+orders. 141 eV footnote: Ir 1.0781 on top of every candidate — wrong yardstick,
+same sign, Q-81 precedent holds a third time. **4.12925e-4 J/m² / u* =
+1.4559003e7 / 12.6356 / ±0.1411 / 15.24 ALL UNTOUCHED. No escalation.** Gate
+`scripts/t1_hyperbolic_screen.py --check` = **28 PASS, ~90 s** (G1 pins
+Ir|Ir(5 nm) at dev −1.5e−8; G5 cross-pins the new admittance TMM against the
+repo's Airy-form `lifshitz_nlayer_E_per_A` on independent quadrature, dev
+−1.6e−5; G12/G13 verify the envelope dominates 9 trial stacks pointwise on a
+60×60 (ξ,k) grid). Report
+`data/research/agent_reports/theorist/2026-08-30-q82-hyperbolic-casimir.md`;
+artifact `data/artifacts/q82/`; decision
+`decisions/2026-08-30-q82-hyperbolic-axis-closed.md`. F1–F4 clean.
+
 **Q-81 LANTHANIDE/ACTINIDE PALETTE SCREEN (2026-08-30, CPU-only, no Docker,
 Fable physicist) — VERDICT NEGATIVE, AXIS CLOSED BY A BOUND.** Dispatched with
 the falsifier RESTATED against the frozen band weighting (the brief's

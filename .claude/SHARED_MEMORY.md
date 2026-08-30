@@ -3561,4 +3561,109 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
   `data/research/agent_reports/theorist/2026-08-30-q78-3d-topology.md`
   (commit a12e6fb). Direct input to **Q-79** next-lever memo.
 
-Last updated: 2026-08-30 by Fable (Q-78 3D topology — falsifier confirmed, P8 route closed)
+## 2026-08-30 — Q-82 hyperbolic/anisotropic axis DONE (Physicist, CPU-only)
+- **VERDICT FALSIFIED — closed BY A BOUND, not by enumeration.** The
+  supremum over the *entire* design space (any layer count, thickness,
+  ordering, fill, substrate, orientation, of {Au, Si, SiO₂, hBN, Ir}) is
+  **+0.00014 orders at s = 5 nm and +0.00004 at 0.7 nm**. Gate was 0.5
+  orders — missed by ×3600. Best real candidate −0.0096 / −0.0009 (and
+  those are the degenerate "HMM that is really bulk Ir" stacks); best
+  *genuinely hyperbolic* design (Au/SiO₂ 15/5 nm ×8 on Ir) −0.1914 /
+  −0.2542; hBN at a rigorous kill bound −0.1092 / −0.1150.
+- **THE PHYSICS (reusable, the point of the whole task): hyperbolicity does
+  not exist on the imaginary axis.** Hyperbolic = Re ε_∥, Re ε_⊥ opposite
+  signs, a REAL-axis property. After the Wick rotation every passive ε(iξ)
+  is real, ≥1, monotone decreasing (Herglotz) — no hyperboloid, no
+  large-k mode divergence, nothing. What survives is plain uniaxial
+  anisotropy entering r_TM as **Y_TM = sqrt(ε_o ε_e)/sqrt(ε_e ξ²/c² + k²)**,
+  which is increasing in BOTH components ⇒ at a fixed component ceiling E
+  the admittance is **maximized at ε_o = ε_e = E**. **Anisotropy is a
+  STRICT LOSS.** Then the multilayer surface admittance obeys a Riccati /
+  transmission-line recursion Y ← Y_j(Y+Y_jT)/(Y_j+YT), T = tanh(κ_j t_j),
+  which always returns a value BETWEEN Y_j and Y ⇒ any stack is squeezed
+  between its min and max layer ⇒ **|E_stack| ≤ |E| of the pointwise-best
+  constituent**. Holds with retardation. Verified pointwise on 9 trial
+  stacks × 60×60 (ξ,k) grid: max excess 0.00e+00 (TM), 7.6e−17 (TE).
+- **COROLLARY for Q-83/M-04 — ask for this as a named lemma.** The bound
+  covers the whole class *"flat 1-D structuring of the gap-facing
+  surface"*: periodic + aperiodic + graded multilayers, arbitrary coatings
+  (Q-51/Q-52/Q-70 fall out as special cases), HMMs, any uniaxial crystal.
+  **For flat geometries the T1 supply lever is a MATERIAL problem, not a
+  STRUCTURING problem.** Only lateral structuring (Q-66/Q-78) is left, and
+  it is bounded separately. Strongest form yet of the "no structuring
+  lever" leg of the wall.
+- Data points worth keeping: Ir/X HMMs asymptote to bulk Ir **from below**
+  (−0.0009 at 0.7 nm) because at s ≤ 5 nm the field cannot see past the
+  first 5 nm layer — structuring is optically invisible at the floor gap.
+  Au/SiO₂ period count saturates at N = 4–8 (N=1→16 spans 0.014 orders);
+  fill ratio worth 0.020 orders and points BACKWARDS (more metal = more
+  like bulk Au = 0.30 orders worse than Ir); substrate irrelevant (2e−5).
+- **EMT error MEASURED** (Hu 2023 gives no direction): vs exact TMM for the
+  same 50 % Au 5/5 nm structure, EMT **understates** |E| by −10.1 % (5 nm)
+  / −11.3 % (0.7 nm). Mechanism: the real stack shows the gap a slab of
+  PURE Au that the near field can't see past, so it behaves like bulk Au,
+  not like a homogenised mixture. EMT invalid here by 2.30 / 3.15 orders of
+  its own gap ≳ 100×period criterion — all EMT rows flagged heuristic-only.
+- **NEW LIT (the one on-topic paper, read in full): Hu, Wu, Liu & Huang,
+  Nanophotonics 13(16), 2983 (2024), DOI 10.1515/nanoph-2024-0065, GOLD OA
+  CC-BY, PMC11501208.** hBN Casimir driven by hyperbolic polaritons. Their
+  "remarkable enhancement" is **in-band vs out-of-band spectral density at
+  d = 50 nm computed on the REAL axis — no metal baseline anywhere**, and
+  their repulsive lobes are real-axis spectral structure, not a repulsive
+  total. **The 2026-08-03 frozen negative (no HMM enhancement vs a same-gap
+  bulk-metal baseline exists) survives and is now stronger.** Their
+  hyperbolic bands 0.097–0.103 / 0.170–0.200 eV independently confirm our
+  Geick-1966 constants. Also useful: Hu et al., JAP 138, 213103 (2025), OA
+  — "at d = 10 nm the Casimir force is dominated by the UV while its
+  modulation is determined by the IR" = **external confirmation of our band
+  weighting**. TechRxiv 10.36227/techrxiv.176287934 re-encountered and
+  **re-rejected F1** (already rejected 2026-07-23).
+- **hBN needed no invented model.** New reusable tool: a **two-constraint
+  kill bound** — f-sum ((2/π)∫S dω = ω_p²) + static ((2/π)∫S/ω² dω =
+  ε(0)−1) with S = ω ε₂ ≥ 0; substituting u = 1/ω² makes the kernel
+  u/(1+ξ²u) CONCAVE, so **Jensen ⇒ ε(iξ) ≤ 1 + ω_p²/(ξ² + ω_p²/(ε(0)−1))**,
+  tight, attained by the single-oscillator material with the same two
+  moments. Needs only density + Z_val + one measured ε(0). Reuse this for
+  any future candidate with no machine-readable ε₂ table.
+- Band weighting **independently re-derived from a fresh code path** and it
+  matches the frozen Q-36/Q-80 forensics exactly: 0.7 nm → median 7.58 eV,
+  90 % below 31.22 eV, 1–35 eV carries 83.0 %, >141 eV 0.24 %. NEW: the
+  5 nm row is median 5.43 eV, 90 % below 19.09 eV, 86.4 % in band.
+- Honest exception recorded: **Au beats Ir below 0.602 eV** (γ_Au is 6.4×
+  smaller so its Drude pole diverges faster) and that window carries 5.3 %
+  (0.7 nm) / 7.1 % (5 nm) of the integral — NOT negligible. It buys nothing
+  because both metals are already near-perfect mirrors there:
+  max(r_env − r_Ir) = 2.1e−3. That single number is why the bound collapses
+  to +1e−4 orders. 141 eV footnote row: Ir 1.0781 on top of everything
+  (wrong yardstick, same sign — Q-81 precedent holds a third time).
+- Magnetic-metamaterial leg (third in the brief) closed with no computation:
+  μ(ω) → 1 exactly above ~THz (Landau & Lifshitz ECM §79; Merlin PNAS 106,
+  1693 (2009) for metamaterials specifically), and our band is 4–6 decades
+  above that. A repulsive μ contribution would also be the WRONG DIRECTION.
+- Script `scripts/t1_hyperbolic_screen.py --check` = **28 gates PASS, ~90 s**,
+  CPU-only no Docker; artifact `data/artifacts/q82/hyperbolic_screen.json`
+  + `.log`; report `2026-08-30-q82-hyperbolic-casimir.md`. G1 pins
+  Ir|Ir(5 nm) = 4.129250e−4 at dev −1.5e−8; G5 cross-pins the new
+  admittance TMM against the repo's Airy-form `lifshitz_nlayer_E_per_A` on
+  an independent quadrature (dev −1.6e−5). 4.12925e−4 / u* / 12.6356 /
+  ±0.1411 / 15.24 untouched, no escalation. F1–F4 clean.
+- Verify-briefs: the raw dispatch carried the SAME two artifacts as Q-80/
+  Q-81 (the ξ_c = 141 eV premise, and the 4.129e−4 record misattributed to
+  0.7 nm). Third repetition. Both were pre-corrected in the queue's restated
+  falsifier and this report followed the restated version. Brief's
+  `2026-09-XX` filename placeholder resolved to the work date (Q-52
+  precedent: a future-dated filename is not a schedule).
+- **MIKE relay:** "The idea was that a striped metal/insulator material has
+  a weird optical property called hyperbolic dispersion that might grab more
+  vacuum energy. It doesn't — and not by a little. The maths of the Casimir
+  force runs on a rotated frequency axis where that weird property provably
+  cannot exist; all that's left of the striping is a mild directional
+  difference, and we proved that a *directional* material is always weaker
+  than the plain material it's made of. So striping, layering, coating —
+  any flat pattern on the surface — can never beat the best single metal
+  you could have used instead. Iridium stays the champion. The ceiling on
+  the entire idea is 0.0001 orders; we needed 0.5." Do NOT relay
+  "−0.0009 orders" as "nearly ties Ir" — that row is a stack that is
+  physically indistinguishable from bulk Ir at that gap.
+
+Last updated: 2026-08-30 by Physicist (Q-82 hyperbolic axis — FALSIFIED, closed by bound)

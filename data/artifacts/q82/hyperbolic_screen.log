@@ -1,0 +1,139 @@
+==========================================================================
+Q-82  HYPERBOLIC / ANISOTROPIC OPTICAL ENGINEERING vs THE Ir FLOOR
+==========================================================================
+
+ARM 1 -- eps(i xi) over the load-bearing band (1-35 eV, 83 % of the floor energy)
+  xi [eV]        Ir               Au               Si             SiO2   hBN_ord(bound)   hBN_ext(bound)
+     1.00  101.8222   79.5643(0.781)   11.0960(0.109)    2.1176(0.021)    6.9758(0.069)    5.0605(0.050)
+     2.00   38.2656   20.9790(0.548)    9.7012(0.254)    2.0805(0.054)    6.7911(0.177)    4.9743(0.130)
+     3.00   21.9891    9.9308(0.452)    8.1312(0.370)    2.0483(0.093)    6.5074(0.296)    4.8386(0.220)
+     5.00   11.0670    4.2300(0.382)    5.6329(0.509)    1.9645(0.178)    5.7610(0.521)    4.4605(0.403)
+     7.58    6.5792    2.4087(0.366)    3.7891(0.576)    1.8317(0.278)    4.7344(0.720)    3.8842(0.590)
+    10.00    4.8094    1.8103(0.376)    2.8654(0.596)    1.7048(0.354)    3.9115(0.813)    3.3674(0.700)
+    15.00    3.1849    1.3606(0.427)    1.9721(0.619)    1.4867(0.467)    2.7672(0.869)    2.5509(0.801)
+    20.00    2.4579    1.2029(0.489)    1.5949(0.649)    1.3396(0.545)    2.1400(0.871)    2.0459(0.832)
+    25.00    2.0586    1.1299(0.549)    1.4028(0.681)    1.2446(0.605)    1.7828(0.866)    1.7372(0.844)
+    31.20    1.7692    1.0834(0.612)    1.2725(0.719)    1.1706(0.662)    1.5270(0.863)    1.5060(0.851)
+    35.00    1.6521    1.0663(0.645)    1.2225(0.740)    1.1401(0.690)    1.4265(0.863)    1.4126(0.855)
+
+  [footnote, decides nothing -- 0.24 % of the energy] xi = 141 eV: Ir 1.0781, Au 1.0041, Si 1.0232, SiO2 1.0098, hBN_ord(bound) 1.0281, hBN_ext(bound) 1.0281
+
+  pointwise verdicts:
+    Au               beats Ir in 1-35 eV: False  max in-band ratio 0.7812  beat window [0.0010000000000000002, 0.6021364582489255]
+    Si               beats Ir in 1-35 eV: False  max in-band ratio 0.7392  beat window None
+    SiO2             beats Ir in 1-35 eV: False  max in-band ratio 0.6891  beat window None
+    hBN_ord(bound)   beats Ir in 1-35 eV: False  max in-band ratio 0.8719  beat window None
+    hBN_ext(bound)   beats Ir in 1-35 eV: False  max in-band ratio 0.8549  beat window None
+
+ARM 2 -- ENVELOPE BOUND (upper bound on EVERY flat multilayer / uniaxial
+         arrangement of the palette, retardation included)
+  s = 5nm    |E_Ir|Ir| = 4.129250e-04 J/m^2   bound env|env = 4.130611e-04  => +0.0001 orders
+           env|Ir = 4.129855e-04 (+0.0001)   env(no Ir)|Ir = 3.669023e-04 (-0.0513)
+  s = 0.7nm  |E_Ir|Ir| = 2.777502e-02 J/m^2   bound env|env = 2.777773e-02  => +0.0000 orders
+           env|Ir = 2.777636e-02 (+0.0000)   env(no Ir)|Ir = 2.392706e-02 (-0.0648)
+
+ARM 3 -- EXACT layer-resolved Lifshitz TMM (no EMT)
+
+  s = 5nm
+    Ir|Ir (record path)                          4.12925e-04 J/m^2  x1.0000  +0.0000 ord
+    Au|Au (matched baseline)                     2.07293e-04 J/m^2  x0.5020  -0.2993 ord
+    Au|Ir                                        2.67000e-04 J/m^2  x0.6466  -0.1894 ord
+    Si|Ir                                        3.07551e-04 J/m^2  x0.7448  -0.1280 ord
+    SiO2|Ir                                      1.47075e-04 J/m^2  x0.3562  -0.4483 ord
+    hBN(bound,uniaxial)|Ir                       3.21157e-04 J/m^2  x0.7778  -0.1092 ord
+    hBN(bound,uniaxial)|hBN                      2.54320e-04 J/m^2  x0.6159  -0.2105 ord
+    AuSiO2 5/5 x1 on Ir | Ir                     2.65128e-04 J/m^2  x0.6421  -0.1924 ord
+    AuSiO2 5/5 x1 on Au | Ir                     2.58360e-04 J/m^2  x0.6257  -0.2036 ord
+    AuSiO2 5/5 x2 on Ir | Ir                     2.58424e-04 J/m^2  x0.6258  -0.2035 ord
+    AuSiO2 5/5 x2 on Au | Ir                     2.57324e-04 J/m^2  x0.6232  -0.2054 ord
+    AuSiO2 5/5 x4 on Ir | Ir                     2.57093e-04 J/m^2  x0.6226  -0.2058 ord
+    AuSiO2 5/5 x4 on Au | Ir                     2.57015e-04 J/m^2  x0.6224  -0.2059 ord
+    AuSiO2 5/5 x8 on Ir | Ir                     2.56978e-04 J/m^2  x0.6223  -0.2060 ord
+    AuSiO2 5/5 x8 on Au | Ir                     2.56976e-04 J/m^2  x0.6223  -0.2060 ord
+    AuSiO2 5/5 x16 on Ir | Ir                    2.56975e-04 J/m^2  x0.6223  -0.2060 ord
+    AuSiO2 5/5 x16 on Au | Ir                    2.56975e-04 J/m^2  x0.6223  -0.2060 ord
+    IrHMM 5/5 SiO2 x8 on Ir | Ir                 3.95664e-04 J/m^2  x0.9582  -0.0185 ord
+    IrHMM 5/5 Si x8 on Ir | Ir                   4.03941e-04 J/m^2  x0.9782  -0.0096 ord
+    IrHMM 5/5 Au x8 on Ir | Ir                   4.01134e-04 J/m^2  x0.9714  -0.0126 ord
+    AuSiO2 10/5 x8 on Ir | Ir                    2.63869e-04 J/m^2  x0.6390  -0.1945 ord
+    AuSiO2 5/10 x8 on Ir | Ir                    2.54728e-04 J/m^2  x0.6169  -0.2098 ord
+    AuSiO2 15/5 x8 on Ir | Ir                    2.65754e-04 J/m^2  x0.6436  -0.1914 ord
+    AuSiO2 5/15 x8 on Ir | Ir                    2.53819e-04 J/m^2  x0.6147  -0.2113 ord
+    AuSiO2 5/5 x16 on Au | same                  1.91393e-04 J/m^2  x0.4635  -0.3339 ord
+    [EMT-invalid] AuSiO2 f=0.25 uniaxial | Ir    2.08227e-04 J/m^2  x0.5043  -0.2973 ord
+    [EMT-invalid] AuSiO2 f=0.5 uniaxial | Ir     2.31030e-04 J/m^2  x0.5595  -0.2522 ord
+    [EMT-invalid] AuSiO2 f=0.75 uniaxial | Ir    2.48955e-04 J/m^2  x0.6029  -0.2198 ord
+
+  s = 0.7nm [LOCAL -- not comparable to the nonlocal u*]
+    Ir|Ir (record path)                          2.77750e-02 J/m^2  x1.0000  +0.0000 ord
+    Au|Au (matched baseline)                     1.14061e-02 J/m^2  x0.4107  -0.3865 ord
+    Au|Ir                                        1.54719e-02 J/m^2  x0.5570  -0.2541 ord
+    Si|Ir                                        1.93602e-02 J/m^2  x0.6970  -0.1567 ord
+    SiO2|Ir                                      9.51732e-03 J/m^2  x0.3427  -0.4651 ord
+    hBN(bound,uniaxial)|Ir                       2.13123e-02 J/m^2  x0.7673  -0.1150 ord
+    hBN(bound,uniaxial)|hBN                      1.67017e-02 J/m^2  x0.6013  -0.2209 ord
+    AuSiO2 5/5 x1 on Ir | Ir                     1.54415e-02 J/m^2  x0.5560  -0.2550 ord
+    AuSiO2 5/5 x1 on Au | Ir                     1.54214e-02 J/m^2  x0.5552  -0.2555 ord
+    AuSiO2 5/5 x2 on Ir | Ir                     1.54210e-02 J/m^2  x0.5552  -0.2555 ord
+    AuSiO2 5/5 x2 on Au | Ir                     1.54188e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x4 on Ir | Ir                     1.54184e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x4 on Au | Ir                     1.54182e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x8 on Ir | Ir                     1.54182e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x8 on Au | Ir                     1.54182e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x16 on Ir | Ir                    1.54182e-02 J/m^2  x0.5551  -0.2556 ord
+    AuSiO2 5/5 x16 on Au | Ir                    1.54182e-02 J/m^2  x0.5551  -0.2556 ord
+    IrHMM 5/5 SiO2 x8 on Ir | Ir                 2.76704e-02 J/m^2  x0.9962  -0.0016 ord
+    IrHMM 5/5 Si x8 on Ir | Ir                   2.77178e-02 J/m^2  x0.9979  -0.0009 ord
+    IrHMM 5/5 Au x8 on Ir | Ir                   2.77007e-02 J/m^2  x0.9973  -0.0012 ord
+    AuSiO2 10/5 x8 on Ir | Ir                    1.54599e-02 J/m^2  x0.5566  -0.2544 ord
+    AuSiO2 5/10 x8 on Ir | Ir                    1.54111e-02 J/m^2  x0.5549  -0.2558 ord
+    AuSiO2 15/5 x8 on Ir | Ir                    1.54679e-02 J/m^2  x0.5569  -0.2542 ord
+    AuSiO2 5/15 x8 on Ir | Ir                    1.54087e-02 J/m^2  x0.5548  -0.2559 ord
+    AuSiO2 5/5 x16 on Au | same                  1.13229e-02 J/m^2  x0.4077  -0.3897 ord
+    [EMT-invalid] AuSiO2 f=0.25 uniaxial | Ir    1.25772e-02 J/m^2  x0.4528  -0.3441 ord
+    [EMT-invalid] AuSiO2 f=0.5 uniaxial | Ir     1.36817e-02 J/m^2  x0.4926  -0.3075 ord
+    [EMT-invalid] AuSiO2 f=0.75 uniaxial | Ir    1.45516e-02 J/m^2  x0.5239  -0.2807 ord
+
+BAND WEIGHTING of the Ir|Ir Lifshitz integrand (re-derived here)
+  s=5nm    median xi   5.43 eV | 90 % below   19.09 eV | 1-35 eV carries  86.4 % | >141 eV 0.00 % | <0.602 eV (the Au>Ir window) 7.06 %
+  s=0.7nm  median xi   7.58 eV | 90 % below   31.22 eV | 1-35 eV carries  83.0 % | >141 eV 0.24 % | <0.602 eV (the Au>Ir window) 5.34 %
+
+FAB / EMT: min feature 5.0 nm => period 10.0 nm => EMT needs gap >= 1000 nm; short by 5nm 2.30 orders, 0.7nm 3.15 orders
+
+VERDICT: FALSIFIED (closed by bound)
+  s=5nm    best real candidate IrHMM 5/5 Si x8 on Ir | Ir = -0.0096 orders; rigorous envelope bound +0.0001 orders
+  s=0.7nm  best real candidate IrHMM 5/5 Si x8 on Ir | Ir = -0.0009 orders; rigorous envelope bound +0.0000 orders
+
+wrote data/artifacts/q82/hyperbolic_screen.json
+
+Q-82 hyperbolic screen -- gates
+  [PASS] G1 Ir|Ir(5nm) reproduces the 4.12925e-4 J/m^2 record  4.129250e-04 dev -1.47e-08
+  [PASS] G2 uniaxial routine == isotropic lifshitz_ref at eps_o=eps_e  rel dev +0.00e+00
+  [PASS] G3 empty stack == bare half-space
+  [PASS] G4 homogeneous multilayer == bulk (Riccati sanity)  rel dev +0.00e+00
+  [PASS] G5 admittance TMM == repo Airy-form TMM (indep. quadrature)  rel dev -1.61e-05
+  [PASS] G6 no dielectric constituent beats Ir anywhere (Si/SiO2/hBN)  max in-band ratios Si=0.739, SiO2=0.689, hBN_ord(bound)=0.872, hBN_ext(bound)=0.855
+  [PASS] G7 Au beats Ir only below the load-bearing band  window [0.0010000000000000002, 0.6021364582489255] eV, max in-band ratio 0.7812
+  [PASS] G8 141 eV footnote: Ir still on top (wrong yardstick, same sign)  Ir=1.0781 vs max cand 1.0281
+  [PASS] G9 hBN plasma frequency in the measured 23-27 eV window  23.71 eV
+  [PASS] G10 hBN hyperbolic bands lie below the load-bearing band  type-II top 0.1996 eV < 1.0 eV
+  [PASS] G11 two-constraint bound reproduces its own two moments
+  [PASS] G12 envelope dominates every trial stack pointwise (TM)  max excess 0.00e+00
+  [PASS] G13 envelope dominates every trial stack pointwise (|TE|)  max excess 7.63e-17
+  [PASS] G14 uniaxial Y_TM <= isotropic Y_TM at same max eps  3.4612e-09 <= 7.9646e-09
+  [PASS] G15[5nm] envelope bound gain < 0.5 orders  +0.0001 orders (env|env), +0.0001 (env|Ir)
+  [PASS] G16[5nm] no real stack beats Ir  best IrHMM 5/5 Si x8 on Ir | Ir = -0.0096 orders
+  [PASS] G17[5nm] every real stack is under the envelope bound
+  [PASS] G15[0.7nm] envelope bound gain < 0.5 orders  +0.0000 orders (env|env), +0.0000 (env|Ir)
+  [PASS] G16[0.7nm] no real stack beats Ir  best IrHMM 5/5 Si x8 on Ir | Ir = -0.0009 orders
+  [PASS] G17[0.7nm] every real stack is under the envelope bound
+  [PASS] G18a band weighting reproduces frozen median xi = 7.58 eV  7.58 eV (0.7 nm)
+  [PASS] G18b 1-35 eV carries ~83 % of the floor energy  83.0 %
+  [PASS] G18c <1 % of the energy sits above 141 eV  0.24 %
+  [PASS] G18d Au>Ir window: reflection saturated, so no energy is won  window carries 5.34 % (0.7 nm) / 7.06 % (5 nm) of the energy, but max(r_env - r_Ir) = 2.13e-03
+  [PASS] G18 min feature 5 nm honoured by every stack row
+  [PASS] G19 EMT invalid at both gaps by >= 2 orders of its criterion  5nm: 2.30 ord short, 0.7nm: 3.15 ord short
+  [PASS] G20 u* / orders record untouched
+  [PASS] G21 verdict FALSIFIED (closed by bound)
+
+28 PASS, 0 FAIL

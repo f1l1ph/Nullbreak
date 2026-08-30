@@ -61,3 +61,17 @@ Directional choices. Never deleted, only superseded.
 ## Superseded
 
 - (none yet)
+
+## 2026-08-30 — Q-82 flat-structuring lemma (T1, Casimir supply)
+
+- [Q-82 hyperbolic axis closed by a bound](2026-08-30-q82-hyperbolic-axis-closed.md) —
+  **FLAT-STRUCTURING LEMMA:** for a vacuum gap where one side is any flat 1-D
+  structure (periodic/aperiodic/graded multilayer, arbitrary coating,
+  hyperbolic metamaterial, any uniaxial crystal at any orientation) built from
+  a material set M, the T = 0 Lifshitz energy magnitude is bounded above by a
+  homogeneous half-space carrying ε_env(ξ) = max over M of ε_m(iξ).
+  **Corollary: for flat geometries the T1 supply lever is a MATERIAL problem,
+  not a STRUCTURING problem.** Q-51/Q-52/Q-70 are special cases. Supremum over
+  the whole design space +0.00014 orders (5 nm) / +0.00004 (0.7 nm) vs a 0.5
+  gate. Only lateral structuring (Q-66/Q-78) remains, bounded separately.
+  Recommend Q-83 cite report §4 as a named lemma in the M-04 wall proof.
