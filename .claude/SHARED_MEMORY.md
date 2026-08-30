@@ -153,8 +153,13 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
 
 ## Lessons Learned
 - **Queue briefs can arrive with fabricated citations — verify against
-  STATE.md before dispatching an agent.** 2026-08-30: two dispatches refused
-  in one day. Q-79 was gated on a run (Q-32) that hadn't happened; Q-80
+  STATE.md before dispatching an agent.** 2026-08-30: three dispatches refused
+  in one day. Q-79 AND Q-83 were gated on a run (Q-32) that hadn't happened
+  (window opens 2026-09-06; runner self-refuses; the existing
+  data/artifacts/m03/t1_m03_scuff.json is the FAILED Q-20 v1 run, never a
+  gate input — Q-83's cited inputs Q-75/76/77/78 + roadmap §9 falsifiers
+  were otherwise verified clean, so it re-dispatches as-is after Q-32 grades
+  flat); Q-80
   anchored on a nonexistent paper ("C.J. Feibelman, PRB 3, 220 (1971)" —
   the d-parameter formalism is P.J. Feibelman 1982, and the frozen P2/Q-56
   verdict is that NO d-parameters exist for any 5d metal) and re-requested
