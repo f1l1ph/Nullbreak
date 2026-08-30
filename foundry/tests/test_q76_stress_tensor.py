@@ -88,6 +88,23 @@ def test_anisotropy_rises_monotonically_toward_the_pec_value():
     assert max(etas) < 3.0
 
 
+def test_shape_ceiling_closed_form_and_its_two_fixed_points():
+    """cos(eta) peaks at eta* = 5/3 with sqrt(3)/2; PEC (eta = 3) gives 5/6.
+
+    Consequence pinned here because it is counter-intuitive: an IDEAL PEC
+    mirror is the WORST-shaped Casimir source, and the real dispersive rows
+    beat it because their eta is closer to 5/3.
+    """
+    assert Q.cos_thin_wall(5.0 / 3.0) == pytest.approx(np.sqrt(3) / 2,
+                                                       rel=1e-12)
+    assert Q.cos_thin_wall(3.0) == pytest.approx(5.0 / 6.0, rel=1e-12)
+    grid = np.linspace(0.5, 4.0, 4001)
+    assert grid[int(np.argmax(Q.cos_thin_wall(grid)))] == pytest.approx(
+        5.0 / 3.0, abs=1e-3)
+    for s_nm in GAPS:
+        assert Q.row_pair(s_nm)["cos_thin_wall"] > Q.cos_thin_wall(3.0)
+
+
 def test_qi_yardstick_calibration_is_a_scale_free_pure_number():
     """(c tau_sat / s)^4 for an ideal PEC gap = 67.5/pi^4, at every gap."""
     vals = [(Q.c_tau_sat_nm(Q.pec_rho(s * NM)) / s) ** 4

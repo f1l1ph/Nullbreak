@@ -174,16 +174,35 @@ def big_eps(xi):
 # =========================================================================
 # B.  tensor assembly + diagnostics
 # =========================================================================
+ETA_SHAPE_OPT = 5.0 / 3.0               # traceless ceiling of record
+
+
+def cos_thin_wall(eta):
+    """Best-orientation shape overlap of a TRACELESS gap tensor of anisotropy
+    eta with the exact thin-wall Alcubierre EOS w = (3, 1, -1).
+
+    Closed form of record (2026-08-29-p1-t_mu_nu-n8-stack.md 3.2):
+        cos(eta) = (1 + 3 eta) / (sqrt(12) sqrt(3/2 - eta + 3/2 eta^2)),
+    maximal at eta* = 5/3 with cos_max = sqrt(3)/2 exactly.  Quoted against
+    the EXACT thin-wall limit; the frozen table's numerical sigma R = 1000
+    wall sits 5.8e-4 below it (its own documented convergence)."""
+    return (1.0 + 3.0 * eta) / (np.sqrt(12.0)
+                                * np.sqrt(1.5 - eta + 1.5 * eta ** 2))
+
+
 def tensor(rho, p_z):
     """Complete the gap stress tensor from (rho, p_z) by EM tracelessness."""
     p_par = 0.5 * (rho - p_z)
     nec_z, nec_par = rho + p_z, rho + p_par
+    eta = p_z / rho
     return dict(rho=rho, p_z=p_z, p_par=p_par,
-                w_z=p_z / rho, w_par=p_par / rho,
+                w_z=eta, w_par=p_par / rho,
                 trace=-rho + 2 * p_par + p_z,
                 nec_z=nec_z, nec_par=nec_par,
                 nec_min=min(nec_z, nec_par),
-                nec_min_axis="z" if nec_z <= nec_par else "par")
+                nec_min_axis="z" if nec_z <= nec_par else "par",
+                cos_thin_wall=cos_thin_wall(eta),
+                pct_of_shape_ceiling=200.0 * cos_thin_wall(eta) / np.sqrt(3.0))
 
 
 def c_tau_sat_nm(rho):
@@ -470,6 +489,16 @@ def check(verbose=True):
     # quotes 3.717796e-62 vs 3 hbar/(32 pi^2 c^3) = 3.71742e-62 with this
     # module's hbar, c) -- 4.9e-5, not a physics discrepancy.
     gate("G14b value == 67.5/pi^4", vals[0], PEC_QI_RATIO, 1e-4)
+
+    print("G15  frozen traceless shape ceiling (closed form in eta alone)")
+    gate("G15a cos(eta*=5/3) == sqrt(3)/2", cos_thin_wall(ETA_SHAPE_OPT),
+         np.sqrt(3.0) / 2.0, 1e-12)
+    gate("G15b cos(eta=3) == 0.833333 (ideal PEC)", cos_thin_wall(3.0),
+         5.0 / 6.0, 1e-12)
+    # the frozen sigma R = 1000 wall sits 5.8e-4 below the exact limit
+    gate("G15c N8 record row vs frozen 0.862544",
+         cos_thin_wall(row_stack_record(0.7, T_STAR_REC_NM[0.7])["gap"]["w_z"]),
+         0.862544, 1e-3)
 
     return ok
 
