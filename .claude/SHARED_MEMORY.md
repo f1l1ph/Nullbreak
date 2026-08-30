@@ -3399,4 +3399,65 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
 - Artifacts `data/artifacts/q73/` (+ `baseline_pointer.json`); Q-25M carries a
   one-line pointer. 12.6356 / 15.24 untouched; F1–F4 clean.
 
-Last updated: 2026-08-29 by Physicist (Q-73 P3 lit-watch scripted — calibrated, OpenAlex blocked)
+## 2026-08-30 — Q-76 full Casimir stress tensor at 4 gaps DONE (Fable, CPU-only)
+- **Supply-side EOS is complete**: ρ, p_∥, p_z for 12 configurations
+  (s = 5/2.5/1/0.7 nm × {flat Ir pair, N8 local, N8 RECORD}), each at that
+  path's own full-precision t\*(s), with propagated numerical + ε-source bands.
+- **The whole table collapses onto ONE number per row, η = p_z/ρ.** Gap
+  tracelessness forces **ρ+p_z = (1+η)ρ** and **ρ+p_∥ = (3−η)ρ/2** ⇒ the
+  *in-plane* NEC deficit is exactly the distance from the perfect-mirror limit
+  and is **identically 0 for PEC**. Measured η = 1.93–2.50, never ≥ 3.
+- Headline @0.7 nm — pair: ρ = −3.96786e7 J/m³, p_z = −8.12904e7 Pa (tension),
+  p_∥ = +2.08059e7 Pa (compression), p_z/ρ = 2.0487, p_∥/ρ = −0.5244,
+  **NEC min = ρ+p_z = −1.20969e8**. N8 RECORD cell: ρ_cell =
+  **−1.4559003265700039e7 = −u\*, dev 0.00e+00** (orders 12.635629653588119,
+  dev 0.0); gap η = **1.9288**, NEC min −7.43324e7.
+- **Three new results.** (1) N3b tunneling is numerically dead above 1 nm
+  (τ = 7e−52/1.6e−13/7.2e−6/2.5e−4) and at 0.7 nm drops η **19 %**
+  (2.387→1.929) — it RESHAPES the tensor, not just its size. (2) Against the
+  frozen closed-form traceless ceiling (max at η\* = 5/3): **an ideal PEC
+  mirror is the WORST-shaped Casimir source (96.23 % of ceiling), the record
+  floor cell the BEST (99.67 %)** — closing the gap improves magnitude AND
+  shape, no trade-off; this is the mechanism behind the frozen "tunneling
+  HELPS the cosine (+0.011534)". Headroom still 0.33 % of a cosine (frozen
+  "shape axis saturated" stands). (3) **Exact QI-yardstick calibration:
+  |ρ_QI(s/c)|/|ρ_PEC| = 2160/(32π⁴) = 67.5/π⁴ = 0.69296, a PURE NUMBER** — so
+  the *ideal* Casimir vacuum sits 1.4431× ABOVE the naive crossing-time
+  Ford–Roman ceiling at every separation. Yardstick property, NOT a violation
+  (τ⁻⁴ is an inertial-worldline Minkowski statement; Fewster–Eveson PRD 58,
+  084010 is the applicable bound). Explains STATE's own cτ = 2.13 nm anchor.
+- **F3: VERIFY-REQUIRED raised on all 12 rows (negative NEC min) and
+  DISCHARGED** — PEC analytic limit to 1.1e−5, bit-exact frozen-floor
+  reproduction, QI margin ×5.8–49 against a now-calibrated yardstick.
+- **Bands**: numerical 5e−6 (pair — the DIRECT pressure integral inherits the
+  energy's convergence; the FD cross-check is 5.1e−5) to 1.5e−2 worst (stack
+  ρ+p_∥ at 5 nm, a difference against η = 3). Material: Ir ε spines move ρ by
+  **×0.94–1.24 but η by ≤1.6 %** ⇒ **shape statements are model-robust,
+  magnitude statements are not.** Build future crossing audits on the ratios.
+- **Dispatch corrected twice** (verify-brief habit): its PEC limit
+  "p_z = −3ρ, p_∥ = ρ" is the INVERTED pressure convention — read literally
+  with ρ < 0 it invents an in-plane NEC violation the PEC vacuum does not
+  have; and "N8 = Ir/0.7/vac/0.52" is the 0.7 nm row only (t\* is re-optimised
+  per gap; full-precision t\* table now pinned against the N8 artifact).
+- MIKE relay: "We have written down, for the first time with error bars, not
+  just how much negative energy our best Casimir stack holds but what SHAPE
+  its stress is — the push and pull along each axis, which is what a warp
+  metric actually orders. It all reduces to a single ratio, and that ratio is
+  far more trustworthy than the magnitude: change the material model and the
+  size moves 25 %, the shape moves 1 %. Two counter-intuitive findings: a
+  PERFECT mirror would be the worst-shaped source we could build, and the
+  quantum-inequality yardstick we quote has an exact calibration point we can
+  now state as a pure number." Do NOT relay any of this as a gap-closing
+  result — the 32.3-order magnitude gap and the shape ceiling are untouched.
+- Script `scripts/t1_q76_stress_tensor.py` (40 gates, `--check` 12 s); tests
+  `foundry/tests/test_q76_stress_tensor.py` (27 pins; fast suite 160 passed);
+  artifact `data/artifacts/q76/t1_stress_tensor_q76.json`; report
+  `data/research/agent_reports/theorist/2026-08-30-q76-stress-tensor.md`.
+  Nothing superseded (Q-18/P1 rows dev 0.0); 12.6356 / ±0.1411 / 15.24
+  untouched; F1–F4 clean. Direct input to **Q-77**.
+- **REUSABLE**: the two identities ρ+p_z = (1+η)ρ and ρ+p_∥ = (3−η)ρ/2 mean
+  any future "what does this Casimir configuration supply?" question needs
+  ONE number (η = −dln|E|/dln s), not three; and 67.5/π⁴ is the fixed
+  reference point for every QI-margin quote from here on.
+
+Last updated: 2026-08-30 by Physicist (Q-76 full stress tensor — F3 raised & discharged)

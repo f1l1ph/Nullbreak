@@ -128,3 +128,23 @@ P2 Ir d-parameter, P2 sub-nm floor; `2026-09-12` graphene–Ir hypothesis.
 `2026-08-29` Q-69 2D coating (doped graphene-on-Ir, gate FAIL).
 `2026-08-29` Q-70 oxide/nitride passivation on Ir (gate FIRES, family
 closed by Ir-coat ceiling; Ir–N: no material, no data).
+
+- `2026-08-30-q76-stress-tensor.md` — **Q-76** (P1 Test 1, extended): full
+  Casimir stress tensor ρ, p_∥, p_z at s = 5 / 2.5 / 1 / 0.7 nm for the flat
+  Ir pair and the N8 stack (local and RECORD paths), with propagated
+  numerical + ε-source bands. **The table collapses onto one number per row**
+  — gap tracelessness forces ρ+p_z = (1+η)ρ and ρ+p_∥ = (3−η)ρ/2, so the
+  in-plane NEC deficit is exactly the distance from the perfect-mirror limit
+  and vanishes for PEC. η = 1.93–2.50 (never ≥ 3). Headline @0.7 nm: pair
+  ρ = −3.96786e7 J/m³, p_z = −8.12904e7 Pa, p_∥ = +2.08059e7 Pa,
+  NEC min −1.20969e8; N8 record cell ρ_cell = −u\* (dev 0.00e+00), η = 1.9288.
+  New: N3b tunneling is numerically dead above 1 nm and at 0.7 nm drops η
+  19 % (reshapes, not just shaves); against the frozen √3/2 traceless ceiling
+  **ideal PEC is the worst-shaped source (96.23 %) and the record cell the
+  best (99.67 %)** — no magnitude-vs-shape trade-off; and the exact QI
+  yardstick calibration |ρ_QI(s/c)|/|ρ_PEC| = 67.5/π⁴ = 0.69296. **F3 raised
+  on all 12 rows and DISCHARGED** (PEC limit, bit-exact floor, QI ×5.8–49).
+  Dispatch corrected twice (inverted pressure convention; per-gap t\*).
+  Script `scripts/t1_q76_stress_tensor.py` (40 gates); tests
+  `foundry/tests/test_q76_stress_tensor.py` (27); artifact
+  `data/artifacts/q76/t1_stress_tensor_q76.json`. Nothing superseded.

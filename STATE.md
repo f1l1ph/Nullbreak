@@ -7,6 +7,76 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-76 FULL CASIMIR STRESS TENSOR AT FOUR GAPS (2026-08-30, CPU-only, no
+Docker, Opus physicist) — SUPPLY-SIDE EOS COMPLETE; F3 FLAG RAISED AND
+DISCHARGED.** ρ, p_∥ and p_z are now on the record for all **12
+configurations** (s = 5 / 2.5 / 1 / 0.7 nm × {flat Ir half-space pair, N8
+stack local path, N8 stack RECORD path}), each at that path's own
+full-precision t\*(s), with propagated numerical and material bands. **The
+whole table collapses onto one number per row** — the anisotropy η = p_z/ρ —
+because tracelessness of the source-free EM field in the gap forces the exact
+identities **ρ + p_z = (1+η)ρ** and **ρ + p_∥ = (3−η)ρ/2**. Measured η =
+**1.93–2.50**, always below the perfect-mirror value 3, so *both* NEC
+combinations are negative everywhere and **the in-plane NEC deficit exists
+only because iridium is not a perfect conductor** (it vanishes identically in
+the PEC limit, where ρ + p_∥ = 0). **Headline at 0.7 nm.** Flat Ir pair:
+ρ = **−3.96786e7 J/m³**, p_z = **−8.12904e7 Pa** (tension along the normal),
+p_∥ = **+2.08059e7 Pa** (in-plane compression), p_z/ρ = **2.0487**,
+p_∥/ρ = **−0.5244**, ρ+p_∥ = −1.88727e7, **NEC min = ρ+p_z = −1.20969e8**
+(normal axis, every row). N8 RECORD cell: ρ_cell = **−1.4559003265700039e7
+J/m³ = −u\***, dev **0.00e+00** against the frozen floor (orders
+12.635629653588119, dev 0.0); gap-attributed ρ = −2.53802e7, p_z = −4.89522e7,
+p_∥ = +1.17860e7, **η = 1.9288**, NEC min −7.43324e7. The s/(s+t) = 0.5738
+factor between gap-attributed and per-cell ρ is a stated convention, not a
+disagreement. **Bands.** Numerical: 5e−6 for the pair (the *direct* Lifshitz
+pressure integral inherits the energy's convergence — this is the concrete
+sense in which pressure is the better-converged route; the FD cross-check
+agrees to 5.1e−5), 7e−4…5e−3 for the stack (finite-difference step dominated),
+worst 1.5e−2 on ρ+p_∥ at 5 nm because that combination is a difference against
+η = 3. Material: the audit-grade Ir ε spines move ρ by **×0.94–1.24** (they
+reproduce N8's own ir_band to three decimals) but move **η by ≤1.6 %** ⇒
+**shape statements are model-robust, magnitude statements carry the ±0.1411
+band.** **THREE NEW RESULTS OF RECORD.** (1) *Tunneling reshapes, it does not
+only shave*: the N3b junction transmission is τ = 7e−52 / 1.6e−13 / 7.2e−6 /
+2.5e−4 at 5 / 2.5 / 1 / 0.7 nm — numerically irrelevant above 1 nm — and at
+0.7 nm it drops η by **19 % (2.387 → 1.929)** by flattening d|E|/ds. (2)
+*Scored against the frozen closed-form traceless ceiling* (cos θ(η) =
+(1+3η)/(√12·√(3/2−η+3/2 η²)), max at η\* = 5/3): **an ideal PEC mirror is the
+WORST-shaped Casimir source (96.23 % of ceiling) and the tunneling-softened N8
+record cell is the best (99.67 %)** — closing the gap improves magnitude *and*
+shape simultaneously, there is **no trade-off on this axis**, and this is the
+mechanism behind the frozen "tunneling HELPS the cosine (+0.011534)" finding.
+Remaining headroom 0.33 % of a cosine: the frozen "shape axis is saturated"
+verdict stands, now with a mechanism. (3) *Exact QI-yardstick calibration*:
+|ρ_QI(s/c)|/|ρ_PEC| = 3ħc/(32π²s⁴) ÷ π²ħc/(720s⁴) = **2160/(32π⁴) = 67.5/π⁴ =
+0.69296**, a **pure number** — ħ, c and s all cancel — so the *ideal* Casimir
+vacuum sits **1.4431× above** the naive crossing-time Ford–Roman ceiling at
+every separation. That is a property of the yardstick, not a violation (the
+τ⁻⁴ bound is an inertial-worldline Minkowski-vacuum statement; the applicable
+rigorous bound for a static Casimir configuration is the spatial/difference
+QEI, Fewster & Eveson PRD 58, 084010 (1998)). It also explains STATE's own
+"cτ = 2.13 nm" anchor, reproduced to 5.5e−4. **F3 GATE: VERIFY-REQUIRED raised
+on all 12 rows (negative NEC minimum) and DISCHARGED three ways** — the PEC
+analytic limit is reproduced to 1.1e−5 (η → 3.00002, w_∥ → −1.00001,
+ρ+p_∥ → 0, ρ+p_z → 4ρ: Brown & Maclay 1969, textbook, not a discovery); the
+frozen N8 floor is reproduced bit-for-bit; and every row is QI-compliant on
+its own light-crossing time by **×5.8 to ×49** in density, against a yardstick
+whose ideal-mirror saturation point is now known exactly. **DISPATCH CORRECTED
+TWICE** (verify-brief practice): the brief's PEC limit "p_z = −3ρ, p_∥ = ρ" is
+the *inverted* pressure convention — read literally with ρ < 0 it asserts an
+in-plane NEC violation the PEC vacuum does not have (it saturates NEC
+transversally); and "N8 = Ir/0.7/vac/0.52" is the 0.7 nm row only — t\* is
+re-optimised at every gap, and the full-precision t\* table (local and
+corrected) is now pinned against the committed N8 artifact. Script
+`scripts/t1_q76_stress_tensor.py` (**40 gates**, `--check` 12 s, `--all`
+119 s); tests `foundry/tests/test_q76_stress_tensor.py` (**27 pins**; repo
+fast suite 160 passed); artifact `data/artifacts/q76/t1_stress_tensor_q76.json`;
+report `data/research/agent_reports/theorist/2026-08-30-q76-stress-tensor.md`;
+diary `2026-08-30-q76-stress-tensor`. Nothing superseded: Q-18/P1's 0.7 nm
+rows are *reproduced* (dev 0.0), the 32.3-order magnitude gap and the √3/2
+shape ceiling are untouched, 12.6356 / ±0.1411 / 15.24 unchanged. F1–F4 clean.
+Direct input to **Q-77** (demand-triple vs Ford–Roman crossing audit).
+
 **Q-75 BIAXIAL-STRAIN LEVER IS CLOSED BY A BOUND (2026-08-29, CPU-only, no
 Docker, Opus theorist) — GATE DOES NOT FIRE, HYPOTHESIS FALSIFIED.** The
 supremum over the whole *physical* strain-reachable set is **+0.0362 orders**
