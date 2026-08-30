@@ -3493,4 +3493,34 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
   ONE number (η = −dln|E|/dln s), not three; and 67.5/π⁴ is the fixed
   reference point for every QI-margin quote from here on.
 
-Last updated: 2026-08-30 by Physicist (Q-76 full stress tensor — F3 raised & discharged)
+## 2026-08-30 — Q-78 3D interdigitated topology vs envelope corollary DONE (Physicist, CPU-only)
+- **Falsifier CONFIRMED, refined: the envelope corollary's premise is
+  escapable; its number is not. P8 stays closed on this route.**
+- Only Step 5 (domain inclusion) of the G-CA proof uses a separating plane;
+  Steps 1–4 are topology-blind. Two new lemmas make the ceiling plane-free:
+  **Lemma V (Voronoi inflation)** — valid ceiling for ANY topology,
+  degenerates exactly to half-spaces when a plane exists; **Lemma B (empty
+  ball)** — a local separating plane always exists at every closest-approach
+  point ⇒ topology-blind stereology cap Σ ≤ 1/(s+t). **Proposition T**: E is
+  a functional of ε and pair distances only; link type is not an argument,
+  so topology can never be a lever — only a metric claim can.
+- 8 rigorously plane-unseparable, meshable designs (Hopf chain-mail,
+  threaded tori, Borromean, weave, gyroid, checkerboard, Kelvin foam,
+  pin/waffle): **nothing beat +0.1 orders; nothing beat +0.0.** Provable
+  three-way exact tie at 0.0000 (planar = pin/waffle = gyroid — the area
+  coefficient cancels identically for any constant-thickness bicontinuous
+  partition); Kelvin foam worst at −1.22 orders. Q-34's ×1.31 interlocking
+  edge evaporates under an isotropic 5 nm rule.
+- **REUSABLE**: genus–packing trade-off (rank ≤3 ⇒ linking-derived facing
+  area non-extensive; bulk interlocking needs genus/volume ~2e24 m⁻³, 24
+  orders over budget) and Kelvin adjacency obstruction (bcc contact graph
+  not bipartite ⇒ 6/14 faces wasted). Any future "clever 3D topology" pitch
+  dies against Lemma B + Σ ≤ 1/(s+t) without new SCUFF runs.
+- Anchors reproduced: |E_flat,env(5 nm)| = 2.702178e-4 J/m², ×1.3036 vs Au;
+  ρ_env = 0.0779 ⇒ 1.11 orders PEC headroom, all material, none topological.
+  12.6356 / 15.2407 untouched; F1–F4 clean (F3 fired twice on arithmetic,
+  both traced & recorded in report §5). Report
+  `data/research/agent_reports/theorist/2026-08-30-q78-3d-topology.md`
+  (commit a12e6fb). Direct input to **Q-79** next-lever memo.
+
+Last updated: 2026-08-30 by Fable (Q-78 3D topology — falsifier confirmed, P8 route closed)

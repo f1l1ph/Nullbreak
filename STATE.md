@@ -7,6 +7,47 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-78 3D INTERDIGITATED TOPOLOGY vs ENVELOPE COROLLARY (2026-08-30, CPU-only,
+no Docker, Opus physicist) — FALSIFIER CONFIRMED, WITH A REFINEMENT: THE
+COROLLARY'S PREMISE IS ESCAPABLE; ITS NUMBER IS NOT. P8 STAYS CLOSED ON THIS
+ROUTE.** Only **Step 5 (domain inclusion)** of the five-step G-CA proof uses a
+separating plane — Steps 1–4 (passivity, Kenneth–Klich T-operator monotonicity,
+spec M = spec N, Weyl monotonicity) are pointwise-in-χ and topology-blind. The
+plane does three separable jobs (solvability of the half-space problem,
+maximality/tightness via Emig 2003 Eq. 41, normalizability of |E/A|), and only
+the right-hand side breaks without it. Two new lemmas replace it: **Lemma V
+(Voronoi inflation)** — for any disjoint bodies with closest approach σ, the
+Voronoi-inflated domains Ω_A, Ω_B contain them at separation ≥ σ, giving a
+valid ceiling for ANY topology that degenerates exactly to Step 5's half-spaces
+when a plane exists; **Lemma B (empty ball)** — an open ball of diameter σ sits
+at every closest-approach point, so a LOCAL separating plane always exists,
+powering the topology-blind stereology cap **Σ_pair ≤ 1/(s+t)**. **Proposition
+T:** E is a functional of ε(x,iξ) and pair distances only — link type is a
+property of the configuration, not an argument of the functional, so topology
+can never be a lever. Eight rigorously plane-unseparable, SCUFF-meshable
+designs (Hopf chain-mail Lk=1, threaded solid tori, Borromean μ̄₁₂₃=1, ribbon
+weave, gyroid bicontinuous, checkerboard cubes, Kelvin 2-colour foam,
+pin/waffle lattice) at s = t = 5 nm: **nothing beat +0.1 orders; nothing beat
++0.0.** Best is a PROVABLE three-way exact tie at 0.0000 (planar = pin/waffle
+= gyroid): any constant-thickness bicontinuous partition satisfies L/c = s+t,
+so Σ = 1/(s+t) with the surface-area coefficient cancelling identically. Worst
+is Kelvin foam at −1.22 orders. Q-34's ×1.31 interlocking edge evaporates under
+an isotropic 5 nm rule — it came from "films thinner than fingers", not
+topology. Two structural results: **genus–packing trade-off** (rank ≤ 3 per
+body makes linking-derived facing area non-extensive, O(ℓ²/V) → 0; bulk
+interlocking needs genus/volume ~ 2e24 m⁻³, 24 orders over budget) and the
+**Kelvin adjacency obstruction** (bcc contact graph has 3-cycles, not
+bipartite ⇒ 6 of 14 faces wasted on same-body pairs). Anchors reproduced:
+|E_flat,env(5 nm)| = 2.702178e-4 J/m², ×1.3036 vs Au (matches corollary-review
+F3); ρ_env = 0.0779 ⇒ 1.11 orders of PEC headroom, ALL material, NONE
+topological; Ir record reproduced to 0.4 %. 12.6356 / 15.2407 untouched; F1–F4
+clean (F3 fired twice on arithmetic slips, both traced and recorded in report
+§5, not hidden). Report
+`data/research/agent_reports/theorist/2026-08-30-q78-3d-topology.md`
+(commit a12e6fb); §8 repro block regenerates every table row. Direct input to
+**Q-79** (next-lever memo): the 3D-topology escape hatch is now closed with
+proofs, so Q-79 must look to material ε or a genuinely new mechanism.
+
 **Q-77 T2 DEMAND TRIPLE vs FORD–ROMAN CROSSING AUDIT (2026-08-30, CPU-only,
 no Docker, Opus physicist) — 13 T2 CONFIGURATIONS NOW CARRY (ρ_req, Δ, τ);
 THE POSITIVE-ENERGY-SOLITON BRANCH GETS ITS FIRST DEMAND NUMBER OF RECORD AND
