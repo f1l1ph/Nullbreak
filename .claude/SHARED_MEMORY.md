@@ -638,6 +638,19 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-30 — Q-85 VC four-question T1 short form DELIVERED (Physicist, CPU-only)
+- `data/vc/deliverables/2026-09-03-t1-qa-short-form.md`, commit 38975a9, due
+  09-03, delivered 08-30. One page, synthesis only, answers VC brief
+  2026-08-30T19:55Z. **Q1 NO** (T1 does not close by 09-30). **Q2** wall
+  verdict 09-12 → M-03 09-15 (backstop 09-16) → M-04 09-30. **Q3** already NO
+  for all 13 on-disk T2 families (Q-77, 32.0–34.3 orders above floor); last
+  input S1-B/S1-D 09-12. **Q4** go/no-go = M-04 2026-09-30, owner Filip,
+  hard stop 2026-10-07; wall-holds branch kills M-05's premise → Filip picks
+  (i) funded measurement toward M-06 / (ii) T2 standing programme, zero cash /
+  (iii) publish ceiling, wind down search.
+- Numbers of record untouched. F1–F4 clean. MIKE: relay the file verbatim —
+  it is already the one-pager the VC asked for; do not summarise it further.
+
 ## 2026-08-30 — Q-81 lanthanide/actinide palette screen DONE (Physicist, CPU-only)
 - **VERDICT NEGATIVE — axis CLOSED by a bound.** All 8 lanthanide metals with
   machine-readable primary optical data (Ce, Pr, Eu, Ho, Er, Tm, Yb, Lu — all
