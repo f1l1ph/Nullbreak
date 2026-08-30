@@ -152,6 +152,17 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   subject, no push without asking.
 
 ## Lessons Learned
+- **Queue briefs can arrive with fabricated citations — verify against
+  STATE.md before dispatching an agent.** 2026-08-30: two dispatches refused
+  in one day. Q-79 was gated on a run (Q-32) that hadn't happened; Q-80
+  anchored on a nonexistent paper ("C.J. Feibelman, PRB 3, 220 (1971)" —
+  the d-parameter formalism is P.J. Feibelman 1982, and the frozen P2/Q-56
+  verdict is that NO d-parameters exist for any 5d metal) and re-requested
+  work already DONE (Q-24/Q-39/Q-56). Whatever drafts queue tasks upstream
+  invents references and characteristic frequencies (ξ_c ≈ 140 eV vs the
+  frozen 7.58 eV median); Q-81 carries the same 140 eV premise and needs
+  its falsifier restated before dispatch. Rulings live in the queue entries
+  and STATE.md; reports in agent_reports/theorist/.
 - **`pytest foundry/tests/` LAUNCHES A SCUFF-EM DOCKER CONTAINER.**
   `test_r1_scuff.py::test_scuff_vs_analytic_parallel_plates` is
   `@pytest.mark.slow` but is NOT deselected by default, and
