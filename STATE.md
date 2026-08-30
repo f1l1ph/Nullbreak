@@ -7,6 +7,35 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-81 LANTHANIDE/ACTINIDE PALETTE SCREEN (2026-08-30, CPU-only, no Docker,
+Fable physicist) — VERDICT NEGATIVE, AXIS CLOSED BY A BOUND.** Dispatched with
+the falsifier RESTATED against the frozen band weighting (the brief's
+"ξ_c ≈ 140 eV" premise was the Q-80-class fabrication; the gate that was
+actually graded: full Lifshitz |E_flat(s)|/u(s) vs the Ir record, band
+1–35 eV / median 7.58 eV). Eight lanthanide metals screened — Ce, Pr, Eu, Ho,
+Er, Tm, Yb, Lu, every one with machine-readable primary optical data, all
+in-situ unoxidized-film UHV measurements (Madrid GOLD group, 2003–2011), which
+kills the oxide systematic by construction. **Central: best candidate Tm =
+0.583× Ir at 5 nm (2.406e-4 vs 4.129e-4 J/m²), 0.555× the worst-tunneling Ir
+record at the 0.7 nm floor; field spans 0.33–0.58×. Kill-bound envelope
+(entire f-sum residual as a 1 eV delta-oscillator) still loses everywhere:
+max 0.970× (Pr); rigorous worst-on-worst corner 0.887× (Yb).** Band-median
+ε(i·7.58 eV) = 0.27–0.49× Ir for all eight — the low-ω_p/weak-4f-dipole prior
+is now measured, not assumed. La/Gd: no machine-readable data anywhere (Palik
+has ZERO lanthanide metals, catalog-enumerated); closed by row-bracketing
+(measured set spans Z = 58–71 incl. both electronic extremes). U dropped with
+documented reason (unoxidized-U data only 26–124 eV EUV, nothing in the
+load-bearing band). Floor comparability by BOUND, not invented SRM params:
+local 0.7 nm values are one-sided upper bounds vs Ir's already-charged record.
+Caveats: screen-grade single-spine constructions, IR free-carrier tails
+bracketed not measured — cannot change the sign (envelope covers them).
+27/27 gates PASS (`scripts/t1_lanthanide_screen.py --check`, ~2 s; Ir anchors
+reproduced on the same quadrature); f-sum closures 0.91–0.99; fast suite
+green. **12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean.** Report:
+`data/research/agent_reports/theorist/2026-08-30-q81-lanthanide-palette.md`;
+artifact `data/artifacts/q81/`; ε(iξ) tables `data/materials/{tm,yb,pr,ce,lu}`;
+commit caf52ac.
+
 **Q-80 P2a FEIBELMAN-FOR-IR REDUX (2026-08-30) — DISPATCH REFUSED
 (verify-briefs), TASK CLOSED WITHOUT EXECUTION.** The dispatched brief anchors
 on a citation that does not exist ("C.J. Feibelman, Phys. Rev. B 3, 220
