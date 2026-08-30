@@ -129,6 +129,28 @@ P2 Ir d-parameter, P2 sub-nm floor; `2026-09-12` graphene–Ir hypothesis.
 `2026-08-29` Q-70 oxide/nitride passivation on Ir (gate FIRES, family
 closed by Ir-coat ceiling; Ir–N: no material, no data).
 
+- `2026-08-30-q77-demand-crossing-audit.md` — **Q-77** (P1 Test 2, extended):
+  the T2 demand triple (ρ_req, Δ, τ) for **13 configurations** against the
+  Ford–Roman crossing ceiling |ρ_QI| = A/τ⁴ and the N8 supply floor. Nine
+  T00-currency rows sit **70.38–75.80 orders above their own ceiling** and
+  **32.00–34.32 above the certified floor**; the three new rows
+  (warp_shell_aniso λ=2, poly Γ=1.7 @Ns=41, tov const @Ns=41) land inside the
+  frozen band, so P1 Test 2 was not a family-selection artifact (G2 reproduces
+  all six frozen rows to 7.93e-9 orders). **First demand number for the
+  positive-energy-soliton branch, and it is not zero**: S1-A's least-violating
+  configuration wants |NEC| = 1.4312e40 J/m³ over Δ = 6.945 m for
+  τ = 2.317e-7 s = **32.07 orders above the NEC-currency Casimir supply**.
+  **Currency rule established**: `nec_min` may not be scored against a
+  Ford–Roman ceiling (FR bounds a timelike-worldline sample; no non-trivial
+  null-contracted QEI exists in 4-D — Fewster & Roman 2003), enforced by gate
+  G5d; nothing is converted, |T₀₀|/|NEC| spans ×42 on the D3 sweep alone.
+  **New physics**: ρ ≈ (c⁴/8πG)(v²/4)/Δ² is mass-independent, so the 700 kg/m³
+  ship figure and a metre-scale wall are mutually inconsistent — pinning
+  700 kg/m³ at v = 0.1 forces Δ = 1.383e10 m (0.092 AU) and a **91.9-order**
+  QI gap, 21 orders worse. On-disk families demand 19.4–21.7 orders more than
+  700 kg/m³ ⇒ the honest T2 gap is 32–34 (portal band), not 15 (ship band).
+  18 gates PASS; 12.6356 / 15.2407 / u\* untouched; F1–F4 clean.
+
 - `2026-08-30-q76-stress-tensor.md` — **Q-76** (P1 Test 1, extended): full
   Casimir stress tensor ρ, p_∥, p_z at s = 5 / 2.5 / 1 / 0.7 nm for the flat
   Ir pair and the N8 stack (local and RECORD paths), with propagated

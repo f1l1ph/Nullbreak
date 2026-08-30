@@ -7,6 +7,54 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-77 T2 DEMAND TRIPLE vs FORD–ROMAN CROSSING AUDIT (2026-08-30, CPU-only,
+no Docker, Opus physicist) — 13 T2 CONFIGURATIONS NOW CARRY (ρ_req, Δ, τ);
+THE POSITIVE-ENERGY-SOLITON BRANCH GETS ITS FIRST DEMAND NUMBER OF RECORD AND
+IT IS NOT ZERO.** Nine rows in **T00 currency** sit **70.38–75.80 orders above
+their own Ford–Roman ceiling** and **32.00–34.32 orders above the certified N8
+floor**; the three NEW rows (warp_shell_aniso λ=2 · 2.0609e40 J/m³ · Δ=5.0 m ·
+τ=1.668e-7 s · 74.63 · **33.15**; warp_shell_poly Γ=1.7 @Ns=41 · 1.7246e41 ·
+75.56 · **34.07**; warp_shell_tov const @Ns=41 · 2.1696e41 · 75.65 · **34.17**)
+land INSIDE the frozen P1-Test-2 band, so that verdict was **not a
+family-selection artifact** (gate G2 reproduces all six frozen rows to
+**7.93e-9 orders**). **THE POSITIVE-ENERGY BRANCH:** P1 Test 2 §0.4 recorded
+"no such family on disk", true for a ρ_req = 0 soliton but it left the branch's
+actual measured demand — S1-A's bounded residual floor — off the ledger. It is
+now on: **|NEC|_req = 1.4312e40 J/m³ across Δ = 6.945 m for τ = 2.317e-7 s =
+32.07 orders above the NEC-currency Casimir supply** (Q-76 flat Ir pair
+|ρ+p_z| = 1.20968998697e8; N8 record cell 6.35112e7), lever response **0.316
+orders** over the whole Γ ladder; warp_shell_tov twin 4.1912e40 · Δ=5.988 ·
+32.54. **NEW STRUCTURAL RULE — nec_min MUST NOT be scored against a Ford–Roman
+ceiling:** FR bounds a *timelike*-worldline sample, nec_min is the *null*
+contraction, and **there is no non-trivial null-contracted QEI in 4-D**
+(Fewster & Roman, PRD 67, 044003 (2003)). Gate G5d enforces the firewall
+structurally; nothing is converted, because |T00|/|NEC| spans ×42 on the D3
+sweep alone (G9). Natário (7.3917e41 · Δ=4.001 · 33.79) and modified_time
+(5.0444e41 · Δ=4.416 · 33.62) enter in NEC currency only. **NEW PHYSICS: the
+700 kg/m³ ship figure and a metre-scale wall are mutually inconsistent inside
+Alcubierre-class GR.** ρ ≈ (c⁴/8πG)(v²/4)/Δ² is **mass-independent**, so demand
+cannot be lowered by shrinking the payload; pinning ρ_req = 700 kg/m³ at v=0.1
+forces **Δ = 1.383e10 m ≈ 0.092 AU**, τ = 461 s and a **91.9-order** QI gap —
+**21 orders WORSE**, because the QI punishes duration as τ⁴. Every on-disk
+family demands **19.4–21.7 orders MORE than 700 kg/m³** (champion 2.2105e40
+J/m³ = 2.46e23 kg/m³), which is why the honest T2 demand/supply gap is **32–34
+orders (portal band), not 15 (ship band)** — thin walls forbidden by ~70
+orders, thick walls by ~92, and 700 kg/m³ lives only at the thick end. τ
+convention: **τ₀ = Δ/(vc)** (qi-analysis §2.1); the brief's Δ/(γvc) moves every
+ratio by **−0.0087 orders** (γ=1.005), and with unit lapse the Eulerian
+observer's proper time *is* coordinate time, so no γ belongs there at v=0.1.
+Sensitivity: τ span {τ₀/3,τ₀,3τ₀} = ±1.91 orders; the grid Δ-proxy
+(driver.py:124) is resolved only for gen_alcubierre (1.40 m ⇒ −1.90 orders,
+still 71.5) and **sub-dx/unresolved** for lentz_smoothed and warp_shell_tov;
+Ns=21→41 raises demand +0.40/+0.25 orders (drift is demand-increasing).
+**Not covered, no number invented:** S1-B `vdb_pocket` has **never run** (no
+ρ_req/τ on disk; S1-B campaign 08-28→09-05). Script
+`scripts/t2_demand_audit.py --check` = **18 gates PASS ~2 s**; artifact
+`data/artifacts/q77/t2_demand_audit.json`; report
+`data/research/agent_reports/theorist/2026-08-30-q77-demand-crossing-audit.md`.
+12.6356 / 15.2407 / u\* untouched. F1–F4 clean (G5a–G5c assert every family is
+ABOVE its ceiling and its floor — a family below either would be an F3 bug).
+
 **Q-76 FULL CASIMIR STRESS TENSOR AT FOUR GAPS (2026-08-30, CPU-only, no
 Docker, Opus physicist) — SUPPLY-SIDE EOS COMPLETE; F3 FLAG RAISED AND
 DISCHARGED.** ρ, p_∥ and p_z are now on the record for all **12

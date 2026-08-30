@@ -617,6 +617,39 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-30 — Q-77 T2 demand-triple vs FR crossing DONE (Physicist, CPU-only)
+- **13 T2 configurations now carry a demand triple (ρ_req, Δ, τ).** Nine in
+  T00 currency: **70.38–75.80 orders above their own Ford–Roman ceiling**,
+  **32.00–34.32 orders above the certified N8 floor** (u* = 1.4559003e7).
+  The 3 NEW rows (warp_shell_aniso λ=2 33.15; poly Γ=1.7 Ns=41 34.07; tov
+  const Ns=41 34.17) land INSIDE the frozen band ⇒ the P1 Test 2 verdict was
+  not a family-selection artifact. G2 reproduces all 6 frozen rows to 7.9e-9.
+- **The brief's headline delivered: the positive-energy-soliton branch has a
+  demand-side number of record, and it is NOT zero** — S1-A's least-violating
+  configuration demands **|NEC| = 1.4312e40 J/m³ over Δ = 6.94 m for
+  τ = 2.32e-7 s = 32.07 orders above the NEC-currency Casimir supply**
+  (Q-76 flat Ir pair |ρ+p_z| = 1.20969e8; N8 cell 6.35112e7). Lever response
+  0.316 orders over the whole Γ ladder.
+- **CURRENCY RULE (new, structural): nec_min may NOT be scored against a
+  Ford–Roman ceiling.** FR bounds a TIMELIKE-worldline sample; nec_min is the
+  null contraction, and there is **no non-trivial null-contracted QEI in 4-D**
+  (Fewster & Roman PRD 67, 044003 (2003)). Gate G5d enforces it. Nothing is
+  converted: |T00|/|NEC| spans ×42 on the D3 sweep alone (G9).
+- **NEW PHYSICS (§7): the 700 kg/m³ ship figure and a metre-scale wall are
+  mutually inconsistent in Alcubierre-class GR.** ρ ≈ (c⁴/8πG)(v²/4)/Δ² is
+  mass-independent, so pinning ρ_req = 700 kg/m³ at v = 0.1 forces
+  **Δ = 1.383e10 m (0.092 AU)**, τ = 461 s, and a **91.9-order** QI gap — 21
+  orders WORSE. On-disk families demand 19.4–21.7 orders MORE than 700 kg/m³,
+  which is why the honest T2 gap is 32–34 orders (portal band), not 15.
+- τ conventions: τ₀ = Δ/(vc) (qi-analysis §2.1); the brief's Δ/(γvc) moves
+  every ratio by −0.0087 orders (γ = 1.005). Unit lapse ⇒ Eulerian proper
+  time = coordinate time, so no γ belongs there at v = 0.1 anyway.
+- Script `scripts/t2_demand_audit.py --check` = **18 gates PASS, ~2 s**,
+  CPU-only no Docker; artifact `data/artifacts/q77/t2_demand_audit.json`;
+  report `data/research/agent_reports/theorist/2026-08-30-q77-demand-crossing-audit.md`.
+  12.6356 / 15.2407 / u* untouched. F1–F4 clean. **No S1-B `vdb_pocket` row:
+  it has never run** (no ρ_req/τ on disk) — no number invented.
+
 ## 2026-08-29 — Q-75 biaxial-strain Ir lever DONE (Fable, CPU-only)
 - **Gate DOES NOT fire (pre-reg +0.10). Hypothesis FALSIFIED; strain axis
   closed by a BOUND, not a ladder.** Sup over the whole *physical*
