@@ -1,0 +1,1105 @@
+{
+ "run": {
+  "run_id": "p3-arxiv-20260830T213108Z-scan002c",
+  "source": "arxiv",
+  "timestamp": "2026-08-30T21:31:08Z",
+  "config_version": "1.0",
+  "valid": true,
+  "invalid_controls": [],
+  "protocol": "docs/p3-literature-watch-protocol.md (Q-73); rubric+report of record: docs/lit-watch-protocol.md (Q-25, FROZEN)",
+  "rate_window": null,
+  "newest_n": 12,
+  "spacing_s": 8.0,
+  "blocked": false
+ },
+ "rows": [
+  {
+   "id": "C-CTRL-1",
+   "area": "c_qei",
+   "label": "energy conditions (broad)",
+   "control": true,
+   "source": "arxiv",
+   "query": "all:\"energy conditions\"",
+   "count": 3514,
+   "newest": [
+    {
+     "id": "2608.26413v1",
+     "title": "Born Geometry, Metaparticles, and an Effective Geometric Realization of the Modular Black-Hole Remnant: A Phase-Space Resolution of the Schwarzschild Singularity",
+     "date": "2026-08-26"
+    },
+    {
+     "id": "2608.25342v1",
+     "title": "Geometric refinements of Liouville-type theorems for the stationary Navier--Stokes equations in $\\mathbb{R}^3$",
+     "date": "2026-08-26"
+    },
+    {
+     "id": "2608.25131v1",
+     "title": "Evaluation of the Exradin A30 Parallel Plate Ion Chamber as a Reference Dosimeter in Ultra-High Dose Rate (UHDR) Electron Beams",
+     "date": "2026-08-25"
+    },
+    {
+     "id": "2608.24843v1",
+     "title": "Classification of Maximally Charged Black Holes",
+     "date": "2026-08-25"
+    },
+    {
+     "id": "2608.24108v1",
+     "title": "Traversable wormholes in $f(T,\u03c4)$ gravity: a complete classification of the non-exotic sector",
+     "date": "2026-08-25"
+    },
+    {
+     "id": "2608.23528v1",
+     "title": "From arithmetic spectra to a quantum-corrected black hole geometry",
+     "date": "2026-08-24"
+    },
+    {
+     "id": "2608.23091v1",
+     "title": "Gravitationally-decoupled hairy black holes: probing geometric, optical, and quasinormal mode signatures",
+     "date": "2026-08-24"
+    },
+    {
+     "id": "2608.23620v1",
+     "title": "An exact dyonic black hole at the integrable locus of quadratic nonlinear electrodynamics",
+     "date": "2026-08-22"
+    },
+    {
+     "id": "2608.20081v1",
+     "title": "Analyzing Quasi-normal modes spectrum in asymptotically de Sitter black bounces and their optical appearance",
+     "date": "2026-08-20"
+    },
+    {
+     "id": "2608.19963v1",
+     "title": "Dynamics of Charged Radiating Collapse with Shear and Anisotropy",
+     "date": "2026-08-20"
+    },
+    {
+     "id": "2608.18436v1",
+     "title": "Bounds on the Lyapunov Exponent of Circular Null Orbits in $n$-Dimensional Black-Hole Spacetimes",
+     "date": "2026-08-19"
+    },
+    {
+     "id": "2608.18313v1",
+     "title": "Curvature-induced phantom behavior and cosmological bounces without violating the Dominant Energy Condition",
+     "date": "2026-08-18"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:14Z"
+  },
+  {
+   "id": "C-CTRL-2",
+   "area": "c_qei",
+   "label": "negative energy density (broad)",
+   "control": true,
+   "source": "arxiv",
+   "query": "all:\"negative energy density\"",
+   "count": 262,
+   "newest": [
+    {
+     "id": "2608.11817v1",
+     "title": "Quantum Inequalities from the Second Law",
+     "date": "2026-08-12"
+    },
+    {
+     "id": "2607.26050v2",
+     "title": "$\u039b$XCDM: a running vacuum strategy for crossing the phantom divide",
+     "date": "2026-07-28"
+    },
+    {
+     "id": "2607.16370v1",
+     "title": "No late-time role for adiabatic torsion: a no-go result for Hubble-cutoff holographic dark energy in Einstein--Cartan cosmology",
+     "date": "2026-07-17"
+    },
+    {
+     "id": "2607.09808v1",
+     "title": "ACT stands for Awkward Cosmology Theories",
+     "date": "2026-07-09"
+    },
+    {
+     "id": "2607.03938v1",
+     "title": "On the structure of black hole interior in a model of scalar quasi-particles within the GR framework",
+     "date": "2026-07-04"
+    },
+    {
+     "id": "2606.02611v1",
+     "title": "Spacetime triple wormhole",
+     "date": "2026-05-25"
+    },
+    {
+     "id": "2603.16395v2",
+     "title": "Violation of cosmic censorship in Einstein-Maxwell-Scalar models with fractional coupling",
+     "date": "2026-03-17"
+    },
+    {
+     "id": "2603.13210v1",
+     "title": "Challenging the Weak Cosmic Censorship with Phantom Fields",
+     "date": "2026-03-13"
+    },
+    {
+     "id": "2602.24019v2",
+     "title": "Freezing lakes as analogue models of $\u039b$CDM cosmology and beyond",
+     "date": "2026-02-27"
+    },
+    {
+     "id": "2602.12210v1",
+     "title": "Stress stability criterion of $U(1)$ gauged non-topological solitons in the 3+1 dimensional O(3) sigma-model",
+     "date": "2026-02-12"
+    },
+    {
+     "id": "2602.08974v2",
+     "title": "Bounce, Turnaround, and the Anisotropy Problem in Cyclic Cosmology on a Brane with a Timelike Extra Dimension",
+     "date": "2026-02-09"
+    },
+    {
+     "id": "2512.22361v1",
+     "title": "Traversable ghost wormholes",
+     "date": "2025-12-26"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:22Z"
+  },
+  {
+   "id": "C-1",
+   "area": "c_qei",
+   "label": "quantum energy inequality (singular)",
+   "control": false,
+   "source": "arxiv",
+   "query": "all:\"quantum energy inequality\"",
+   "count": 50,
+   "newest": [
+    {
+     "id": "2604.04173v4",
+     "title": "Spatial Localization of Relativistic Quantum Systems: The Commutativity Requirement and the Locality Principle. Part II: A Model from Local QFT",
+     "date": "2026-04-05"
+    },
+    {
+     "id": "2512.03380v1",
+     "title": "Constraints on Reversing the Thermodynamic Arrow of Time from Black Hole Thermodynamics, Wormholes, and Time-Symmetric Quantum Mechanics",
+     "date": "2025-12-03"
+    },
+    {
+     "id": "2511.18932v1",
+     "title": "Quantum $L^p$ inequalities in thermal states",
+     "date": "2025-11-24"
+    },
+    {
+     "id": "2504.19794v2",
+     "title": "Penrose inequality for integral energy conditions",
+     "date": "2025-04-28"
+    },
+    {
+     "id": "2503.24068v2",
+     "title": "A Quantum Energy Inequality for a Non-commutative QFT",
+     "date": "2025-03-31"
+    },
+    {
+     "id": "2405.05963v2",
+     "title": "Wormhole restrictions from quantum energy inequalities",
+     "date": "2024-05-09"
+    },
+    {
+     "id": "2312.14960v2",
+     "title": "Numerical results on Quantum Energy Inequalities in Integrable Models at the Two-Particle level",
+     "date": "2023-12-13"
+    },
+    {
+     "id": "2308.15218v3",
+     "title": "Stress tensor bounds on quantum fields",
+     "date": "2023-08-29"
+    },
+    {
+     "id": "2303.06788v1",
+     "title": "A generalization of the Hawking black hole area theorem",
+     "date": "2023-03-13"
+    },
+    {
+     "id": "2302.00063v2",
+     "title": "Quantum energy inequalities in integrable models with several particle species and bound states",
+     "date": "2023-01-25"
+    },
+    {
+     "id": "2301.01698v2",
+     "title": "Quantum Energy Inequalities along stationary worldlines",
+     "date": "2023-01-04"
+    },
+    {
+     "id": "2212.07377v2",
+     "title": "A quantum energy inequality in the Sine--Gordon model",
+     "date": "2022-12-14"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:31Z"
+  },
+  {
+   "id": "C-2",
+   "area": "c_qei",
+   "label": "quantum energy inequalities (plural)",
+   "control": false,
+   "source": "arxiv",
+   "query": "all:\"quantum energy inequalities\"",
+   "count": 50,
+   "newest": [
+    {
+     "id": "2604.04173v4",
+     "title": "Spatial Localization of Relativistic Quantum Systems: The Commutativity Requirement and the Locality Principle. Part II: A Model from Local QFT",
+     "date": "2026-04-05"
+    },
+    {
+     "id": "2512.03380v1",
+     "title": "Constraints on Reversing the Thermodynamic Arrow of Time from Black Hole Thermodynamics, Wormholes, and Time-Symmetric Quantum Mechanics",
+     "date": "2025-12-03"
+    },
+    {
+     "id": "2511.18932v1",
+     "title": "Quantum $L^p$ inequalities in thermal states",
+     "date": "2025-11-24"
+    },
+    {
+     "id": "2504.19794v2",
+     "title": "Penrose inequality for integral energy conditions",
+     "date": "2025-04-28"
+    },
+    {
+     "id": "2503.24068v2",
+     "title": "A Quantum Energy Inequality for a Non-commutative QFT",
+     "date": "2025-03-31"
+    },
+    {
+     "id": "2405.05963v2",
+     "title": "Wormhole restrictions from quantum energy inequalities",
+     "date": "2024-05-09"
+    },
+    {
+     "id": "2312.14960v2",
+     "title": "Numerical results on Quantum Energy Inequalities in Integrable Models at the Two-Particle level",
+     "date": "2023-12-13"
+    },
+    {
+     "id": "2308.15218v3",
+     "title": "Stress tensor bounds on quantum fields",
+     "date": "2023-08-29"
+    },
+    {
+     "id": "2303.06788v1",
+     "title": "A generalization of the Hawking black hole area theorem",
+     "date": "2023-03-13"
+    },
+    {
+     "id": "2302.00063v2",
+     "title": "Quantum energy inequalities in integrable models with several particle species and bound states",
+     "date": "2023-01-25"
+    },
+    {
+     "id": "2301.01698v2",
+     "title": "Quantum Energy Inequalities along stationary worldlines",
+     "date": "2023-01-04"
+    },
+    {
+     "id": "2212.07377v2",
+     "title": "A quantum energy inequality in the Sine--Gordon model",
+     "date": "2022-12-14"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:39Z"
+  },
+  {
+   "id": "C-3",
+   "area": "c_qei",
+   "label": "quantum null energy condition",
+   "control": false,
+   "source": "arxiv",
+   "query": "abs:\"quantum null energy condition\"",
+   "count": 56,
+   "newest": [
+    {
+     "id": "2607.07799v1",
+     "title": "No off-diagonal quantum focusing for R\u00e9nyi divergences",
+     "date": "2026-07-08"
+    },
+    {
+     "id": "2605.15272v2",
+     "title": "A general proof of integer R\u00e9nyi QNEC",
+     "date": "2026-05-14"
+    },
+    {
+     "id": "2601.18860v1",
+     "title": "Towards a Proof of the Improved Quantum Null Energy Condition",
+     "date": "2026-01-26"
+    },
+    {
+     "id": "2510.26247v2",
+     "title": "Curious QNEIs from QNEC: New Bounds on Null Energy in Quantum Field Theory",
+     "date": "2025-10-30"
+    },
+    {
+     "id": "2510.13961v3",
+     "title": "Tests of restricted Quantum Focusing and a new CFT bound",
+     "date": "2025-10-15"
+    },
+    {
+     "id": "2505.20191v1",
+     "title": "The modular Hamiltonian in asymptotically flat spacetime conformal to Minkowski",
+     "date": "2025-05-26"
+    },
+    {
+     "id": "2503.21385v1",
+     "title": "Modular Time Evolution and the QNEC",
+     "date": "2025-03-27"
+    },
+    {
+     "id": "2503.17448v2",
+     "title": "Quantum null energy condition in quenched 2d CFTs",
+     "date": "2025-03-21"
+    },
+    {
+     "id": "2503.04651v2",
+     "title": "A New Proof of the QNEC",
+     "date": "2025-03-06"
+    },
+    {
+     "id": "2412.13256v2",
+     "title": "Generalized Clausius inequalities and entanglement production in holographic two-dimensional CFTs",
+     "date": "2024-12-17"
+    },
+    {
+     "id": "2410.18192v3",
+     "title": "Discrete Max-Focusing",
+     "date": "2024-10-23"
+    },
+    {
+     "id": "2404.16946v1",
+     "title": "Bounds on $T\\bar {T}$ deformation from entanglement",
+     "date": "2024-04-25"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:48Z"
+  },
+  {
+   "id": "C-4",
+   "area": "c_qei",
+   "label": "quantum interest (Ford-Roman follow-on)",
+   "control": false,
+   "source": "arxiv",
+   "query": "abs:\"quantum interest\"",
+   "count": 14,
+   "newest": [
+    {
+     "id": "2005.09182v8",
+     "title": "Restoring Classical Energy Conditions At Microscopic Level",
+     "date": "2020-05-18"
+    },
+    {
+     "id": "1701.03805v2",
+     "title": "Engineering negative stress-energy densities with quantum energy teleportation",
+     "date": "2017-01-13"
+    },
+    {
+     "id": "1606.02420v2",
+     "title": "A Holographic Description of Negative Energy States",
+     "date": "2016-06-08"
+    },
+    {
+     "id": "1007.3258v3",
+     "title": "A counter-example to the quantum interest conjecture",
+     "date": "2010-07-04"
+    },
+    {
+     "id": "1006.1637v4",
+     "title": "An example of a violation of the spatial quantum inequality with a comment on the quantum interest conjecture",
+     "date": "2010-05-29"
+    },
+    {
+     "id": "1001.1180v1",
+     "title": "The quantum interest conjecture in (3+1)-dimensional Minkowski space",
+     "date": "2010-01-07"
+    },
+    {
+     "id": "0808.1931v2",
+     "title": "Quantum Interest in (3+1) dimensional Minkowski space",
+     "date": "2008-08-14"
+    },
+    {
+     "id": "0612064v1",
+     "title": "Averaged Energy Inequalities for Non-Minimally Coupled Classical Scalar Fields",
+     "date": "2006-12-11"
+    },
+    {
+     "id": "0606009v2",
+     "title": "Averaged Energy Inequalities for the Non-Minimally Coupled Classical Scalar Field",
+     "date": "2006-06-02"
+    },
+    {
+     "id": "0206066v2",
+     "title": "Quantum interest in two dimensions",
+     "date": "2002-06-21"
+    },
+    {
+     "id": "0001009v1",
+     "title": "Quantum Inequalities in Curved Two Dimensional Spacetimes",
+     "date": "2000-01-05"
+    },
+    {
+     "id": "9908073v2",
+     "title": "Quantum inequalities and `quantum interest' as eigenvalue problems",
+     "date": "1999-08-30"
+    }
+   ],
+   "fetched": "2026-08-30T21:29:56Z"
+  },
+  {
+   "id": "C-5",
+   "area": "c_qei",
+   "label": "averaged null energy condition",
+   "control": false,
+   "source": "arxiv",
+   "query": "abs:\"averaged null energy condition\"",
+   "count": 114,
+   "newest": [
+    {
+     "id": "2607.28738v1",
+     "title": "Obstructions to Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-07-30"
+    },
+    {
+     "id": "2605.25417v2",
+     "title": "On the boundary cost of source-consistent warp shells",
+     "date": "2026-05-25"
+    },
+    {
+     "id": "2605.18965v1",
+     "title": "Affine ANEC selects the closed FRW branch for geodesically complete cosmology",
+     "date": "2026-05-18"
+    },
+    {
+     "id": "2602.18023v4",
+     "title": "Observer-robust energy condition verification for warp drive spacetimes",
+     "date": "2026-02-20"
+    },
+    {
+     "id": "2512.22928v3",
+     "title": "Area Monotonicity of Wormhole Throats and a Geometric Bound on Information Transfer",
+     "date": "2025-12-28"
+    },
+    {
+     "id": "2512.14389v1",
+     "title": "Holography and the Swampland: Constraints on Quantum Gravity from Holographic Principles",
+     "date": "2025-12-16"
+    },
+    {
+     "id": "2511.09815v2",
+     "title": "Traversable wormhole with double trace deformations via gravitational shear and sound channels",
+     "date": "2025-11-12"
+    },
+    {
+     "id": "2510.13971v2",
+     "title": "Open case for a closed universe",
+     "date": "2025-10-15"
+    },
+    {
+     "id": "2509.18273v3",
+     "title": "Cyclic Kruskal Universe: a quantum-corrected Schwarzschild black hole in unitary unimodular gravity",
+     "date": "2025-09-22"
+    },
+    {
+     "id": "2508.17139v1",
+     "title": "Thermal Correlators and Black Holes: From Infinity to Singularity",
+     "date": "2025-08-23"
+    },
+    {
+     "id": "2507.09327v1",
+     "title": "Possible Formation of Traversable Wormholes and Their Thermodynamic Analysis in $\\mathcal{F}(Q,\\mathcal{L}_{m},\\mathcal{T})$ Gravity",
+     "date": "2025-07-12"
+    },
+    {
+     "id": "2505.09720v3",
+     "title": "Violation of energy conditions and the gravitational radius of the proton",
+     "date": "2025-05-14"
+    }
+   ],
+   "fetched": "2026-08-30T21:30:05Z"
+  },
+  {
+   "id": "C-6",
+   "area": "c_qei",
+   "label": "Fewster-line QEI work",
+   "control": false,
+   "source": "arxiv",
+   "query": "all:Fewster AND all:inequality",
+   "count": 45,
+   "newest": [
+    {
+     "id": "2503.24068v2",
+     "title": "A Quantum Energy Inequality for a Non-commutative QFT",
+     "date": "2025-03-31"
+    },
+    {
+     "id": "2301.01698v2",
+     "title": "Quantum Energy Inequalities along stationary worldlines",
+     "date": "2023-01-04"
+    },
+    {
+     "id": "2212.07377v2",
+     "title": "A quantum energy inequality in the Sine--Gordon model",
+     "date": "2022-12-14"
+    },
+    {
+     "id": "2108.12668v1",
+     "title": "A semiclassical singularity theorem",
+     "date": "2021-08-28"
+    },
+    {
+     "id": "1907.13604v1",
+     "title": "A new derivation of singularity theorems with weakened energy hypotheses",
+     "date": "2019-07-31"
+    },
+    {
+     "id": "1904.00419v1",
+     "title": "Classical and quantum strong energy inequalities and the Hawking singularity theorem",
+     "date": "2019-03-31"
+    },
+    {
+     "id": "1809.05047v2",
+     "title": "Quantum strong energy inequalities",
+     "date": "2018-09-13"
+    },
+    {
+     "id": "1709.01760v2",
+     "title": "Quantum Energy Inequalities in Pre-Metric Electrodynamics",
+     "date": "2017-09-06"
+    },
+    {
+     "id": "1601.06936v2",
+     "title": "The split property for quantum field theories in flat and curved spacetimes",
+     "date": "2016-01-26"
+    },
+    {
+     "id": "1507.06299v1",
+     "title": "Averaged null energy condition and quantum inequalities in curved spacetime",
+     "date": "2015-07-22"
+    },
+    {
+     "id": "1404.6541v1",
+     "title": "Quantum inequality for a scalar field with a background potential",
+     "date": "2014-04-25"
+    },
+    {
+     "id": "1304.7682v2",
+     "title": "Quantum Energy Inequality for the Massive Ising Model",
+     "date": "2013-04-29"
+    }
+   ],
+   "fetched": "2026-08-30T21:30:13Z"
+  },
+  {
+   "id": "C-7",
+   "area": "c_qei",
+   "label": "Ford-Roman named bound",
+   "control": false,
+   "source": "arxiv",
+   "query": "all:\"Ford-Roman\"",
+   "count": 8,
+   "newest": [
+    {
+     "id": "2608.11817v1",
+     "title": "Quantum Inequalities from the Second Law",
+     "date": "2026-08-12"
+    },
+    {
+     "id": "2602.18023v4",
+     "title": "Observer-robust energy condition verification for warp drive spacetimes",
+     "date": "2026-02-20"
+    },
+    {
+     "id": "1305.1993v3",
+     "title": "Classical and quantum flux energy conditions for quantum vacuum states",
+     "date": "2013-05-09"
+    },
+    {
+     "id": "0407032v1",
+     "title": "Semiclassical and Quantum Field Theoretic Bounds for Traversable Lorentzian Stringy Wormholes",
+     "date": "2004-07-08"
+    },
+    {
+     "id": "0401048v1",
+     "title": "Can a wormhole supported by only small amounts of exotic matter really be traversable?",
+     "date": "2004-01-12"
+    },
+    {
+     "id": "0401023v2",
+     "title": "Static and dynamic traversable wormhole geometries satisfying the Ford-Roman constraints",
+     "date": "2004-01-07"
+    },
+    {
+     "id": "9806049v1",
+     "title": "Averaged Energy Conditions in 4D Evaporating Black Hole Backgrounds",
+     "date": "1998-06-09"
+    },
+    {
+     "id": "9706006v2",
+     "title": "Quantum inequalities in two dimensional Minkowski spacetime",
+     "date": "1997-06-02"
+    }
+   ],
+   "fetched": "2026-08-30T21:30:52Z"
+  },
+  {
+   "id": "C-8",
+   "area": "c_qei",
+   "label": "sampling function x negative energy (the tau-scaling machinery)",
+   "control": false,
+   "source": "arxiv",
+   "query": "abs:\"sampling function\" AND abs:\"negative energy\"",
+   "count": 3,
+   "newest": [
+    {
+     "id": "1806.01269v2",
+     "title": "Testing a Quantum Inequality with a Meta-analysis of Data from Squeezed Light",
+     "date": "2018-06-03"
+    },
+    {
+     "id": "9812032v2",
+     "title": "Bounds on negative energy densities in static space-times",
+     "date": "1998-12-10"
+    },
+    {
+     "id": "9711030v1",
+     "title": "Quantum Inequalities and Singular Energy Densities",
+     "date": "1997-11-10"
+    }
+   ],
+   "fetched": "2026-08-30T21:31:00Z"
+  }
+ ],
+ "diff": {
+  "baseline_run": "p3-arxiv-20260829T221001Z-cal",
+  "baseline_timestamp": "2026-08-29T22:10:01Z",
+  "baseline_valid": true,
+  "queries": [
+   {
+    "id": "C-CTRL-1",
+    "area": "c_qei",
+    "control": true,
+    "count": 3514,
+    "baseline_count": 3514,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2608.23528v1",
+      "title": "From arithmetic spectra to a quantum-corrected black hole geometry",
+      "date": "2026-08-24"
+     },
+     {
+      "id": "2608.23091v1",
+      "title": "Gravitationally-decoupled hairy black holes: probing geometric, optical, and quasinormal mode signatures",
+      "date": "2026-08-24"
+     },
+     {
+      "id": "2608.23620v1",
+      "title": "An exact dyonic black hole at the integrable locus of quadratic nonlinear electrodynamics",
+      "date": "2026-08-22"
+     },
+     {
+      "id": "2608.20081v1",
+      "title": "Analyzing Quasi-normal modes spectrum in asymptotically de Sitter black bounces and their optical appearance",
+      "date": "2026-08-20"
+     },
+     {
+      "id": "2608.19963v1",
+      "title": "Dynamics of Charged Radiating Collapse with Shear and Anisotropy",
+      "date": "2026-08-20"
+     },
+     {
+      "id": "2608.18436v1",
+      "title": "Bounds on the Lyapunov Exponent of Circular Null Orbits in $n$-Dimensional Black-Hole Spacetimes",
+      "date": "2026-08-19"
+     },
+     {
+      "id": "2608.18313v1",
+      "title": "Curvature-induced phantom behavior and cosmological bounces without violating the Dominant Energy Condition",
+      "date": "2026-08-18"
+     }
+    ]
+   },
+   {
+    "id": "C-CTRL-2",
+    "area": "c_qei",
+    "control": true,
+    "count": 262,
+    "baseline_count": 262,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2606.02611v1",
+      "title": "Spacetime triple wormhole",
+      "date": "2026-05-25"
+     },
+     {
+      "id": "2603.16395v2",
+      "title": "Violation of cosmic censorship in Einstein-Maxwell-Scalar models with fractional coupling",
+      "date": "2026-03-17"
+     },
+     {
+      "id": "2603.13210v1",
+      "title": "Challenging the Weak Cosmic Censorship with Phantom Fields",
+      "date": "2026-03-13"
+     },
+     {
+      "id": "2602.24019v2",
+      "title": "Freezing lakes as analogue models of $\u039b$CDM cosmology and beyond",
+      "date": "2026-02-27"
+     },
+     {
+      "id": "2602.12210v1",
+      "title": "Stress stability criterion of $U(1)$ gauged non-topological solitons in the 3+1 dimensional O(3) sigma-model",
+      "date": "2026-02-12"
+     },
+     {
+      "id": "2602.08974v2",
+      "title": "Bounce, Turnaround, and the Anisotropy Problem in Cyclic Cosmology on a Brane with a Timelike Extra Dimension",
+      "date": "2026-02-09"
+     },
+     {
+      "id": "2512.22361v1",
+      "title": "Traversable ghost wormholes",
+      "date": "2025-12-26"
+     }
+    ]
+   },
+   {
+    "id": "C-1",
+    "area": "c_qei",
+    "control": false,
+    "count": 50,
+    "baseline_count": 50,
+    "count_delta": 0,
+    "expected_hi": 4,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2405.05963v2",
+      "title": "Wormhole restrictions from quantum energy inequalities",
+      "date": "2024-05-09"
+     },
+     {
+      "id": "2312.14960v2",
+      "title": "Numerical results on Quantum Energy Inequalities in Integrable Models at the Two-Particle level",
+      "date": "2023-12-13"
+     },
+     {
+      "id": "2308.15218v3",
+      "title": "Stress tensor bounds on quantum fields",
+      "date": "2023-08-29"
+     },
+     {
+      "id": "2303.06788v1",
+      "title": "A generalization of the Hawking black hole area theorem",
+      "date": "2023-03-13"
+     },
+     {
+      "id": "2302.00063v2",
+      "title": "Quantum energy inequalities in integrable models with several particle species and bound states",
+      "date": "2023-01-25"
+     },
+     {
+      "id": "2301.01698v2",
+      "title": "Quantum Energy Inequalities along stationary worldlines",
+      "date": "2023-01-04"
+     },
+     {
+      "id": "2212.07377v2",
+      "title": "A quantum energy inequality in the Sine--Gordon model",
+      "date": "2022-12-14"
+     }
+    ]
+   },
+   {
+    "id": "C-2",
+    "area": "c_qei",
+    "control": false,
+    "count": 50,
+    "baseline_count": 50,
+    "count_delta": 0,
+    "expected_hi": 4,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2405.05963v2",
+      "title": "Wormhole restrictions from quantum energy inequalities",
+      "date": "2024-05-09"
+     },
+     {
+      "id": "2312.14960v2",
+      "title": "Numerical results on Quantum Energy Inequalities in Integrable Models at the Two-Particle level",
+      "date": "2023-12-13"
+     },
+     {
+      "id": "2308.15218v3",
+      "title": "Stress tensor bounds on quantum fields",
+      "date": "2023-08-29"
+     },
+     {
+      "id": "2303.06788v1",
+      "title": "A generalization of the Hawking black hole area theorem",
+      "date": "2023-03-13"
+     },
+     {
+      "id": "2302.00063v2",
+      "title": "Quantum energy inequalities in integrable models with several particle species and bound states",
+      "date": "2023-01-25"
+     },
+     {
+      "id": "2301.01698v2",
+      "title": "Quantum Energy Inequalities along stationary worldlines",
+      "date": "2023-01-04"
+     },
+     {
+      "id": "2212.07377v2",
+      "title": "A quantum energy inequality in the Sine--Gordon model",
+      "date": "2022-12-14"
+     }
+    ]
+   },
+   {
+    "id": "C-3",
+    "area": "c_qei",
+    "control": false,
+    "count": 56,
+    "baseline_count": 56,
+    "count_delta": 0,
+    "expected_hi": 4,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2505.20191v1",
+      "title": "The modular Hamiltonian in asymptotically flat spacetime conformal to Minkowski",
+      "date": "2025-05-26"
+     },
+     {
+      "id": "2503.21385v1",
+      "title": "Modular Time Evolution and the QNEC",
+      "date": "2025-03-27"
+     },
+     {
+      "id": "2503.17448v2",
+      "title": "Quantum null energy condition in quenched 2d CFTs",
+      "date": "2025-03-21"
+     },
+     {
+      "id": "2503.04651v2",
+      "title": "A New Proof of the QNEC",
+      "date": "2025-03-06"
+     },
+     {
+      "id": "2412.13256v2",
+      "title": "Generalized Clausius inequalities and entanglement production in holographic two-dimensional CFTs",
+      "date": "2024-12-17"
+     },
+     {
+      "id": "2410.18192v3",
+      "title": "Discrete Max-Focusing",
+      "date": "2024-10-23"
+     },
+     {
+      "id": "2404.16946v1",
+      "title": "Bounds on $T\\bar {T}$ deformation from entanglement",
+      "date": "2024-04-25"
+     }
+    ]
+   },
+   {
+    "id": "C-4",
+    "area": "c_qei",
+    "control": false,
+    "count": 14,
+    "baseline_count": 14,
+    "count_delta": 0,
+    "expected_hi": 2,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "1001.1180v1",
+      "title": "The quantum interest conjecture in (3+1)-dimensional Minkowski space",
+      "date": "2010-01-07"
+     },
+     {
+      "id": "0808.1931v2",
+      "title": "Quantum Interest in (3+1) dimensional Minkowski space",
+      "date": "2008-08-14"
+     },
+     {
+      "id": "0612064v1",
+      "title": "Averaged Energy Inequalities for Non-Minimally Coupled Classical Scalar Fields",
+      "date": "2006-12-11"
+     },
+     {
+      "id": "0606009v2",
+      "title": "Averaged Energy Inequalities for the Non-Minimally Coupled Classical Scalar Field",
+      "date": "2006-06-02"
+     },
+     {
+      "id": "0206066v2",
+      "title": "Quantum interest in two dimensions",
+      "date": "2002-06-21"
+     },
+     {
+      "id": "0001009v1",
+      "title": "Quantum Inequalities in Curved Two Dimensional Spacetimes",
+      "date": "2000-01-05"
+     },
+     {
+      "id": "9908073v2",
+      "title": "Quantum inequalities and `quantum interest' as eigenvalue problems",
+      "date": "1999-08-30"
+     }
+    ]
+   },
+   {
+    "id": "C-5",
+    "area": "c_qei",
+    "control": false,
+    "count": 114,
+    "baseline_count": 114,
+    "count_delta": 0,
+    "expected_hi": 5,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "2512.14389v1",
+      "title": "Holography and the Swampland: Constraints on Quantum Gravity from Holographic Principles",
+      "date": "2025-12-16"
+     },
+     {
+      "id": "2511.09815v2",
+      "title": "Traversable wormhole with double trace deformations via gravitational shear and sound channels",
+      "date": "2025-11-12"
+     },
+     {
+      "id": "2510.13971v2",
+      "title": "Open case for a closed universe",
+      "date": "2025-10-15"
+     },
+     {
+      "id": "2509.18273v3",
+      "title": "Cyclic Kruskal Universe: a quantum-corrected Schwarzschild black hole in unitary unimodular gravity",
+      "date": "2025-09-22"
+     },
+     {
+      "id": "2508.17139v1",
+      "title": "Thermal Correlators and Black Holes: From Infinity to Singularity",
+      "date": "2025-08-23"
+     },
+     {
+      "id": "2507.09327v1",
+      "title": "Possible Formation of Traversable Wormholes and Their Thermodynamic Analysis in $\\mathcal{F}(Q,\\mathcal{L}_{m},\\mathcal{T})$ Gravity",
+      "date": "2025-07-12"
+     },
+     {
+      "id": "2505.09720v3",
+      "title": "Violation of energy conditions and the gravitational radius of the proton",
+      "date": "2025-05-14"
+     }
+    ]
+   },
+   {
+    "id": "C-6",
+    "area": "c_qei",
+    "control": false,
+    "count": 45,
+    "baseline_count": 45,
+    "count_delta": 0,
+    "expected_hi": 2,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "1904.00419v1",
+      "title": "Classical and quantum strong energy inequalities and the Hawking singularity theorem",
+      "date": "2019-03-31"
+     },
+     {
+      "id": "1809.05047v2",
+      "title": "Quantum strong energy inequalities",
+      "date": "2018-09-13"
+     },
+     {
+      "id": "1709.01760v2",
+      "title": "Quantum Energy Inequalities in Pre-Metric Electrodynamics",
+      "date": "2017-09-06"
+     },
+     {
+      "id": "1601.06936v2",
+      "title": "The split property for quantum field theories in flat and curved spacetimes",
+      "date": "2016-01-26"
+     },
+     {
+      "id": "1507.06299v1",
+      "title": "Averaged null energy condition and quantum inequalities in curved spacetime",
+      "date": "2015-07-22"
+     },
+     {
+      "id": "1404.6541v1",
+      "title": "Quantum inequality for a scalar field with a background potential",
+      "date": "2014-04-25"
+     },
+     {
+      "id": "1304.7682v2",
+      "title": "Quantum Energy Inequality for the Massive Ising Model",
+      "date": "2013-04-29"
+     }
+    ]
+   },
+   {
+    "id": "C-7",
+    "area": "c_qei",
+    "control": false,
+    "count": 8,
+    "baseline_count": 8,
+    "count_delta": 0,
+    "expected_hi": 3,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": [
+     {
+      "id": "0401023v2",
+      "title": "Static and dynamic traversable wormhole geometries satisfying the Ford-Roman constraints",
+      "date": "2004-01-07"
+     },
+     {
+      "id": "9806049v1",
+      "title": "Averaged Energy Conditions in 4D Evaporating Black Hole Backgrounds",
+      "date": "1998-06-09"
+     },
+     {
+      "id": "9706006v2",
+      "title": "Quantum inequalities in two dimensional Minkowski spacetime",
+      "date": "1997-06-02"
+     }
+    ]
+   },
+   {
+    "id": "C-8",
+    "area": "c_qei",
+    "control": false,
+    "count": 3,
+    "baseline_count": 3,
+    "count_delta": 0,
+    "expected_hi": 2,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   }
+  ],
+  "n_new": 59,
+  "n_over_band": 0
+ }
+}

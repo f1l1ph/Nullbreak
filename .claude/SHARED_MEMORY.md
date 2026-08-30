@@ -3703,3 +3703,8 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
   physically indistinguishable from bulk Ir at that gap.
 
 Last updated: 2026-08-30 by Physicist (Q-82 hyperbolic axis — FALSIFIED, closed by bound)
+
+## 2026-08-30 — Q-87 P3 QEI watch (scan 002 area c): FALSIFIER DOES NOT FIRE, dynamic path stays CLOSED
+- 32 papers annotated, 0 REOPENS-LEVER, 2 MEASUREMENT-INPUT (demand side), all 7 pre-loaded (c) items CLOSED. Both scripted lanes VALID; OpenAlex still 429.
+- Near-miss of record: Fewster & Thompson 2023 (arXiv:2301.01698) stationary-worldline QEI — bound plateaus at 11ħa⁴/(480π²c⁷); needs a = 6.0e25 m/s² to matter. CLOSED-with-a-note. Was invisible at `--newest 5`; recommend `--newest 12` for C-1/C-2.
+- Report: data/research/agent_reports/theorist/2026-09-10-p3-qei-watch.md. Frozen numbers untouched.

@@ -1,0 +1,518 @@
+{
+ "run": {
+  "run_id": "p3-scholar-20260830T214003Z-scan002c",
+  "source": "scholar",
+  "timestamp": "2026-08-30T21:40:03Z",
+  "config_version": "1.0",
+  "valid": true,
+  "invalid_controls": [],
+  "protocol": "docs/p3-literature-watch-protocol.md (Q-73); rubric+report of record: docs/lit-watch-protocol.md (Q-25, FROZEN)",
+  "years": "2015-",
+  "newest_n": 5,
+  "blocked": false,
+  "role": "fallback lane for OpenAlex (Q-70 hour-scale 429s)"
+ },
+ "rows": [
+  {
+   "id": "C-CTRL-1",
+   "area": "c_qei",
+   "label": "energy conditions (broad)",
+   "control": true,
+   "source": "scholar",
+   "query": "\"energy conditions\"",
+   "count": 3795,
+   "newest": [
+    {
+     "id": "10.1007/s12036-026-10181-0",
+     "title": "Composite anisotropic star model with a color-flavor-locked core",
+     "date": "2026-08-27",
+     "oa_url": ""
+    },
+    {
+     "id": "10.1088/1402-4896/ae9a0d",
+     "title": "Exploring Finslerian wormholes through observables in squared-trace f(R,T) gravity",
+     "date": "2026-08-25",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/1402-4896/ae9a0d/pdf"
+    },
+    {
+     "id": "arXiv:2608.25131",
+     "title": "Evaluation of the Exradin A30 Parallel Plate Ion Chamber as a Reference Dosimeter in Ultra-High Dose Rate (UHDR) Electron Beams",
+     "date": "2026-08-25",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2608.24108",
+     "title": "Traversable wormholes in $f(T,\\tau)$ gravity: a complete classification of the non-exotic sector",
+     "date": "2026-08-25",
+     "oa_url": ""
+    },
+    {
+     "id": "10.1142/s021773232650238x",
+     "title": "Is Li Time-Machine Metric Valid in f(R,\u2112m,\u03a6,g\u03bc\u03bd\u2207\u03bc\u03a6\u2207\u03bd\u03a6) Gravity?",
+     "date": "2026-08-21",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:29Z"
+  },
+  {
+   "id": "C-CTRL-2",
+   "area": "c_qei",
+   "label": "negative energy density (broad)",
+   "control": true,
+   "source": "scholar",
+   "query": "\"negative energy density\"",
+   "count": 187,
+   "newest": [
+    {
+     "id": "10.1142/s021988782650355x",
+     "title": "Relativistic anisotropic models for the existence of ghost stellar star in modified gravity",
+     "date": "2026-08-11",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2608.11817",
+     "title": "Quantum Inequalities From the Second Law",
+     "date": "2026-08-01",
+     "oa_url": "https://arxiv.org/pdf/2608.11817"
+    },
+    {
+     "id": "10.37547/social-fsshj-06-07-06",
+     "title": "Advanced Technological Frameworks in Vedic Literature: A Comparative Analysis against Quantum Mechanics and General Relativity",
+     "date": "2026-07-28",
+     "oa_url": "https://doi.org/10.37547/social-fsshj-06-07-06"
+    },
+    {
+     "id": "arXiv:2607.26050",
+     "title": "$\\Lambda$XCDM: a running vacuum strategy for crossing the phantom divide",
+     "date": "2026-07-28",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2607.16370",
+     "title": "No late-time role for adiabatic torsion: a no-go result for Hubble-cutoff holographic dark energy in Einstein--Cartan cosmology",
+     "date": "2026-07-17",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:33Z"
+  },
+  {
+   "id": "C-1",
+   "area": "c_qei",
+   "label": "quantum energy inequality (singular)",
+   "control": false,
+   "source": "scholar",
+   "query": "\"quantum energy inequality\"",
+   "count": 38,
+   "newest": [
+    {
+     "id": "10.1007/s00220-026-05678-2",
+     "title": "Quantum Lp\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\",
+     "date": "2026-08-01",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/s00220-026-05678-2.pdf"
+    },
+    {
+     "id": "arXiv:2604.04173",
+     "title": "Spatial localization of relativistic quantum systems: the commutativity requirement and the locality principle\u2014part II: a model from local QFT",
+     "date": "2026-04-05",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/s11005-026-02120-5.pdf"
+    },
+    {
+     "id": "arXiv:2512.03380",
+     "title": "Constraints on Reversing the Thermodynamic Arrow of Time from Black Hole Thermodynamics, Wormholes, and Time-Symmetric Quantum Mechanics",
+     "date": "2025-12-03",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2504.19794",
+     "title": "Penrose inequality for integral energy conditions",
+     "date": "2025-04-28",
+     "oa_url": "https://doi.org/10.1088/1361-6382/ae0405"
+    },
+    {
+     "id": "arXiv:2503.24068",
+     "title": "A quantum energy inequality for a non-commutative QFT",
+     "date": "2025-03-31",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/JHEP08(2025)190.pdf"
+    }
+   ],
+   "fetched": "2026-08-30T21:39:36Z"
+  },
+  {
+   "id": "C-2",
+   "area": "c_qei",
+   "label": "quantum energy inequalities (plural)",
+   "control": false,
+   "source": "scholar",
+   "query": "\"quantum energy inequalities\"",
+   "count": 38,
+   "newest": [
+    {
+     "id": "10.1007/s00220-026-05678-2",
+     "title": "Quantum Lp\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\",
+     "date": "2026-08-01",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/s00220-026-05678-2.pdf"
+    },
+    {
+     "id": "arXiv:2604.04173",
+     "title": "Spatial localization of relativistic quantum systems: the commutativity requirement and the locality principle\u2014part II: a model from local QFT",
+     "date": "2026-04-05",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/s11005-026-02120-5.pdf"
+    },
+    {
+     "id": "arXiv:2512.03380",
+     "title": "Constraints on Reversing the Thermodynamic Arrow of Time from Black Hole Thermodynamics, Wormholes, and Time-Symmetric Quantum Mechanics",
+     "date": "2025-12-03",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2504.19794",
+     "title": "Penrose inequality for integral energy conditions",
+     "date": "2025-04-28",
+     "oa_url": "https://doi.org/10.1088/1361-6382/ae0405"
+    },
+    {
+     "id": "arXiv:2503.24068",
+     "title": "A quantum energy inequality for a non-commutative QFT",
+     "date": "2025-03-31",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/JHEP08(2025)190.pdf"
+    }
+   ],
+   "fetched": "2026-08-30T21:39:39Z"
+  },
+  {
+   "id": "C-3",
+   "area": "c_qei",
+   "label": "quantum null energy condition",
+   "control": false,
+   "source": "scholar",
+   "query": "\"quantum null energy condition\"",
+   "count": 79,
+   "newest": [
+    {
+     "id": "10.22323/1.509.0268",
+     "title": "The quantum focusing conjecture and the improved quantum null energy condition",
+     "date": "2026-08-24",
+     "oa_url": "https://pos.sissa.it/509/268/pdf"
+    },
+    {
+     "id": "arXiv:2607.07799",
+     "title": "No off-diagonal quantum focusing for R\\'enyi divergences",
+     "date": "2026-07-08",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2605.15272",
+     "title": "A general proof of integer R\\'enyi QNEC",
+     "date": "2026-05-14",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2601.18860",
+     "title": "Towards a Proof of the Improved Quantum Null Energy Condition",
+     "date": "2026-01-26",
+     "oa_url": ""
+    },
+    {
+     "id": "10.1142/s021988782650088x",
+     "title": "Entanglement Entropy and Quantum Energy Conditions in Dilaton Black Holes with Geometric Deformation",
+     "date": "2025-11-20",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:43Z"
+  },
+  {
+   "id": "C-4",
+   "area": "c_qei",
+   "label": "quantum interest (Ford-Roman follow-on)",
+   "control": false,
+   "source": "scholar",
+   "query": "\"quantum interest conjecture\"",
+   "count": 9,
+   "newest": [
+    {
+     "id": "c8f5edd7f92b0bfe3b652084248852af89027d43",
+     "title": "Restoring classical energy conditions at quantized level",
+     "date": "2020-05-18",
+     "oa_url": ""
+    },
+    {
+     "id": "aa80a795e13b3fc733e30bcf5761aeac12158bc4",
+     "title": "Microscopic Description of the Multiverse",
+     "date": "2020-05-18",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2005.09182",
+     "title": "Restoring Classical Energy Conditions At Microscopic Level",
+     "date": "2020-05-18",
+     "oa_url": ""
+    },
+    {
+     "id": "507a2a05e0d11d470339a685226b1d7d480baed5",
+     "title": "Classical Energy Conditions and Quantum Gravity",
+     "date": "2020-05-18",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:1701.03805",
+     "title": "Engineering negative stress-energy densities with quantum energy teleportation",
+     "date": "2017-01-13",
+     "oa_url": "https://arxiv.org/pdf/1701.03805"
+    }
+   ],
+   "fetched": "2026-08-30T21:39:46Z"
+  },
+  {
+   "id": "C-5",
+   "area": "c_qei",
+   "label": "averaged null energy condition",
+   "control": false,
+   "source": "scholar",
+   "query": "\"averaged null energy condition\"",
+   "count": 101,
+   "newest": [
+    {
+     "id": "arXiv:2607.28738",
+     "title": "Obstructions to Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-07-30",
+     "oa_url": ""
+    },
+    {
+     "id": "10.1140/epjp/s13360-026-07904-1",
+     "title": "Effects of modified Chaplygin-Jacobi gas and modified Chaplygin-Abel gas on wormhole geometry in Rastall gravity framework",
+     "date": "2026-06-01",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2605.25417",
+     "title": "On the boundary cost of source-consistent warp shells",
+     "date": "2026-05-25",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2605.18965",
+     "title": "Affine ANEC selects the closed FRW branch for geodesically complete cosmology",
+     "date": "2026-05-18",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:2602.18023",
+     "title": "Observer-robust energy condition verification for warp drive spacetimes",
+     "date": "2026-02-20",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:50Z"
+  },
+  {
+   "id": "C-6",
+   "area": "c_qei",
+   "label": "Fewster-line QEI work",
+   "control": false,
+   "source": "scholar",
+   "query": "Fewster + inequality",
+   "count": 4,
+   "newest": [
+    {
+     "id": "arXiv:2503.24068",
+     "title": "A quantum energy inequality for a non-commutative QFT",
+     "date": "2025-03-31",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/JHEP08(2025)190.pdf"
+    },
+    {
+     "id": "arXiv:2212.07377",
+     "title": "A quantum energy inequality in the Sine--Gordon model",
+     "date": "2022-12-14",
+     "oa_url": ""
+    },
+    {
+     "id": "c6dad2817fbe4bfb49705d9b1e099098c745a05a",
+     "title": "Quantum inequalities in two dimensional curved spacetimes. (arXiv:gr-qc/0208066v4 UPDATED)",
+     "date": "2020-12-06",
+     "oa_url": ""
+    },
+    {
+     "id": "arXiv:1507.06299",
+     "title": "Averaged null energy condition and quantum inequalities in curved spacetime",
+     "date": "2015-07-22",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:53Z"
+  },
+  {
+   "id": "C-7",
+   "area": "c_qei",
+   "label": "Ford-Roman named bound",
+   "control": false,
+   "source": "scholar",
+   "query": "\"Ford-Roman\"",
+   "count": 2,
+   "newest": [
+    {
+     "id": "arXiv:2608.11817",
+     "title": "Quantum Inequalities From the Second Law",
+     "date": "2026-08-01",
+     "oa_url": "https://arxiv.org/pdf/2608.11817"
+    },
+    {
+     "id": "arXiv:2602.18023",
+     "title": "Observer-robust energy condition verification for warp drive spacetimes",
+     "date": "2026-02-20",
+     "oa_url": ""
+    }
+   ],
+   "fetched": "2026-08-30T21:39:57Z"
+  },
+  {
+   "id": "C-8",
+   "area": "c_qei",
+   "label": "sampling function x negative energy (the tau-scaling machinery)",
+   "control": false,
+   "source": "scholar",
+   "query": "\"sampling function\" + \"negative energy\"",
+   "count": 1,
+   "newest": [
+    {
+     "id": "arXiv:1806.01269",
+     "title": "Testing a Quantum Inequality with a Meta-analysis of Data for Squeezed Light",
+     "date": "2018-06-03",
+     "oa_url": "https://arxiv.org/pdf/1806.01269"
+    }
+   ],
+   "fetched": "2026-08-30T21:40:00Z"
+  }
+ ],
+ "diff": {
+  "baseline_run": "p3-scholar-20260829T220338Z-cal",
+  "baseline_timestamp": "2026-08-29T22:03:38Z",
+  "baseline_valid": true,
+  "queries": [
+   {
+    "id": "C-CTRL-1",
+    "area": "c_qei",
+    "control": true,
+    "count": 3795,
+    "baseline_count": 3795,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-CTRL-2",
+    "area": "c_qei",
+    "control": true,
+    "count": 187,
+    "baseline_count": 187,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-1",
+    "area": "c_qei",
+    "control": false,
+    "count": 38,
+    "baseline_count": 38,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-2",
+    "area": "c_qei",
+    "control": false,
+    "count": 38,
+    "baseline_count": 38,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-3",
+    "area": "c_qei",
+    "control": false,
+    "count": 79,
+    "baseline_count": 79,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-4",
+    "area": "c_qei",
+    "control": false,
+    "count": 9,
+    "baseline_count": 9,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-5",
+    "area": "c_qei",
+    "control": false,
+    "count": 101,
+    "baseline_count": 101,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-6",
+    "area": "c_qei",
+    "control": false,
+    "count": 4,
+    "baseline_count": 4,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-7",
+    "area": "c_qei",
+    "control": false,
+    "count": 2,
+    "baseline_count": 2,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   },
+   {
+    "id": "C-8",
+    "area": "c_qei",
+    "control": false,
+    "count": 1,
+    "baseline_count": 1,
+    "count_delta": 0,
+    "expected_hi": null,
+    "over_band": false,
+    "newest_window_truncated": false,
+    "new_ids": []
+   }
+  ],
+  "n_new": 0,
+  "n_over_band": 0
+ }
+}
