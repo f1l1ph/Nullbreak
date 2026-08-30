@@ -173,6 +173,13 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   duplicates Q-37, and its frozen title "no crossing by Sept 12" pre-registers
   the conclusion — refused; consolidated with Q-37 for the 09-06→09-12 window
   with an outcome-neutral working title. Ruling in the Q-84 queue entry.
+  FIFTH refusal same day: Q-86 (M-03 SCUFF run) dispatched with a command
+  (`--go`, no `--set`) that defaults to the v1 protocol that FAILED 08-25 and
+  that the Q-72 guard refuses; the graded protocol is `--set v4`; the window
+  gate is runner-enforced at 2026-09-06. Gate verified on CPU, dispatch
+  refused, packet in agent_reports/physicist/2026-08-30-q86-m03-gate-check.md.
+  **Standing rule for any M-03 dispatch: `--set v4`, never bare `--go`, never
+  `--force` (Filip's override).**
 - **`pytest foundry/tests/` LAUNCHES A SCUFF-EM DOCKER CONTAINER.**
   `test_r1_scuff.py::test_scuff_vs_analytic_parallel_plates` is
   `@pytest.mark.slow` but is NOT deselected by default, and
@@ -637,6 +644,12 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   term that would give relief is the operator LEP already constrains."
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
+
+## 2026-08-30 — Q-86 M-03 gate check: VERIFIED on CPU, dispatch GATED to 09-06 (no Opus)
+- v4 dry-run + preflight ALL OK, container free, no pids; runner refuses `--go` before 2026-09-06.
+- Brief command corrected (`--set v4`, log in data/artifacts/m03_scuff_v4/); v1 P1–P6 not re-graded.
+- Q-86 consolidated with Q-32. Flag: container idle, S1-B never started — Filip can open the window early.
+- Packet: data/research/agent_reports/physicist/2026-08-30-q86-m03-gate-check.md.
 
 ## 2026-08-30 — Q-85 VC four-question T1 short form DELIVERED (Physicist, CPU-only)
 - `data/vc/deliverables/2026-09-03-t1-qa-short-form.md`, commit 38975a9, due
