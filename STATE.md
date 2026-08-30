@@ -7,6 +7,21 @@ type: state-mirror
 
 # STATE — NULLBREAK
 
+**Q-80 P2a FEIBELMAN-FOR-IR REDUX (2026-08-30) — DISPATCH REFUSED
+(verify-briefs), TASK CLOSED WITHOUT EXECUTION.** The dispatched brief anchors
+on a citation that does not exist ("C.J. Feibelman, Phys. Rev. B 3, 220
+(1971)" — web-checked; the d-parameter formalism is P.J. Feibelman, Prog.
+Surf. Sci. 12, 287 (1982)), contradicts the frozen literature verdict (P2
+2026-08-25 + Q-56: NO Feibelman d-parameters exist for Ir or any 5d metal),
+re-requests computation already DONE and frozen (Q-24/Q-39/Q-56: material-
+informed bands sit INSIDE the ±0.1411 P2 band; δ_eq nearly cancels in sub-nm
+ratios), and rests on a "ξ_c ≈ 140 eV" premise that contradicts the frozen
+band weighting (1–35 eV carries 83.00 %, median ξ = 7.58 eV). Open remainder
+is unchanged: RIG-P2 (TD-DFT d⊥(iξ) for Ir, error-bar job, not a lever).
+Caution filed on Q-81, which repeats the 140 eV premise. Ruling report
+`data/research/agent_reports/theorist/2026-08-30-q80-feibelman.md`.
+**12.6356 / ±0.1411 / 15.24 untouched; no computation run; F1–F4 clean.**
+
 **Q-78 3D INTERDIGITATED TOPOLOGY vs ENVELOPE COROLLARY (2026-08-30, CPU-only,
 no Docker, Opus physicist) — FALSIFIER CONFIRMED, WITH A REFINEMENT: THE
 COROLLARY'S PREMISE IS ESCAPABLE; ITS NUMBER IS NOT. P8 STAYS CLOSED ON THIS

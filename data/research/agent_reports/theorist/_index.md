@@ -170,3 +170,4 @@ closed by Ir-coat ceiling; Ir–N: no material, no data).
   Script `scripts/t1_q76_stress_tensor.py` (40 gates); tests
   `foundry/tests/test_q76_stress_tensor.py` (27); artifact
   `data/artifacts/q76/t1_stress_tensor_q76.json`. Nothing superseded.
+- [2026-08-30 Q-80 Feibelman-for-Ir dispatch refused](2026-08-30-q80-feibelman.md) — ruling, not analysis: the Q-80 brief anchors on a nonexistent citation ("C.J. Feibelman, PRB 3, 220 (1971)"), contradicts the frozen no-5d-d-parameter verdict (P2/Q-56), re-requests DONE work (Q-24/Q-39/Q-56), and its ξ_c ≈ 140 eV premise contradicts the frozen 7.58 eV median band weight. Closed without execution; RIG-P2 remains the open remainder; Q-81 flagged for the same 140 eV premise
