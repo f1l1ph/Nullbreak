@@ -628,6 +628,33 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-30 — Q-81 lanthanide/actinide palette screen DONE (Physicist, CPU-only)
+- **VERDICT NEGATIVE — axis CLOSED by a bound.** All 8 lanthanide metals with
+  machine-readable primary optical data (Ce, Pr, Eu, Ho, Er, Tm, Yb, Lu — all
+  GOLD-group/Larruquert in-situ UHV unoxidized-film measurements) screened via
+  the Task-A KK pipeline + full Lifshitz vs the frozen Ir anchors. Best
+  candidate **Tm: 0.583× Ir at 5 nm, 0.555× the worst-tunneling record at the
+  0.7 nm floor**; field 0.33–0.58×. Kill-bound envelope (entire f-sum residual
+  granted at 1 eV) max **0.970× (Pr)**; rigorous worst-on-worst corner
+  (γ=1 eV tail self-consistent, K-shell excluded) max **0.887× (Yb)**. Band
+  median ε(i·7.58 eV) = 0.27–0.49× Ir — the 4f-weak-dipole prior confirmed.
+- The dispatch's restated falsifier (full-Lifshitz vs Ir at 5 nm AND 0.7 nm,
+  NOT the fabricated 140 eV premise) does not fire anywhere. Candidates lose
+  at 141 eV too (footnote row) — the wrong yardstick returns the same sign.
+- La/Gd: no machine-readable data anywhere (compilation Appl. Opt. 48, 3084
+  (2009) located but tables not open; **Palik has ZERO lanthanide/actinide
+  metals — verified by catalog enumeration**); closed by row-bracketing.
+  **U DROPPED, documented**: unoxidized-U optical data exists only in EUV
+  windows (26–124 eV, BYU in-situ), nothing in the load-bearing 1–35 eV band.
+- Floor numbers for candidates are LOCAL-only (no SRM params invented) but
+  one-sidedly comparable: corrections are strictly suppressive, so local
+  candidate ≤ corrected candidate bound vs Ir's already-charged 2.649e-2. 
+- Script scripts/t1_lanthanide_screen.py (--check 27 gates PASS, ~2 s);
+  artifact data/artifacts/q81/t1_lanthanide_screen.json; ε(iξ) tables
+  Tm/Yb/Pr/Ce/Lu + sources for all 8 in data/materials/. Report
+  2026-08-30-q81-lanthanide-palette.md. 12.6356/±0.1411/15.24/u* untouched.
+  F1–F4 clean. Fast suite 160 passed. MIKE: relay §6 of the report verbatim.
+
 ## 2026-08-30 — Q-77 T2 demand-triple vs FR crossing DONE (Physicist, CPU-only)
 - **13 T2 configurations now carry a demand triple (ρ_req, Δ, τ).** Nine in
   T00 currency: **70.38–75.80 orders above their own Ford–Roman ceiling**,
