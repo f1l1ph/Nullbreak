@@ -1,0 +1,229 @@
+[
+ {
+  "id": "2405.05963v2",
+  "published": "2024-05-09",
+  "updated": "2024-07-08",
+  "title": "Wormhole restrictions from quantum energy inequalities",
+  "authors": [
+   "Eleni-Alexandra Kontou"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "Wormhole solutions, bridges that connect different parts of spacetime, were proposed early in the history of General Relativity. Soon after, it was shown that all wormholes violate classical energy conditions, which are non-negativity constraints on contractions of the stress-energy tensor. Since these conditions are violated by quantum fields, it was believed that wormholes can be constructed in the context of semiclassical gravity. But negative energies in quantum field theory are not without restriction: quantum energy inequalities (QEIs) control renormalized negative energies averaged over a geodesic. Thus, QEIs provide restrictions on the construction of wormholes. This work is a review of the relevant literature, thus focusing on results where QEIs restrict traversable wormholes. Both 'short' and 'long' (without causality violations) wormhole solutions in the context of semiclassical gravity are examined. A new result is presented on constraints on the Maldacena, Milekhin, and Popov 'long' wormhole from the recently derived doubled smeared null energy condition."
+ },
+ {
+  "id": "2512.22361v1",
+  "published": "2025-12-26",
+  "updated": "2025-12-26",
+  "title": "Traversable ghost wormholes",
+  "authors": [
+   "Alberto Guilabert",
+   "Ernesto Fuenmayor",
+   "Pedro Bargue\u00f1o",
+   "Ernesto Contreras"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "Ghost stars are compact configurations characterized by an arbitrarily small total mass. Such objects require regions of negative energy density -a condition typically regarded as unphysical within the context of conventional stellar models. Nevertheless, negative energy densities arise naturally in traversable wormhole geometries, where the violation of the null energy condition is essential to sustain the flaring-out behavior at the throat. This connection suggests that ghost-like configurations may find a natural realization within wormhole physics. In this work, we investigate the existence of ghost configurations by analyzing their associated Hawking mass. Although in spherical symmetry the Misner and Hawking masses are known to coincide, we show that when the ghost condition is extended beyond spherical symmetry and applied to the Hawking mass, it faces topological obstructions that hinder its straightforward realization. As a concrete example, we demonstrate that a Casimir-like traversable wormhole can be naturally constructed within this framework. Finally, to illustrate the properties of the resulting geometry, we analyze its Penrose-Carter diagram."
+ },
+ {
+  "id": "2509.18273v3",
+  "published": "2025-09-22",
+  "updated": "2026-01-22",
+  "title": "Cyclic Kruskal Universe: a quantum-corrected Schwarzschild black hole in unitary unimodular gravity",
+  "authors": [
+   "Steffen Gielen",
+   "Sofie Ried"
+  ],
+  "cat": "gr-qc",
+  "journal": "Phys. Rev. D 113 (2026), 026030",
+  "abstract": "We analyse the physical properties of an analytical, nonsingular quantum-corrected black hole solution recently derived in a minisuperspace model for unimodular gravity under the assumption of unitarity in unimodular time. We show that the metric corrections compared to the classical Schwarzschild solutions only depend on a single new parameter, corresponding to a minimal radius where a black hole-white hole transition occurs. While these corrections substantially alter the structure of the spacetime near this minimal radius, they fall off rapidly towards infinity, and we show in various examples how physical properties of the exterior spacetime are very close to those of the Schwarzschild solution. We derive the maximal analytic extension of the initial solution, which corresponds to an infinite sequence of Kruskal spacetimes connected via black-to-white hole transitions, and compare with some other proposals for non-singular black hole metrics. The metric violates the achronal averaged null energy condition, which indicates that we are capturing physics beyond the semiclassical approximation. Finally, we include some thoughts on how to go beyond the simple eternal black hole-white hole model presented here."
+ },
+ {
+  "id": "2606.02611v1",
+  "published": "2026-05-25",
+  "updated": "2026-05-25",
+  "title": "Spacetime triple wormhole",
+  "authors": [
+   "Vincent Herr",
+   "Aim\u00e9 Fournier",
+   "Andrew J. S Hamilton"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "We describe a multi-neck spacetime wormhole with a simple metric tensor and a simple injective map without coordinate patching. An intra-universe, non-thin-shell, non-spherically-symmetric 3-neck spacetime wormhole is geometrically constructed by spherically inverting a 3-torus. We place the resulting Dupin hypercyclide in a synchronous reference frame. The three necks are arranged around a central point and satisfy topological and geometric spacetime wormhole definitions. Asserting this metric tensor as an exact solution of Einstein's field equations in global coordinates generates diagonal Ricci and stress-energy tensors, and a Riemann curvature tensor with only six nonzero entries. The local inertial frame at every point of the coordinate system is comoving with the triple wormhole. This non-vacuum solution answers affirmatively the question posed by Einstein and Rosen (1935) of whether or not multi-neck solutions exist. The wormhole solution contains negative energy density as is expected to hold the necks open; however, geodesic paths through each neck exist which encounter only positive energy density. The spatial manifold is a trivariate Dupin hypercyclide. The spherically inverted equal-radii 3-torus is unbounded, asymptotically flat and admits a global isothermal coordinate system that further simplifies the curvature tensors."
+ },
+ {
+  "id": "2510.13971v2",
+  "published": "2025-10-15",
+  "updated": "2026-04-24",
+  "title": "Open case for a closed universe",
+  "authors": [
+   "Nathan L. Burwig",
+   "Damien A. Easson"
+  ],
+  "cat": "hep-th",
+  "journal": "",
+  "abstract": "We establish a new no-go theorem for cosmology: spatially flat ($k=0$) and open ($k=-1$) Friedmann--Robertson--Walker (FRW) non-static spacetimes cannot be simultaneously nonsingular, geodesically complete, and consistent with the averaged null energy condition (ANEC). Equivalently, any dynamic flat or open universe that is complete must violate the ANEC. By contrast, closed universes ($k=+1$) uniquely admit nonsingular, geodesically complete, ANEC-consistent solutions, with global de Sitter space as the canonical realization that saturates the ANEC. Furthermore, we analytically demonstrate that positive spatial curvature naturally mimics the phenomenology of phantom dark energy ($w&lt;-1$), biasing flat-model reconstructions of $w(z)$ at the $\\sim 1\\%$ level. These results augment the classical singularity theorems, establish a new classification of eternal cosmologies, and motivate renewed scrutiny of spatial curvature in both theory and observation."
+ },
+ {
+  "id": "2508.17139v1",
+  "published": "2025-08-23",
+  "updated": "2025-08-23",
+  "title": "Thermal Correlators and Black Holes: From Infinity to Singularity",
+  "authors": [
+   "Samuel Valach"
+  ],
+  "cat": "hep-th",
+  "journal": "",
+  "abstract": "This thesis explores thermal correlation functions in conformal field theories (CFTs) and their connection to black hole geometry within the AdS/CFT correspondence, using a near-boundary expansion as the main tool. Two themes are examined. First, we show that the stress-tensor sector of boundary correlators encodes information about black hole singularities. By resumming contributions from the stress-tensor and its composites, we uncover branch-point singularities in complex time, corresponding to bulk geodesics that cross the horizon, reflect off the singularity, and return to the boundary. We further clarify the role of double-trace operators in restoring analyticity and the KMS condition, and establish a map between bulk geodesics and OPE sectors of the thermal correlator. Second, we study thermal stress-tensor correlators in CFTs with pure gravity duals. Through holographic calculations in Einstein and Gauss-Bonnet gravity, we identify a robust universal behaviour - near the lightcone the correlators are described by three universal functions. The bulk Lagrangian only affects the arguments of these functions through corrections to the cubic stress-tensor couplings and the thermal stress-tensor one-point function. We relate this behaviour to causality constraints such as the averaged null energy condition (ANEC), showing that ANEC saturation makes the correlator temperature-independent. Overall, our results demonstrate that thermal correlators - especially their stress-tensor sector - serve as sensitive probes of black hole interiors, causality, and universality in holographic CFTs."
+ },
+ {
+  "id": "2505.09720v3",
+  "published": "2025-05-14",
+  "updated": "2025-11-06",
+  "title": "Violation of energy conditions and the gravitational radius of the proton",
+  "authors": [
+   "Adrian Dumitru",
+   "Jorge Noronha"
+  ],
+  "cat": "hep-ph",
+  "journal": "",
+  "abstract": "The energy-momentum tensor (EMT) of the proton encodes fundamental information about its mass, pressure, and shear distributions. Using recent lattice QCD data for the gravitational form factors, we show that the Breit-frame Wigner EMT may be of Hawking-Ellis type IV in the proton's core. Such EMT violates all pointwise energy conditions and lacks a causal rest frame so that the usual mechanical picture fails at short distances. We define the gravitational radius -- a new hadronic observable marking the scale where the EMT becomes ordinary (type I) and the classical interpretation is restored. We also derive from the Averaged Null Energy Condition (ANEC) non-perturbative, model-independent QFT constraints on gravitational form factors."
+ },
+ {
+  "id": "2303.06788v1",
+  "published": "2023-03-13",
+  "updated": "2023-03-13",
+  "title": "A generalization of the Hawking black hole area theorem",
+  "authors": [
+   "Eleni-Alexandra Kontou",
+   "Veronica Sacchi"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "Hawking's black hole area theorem was proven using the null energy condition (NEC), a pointwise condition violated by quantum fields. The violation of the NEC is usually cited as the reason that black hole evaporation is allowed in the context of semiclassical gravity. Here we provide two generalizations of the classical black hole area theorem: First, a proof of the original theorem with an averaged condition, the weakest possible energy condition to prove the theorem using focusing of null geodesics. Second, a proof of an area-type result that allows for the shrinking of the black hole horizon but provides a bound on it. This bound can be translated to a bound on the black hole evaporation rate using a condition inspired from quantum energy inequalities. Finally, we show how our bound can be applied to two cases that violate classical energy conditions."
+ },
+ {
+  "id": "2605.25417v2",
+  "published": "2026-05-25",
+  "updated": "2026-06-20",
+  "title": "On the boundary cost of source-consistent warp shells",
+  "authors": [
+   "An T. Le"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "We study classical energy-condition admissibility for subluminal, positive-energy warp shells. For the constructions examined here, the energy-condition failures are localized at the smooth source--vacuum transition rather than in the bulk interior. We introduce two \\emph{source-first} shell ans\"atze whose metric potentials are obtained from the Einstein constraints for a prescribed matter model: a shift-free S-shell and a T-shell whose shift is derived from the momentum constraint. We assess them with a five-criterion standard comprising regularity, constraint satisfaction, an explicit matter model, frame-independent energy-condition margins, and global diagnostics; the standard responds to the source-consistency critique of Barzegar, Buchert, and Vigneron. Applied to eight constructions spanning the canonical warp-drive classes, none passes the full standard. An independent frame-independent verification of the Fuchs constant-velocity shell confirms interior energy-condition compliance (0 of 13 interior probes violate) but reveals Hawking--Ellis Type~IV violations in the smoothing tail beyond the nominal shell. A frame-independent scan over shell compactness and thickness (600 configurations) yields no admissible configuration in either source-first class. The same boundary deficit appears in the shift-free S-shell and persists in the static $v_0=0$ limit, which ties it to the transition geometry rather than to the shift. Along a representative off-axis null ray the null-energy line integral is nevertheless positive for every source-prescribed shell; this is an exploratory diagnostic rather than a proof of the averaged null energy condition, but it shows that the pointwise boundary failures need not appear in that integral."
+ },
+ {
+  "id": "2507.09327v1",
+  "published": "2025-07-12",
+  "updated": "2025-07-12",
+  "title": "Possible Formation of Traversable Wormholes and Their Thermodynamic Analysis in $\\mathcal{F}(Q,\\mathcal{L}_{m},\\mathcal{T})$ Gravity",
+  "authors": [
+   "Rounak Manna",
+   "Krishna Pada Das",
+   "Ujjal Debnath"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "In this work, we investigate static and spherically symmetric traversable wormhole solutions within the framework of the extended symmetric teleparallel gravity, specifically the $\\mathcal{F}(Q,\\mathcal{L}_{m},\\mathcal{T})$ gravity theory, where $Q$, $\\mathcal{L}_{m}$, and $\\mathcal{T}$ are the respective representations of the non-metricity scalar, the matter Lagrangian, and the trace of the energy-momentum tensor. By employing a specific redshift function and deriving the shape function through the Karmarkar condition, we examine the fundamental geometric features required for a viable wormhole structure. The analysis confirms the satisfaction of key conditions such as the throat condition, flaring-out condition, and asymptotic flatness. A detailed study of energy conditions for various values of model parameters reveals that the null energy condition and averaged null energy condition are violated near the throat, indicating the presence of exotic matter. Additionally, thermodynamic quantities such as temperature, pressure, specific heat, work density, and energy flux are analyzed, all of which support the thermal and equilibrium stability of the wormhole. Our findings demonstrate that even in extended theories like $\\mathcal{F}(Q,\\mathcal{L}_{m},\\mathcal{T})$ gravity, exotic matter remains essential for sustaining traversable wormholes. This work lays the foundation for further investigations into their stability under dynamical perturbations and potential astrophysical implications."
+ },
+ {
+  "id": "2412.13256v2",
+  "published": "2024-12-17",
+  "updated": "2025-03-20",
+  "title": "Generalized Clausius inequalities and entanglement production in holographic two-dimensional CFTs",
+  "authors": [
+   "Tanay Kibe",
+   "Ayan Mukhopadhyay",
+   "Pratik Roy"
+  ],
+  "cat": "hep-th",
+  "journal": "JHEP 04 (2025) 096",
+  "abstract": "Utilizing quantum information theory, it has been shown that irreversible entropy production is bounded from both below and above in physical processes. Both these bounds are positive and generalize the Clausius inequality. Such bounds are, however, obtained from distance measures in the space of states, which are hard to define and compute in quantum field theories. We show that the quantum null energy condition (QNEC) can be utilized to obtain both lower and upper bounds on irreversible entropy production for quenches leading to transitions between thermal states carrying uniform momentum density in two dimensional holographic conformal field theories. We achieve this by refining earlier methods and developing an algebraic procedure for determining HRT surfaces in arbitrary Ba\u00f1ados-Vaidya geometries which are dual to quenches involving transitions between general quantum equilibrium states (e.g. thermal states) where the QNEC is saturated. We also discuss results for the growth and thermalization of entanglement entropy for arbitrary initial and final temperatures and momentum densities. The rate of quadratic growth of entanglement just after the quench depends only on the change in the energy density and is independent of the entangling length. For sufficiently large entangling lengths, the entanglement tsunami phenomenon can be established. Finally, we study recovery of the initial state from the evolving entanglement entropy and argue that the Renyi entropies should give us a refined understanding of scrambling of quantum information."
+ },
+ {
+  "id": "2512.14389v1",
+  "published": "2025-12-16",
+  "updated": "2025-12-16",
+  "title": "Holography and the Swampland: Constraints on Quantum Gravity from Holographic Principles",
+  "authors": [
+   "Sudhaker Upadhyay",
+   "Alexander Reshetnyak",
+   "Pavel Moshin",
+   "Ricardo Castro"
+  ],
+  "cat": "hep-th",
+  "journal": "Journal of Holography Applications in Physics, V.6, N.2 (2026), p.35-55",
+  "abstract": "The Swampland Program aims to delineate the space of consistent low-energy effective field theories (EFTs) that admit a UV completion in quantum gravity from those that do not. In parallel, holography, and particularly the AdS/CFT correspondence, offers a non-perturbative definition of quantum gravity in asymptotically anti-de Sitter (AdS) spacetimes. In this paper, we explore the Swampland Conjectures through the lens of holography, focusing on how holographic consistency conditions, such as the convexity of the conformal field theory (CFT) spectrum, the averaged null energy condition (ANEC), and the modular bootstrap, map onto Swampland constraints in the bulk. We argue that the holographic principle provides a geometric realization of Swampland bounds, particularly on scalar field potentials and the absence of long-lived de Sitter vacua. Finally, we discuss how the emergent bulk locality in AdS/CFT provides evidence that the Swampland conjectures may themselves be manifestations of deeper holographic consistency conditions."
+ },
+ {
+  "id": "2511.09815v2",
+  "published": "2025-11-12",
+  "updated": "2026-05-10",
+  "title": "Traversable wormhole with double trace deformations via gravitational shear and sound channels",
+  "authors": [
+   "Fitria Khairunnisa",
+   "Hadyan Luthfan Prihadi",
+   "M. Zhahir Djogama",
+   "Donny Dwiputra"
+  ],
+  "cat": "hep-th",
+  "journal": "Phys. Rev. D 113 (2026) 126002",
+  "abstract": "We investigate how non-local gravitational couplings from double trace deformation between two asymptotic boundaries of an AdS$_5$ black brane can lead to the violation of the Averaged Null Energy Condition (ANEC). The first-order gravitational perturbations backreact with the background metric at second-order, creating a wormhole opening in the context of Gao-Jafferis-Wall traversable wormhole protocol. The wormhole becomes traversable in both the gravitational shear and sound channels within the hydrodynamic approximation. This shows that dynamical metric perturbations can facilitate information transfer in a purely gravitational setting, with the emergence of $G_{\\text{N}}$ indicating the gravitational origin. For the shear channel, we consider three different coupling configurations, whereas for the sound channel, we vary both the speed of sound and the attenuation constant, as these parameters control the wormhole traversability. Furthermore, we obtain late-time power-law factor in the ANEC using fitting function and present a generalization that applies to both shear and sound channels. Due to its propagating nature, the sound channel exhibits late-time power-law remnants at low sound speed similar to the vector diffusive probes, but it prefers an exponential decay at higher sound speed similar to the scalar non-diffusive probes, as the power-law exponent weakened with increasing sound speed. For superluminal sound channels, the wormhole opens for an extremely brief duration at late insertion times, rendering it non-"
+ },
+ {
+  "id": "2608.24108v1",
+  "published": "2026-08-25",
+  "updated": "2026-08-25",
+  "title": "Traversable wormholes in $f(T,\u03c4)$ gravity: a complete classification of the non-exotic sector",
+  "authors": [
+   "Ayan Banerjee",
+   "Takol Tangphati",
+   "Safiqul Islam",
+   "Safyan Mukhtar"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "We study static and spherically symmetric traversable wormholes in $f(T,\u03c4)$ gravity, where the torsion scalar $T$ is coupled to the trace $\u03c4$ of the matter energy--momentum tensor. We consider the linear model $f(T,\u03c4)=T+\u03b2\u03c4$ with an anisotropic fluid and the mean-pressure matter Lagrangian $\\Lm=\\Pmean=(p_r+2p_t)/3$. The field equations are obtained for the Morris--Thorne geometry without fixing the redshift or shape function at the outset. For a constant redshift function, the energy-condition problem takes a simple form. On the branch $\u03b2&gt;8\u03c0$ and for $b(r)&gt;0$, the energy density together with the null, weak, and strong energy conditions is satisfied throughout the spacetime if and only if $r b(r)$ is non-increasing. The same condition also implies asymptotic flatness, $b(r)&lt;r$ outside the throat, and $b'(r_0)\\leq -1$. The allowed geometries can therefore be written as $b(r)=r_0^2 h(r)/r$, where $h(r_0)=1$ and $h(r)$ is positive and non-increasing. For the representative family $b(r)=r_0(r_0/r)^n$, the null, weak, and strong energy conditions hold for $n\\geq1$, while the dominant energy condition requires $n\\geq3(\u03b2-2\u03c0)/(\u03b2-6\u03c0)$. We also separate the physical matter from the effective source and show how the trace coupling allows the physical matter to remain non-exotic although the effective source violates the null energy condition. Finally, we examine the marginal case $b(r)=r_0^2/r$ with a non-constant redshift function. A decreasing redshift function can improve the tangential null energy condition at the throat, but this improvement cannot be maintained throughout an asymptotically flat exterior. These results show that the matter--torsion coupling can support a broad class of traversable wormholes without requiring exotic physical matter."
+ },
+ {
+  "id": "2608.27485v1",
+  "published": "2026-08-25",
+  "updated": "2026-08-25",
+  "title": "Finite-domain inverse reconstruction of a Morris--Thorne-type wormhole candidate with a derivative-consistent $f(R)$ curvature sector",
+  "authors": [
+   "Murat Metehan T\u00fcrko\u011flu"
+  ],
+  "cat": "physics.gen-ph",
+  "journal": "",
+  "abstract": "We present a finite-domain inverse reconstruction of a Morris--Thorne-type wormhole candidate as a methodological benchmark for constrained numerical model building in modified gravity. The throat condition and local flare-out behaviour are embedded analytically in the shape-function parameterization, while the redshift profile is kept finite by construction. Rather than fitting $f(R)$, $f_R(R)$, and $f_{RR}(R)$ as independent numerical arrays, a positive analytic generator is assigned to $f_{RR}(R)$ and integrated to obtain a derivative-consistent reconstructed curvature sector. The frozen reconstruction is evaluated on 10,019 radial nodes over $r\\in[1,10^{5}]$. The corresponding Ricci-scalar trajectory spans $-1.1317\\times10^{-9}\\leq R\\leq1.999999998$ and is weakly non-monotonic, so no inversion $r=r(R)$ is required. On the same finite grid, the reconstructed source variables retain positive pointwise energy-condition margins, the coordinate-radial null-energy integrals are positive both globally and in the near-throat band, and the maximum normalized tidal-curvature ratio is $0.8666&lt;1$. The reconstructed source-side closure diagnostic has a maximum absolute residual of $5.3246\\times10^{-5}$. The source closure is phenomenological rather than derived from a unique microphysical matter Lagrangian or a uniquely specified curvature--matter coupling function. Accordingly, the result is not presented as a full field-equation solution of a specified nonminimally coupled $f(R)$ theory, a stability proof, an exterior-matched global spacetime, or an observer-dependent safe-traversal model. It instead provides a finite-domain computational benchmark for auditable inverse reconstruction of Morris--Thorne-type geometries in modified gravity."
+ },
+ {
+  "id": "2404.16946v1",
+  "published": "2024-04-25",
+  "updated": "2024-04-25",
+  "title": "Bounds on $T\\bar {T}$ deformation from entanglement",
+  "authors": [
+   "Avik Banerjee",
+   "Pratik Roy"
+  ],
+  "cat": "hep-th",
+  "journal": "",
+  "abstract": "Motivated by the existence of complex spectrum in $T\\bar T$-deformed CFTs, in this paper we revisit the broadly studied topic of (holographic) entanglement entropy in the deformed theory to investigate its complex behaviour. As a concrete example, we show that in case of a 1+1 dimensional holographic CFT at finite temperature $\u03b2^{-1}$ and chemical potential $\u03a9$, the holographic entanglement entropy in the deformed theory remains to be real only within the range $-\\frac{\u03b2^2}{8\u03c0^2}\\frac{(1-\u03a9^2)^2}{\u03a9^2}&lt; \u03bc&lt; \\frac{\u03b2^2}{8\u03c0^2}(1-\u03a9^2) $ of the deformation parameter. While the upper bound overlaps with the familiar Hagedorn bound in the deformed theory, the novel lower bound on the negative values of the deformation parameter does not show up in thermodynamic quantities. However, from a holographic perspective we show that this intriguing lower bound is related to a spacelike to null transition of the associated Ryu-Takayanagi surface in the deformed geometry. We also investigate the Quantum Null Energy Condition in the deformed theory, within its regime of validity."
+ },
+ {
+  "id": "2005.09182v8",
+  "published": "2020-05-18",
+  "updated": "2025-08-08",
+  "title": "Restoring Classical Energy Conditions At Microscopic Level",
+  "authors": [
+   "M. W. AlMasri"
+  ],
+  "cat": "gr-qc",
+  "journal": "",
+  "abstract": "We propose a mechanism for restoring classical energy conditions at quantized level based on quantum inequalities and quantum interest conjecture. More concretely, we assume for each quantum state in our visible universe to have anti-state trapped at quantum gravity scale (or true vacuum in inflation terminology). The proposed mechanism answers many outstanding questions related to the arrow of time problem, possible interpretation of the weakness of gravity and hierarchy problem, the probabilistic nature of quantum mechanics, matter-antimatter asymmetry. Moreover, the proposed mechanism gives a strong endorsement to inflation as a possible solution of flatness and horizon problems."
+ }
+]

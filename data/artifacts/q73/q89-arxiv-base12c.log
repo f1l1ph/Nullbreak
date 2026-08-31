@@ -1,0 +1,36 @@
+P3 arXiv watch: 10 queries, spacing 8.0s, rate probe ON (window submittedDate:[202508310000 TO 202608312359])
+C-CTRL-1   CTRL     3515  all:"energy conditions"
+      newest 2026-08-26 2608.26413v1 Born Geometry, Metaparticles, and an Effective Geometric Realization o
+C-CTRL-2   CTRL      262  all:"negative energy density"
+      newest 2026-08-12 2608.11817v1 Quantum Inequalities from the Second Law
+C-1                   50  all:"quantum energy inequality"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+           rate12=3  lambda=0.25/mo  expected band 0..4
+C-2                   50  all:"quantum energy inequalities"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+           rate12=3  lambda=0.25/mo  expected band 0..4
+C-3                   56  abs:"quantum null energy condition"
+      newest 2026-07-08 2607.07799v1 No off-diagonal quantum focusing for Rényi divergences
+           rate12=5  lambda=0.417/mo  expected band 0..4
+C-4                   14  abs:"quantum interest"
+      newest 2020-05-18 2005.09182v8 Restoring Classical Energy Conditions At Microscopic Level
+           rate12=0  lambda=0.0/mo  expected band 0..2
+C-5                  114  abs:"averaged null energy condition"
+      newest 2026-07-30 2607.28738v1 Obstructions to Traversable Wormholes in Einstein-Dirac Theory
+           rate12=9  lambda=0.75/mo  expected band 0..5
+C-6                   45  all:Fewster AND all:inequality
+      newest 2025-03-31 2503.24068v2 A Quantum Energy Inequality for a Non-commutative QFT
+           rate12=0  lambda=0.0/mo  expected band 0..2
+C-7                    8  all:"Ford-Roman"
+      newest 2026-08-12 2608.11817v1 Quantum Inequalities from the Second Law
+           rate12=2  lambda=0.167/mo  expected band 0..3
+C-8                    3  abs:"sampling function" AND abs:"negative energy"
+      newest 2018-06-03 1806.01269v2 Testing a Quantum Inequality with a Meta-analysis of Data from Squeeze
+           rate12=0  lambda=0.0/mo  expected band 0..2
+
+wrote data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json
+
+=== BASELINE DIFF vs p3-arxiv-20260830T213108Z-scan002c (2026-08-30T21:31:08Z, valid=True) ===
+C-CTRL-1      3514 ->    3515 (delta 1, band<= None)
+    NEW 2026-08-25 2608.27485v1       Finite-domain inverse reconstruction of a Morris--Thorne-type wormhole candidate
+--- 1 new items in the newest-N windows, 0 queries over band ---

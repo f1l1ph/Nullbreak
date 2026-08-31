@@ -336,3 +336,16 @@ adopted anywhere in this protocol; §6.2(c) treats a τ-power < 4 report as a
 *claim to be read skeptically and escalated*, never as a result. No date is
 attached to any capability (F4). This memo creates **no new number of
 record**; 12.6356 and 15.24 are untouched.
+
+### 7.1 `--newest` default raised to 12 (Q-89, 2026-08-31)
+
+`scripts/p3_watch_arxiv.py` now records the newest **12** entries per query
+(was 5). Reason: the two deepest area-(c) queries (C-1/C-2) hid ranks 6–12,
+which is where Fewster–Thompson 2301.01698 sat (Q-87 §7.1). The area-(c)
+arXiv baseline was re-taken at 12 with `--rate`
+(`data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json`, pointer key
+`arxiv_c_qei_newest12`); its 12-month rates match §5.2 exactly, so the bands
+stand. Areas (a)/(b)/(d) are still on the 08-29 `--newest 5` baseline —
+re-take them at 12 on the next Q-25M run. Never diff a 12-window run against
+a 5-window baseline (ranks 6–12 print as spurious NEW). Rank-6–12 rulings for
+(c): `coordinator/2026-08-31-p3-watch-baseline-upgrade.md`.

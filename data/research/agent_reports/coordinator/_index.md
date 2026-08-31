@@ -59,3 +59,7 @@ simulationist reports.
   has non-zero probability. Four verify-briefs corrections incl. the design doc's
   wrong Krasnikov arXiv ID and a pocket-infeasibility finding at Ns = 33.
   Feeds VC Q1/Q2 of `data/vc/commands/2026-08-28T16:22Z.md`.
+- `2026-08-31-p3-watch-baseline-upgrade.md` — Q-89: P3 area-(c) arXiv lane
+  re-baselined at `--newest 12`; 17 rank-6–12 / control ids classified
+  (16 CLOSED, 1 MEASUREMENT INPUT demand-side: Kontou 2405.05963). 0 reopens;
+  τ⁻⁴ falsifier silent. Q-87 carry-forward 2303.06788 discharged.

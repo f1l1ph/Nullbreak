@@ -13,6 +13,10 @@ TOOLING RULES baked in (Q-45 / Q-68 / Q-70 lessons, STATE.md):
   * >= 8 s between requests, strictly sequential.  NEVER run an ad-hoc arXiv
     query while this battery is in flight (Q-70: two mid-battery curls cost a
     429 stretch).
+  * --newest defaults to 12 (Q-89, 2026-08-31).  The 2026-08-29 calibration
+    was taken at 5; a diff of a 12-window run against a 5-window baseline
+    prints window-expansion artifacts as NEW (Q-87 s7.1) -- diff against a
+    baseline taken at the same --newest.
   * an HTTP 500 is NOT a zero.  Errors are recorded as "ERR ...", and a green
     control that is not a positive integer marks the whole run INVALID.
 
@@ -91,8 +95,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", default=C.DEFAULT_OUTDIR)
     ap.add_argument("--config", default=C.CONFIG)
-    ap.add_argument("--newest", type=int, default=5,
-                    help="how many newest entries to record per query")
+    ap.add_argument("--newest", type=int, default=12,
+                    help="how many newest entries to record per query "
+                         "(default 12 since Q-89; the Q-73 calibration was "
+                         "taken at 5 and hid ranks 6-12 of C-1/C-2, which is "
+                         "where Fewster-Thompson 2301.01698 sat -- Q-87 s7.1)")
     ap.add_argument("--rate", action="store_true",
                     help="also measure a 12-month count per non-control "
                          "query -> expected monthly hit range (calibration)")

@@ -8,8 +8,14 @@
  "baselines": {
   "arxiv": "data/artifacts/q73/p3-arxiv-20260829T221001Z-cal.json",
   "scholar": "data/artifacts/q73/p3-scholar-20260829T220338Z-cal.json",
-  "openalex": null
+  "openalex": null,
+  "arxiv_c_qei_newest12": "data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json"
  },
  "openalex_status": "BLOCKED (HTTP 429 on first request, 2026-08-29; Q-70 block has not cleared). Use the scholar lane.",
- "monthly_runner": "Q-25M"
+ "monthly_runner": "Q-25M",
+ "newest_default": {
+  "since": "2026-08-31 (Q-89)",
+  "value": 12,
+  "note": "arxiv baseline for c_qei re-taken at --newest 12 (rates reproduce 08-29 calibration exactly); a_ir_optics/b_thinfilm/d_warp baselines are still the 08-29 --newest 5 file -- re-take at 12 on the 09-25 Q-25M run. Diff a 12-window run only against a 12-window baseline."
+ }
 }

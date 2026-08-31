@@ -3790,3 +3790,9 @@ Last updated: 2026-08-30 by Physicist (Q-82 hyperbolic axis — FALSIFIED, close
   `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
 
 Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N8 T=0 bound holds)
+
+## 2026-08-31 — Q-89 P3 area-(c) baseline upgrade to `--newest 12` (Fable, CPU-only, no Docker)
+- `scripts/p3_watch_arxiv.py` `--newest` default 5 → 12 (Q-87 §8 rec. 1). Area-(c) arXiv baseline re-taken at 12 with `--rate`: `data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json` (VALID; pointer key `arxiv_c_qei_newest12`; 12-month rates identical to the 08-29 calibration, bands unchanged).
+- Diff vs Q-87 scan-002c: 1 new id, control-only (2608.27485, classical f(R) wormhole). 17 rank-6–12 / control ids read: 16 CLOSED, 1 MEASUREMENT INPUT (2405.05963 Kontou — DSNEC constraint on MMP long wormhole, demand-side, ungraded). **0 REOPENS LEVER; τ⁻⁴ falsifier silent.** Q-87 carry-forward 2303.06788 closed.
+- Lesson: never diff a 12-window run against a 5-window baseline (ranks 6–12 print as NEW). Areas (a)/(b)/(d) still on `--newest 5` baselines — re-take at 12 on the 09-25 Q-25M run. Q-87 recs 2–3 (C-9/C-10 queries) still open.
+- Report: `data/research/agent_reports/coordinator/2026-08-31-p3-watch-baseline-upgrade.md`.
