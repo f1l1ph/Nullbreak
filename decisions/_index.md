@@ -62,6 +62,22 @@ Directional choices. Never deleted, only superseded.
 
 - (none yet)
 
+## 2026-08-31 — Q-97 Au ε-model ruling (T1, Casimir supply)
+
+- [Q-97 Au eps-model ruling](2026-08-31-q97-au-eps-model-ruling.md) —
+  **(1) The damping (γ) axis is CLOSED by measurement:** γ enters the imaginary
+  axis only as γ/ξ ≈ 6–9e-3 at the band-weighted median, so γ = 0 (the absolute
+  ceiling) buys +0.0018 orders and the whole γ = 0 → γ×10 span is 0.0165, one-
+  signed downwards. **(2) `lifshitz_ref.eps_au` stays as the model of record**
+  but is relabelled a documented ×1.9-low approximation at T1 gaps — the floor
+  and band are pure-Ir and provably invariant to it. **(3) `eps_au_fit` is
+  BLOCKED from promotion** until `t1_au_eps_ixi.py --validate` (V9 Hamaker,
+  exits 1 today) is re-audited. **(4) Three frozen Au-facing statements are
+  model artefacts** — the ×1.025 envelope corollary tightens to ×1.000, the
+  ×1.141 Si lever reverses to ×0.599, and Q-95's ×17 delta_eff contrast is
+  91.6 % artefact. None is headroom; two move adversely for T1. Ir remains the
+  right material but its margin over Au is ~0.2 %, not ×2.
+
 ## 2026-08-30 — Q-82 flat-structuring lemma (T1, Casimir supply)
 
 - [Q-82 hyperbolic axis closed by a bound](2026-08-30-q82-hyperbolic-axis-closed.md) —
