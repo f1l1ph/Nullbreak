@@ -3708,3 +3708,72 @@ Last updated: 2026-08-30 by Physicist (Q-82 hyperbolic axis — FALSIFIED, close
 - 32 papers annotated, 0 REOPENS-LEVER, 2 MEASUREMENT-INPUT (demand side), all 7 pre-loaded (c) items CLOSED. Both scripted lanes VALID; OpenAlex still 429.
 - Near-miss of record: Fewster & Thompson 2023 (arXiv:2301.01698) stationary-worldline QEI — bound plateaus at 11ħa⁴/(480π²c⁷); needs a = 6.0e25 m/s² to matter. CLOSED-with-a-note. Was invisible at `--newest 5`; recommend `--newest 12` for C-1/C-2.
 - Report: data/research/agent_reports/theorist/2026-09-10-p3-qei-watch.md. Frozen numbers untouched.
+
+## 2026-08-31 — Finite-T Ir Casimir floor with γ(T) from transport data (Physicist Opus, CPU-only)
+- **Verdict: temperature is neither a lever nor a threat. The N8 T = 0 u\* = 1.456e7 J/m³
+  IS a realistic upper bound.** Whole 4–300 K × sample-quality space moves |E_flat,Ir| by
+  ≤ +1.65e-3 orders @0.7 nm (+2.23e-3 @5 nm). Floor 12.63560 → 12.63395 orders in the
+  most generous corner — 83× under the ±0.1411 ε-source band. Nothing on the record moves.
+- **Third and final pass on this axis.** 2026-08-26 priced only the Matsubara channel
+  (ε frozen); Q-68 priced only the ε channel (T = 0) with RRR as a free knob. This run
+  puts both in one pipeline AND derives γ(T) from *published transport data*:
+  κ_Ir(300 K) = 147 W/(m·K) (CRC) → Wiedemann–Franz → γ = 8.191e13; ρ(295 K) = 5.2 μΩ·cm
+  (Jog & Gall, JAP 130, 115103 (2021)) → γ = 8.554e13. They agree at **L/L₀ = 1.044**:
+  WF holds for Ir at 300 K to 4.4 %. Bloch–Grüneisen ρ_ideal(T), Θ_D = 420 K (±20 % in
+  Θ_D = ±3 % of a 4e-4-orders number, i.e. nil).
+- **THE FINDING WORTH REMEMBERING: the audit-grade optical γ = 3.39944e14 rad/s implies
+  ρ = 20.67 μΩ·cm = 3.97× bulk Ir. That is not a fit error — it is FILM-LIKE, and film is
+  what a T1 stack is made of.** Jog & Gall's own FS parameters (λ_eff = 7.4 nm) put a
+  *5 nm epitaxial* Ir layer at 8.1 μΩ·cm before grain boundaries (their Δρ_gb = 0.86 μΩ·cm,
+  measured essentially **T-independent**: 0.86 @295 K vs 0.84 @77 K) or roughness. Part of
+  the excess is also low-energy interband weight absorbed into the optical Drude term (the
+  fit's first oscillator sits at 0.684 eV, overlapping the Drude tail) — so an optical γ is
+  NOT a transport γ and L₀T/ρ_optical is not a real κ. Do not quote κ_WF(audit) = 35 W/(m·K)
+  as "iridium's thermal conductivity".
+- **Consequence (the physically important point for a real 0.7–5 nm stack): Matthiessen
+  residual dominates at EVERY temperature.** 15.5 of the 20.7 μΩ·cm is residual, so cooling
+  a real film 300 → 4 K drops γ only 26 % (3.424e14 → 2.544e14) and buys +4.13e-4 orders.
+  The "RRR = 1000 bulk at 4 K" row is a COUNTERFACTUAL for a 0.52 nm plate = 2 Ir atomic
+  layers, where Boltzmann transport with a 7.4 nm mean free path is not the right physics.
+- Numbers: |F| @0.7 nm 2.777452e-2 (film 300 K) → 2.780095e-2 (film 4 K) → 2.788080e-2
+  (RRR1000 bulk 4 K) → 2.788083e-2 J/m² (γ = 0 ceiling); @5 nm 4.129094e-4 → 4.134231e-4 →
+  4.150470e-4 → 4.150483e-4. Orders of loss 4 K → 300 K: −4.131e-4 / −1.659e-3 @0.7 nm,
+  −5.400e-4 / −2.243e-3 @5 nm. u\* scaled bracket 1.455974e7 → 1.457359e7 → 1.461547e7 J/m³
+  (**proportional scaling of the N8 headline by the flat-pair |E| ratio, NOT an N8 stack
+  re-run** — say this whenever the bracket is quoted).
+- **Damping beats thermal photons by 344× @0.7 nm / 31× @5 nm.** Matsubara channel ≤1.20e-6
+  orders @0.7 nm, ≤1.76e-5 @5 nm; λ_T/s = 1.09e4 in the worst corner (5 nm, 300 K) up to
+  8.18e5. Drude n = 0 kept. Caveat logged: the 4 K/0.7 nm thermal entries (~3e-8) sit at the
+  Richardson residual — quote as "≲1e-7, indistinguishable from zero", not as measurements.
+- **Two free regression pins, both to the digit, now hard gates.** Audit-γ thermal ratios
+  reproduce 2026-08-26 exactly (1.000002739 vs 1.0000028 @0.7 nm; 0.999988959 vs 0.9999886
+  @5 nm) *including the 2.5–3 nm sign flip*, which is a diagnostic of the n = 0 Drude TE
+  turn-on. γ = 0 reproduces Q-68 (+1.6488e-3 / +2.2241e-3 orders) — gate P6. The two scripts
+  share only `lifshitz_ref`, so this is real cross-validation, not a tautology.
+  **Lesson (generalises): when a new script re-enters an old regime, promote the old report's
+  headline number to a gate in the new script. It costs one assert and buys a cross-check
+  that no single-script test battery can give you.**
+- Mechanism re-derived at the frozen **7.58 eV band-weighted median**, deliberately NOT at
+  the "141 eV" brief artifact (= c/2s, the exponential cutoff, not the weight centroid —
+  the thing Q-80/Q-81/Q-82 each had to correct): γ/ξ = 2.95e-2 there, δε/ε = +6.11e-3,
+  δr²/r² = +5.60e-3 → the 0.38 % energy ceiling. Ceiling saturates by RRR ≈ 100 (last decade
+  of purity buys 3.9e-6 orders). Asymmetry priced: 2× dirtier film −1.53e-3 orders, 10×
+  dirtier −0.011 — the axis is small in BOTH directions.
+- **Honest gap, recorded rather than papered over:** no primary κ_Ir(4 K)/κ_Ir(77 K) was
+  obtainable from this box — Ho–Powell–Liley (JPCRD 1, 279 (1972)), Touloukian TPRC Vol. 1
+  (DTIC ADA951935) and White & Woods (CJP 35, 248 (1957) / Phil. Trans. A 251, 273 (1959))
+  all 403. Chain therefore anchored on ρ(T) with κ(T) as the WF *output* (legitimate: WF at
+  fixed L is one-to-one), flagged in §2.2. Bonus: this dodges the 77 K Lorenz-ratio problem
+  (L/L₀ ≈ 0.6–0.9 for transition metals at Θ_D/5.5 — anyone re-deriving γ(77 K) *from* a κ
+  table must not use L₀ blindly; it would overestimate γ by up to 40 %).
+- **MIKE relay guidance:** headline = "cooling the stack to liquid-helium temperature buys
+  0.09 % more Casimir energy; the T = 0 number we already quote is honest." Do NOT relay the
+  γ = 0 / RRR-1000 rows as achievable — they are ceilings and counterfactuals. Cryogenics
+  stays **cost-only** (Q-68 verdict reconfirmed with data instead of a knob).
+- Script `scripts/finite_t_floor.py` (9 gates P0–P8 PASS, 4.5 s; 5 nm pin 4.129250e-04 J/m²
+  to 1.5e-8 rel — asserted before anything downstream was looked at). Artifact
+  `data/artifacts/finite_t/{finite_t_floor.json,run.log}`. Report
+  `data/research/agent_reports/theorist/2026-08-31-finite-t-floor.md`. Diary
+  `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
+
+Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N8 T=0 bound holds)

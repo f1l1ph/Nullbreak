@@ -1,0 +1,100 @@
+==============================================================================
+FINITE-TEMPERATURE Ir CASIMIR FLOOR -- gamma(T) from transport data
+==============================================================================
+wp = 1.363010e+16 rad/s (fixed)   gamma_audit = 3.399440e+14 rad/s
+rho implied by audit gamma  = 20.67 uohm cm
+rho_ideal(293 K) [bulk]     = 5.20 uohm cm   (Jog & Gall 2021)
+film residual (Matthiessen) = 15.47 uohm cm
+gamma_DC(bulk, 293 K)       = 8.5536e+13 rad/s   (3.97x below the audit gamma)
+gamma from kappa_CRC(300 K) = 8.1911e+13 rad/s
+
+--- gamma(T) and the WF thermal conductivity it implies ---
+variant         T(K)   gamma(rad/s)  rho(uOhm cm)  kappa_WF(W/mK)
+audit              4     3.3994e+14       20.6662          0.4723
+audit             77     3.3994e+14       20.6662           9.091
+audit            300     3.3994e+14       20.6662           35.42
+film               4     2.5441e+14       15.4662          0.6311
+film              77     2.6121e+14       15.8797           11.83
+film             300     3.4243e+14       20.8175           35.16
+bulk_rrr10         4     8.5536e+12        0.5200           18.77
+bulk_rrr10        77     1.5356e+13        0.9335           201.3
+bulk_rrr10       300     9.6578e+13        5.8713           124.7
+bulk_rrr100        4     8.5537e+11        0.0520           187.7
+bulk_rrr100       77     7.6577e+12        0.4655           403.6
+bulk_rrr100      300     8.8880e+13        5.4033           135.5
+bulk_rrr1000       4     8.5542e+10        0.0052            1877
+bulk_rrr1000      77     6.8879e+12        0.4187           448.7
+bulk_rrr1000     300     8.8110e+13        5.3565           136.7
+zero               4     0.0000e+00        0.0000             inf
+zero              77     0.0000e+00        0.0000             inf
+zero             300     0.0000e+00        0.0000             inf
+
+--- thermal regime ---
+  T =     4 K : xi_1 = 3.2903e+12 rad/s, lambda_T =   572.501 um, lambda_T/s = 8.18e+05 (0.7 nm) / 1.15e+05 (5 nm)
+  T =    77 K : xi_1 = 6.3338e+13 rad/s, lambda_T =    29.740 um, lambda_T/s = 4.25e+04 (0.7 nm) / 5.95e+03 (5 nm)
+  T =   300 K : xi_1 = 2.4677e+14 rad/s, lambda_T =     7.633 um, lambda_T/s = 1.09e+04 (0.7 nm) / 1.53e+03 (5 nm)
+
+=== s = 0.7 nm   reference |E_flat,Ir| (T=0, audit gamma) = 2.777502e-02 J/m^2 ===
+variant         T(K)   |E| T=0 w/ g(T)   |F| Matsubara  thermal ratio  d_orders(eps)  d_orders(tot)
+audit              4      2.777502e-02    2.777518e-02    0.999999915    +0.0000e+00    +2.5623e-06
+audit             77      2.777502e-02    2.777519e-02    1.000000096    +0.0000e+00    +2.6411e-06
+audit            300      2.777502e-02    2.777526e-02    1.000002739    +0.0000e+00    +3.7890e-06
+film               4      2.780079e-02    2.780095e-02    0.999999941    +4.0274e-04    +4.0530e-04
+film              77      2.779872e-02    2.779889e-02    1.000000069    +3.7043e-04    +3.7304e-04
+film             300      2.777428e-02    2.777452e-02    1.000002763    -1.1603e-05    -7.8039e-06
+bulk_rrr10         4      2.787788e-02    2.787805e-02    1.000000262    +1.6055e-03    +1.6080e-03
+bulk_rrr10        77      2.787568e-02    2.787584e-02    0.999999940    +1.5712e-03    +1.5736e-03
+bulk_rrr10       300      2.784973e-02    2.784990e-02    1.000000178    +1.1666e-03    +1.1693e-03
+bulk_rrr100        4      2.788038e-02    2.788055e-02    1.000000484    +1.6444e-03    +1.6469e-03
+bulk_rrr100       77      2.787818e-02    2.787833e-02    0.999999946    +1.6100e-03    +1.6124e-03
+bulk_rrr100      300      2.785217e-02    2.785233e-02    1.000000086    +1.2046e-03    +1.2072e-03
+bulk_rrr1000       4      2.788064e-02    2.788080e-02    1.000000527    +1.6483e-03    +1.6509e-03
+bulk_rrr1000      77      2.787842e-02    2.787858e-02    0.999999947    +1.6139e-03    +1.6163e-03
+bulk_rrr1000     300      2.785241e-02    2.785258e-02    1.000000073    +1.2084e-03    +1.2110e-03
+zero               4      2.788066e-02    2.788083e-02    1.000000000    +1.6488e-03    +1.6513e-03
+
+=== s = 5.0 nm   reference |E_flat,Ir| (T=0, audit gamma) = 4.129250e-04 J/m^2 ===
+variant         T(K)   |E| T=0 w/ g(T)   |F| Matsubara  thermal ratio  d_orders(eps)  d_orders(tot)
+audit              4      4.129250e-04    4.129282e-04    1.000000451    +0.0000e+00    +3.3767e-06
+audit             77      4.129250e-04    4.129278e-04    0.999999553    +0.0000e+00    +2.9865e-06
+audit            300      4.129250e-04    4.129235e-04    0.999988959    +0.0000e+00    -1.6145e-06
+film               4      4.134198e-04    4.134231e-04    1.000000678    +5.2015e-04    +5.2352e-04
+film              77      4.133799e-04    4.133825e-04    0.999999351    +4.7814e-04    +4.8094e-04
+film             300      4.129108e-04    4.129094e-04    0.999989088    -1.4882e-05    -1.6438e-05
+bulk_rrr10         4      4.149792e-04    4.149823e-04    1.000014582    +2.1551e-03    +2.1585e-03
+bulk_rrr10        77      4.149299e-04    4.149273e-04    0.999996539    +2.1036e-03    +2.1009e-03
+bulk_rrr10       300      4.143864e-04    4.143729e-04    0.999961804    +1.5343e-03    +1.5202e-03
+bulk_rrr100        4      4.150378e-04    4.150408e-04    1.000025299    +2.2165e-03    +2.2196e-03
+bulk_rrr100       77      4.149858e-04    4.149813e-04    0.999997016    +2.1621e-03    +2.1574e-03
+bulk_rrr100      300      4.144359e-04    4.144215e-04    0.999959762    +1.5862e-03    +1.5711e-03
+bulk_rrr1000       4      4.150443e-04    4.150470e-04    1.000027335    +2.2233e-03    +2.2261e-03
+bulk_rrr1000      77      4.149915e-04    4.149868e-04    0.999997124    +2.1680e-03    +2.1631e-03
+bulk_rrr1000     300      4.144409e-04    4.144264e-04    0.999959547    +1.5914e-03    +1.5762e-03
+zero               4      4.150451e-04    4.150483e-04    0.999999999    +2.2241e-03    +2.2275e-03
+
+==============================================================================
+FLOOR BRACKET  (film = the physically right variant for a nm Ir stack)
+==============================================================================
+  s = 0.7 nm
+    |F| film   4 K : 2.780095e-02 J/m^2  (+4.0530e-04 orders)
+    |F| film 300 K : 2.777452e-02 J/m^2  (-7.8039e-06 orders)
+    |F| bulk RRR1000, 4 K : 2.788080e-02  (+1.6509e-03 orders)
+    |F| gamma = 0 CEILING : 2.788083e-02  (+1.6513e-03 orders)
+    ORDERS OF LOSS 4 K -> 300 K, film : -4.1310e-04
+    ORDERS OF LOSS 4 K -> 300 K, bulk : -1.6587e-03  (worst-case, film@300 vs bulk@4)
+  s = 5.0 nm
+    |F| film   4 K : 4.134231e-04 J/m^2  (+5.2352e-04 orders)
+    |F| film 300 K : 4.129094e-04 J/m^2  (-1.6438e-05 orders)
+    |F| bulk RRR1000, 4 K : 4.150470e-04  (+2.2261e-03 orders)
+    |F| gamma = 0 CEILING : 4.150483e-04  (+2.2275e-03 orders)
+    ORDERS OF LOSS 4 K -> 300 K, film : -5.3996e-04
+    ORDERS OF LOSS 4 K -> 300 K, bulk : -2.2425e-03  (worst-case, film@300 vs bulk@4)
+
+u* PROPORTIONAL SCALING (NOT a re-run of the N8 periodic stack):
+  N8 u*(T=0, audit gamma) = 1.4560e+07 J/m^3
+  u* x |E|/|E_ref| (film, 4 K           ) = 1.457359e+07 J/m^3   (+4.0530e-04 orders)
+  u* x |E|/|E_ref| (film, 300 K         ) = 1.455974e+07 J/m^3   (-7.8039e-06 orders)
+  u* x |E|/|E_ref| (bulk RRR=1000, 4 K  ) = 1.461545e+07 J/m^3   (+1.6509e-03 orders)
+  u* x |E|/|E_ref| (gamma = 0 ceiling   ) = 1.461547e+07 J/m^3   (+1.6513e-03 orders)
+
+artifact -> data/artifacts/finite_t/finite_t_floor.json
