@@ -63,3 +63,16 @@ simulationist reports.
   re-baselined at `--newest 12`; 17 rank-6–12 / control ids classified
   (16 CLOSED, 1 MEASUREMENT INPUT demand-side: Kontou 2405.05963). 0 reopens;
   τ⁻⁴ falsifier silent. Q-87 carry-forward 2303.06788 discharged.
+- `2026-08-31-q81-q82-q87-audit.md` — post-verdict reference audit of the Q-81
+  (lanthanide), Q-82 (hyperbolic/hBN) and Q-87 (P3 QEI) theorist reports: 9 key
+  refs + 1 adjunct checked for contradiction, errata and cited-value drift.
+  ZERO errata/retractions (all Crossref `update-to` empty, all OpenAlex
+  `is_retracted:false`), zero contradictory findings; the three verdict-critical
+  constants (3/(32π²) → A = 3.7178e-62, hBN ε₀ 7.04/5.09 + ω_p 23.71 eV, Tm
+  ω_p 5.744 eV from ρ_DC 67.6 µΩ·cm) all reproduce. **3 AUDIT FLAGs, all
+  verdict-neutral:** (A) Appl. Opt. 48, 3084 (2009) is Kjornrattanawanich/Windt/
+  Bellotti/Seely, not Fernández-Perea; (B) Q-82's hBN E∥c ω_TO/ω_LO = 746/819
+  cm⁻¹ are a DFT set, Geick 1966 gives 783/828 (type-I band → 0.0971–0.1027 eV;
+  kill-bound inputs unaffected); (C) Fewster–Thompson eq. (1.11) transcribed
+  with ‖g″‖² and A‖g′‖² swapped — literal reading would imply τ-power 2.
+  "Verdicts stand" line WITHHELD; Q-81/Q-82/Q-87 left OPEN for the owner.
