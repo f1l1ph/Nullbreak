@@ -658,6 +658,44 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-31 — Q-97 Au damping/interband sensitivity: FALSIFIER FIRES (Physicist Opus, CPU-only)
+- **Status: DONE.** Floor 12.6356 and band +-0.1411 move by EXACTLY 0.0000 orders under
+  every damped Au model, and that is STRUCTURAL: the N8 record is an Ir/vacuum stack and
+  the governing band is Ir d-parameters, so Au has zero weight in both code paths.
+  Proved behaviourally (gate G7: perturb eps_au by x1e3 -> Ir anchors bit-identical).
+- **Two brief corrections.** (1) lifshitz_ref.eps_au DOES carry an explicit Drude gamma
+  = 5.32e13 rad/s; what it lacks is INTERBAND strength, and that is the whole effect.
+  (2) A primary-source damped+interband Au eps(i xi) has been in the repo since the
+  Task-A audit (t1_au_eps_ixi.eps_au_fit) and is just not wired into lifshitz_ref.EPS.
+- **New independent model built anyway:** Rakic et al., Appl. Opt. 37, 5271 (1998),
+  Table 1 Au Lorentz-Drude, continued to i xi in closed Herglotz form. Carries 5.85 of
+  gold's 79 electrons -> a STRICT LOWER BRACKET. Every conclusion holds on it alone,
+  which mattered (see the gate failure below).
+- **Damping axis closed:** gamma/xi = 6-9e-3 at the band-weighted median (4.04 eV @5 nm,
+  5.62 eV @0.7 nm -- NOT the 141 eV brief artefact). gamma = 0 ceiling buys +0.0018
+  orders; gamma=0 -> gamma x10 span is 0.0165 orders, one-signed downwards. Matches the
+  frozen finite-T Ir gamma = 0 ceiling (+2.2e-3 / +1.6e-3) -- different material, script.
+- **What moved (all neutral or ADVERSE for T1):** Ir-over-Au margin @5 nm 0.299 -> 0.019
+  orders; Au-built N8 penalty @0.7 nm 0.387 -> 0.0016 (x246 collapse); the x1.025
+  envelope corollary TIGHTENS to x1.000 exactly; the x1.141 Si lever REVERSES to x0.599.
+  Q-95's flagged x16.7 Au-vs-Ir delta_eff contrast collapses to x2.3 -> 91.6 % artefact.
+- **Mechanism in one line:** eps(i xi) is a positively weighted average of the WHOLE
+  absorption spectrum, so a 2.4 eV edge + 17 eV shell + 73 eV core all raise eps at the
+  band median; one Drude pole = one electron/atom, gold has 79. It survived because the
+  band median scales as c/2s -- at 100 nm-3 um gaps it falls to ~1 eV where Drude is
+  fine (Lambrecht-Reynaud reproduced to 2-6 %). Validated where it cannot be constrained.
+- **HANDOFF / OPEN ITEM: `python scripts/t1_au_eps_ixi.py --validate` EXITS 1 today.**
+  V9 Hamaker A_H(Au) = 5.154e-19 J = x1.283 of Tolias 2020 vs a 0.90-1.12 gate; the
+  2026-08-06 Ir-promotion audit records the Au audit's own value as 4.02e-19, so it is a
+  REGRESSION. Not quadrature; the probe is not d-stationary (5.27 -> 4.59e-19 over
+  0.3-2.0 nm) so the gate is ill-posed as written; the file also disagrees with itself
+  on 3- vs 4-oscillator. **Do NOT promote eps_au_fit into lifshitz_ref.EPS until this is
+  re-audited.** Worth a task. Q-97's verdict does not depend on it.
+- 11/11 gates PASS (3.9 s). F3 clean: all rows attractive, under PEC, Herglotz at 4001
+  nodes for all 5 models. No frozen doc edited. 12.6356 / +-0.1411 / 15.24 / u* untouched.
+- Script scripts/t1_q97_au_damping.py; artifacts data/artifacts/q97_damping_screen/;
+  diary 2026-08-31-q97-au-damping; commits 57dbe51, 94abc80, b45987f, 0da57aa, c8679c5.
+
 ## 2026-08-31 — Q-95 substrate d-parameter interaction: INDEPENDENCE HOLDS (Physicist, CPU-only)
 - Closes STATE's own standing gap: the per-interface Feibelman d-parameter Fresnel BC
   inside the Airy/TMM recursion was never implemented. Now it is, and P2 survives.
