@@ -152,6 +152,19 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   subject, no push without asking.
 
 ## Lessons Learned
+- **A `pgrep -f` wait-loop matches ITSELF and never exits — including when the
+  loop is a one-liner in a Bash tool call.** 2026-08-31: two
+  `until ! pgrep -f "python scripts/finite_t_floor.py"; do sleep N; done`
+  watchers orphaned and spun forever after the real job had exited, because
+  the shell wrapper's own command line *contains* the pattern. Same root
+  cause as the T1-02 watchdog bug, new costume: it is not a script problem,
+  it is a `pgrep -f` problem, so it recurs anywhere you poll by command
+  line. **Always bracket the pattern** (`pgrep -f "[p]ython scripts/foo.py"`)
+  or poll a pidfile / `kill -0 $PID` instead. Kill survivors by EXACT PID —
+  never a broad `pkill "python scripts/..."`, which self-matches the same way
+  and can take out the job you are waiting on. Cheap check after any
+  interrupted background wait: `pgrep -af "[f]oo"` (bracketed) plus
+  `docker ps`.
 - **Queue briefs can arrive with fabricated citations — verify against
   STATE.md before dispatching an agent.** 2026-08-30: three dispatches refused
   in one day. Q-79 AND Q-83 were gated on a run (Q-32) that hadn't happened
