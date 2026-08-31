@@ -3715,7 +3715,7 @@ Last updated: 2026-08-30 by Physicist (Q-71 next-lever memo — prove the wall)
   "−0.0009 orders" as "nearly ties Ir" — that row is a stack that is
   physically indistinguishable from bulk Ir at that gap.
 
-Last updated: 2026-08-30 by Physicist (Q-82 hyperbolic axis — FALSIFIED, closed by bound)
+Last updated: 2026-08-31 by Fable (Q-90 engineered multilayer — FALSIFIED, Ir optimal)
 
 ## 2026-08-30 — Q-87 P3 QEI watch (scan 002 area c): FALSIFIER DOES NOT FIRE, dynamic path stays CLOSED
 - 32 papers annotated, 0 REOPENS-LEVER, 2 MEASUREMENT-INPUT (demand side), all 7 pre-loaded (c) items CLOSED. Both scripted lanes VALID; OpenAlex still 429.
@@ -3796,3 +3796,21 @@ Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N
 - Diff vs Q-87 scan-002c: 1 new id, control-only (2608.27485, classical f(R) wormhole). 17 rank-6–12 / control ids read: 16 CLOSED, 1 MEASUREMENT INPUT (2405.05963 Kontou — DSNEC constraint on MMP long wormhole, demand-side, ungraded). **0 REOPENS LEVER; τ⁻⁴ falsifier silent.** Q-87 carry-forward 2303.06788 closed.
 - Lesson: never diff a 12-window run against a 5-window baseline (ranks 6–12 print as NEW). Areas (a)/(b)/(d) still on `--newest 5` baselines — re-take at 12 on the 09-25 Q-25M run. Q-87 recs 2–3 (C-9/C-10 queries) still open.
 - Report: `data/research/agent_reports/coordinator/2026-08-31-p3-watch-baseline-upgrade.md`.
+
+## 2026-08-31 — Q-90 engineered multilayer ω_p synthesis: FALSIFIER FIRED, Ir stays optimal (Physicist Opus, CPU-only, no Docker)
+- 1440 periodic 3/4/5-layer A/B stacks (Au/SiO₂, Au/Si, Ir/SiO₂, Ir/Au; Λ 2–20 nm; f 0.1–0.9;
+  Ir/Au substrates) × {0.7 nm LOCAL, 5 nm} via `lifshitz_nlayer_E_per_A`: **zero rows beat bulk Ir**;
+  max sits under Q-82's supremum (+0.00004 / +0.00014 orders). Corollary of Q-82 §4, not new physics.
+- Best per family (orders, 0.7 / 5 nm): Ir/Au −6.6e-6 / −1.45e-4; Ir/SiO₂ −2e-5 / −3.6e-4;
+  Au/Si −0.214 / −0.091; Au/SiO₂ −0.251 / −0.141. Top row is 18 nm Ir / 2 nm Au / 18 nm Ir — it
+  ties Ir because it IS Ir to the near field. Do not relay as "nearly ties".
+- Why inevitable: every passive ε(iξ) is real, ≥1, monotone decreasing (Herglotz) → mixing a
+  lower-ε layer into Ir can only lower ε_eff(iξ). "Synthesize a higher ω_p" has no imaginary-axis
+  realisation.
+- LESSON (4th repetition): briefs keep quoting "4.129e-4 J/m² at 0.7 nm" — that is the 5 nm Ir
+  record. The 0.7 nm LOCAL comparator is 2.77750e-2 J/m²; neither is u*. Pre-correct before dispatch.
+- Q-82 §5 "substrate irrelevant (2e-5)" only holds for stacks ≥20 nm (0.082 orders at <5 nm total).
+- Gates 8/8 PASS (`scripts/t1_engineered_multilayer.py --check`). Report
+  data/research/agent_reports/theorist/2026-08-31-engineered-multilayer.md; artifact
+  data/artifacts/engineered_multilayer/. Commits 65f3903 (agent) + 00256a3 (STATE/queue rollup).
+- u* / 12.6356 / ±0.1411 / 15.24 untouched; F1–F4 clean.
