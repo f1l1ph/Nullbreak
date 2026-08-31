@@ -3879,3 +3879,16 @@ Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N
   data/research/agent_reports/theorist/2026-08-31-engineered-multilayer.md; artifact
   data/artifacts/engineered_multilayer/. Commits 65f3903 (agent) + 00256a3 (STATE/queue rollup).
 - u* / 12.6356 / ±0.1411 / 15.24 untouched; F1–F4 clean.
+
+## 2026-08-31 — Q-98 VC T1 viability window: delivered early (Fable, CPU-only, synthesis)
+
+- `data/vc/deliverables/2026-09-06-t1-viability-window.md` (due 09-06). Answer: **NO** —
+  no T1 design closes the 12.6356-order gap by 09-30 (roadmap §9: combined honest
+  headroom <0.5 orders; M-03 certifies, cannot raise; S1-B prereg caps lever ≤0.25).
+- Proposal: brief option **(b)** — archive T1 active search pending new physics at the
+  M-04 verdict 2026-09-30 (owner Filip, hard stop 10-07); publish the certified bound
+  as the pre-registered negative result. Advised AGAINST T1→T2 full pivot (Q-77 demand
+  audit: 32.0–34.3 orders above supply floor); T2 stays zero-cash standing programme.
+- Reopening: P3 watch §6.2 falsifiers (a)–(d) + the P8 fifth door; ~1 h/month, next 09-25.
+- Framed as input to Filip's committed three-way M-04 pick, not a pre-emption.
+- F1–F4 clean, no portal date, no %-of-the-way. 12.6356 / ±0.1411 / 15.24 / u* untouched.
