@@ -1,0 +1,71 @@
+=== Q-97 Au damping / interband sensitivity screen ===
+    frozen: u* = 1.4559003e+07 J/m^3 = 12.6356 orders; band +-0.1411 orders
+    frozen: |E_Ir(5 nm)| = 4.129250e-04, |E_Ir(0.7 nm)| = 2.77750e-02 J/m^2
+
+eps_Au(i xi) ladder [eV]:
+    model           0.658 eV     1.97 eV     4.33 eV     6.58 eV     10.5 eV     19.7 eV     65.8 eV
+    drude_repo      179.2093     21.4911      5.3002      2.8670      1.7307      1.2082      1.0188
+    drude_g0        188.6900     21.8544      5.3350      2.8769      1.7332      1.2085      1.0188
+    drude_g10       123.5131     18.7133      5.0107      2.7821      1.7096      1.2049      1.0187
+    rakic_ld        141.5013     21.1803      7.3417      4.7252      3.0869      1.8715      1.1039
+    kk_primary      174.9578     26.5701      9.6920      6.3325      4.2181      2.6042      1.3125
+
+P1  5 nm flat pair, Ir vs Au
+    model         |E_Au| J/m^2  x vs drude    Ir/Au  orders Ir-Au  rho_PEC
+    drude_repo     2.07293e-04      1.0000   1.9920       0.29929   0.0598
+    drude_g0       2.08133e-04      1.0040   1.9840       0.29753   0.0600
+    drude_g10      2.00391e-04      0.9667   2.0606       0.31399   0.0578
+    rakic_ld       3.01027e-04      1.4522   1.3717       0.13727   0.0868
+    kk_primary     3.95209e-04      1.9065   1.0448       0.01904   0.1140
+
+P2  N8 stack @ 0.7 nm (record stack is Ir/vacuum -- Au weight 0)
+    model         d_orders(record)  |E_Au(0.7)| J/m^2  Au-built penalty
+    drude_repo              0.0000        1.14061e-02           0.38652
+    drude_g0                0.0000        1.14492e-02           0.38488
+    drude_g10               0.0000        1.10322e-02           0.40099
+    rakic_ld                0.0000        1.85214e-02           0.17598
+    kk_primary              0.0000        2.76750e-02           0.00157
+
+P3  envelope corollary {Au, SiO2} at 5 nm (frozen x1.025)
+    model         |E_env| J/m^2  ratio env/Au  d vs 1.025   SiO2-overtakes-Au [eV]
+    drude_repo      2.12448e-04       1.02487    -0.00013   11.18
+    drude_g0        2.13258e-04       1.02463    -0.00037   11.23
+    drude_g10       2.05804e-04       1.02701    +0.00201   10.92
+    rakic_ld        3.01027e-04       1.00000    -0.02500   never
+    kk_primary      3.95209e-04       1.00000    -0.02500   never
+
+P4  Si lever vs Au at 5 nm (frozen x1.141)
+    model         ratio Si/Au  d vs 1.141    orders   direction
+    drude_repo        1.14113    +0.00013  +0.05734   Si WINS
+    drude_g0          1.13653    -0.00447  +0.05558   Si WINS
+    drude_g10         1.18043    +0.03943  +0.07204   Si WINS
+    rakic_ld          0.78581    -0.35519  -0.10468   Au wins (lever reverses)
+    kk_primary        0.59854    -0.54246  -0.22291   Au wins (lever reverses)
+
+P5  reflection-plane systematic (governing band is Ir d-params)
+    model         d band half-width  Au delta_eff (nm)   d vs Q-95
+    drude_repo               0.0000           0.056599   +0.000000
+    drude_g0                 0.0000           -- (n/a)            
+    drude_g10                0.0000           -- (n/a)            
+    rakic_ld                 0.0000           0.011565   -0.045034
+    kk_primary               0.0000           0.007857   -0.048742
+
+Herglotz / F3:
+    drude_repo   ok=True  eps_min=1.000002  eps(i 1e20)=1.000e+00
+    drude_g0     ok=True  eps_min=1.000002  eps(i 1e20)=1.000e+00
+    drude_g10    ok=True  eps_min=1.000002  eps(i 1e20)=1.000e+00
+    rakic_ld     ok=True  eps_min=1.000011  eps(i 1e20)=1.000e+00
+    kk_primary   ok=True  eps_min=1.000048  eps(i 1e20)=1.000e+00
+
+MECHANISM -- band-weighted median of the Casimir integrand
+    s=5.0nm: median 4.04 eV (naive c/2s = 19.7 eV)
+      eps_Au there: drude 5.9438  rakic 7.9648  kk 10.4776
+      Drude carries 52.2% of the true eps-1; 47.8% is interband+core and the record model has NONE of it
+      gamma/xi = 8.67e-03  => a x10 change in gamma moves eps-1 by -7.18%
+    s=0.7nm: median 5.62 eV (naive c/2s = 141.0 eV)
+      eps_Au there: drude 3.5632  rakic 5.5379  kk 7.3849
+      Drude carries 40.1% of the true eps-1; 59.9% is interband+core and the record model has NONE of it
+      gamma/xi = 6.24e-03  => a x10 change in gamma moves eps-1 by -5.28%
+    damping-only span, gamma 0 -> 10x: 0.01646 orders @5 nm, 0.01611 @0.7 nm
+
+wrote /home/filip/nullbreak/data/artifacts/q97_damping_screen/damping_screen.json

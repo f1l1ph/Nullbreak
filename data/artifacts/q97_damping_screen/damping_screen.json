@@ -1,0 +1,534 @@
+{
+ "task": "Q-97 Au damping / interband sensitivity screen",
+ "date": "2026-08-31",
+ "cpu_only": true,
+ "frozen": {
+  "u_star_J_m3": 14559003.0,
+  "orders": 12.6356,
+  "band_half_width_orders": 0.14112686758796933,
+  "E_Ir_5nm": 0.000412925,
+  "E_Ir_0p7nm": 0.027775,
+  "E_Au_5nm_doc": 0.00020728,
+  "envelope_ratio_doc": 1.025,
+  "si_lever_doc": 1.141,
+  "delta_eff_Au_q95_nm": 0.05659862282946015
+ },
+ "models": {
+  "drude_repo": "lifshitz_ref.eps_au -- pure Drude, no interband. MODEL OF RECORD in every pin.",
+  "drude_g0": "damping-only isolation: same wp, gamma = 0 (undamped)",
+  "drude_g10": "damping-only isolation: same wp, gamma x 10 (film-dirty)",
+  "rakic_ld": "Rakic et al., Appl. Opt. 37, 5271 (1998) Table 1, Au LD: damped Drude + 5 damped Lorentz interband oscillators, fit range 0.1-6 eV (5.85 e-/atom => LOWER bracket)",
+  "kk_primary": "t1_au_eps_ixi.eps_au_fit -- KK of Ordal 1987 + Olmon 2012 + Hagemann 1975 + Henke 1993, 79 e-/atom (f-sum closed)"
+ },
+ "rakic_1998": {
+  "wp_eV": 9.03,
+  "f0": 0.76,
+  "Gamma0_eV": 0.053,
+  "f_j": [
+   0.024,
+   0.01,
+   0.071,
+   0.601,
+   4.384
+  ],
+  "Gamma_j_eV": [
+   0.241,
+   0.345,
+   0.87,
+   2.494,
+   2.214
+  ],
+  "omega_j_eV": [
+   0.415,
+   0.83,
+   2.969,
+   4.304,
+   13.32
+  ],
+  "cite": "A. D. Rakic, A. B. Djurisic, J. M. Elazar, M. L. Majewski, Appl. Opt. 37, 5271 (1998), Table 1, Au Lorentz-Drude"
+ },
+ "pins": {
+  "drude_repo": {
+   "provenance": "lifshitz_ref.eps_au -- pure Drude, no interband. MODEL OF RECORD in every pin.",
+   "herglotz": {
+    "ok": true,
+    "finite": true,
+    "ge1": true,
+    "monotone": true,
+    "eps_min": 1.000001876890015,
+    "eps_at_1e20": 1.00000001876899,
+    "max_positive_increment": -1.7366603044521867e-08
+   },
+   "eps_table_eV": {
+    "0.658": 179.20926699582228,
+    "1.97": 21.491069479016552,
+    "4.33": 5.300234594075634,
+    "6.58": 2.866967731667529,
+    "10.5": 1.7307343707173648,
+    "19.7": 1.2081752802807466,
+    "65.8": 1.0187590202012529
+   },
+   "P1_pair_5nm": {
+    "E_Au_J_m2": -0.00020729313137015555,
+    "E_Ir_J_m2": -0.00041292499391696653,
+    "ratio_Ir_over_Au": 1.9919858954690683,
+    "orders_Ir_over_Au": 0.2992862590165757,
+    "vs_frozen_Au_doc": 1.0000633508787897,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.059787209072486476
+    }
+   },
+   "P2_floor_0p7nm": {
+    "u_star_J_m3": 14559003.0,
+    "orders": 12.6356,
+    "d_orders_vs_record": 0.0,
+    "au_weight_in_record_stack": 0.0,
+    "counterfactual_E_Au_J_m2": -0.011406118766524346,
+    "counterfactual_E_Ir_J_m2": -0.027775018425711926,
+    "counterfactual_orders_penalty_Au_vs_Ir": 0.3865164663444521,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.009027039959966877
+    }
+   },
+   "P3_envelope_Au_SiO2_5nm": {
+    "E_env_J_m2": -0.00021244827136011215,
+    "E_Au_J_m2": -0.00020729313137015555,
+    "ratio_env_over_Au": 1.0248688413160745,
+    "d_ratio_vs_frozen_1p025": -0.0001311586839254364,
+    "sio2_overtakes_Au_at_rad_s": [
+     1.698243652461746e+16
+    ],
+    "sio2_overtakes_Au_at_eV": [
+     11.178341500430081
+    ],
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.061274047687641116
+    }
+   },
+   "P4_si_lever_5nm": {
+    "E_Si_J_m2": -0.00023654851500573717,
+    "E_Au_J_m2": -0.00020729313137015555,
+    "ratio_Si_over_Au": 1.141130501730621,
+    "d_ratio_vs_frozen_1p141": 0.00013050173062101322,
+    "orders_Si_over_Au": 0.0573353139542086,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06822500788596005
+    }
+   },
+   "P5_reflection_plane": {
+    "band_half_width_orders": 0.14112686758796933,
+    "band_half_width_rigid_orders": 0.3064,
+    "d_band_half_width": 0.0,
+    "au_weight_in_governing_band": 0.0,
+    "delta_eff_Au_free_surface_nm": 0.05659862282946015,
+    "E_stack_dpar_J_m2": 0.013224812001182832,
+    "d_delta_eff_vs_q95_nm": 0.0
+   }
+  },
+  "drude_g0": {
+   "provenance": "damping-only isolation: same wp, gamma = 0 (undamped)",
+   "herglotz": {
+    "ok": true,
+    "finite": true,
+    "ge1": true,
+    "monotone": true,
+    "eps_min": 1.0000018769,
+    "eps_at_1e20": 1.000000018769,
+    "max_positive_increment": -1.7366741822399945e-08
+   },
+   "eps_table_eV": {
+    "0.658": 188.69,
+    "1.97": 21.854444444444447,
+    "4.33": 5.3350024482405,
+    "6.58": 2.8769,
+    "10.5": 1.7331640625,
+    "19.7": 1.2085444444444444,
+    "65.8": 1.018769
+   },
+   "P1_pair_5nm": {
+    "E_Au_J_m2": -0.0002081325591061687,
+    "E_Ir_J_m2": -0.00041292499391696653,
+    "ratio_Ir_over_Au": 1.9839519376030588,
+    "orders_Ir_over_Au": 0.29753114690757027,
+    "vs_frozen_Au_doc": 1.0041130794392545,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06002931570295001
+    }
+   },
+   "P2_floor_0p7nm": {
+    "u_star_J_m3": 14559003.0,
+    "orders": 12.6356,
+    "d_orders_vs_record": 0.0,
+    "au_weight_in_record_stack": 0.0,
+    "counterfactual_E_Au_J_m2": -0.011449234838672957,
+    "counterfactual_E_Ir_J_m2": -0.027775018425711926,
+    "counterfactual_orders_penalty_Au_vs_Ir": 0.3848778923147642,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.009061162917492501
+    }
+   },
+   "P3_envelope_Au_SiO2_5nm": {
+    "E_env_J_m2": -0.000213258207413947,
+    "E_Au_J_m2": -0.0002081325591061687,
+    "ratio_env_over_Au": 1.0246268451692062,
+    "d_ratio_vs_frozen_1p025": -0.00037315483079369827,
+    "sio2_overtakes_Au_at_rad_s": [
+     1.7060823890031208e+16
+    ],
+    "sio2_overtakes_Au_at_eV": [
+     11.229938380456318
+    ],
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06150764836637996
+    }
+   },
+   "P4_si_lever_5nm": {
+    "E_Si_J_m2": -0.00023654851500573717,
+    "E_Au_J_m2": -0.0002081325591061687,
+    "ratio_Si_over_Au": 1.1365281627324508,
+    "d_ratio_vs_frozen_1p141": -0.0044718372675491835,
+    "orders_Si_over_Au": 0.05558020184520319,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06822500788596005
+    }
+   },
+   "P5_reflection_plane": {
+    "band_half_width_orders": 0.14112686758796933,
+    "band_half_width_rigid_orders": 0.3064,
+    "d_band_half_width": 0.0,
+    "au_weight_in_governing_band": 0.0
+   }
+  },
+  "drude_g10": {
+   "provenance": "damping-only isolation: same wp, gamma x 10 (film-dirty)",
+   "herglotz": {
+    "ok": true,
+    "finite": true,
+    "ge1": true,
+    "monotone": true,
+    "eps_min": 1.0000018768001542,
+    "eps_at_1e20": 1.0000000187689002,
+    "max_positive_increment": -1.736535293339614e-08
+   },
+   "eps_table_eV": {
+    "0.658": 123.51305483028722,
+    "1.97": 18.713288033220085,
+    "4.33": 5.010730611561093,
+    "6.58": 2.7820926699582227,
+    "10.5": 1.7095708323251877,
+    "19.7": 1.2049106947901655,
+    "65.8": 1.0186696773166752
+   },
+   "P1_pair_5nm": {
+    "E_Au_J_m2": -0.00020039127613806872,
+    "E_Ir_J_m2": -0.00041292499391696653,
+    "ratio_Ir_over_Au": 2.0605936639300753,
+    "orders_Ir_over_Au": 0.3139923600901492,
+    "vs_frozen_Au_doc": 0.966766094838232,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.05779658517182298
+    }
+   },
+   "P2_floor_0p7nm": {
+    "u_star_J_m3": 14559003.0,
+    "orders": 12.6356,
+    "d_orders_vs_record": 0.0,
+    "au_weight_in_record_stack": 0.0,
+    "counterfactual_E_Au_J_m2": -0.011032210929222713,
+    "counterfactual_E_Ir_J_m2": -0.027775018425711926,
+    "counterfactual_orders_penalty_Au_vs_Ir": 0.4009917990244083,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.00873112150972483
+    }
+   },
+   "P3_envelope_Au_SiO2_5nm": {
+    "E_env_J_m2": -0.00020580391681580937,
+    "E_Au_J_m2": -0.00020039127613806872,
+    "ratio_env_over_Au": 1.027010360840316,
+    "d_ratio_vs_frozen_1p025": 0.002010360840316139,
+    "sio2_overtakes_Au_at_rad_s": [
+     1.6595869074375562e+16
+    ],
+    "sio2_overtakes_Au_at_eV": [
+     10.92389138277526
+    ],
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.059357691792651976
+    }
+   },
+   "P4_si_lever_5nm": {
+    "E_Si_J_m2": -0.00023654851500573717,
+    "E_Au_J_m2": -0.00020039127613806872,
+    "ratio_Si_over_Au": 1.1804331983132652,
+    "d_ratio_vs_frozen_1p141": 0.039433198313265194,
+    "orders_Si_over_Au": 0.07204141502778219,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06822500788596005
+    }
+   },
+   "P5_reflection_plane": {
+    "band_half_width_orders": 0.14112686758796933,
+    "band_half_width_rigid_orders": 0.3064,
+    "d_band_half_width": 0.0,
+    "au_weight_in_governing_band": 0.0
+   }
+  },
+  "rakic_ld": {
+   "provenance": "Rakic et al., Appl. Opt. 37, 5271 (1998) Table 1, Au LD: damped Drude + 5 damped Lorentz interband oscillators, fit range 0.1-6 eV (5.85 e-/atom => LOWER bracket)",
+   "herglotz": {
+    "ok": true,
+    "finite": true,
+    "ge1": true,
+    "monotone": true,
+    "eps_min": 1.0000110064600334,
+    "eps_at_1e20": 1.000000110094049,
+    "max_positive_increment": -1.0182613841003274e-07
+   },
+   "eps_table_eV": {
+    "0.658": 141.50128250390037,
+    "1.97": 21.180285834565897,
+    "4.33": 7.341656807799964,
+    "6.58": 4.72519273648453,
+    "10.5": 3.0868911973975877,
+    "19.7": 1.8714813942738875,
+    "65.8": 1.1038786878573947
+   },
+   "P1_pair_5nm": {
+    "E_Au_J_m2": -0.00030102659795586335,
+    "E_Ir_J_m2": -0.00041292499391696653,
+    "ratio_Ir_over_Au": 1.371722620927702,
+    "orders_Ir_over_Au": 0.1372663005986191,
+    "vs_frozen_Au_doc": 1.4522703490730573,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.08682169075939618
+    }
+   },
+   "P2_floor_0p7nm": {
+    "u_star_J_m3": 14559003.0,
+    "orders": 12.6356,
+    "d_orders_vs_record": 0.0,
+    "au_weight_in_record_stack": 0.0,
+    "counterfactual_E_Au_J_m2": -0.01852142603642688,
+    "counterfactual_E_Ir_J_m2": -0.027775018425711926,
+    "counterfactual_orders_penalty_Au_vs_Ir": 0.17597993407044207,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.014658242331921936
+    }
+   },
+   "P3_envelope_Au_SiO2_5nm": {
+    "E_env_J_m2": -0.00030102659795586335,
+    "E_Au_J_m2": -0.00030102659795586335,
+    "ratio_env_over_Au": 1.0,
+    "d_ratio_vs_frozen_1p025": -0.02499999999999991,
+    "sio2_overtakes_Au_at_rad_s": [],
+    "sio2_overtakes_Au_at_eV": [],
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.08682169075939618
+    }
+   },
+   "P4_si_lever_5nm": {
+    "E_Si_J_m2": -0.00023654851500573717,
+    "E_Au_J_m2": -0.00030102659795586335,
+    "ratio_Si_over_Au": 0.785806027148538,
+    "d_ratio_vs_frozen_1p141": -0.35519397285146204,
+    "orders_Si_over_Au": -0.10468464446374785,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06822500788596005
+    }
+   },
+   "P5_reflection_plane": {
+    "band_half_width_orders": 0.14112686758796933,
+    "band_half_width_rigid_orders": 0.3064,
+    "d_band_half_width": 0.0,
+    "au_weight_in_governing_band": 0.0,
+    "delta_eff_Au_free_surface_nm": 0.011564907597683813,
+    "E_stack_dpar_J_m2": 0.021582143860385483,
+    "d_delta_eff_vs_q95_nm": -0.045033715231776336
+   }
+  },
+  "kk_primary": {
+   "provenance": "t1_au_eps_ixi.eps_au_fit -- KK of Ordal 1987 + Olmon 2012 + Hagemann 1975 + Henke 1993, 79 e-/atom (f-sum closed)",
+   "herglotz": {
+    "ok": true,
+    "finite": true,
+    "ge1": true,
+    "monotone": true,
+    "eps_min": 1.000048186796109,
+    "eps_at_1e20": 1.0000004819044628,
+    "max_positive_increment": -4.458325477685321e-07
+   },
+   "eps_table_eV": {
+    "0.658": 174.9578079387925,
+    "1.97": 26.57012326519072,
+    "4.33": 9.691977066719943,
+    "6.58": 6.332465693767012,
+    "10.5": 4.21806218648445,
+    "19.7": 2.6042115065525393,
+    "65.8": 1.3124956705655655
+   },
+   "P1_pair_5nm": {
+    "E_Au_J_m2": -0.0003952085030445911,
+    "E_Ir_J_m2": -0.00041292499391696653,
+    "ratio_Ir_over_Au": 1.0448282127937325,
+    "orders_Ir_over_Au": 0.019044891051223083,
+    "vs_frozen_Au_doc": 1.9066407904505551,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.11398551048253985
+    }
+   },
+   "P2_floor_0p7nm": {
+    "u_star_J_m3": 14559003.0,
+    "orders": 12.6356,
+    "d_orders_vs_record": 0.0,
+    "au_weight_in_record_stack": 0.0,
+    "counterfactual_E_Au_J_m2": -0.027675024066104805,
+    "counterfactual_E_Ir_J_m2": -0.027775018425711926,
+    "counterfactual_orders_penalty_Au_vs_Ir": 0.0015663485083833042,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.02190259046495085
+    }
+   },
+   "P3_envelope_Au_SiO2_5nm": {
+    "E_env_J_m2": -0.0003952085030445911,
+    "E_Au_J_m2": -0.0003952085030445911,
+    "ratio_env_over_Au": 1.0,
+    "d_ratio_vs_frozen_1p025": -0.02499999999999991,
+    "sio2_overtakes_Au_at_rad_s": [],
+    "sio2_overtakes_Au_at_eV": [],
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.11398551048253985
+    }
+   },
+   "P4_si_lever_5nm": {
+    "E_Si_J_m2": -0.00023654851500573717,
+    "E_Au_J_m2": -0.0003952085030445911,
+    "ratio_Si_over_Au": 0.5985410566407969,
+    "d_ratio_vs_frozen_1p141": -0.5424589433592031,
+    "orders_Si_over_Au": -0.2229060540111439,
+    "f3": {
+     "ok": true,
+     "attractive": true,
+     "under_pec": true,
+     "rho_pec": 0.06822500788596005
+    }
+   },
+   "P5_reflection_plane": {
+    "band_half_width_orders": 0.14112686758796933,
+    "band_half_width_rigid_orders": 0.3064,
+    "d_band_half_width": 0.0,
+    "au_weight_in_governing_band": 0.0,
+    "delta_eff_Au_free_surface_nm": 0.007856976785674355,
+    "E_stack_dpar_J_m2": 0.027035653544428006,
+    "d_delta_eff_vs_q95_nm": -0.048741646043785794
+   }
+  }
+ },
+ "mechanism": {
+  "s=5.0nm": {
+   "band_median_eV_drude": 2.415954483915763,
+   "band_median_eV_kk": 5.660545256552684,
+   "band_median_eV_used": 4.038249870234224,
+   "xi_c_eV_naive_c_over_2s": 19.73372181883911,
+   "eps_drude_repo": 5.943786890722413,
+   "eps_rakic_ld": 7.964777160870983,
+   "eps_kk_primary": 10.47759466001178,
+   "drude_fraction_of_kk_eps_minus_1": 0.5216288592274813,
+   "interband_fraction_missing": 0.47837114077251874,
+   "gamma_over_xi_repo": 0.008671531734111575,
+   "gamma_over_xi_rakic": 0.013124497419206486,
+   "d_eps_from_gamma_x10_rel": -0.07181621935536461
+  },
+  "s=0.7nm": {
+   "band_median_eV_drude": 2.615028124447524,
+   "band_median_eV_kk": 8.615221512478598,
+   "band_median_eV_used": 5.615124818463061,
+   "xi_c_eV_naive_c_over_2s": 140.9551558488508,
+   "eps_drude_repo": 3.5631678972779026,
+   "eps_rakic_ld": 5.5379408651942645,
+   "eps_kk_primary": 7.384931928952064,
+   "drude_fraction_of_kk_eps_minus_1": 0.4014401290098932,
+   "interband_fraction_missing": 0.5985598709901068,
+   "gamma_over_xi_repo": 0.006236337219943207,
+   "gamma_over_xi_rakic": 0.009438792852071783,
+   "d_eps_from_gamma_x10_rel": -0.05283223843014069
+  },
+  "damping_only_span_orders": {
+   "5nm_gamma0_to_gamma10": 0.016461213182578916,
+   "5nm_gamma0_vs_record": 0.0017551121090053684,
+   "5nm_gamma10_vs_record": -0.01470610107357353,
+   "0p7nm_gamma0_to_gamma10": 0.01611390670964402,
+   "0p7nm_gamma0_vs_record": 0.0016385740296879095,
+   "0p7nm_gamma10_vs_record": -0.014475332679956175
+  }
+ },
+ "verdict": {
+  "falsifier": "damped Au gives no floor improvement AND no band tightening => Drude-only justified",
+  "fired": true,
+  "d_floor_orders": 0.0,
+  "d_band_half_width_orders": 0.0,
+  "threshold_orders": 0.01
+ },
+ "firewall": {
+  "F1": "clean",
+  "F2": "clean",
+  "F3": "clean -- all rows attractive, under PEC, Herglotz at every node",
+  "F4": "clean"
+ }
+}
