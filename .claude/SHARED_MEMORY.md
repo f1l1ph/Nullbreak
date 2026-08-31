@@ -658,6 +658,33 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-08-31 — Q-95 substrate d-parameter interaction: INDEPENDENCE HOLDS (Physicist, CPU-only)
+- Closes STATE's own standing gap: the per-interface Feibelman d-parameter Fresnel BC
+  inside the Airy/TMM recursion was never implemented. Now it is, and P2 survives.
+- Goncalves Eq. (1) generalised vacuum|metal -> two arbitrary media; the correction is
+  STILL a pure reflection-plane displacement,
+  delta = [e2 k^2 d_perp + e1 K2^2 d_par] / [k^2(e1+e2) + e1 e2 (xi/c)^2].
+  Reduces to `t1_feibelman_ir.local_shift` at e1=1; delta = d exactly when d_perp = d_par.
+- **F-A |delta_eff(sub=Au) - delta_eff(sub=Ir)| = 1.25e-3 nm (Ir-faced record path) /
+  8.59e-3 (worst physical) / 1.78e-2 (strict) vs the 0.05 nm gate -> PASS.
+  F-B order impact 0.0019 / 0.0144 / 0.0245 vs the 0.1-order gate -> PASS.**
+  P2's single-pair d-model is VALID; no layer-specific d's needed; +-0.1411 untouched.
+- Gates 9/9 (`scripts/t1_q95_substrate_dparam.py --check`, 2.7 s), incl. P2's frozen
+  delta_eq(M4) reproduced to 9 s.f. (+0.003384998 nm) through a new code path, and the
+  0.7 nm LOCAL 2.77750e-2 J/m^2 at 0.00e+00.
+- LESSON (comparison bug, not a code bug — worth remembering): the queue's falsifier text
+  compares **Au-on-Ir with Ir-on-Ir**, which is a MATERIAL comparison (different gap-facing
+  metals) and read literally prints a FALSE FAIL at 0.045-0.053 nm. A substrate test needs
+  the gap-facing film HELD FIXED -> added an Au|Au control the brief did not ask for, and
+  the effect collapsed by ~6x. F3 discipline caught it: surprising = check the setup first.
+- LESSON: do not relay "Ir's reflection plane is 17x stiffer than gold's". Ir and Au have
+  the same repo Drude omega_p to 0.5 %; the contrast is our Ir model's four interband
+  oscillators (eps_b,static = 76) screening the SRM term while the Au model has none.
+- Buried-interface d_perp SCANNED over 5 models, never asserted (no published value exists
+  for any metal|metal interface; Q-80 refusal discipline). All 5 pass with >=2.8x margin.
+- Artifacts data/artifacts/q95_dparams/{interaction.json, interaction_report.md, run.log};
+  diary 2026-08-31-q95-substrate-dparam; commits 67a7cad, 5b294c1.
+
 ## 2026-08-30 — Q-86 M-03 gate check: VERIFIED on CPU, dispatch GATED to 09-06 (no Opus)
 - v4 dry-run + preflight ALL OK, container free, no pids; runner refuses `--go` before 2026-09-06.
 - Brief command corrected (`--set v4`, log in data/artifacts/m03_scuff_v4/); v1 P1–P6 not re-graded.
