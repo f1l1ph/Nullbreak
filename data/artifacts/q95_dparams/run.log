@@ -1,0 +1,79 @@
+=== Q-95 gates ===
+  PASS  G0 empty stack @0.7 nm == 2.77750e-2 J/m^2: 2.7775018426e-02 (rel dev 0.00e+00)
+  PASS  G1 homogeneous Ir stack == bulk: worst rel dev 0.00e+00
+  PASS  G2 per-interface BC == E_flat_dpar (flat pair): worst rel dev 1.32e-16 at s=5.0 nm
+  PASS  G2b delta_eq(M4) == P2 +0.003385 nm: +0.003384998 nm vs +0.003384998
+  PASS  G3 rigid d_perp=d_par == geometric displacement: worst rel dev 1.69e-16
+  PASS  G4 quadrature 400 vs 600 nodes: rel dev 8.28e-10
+  PASS  G5 20 nm Ir on Au == bulk Ir (Q-82 2e-5 residual): local 2.73e-05, dpar 2.75e-05 (Q-82 SS5: 2e-5)
+  PASS  G6 beta=0 -> d_perp == 0 (Ir and Au): max |d| 0.0e+00 m
+  PASS  G7 iface_shift(e1=1) == local_shift: worst rel dev 0.00e+00
+  [2.7 s]  ALL GATES PASS
+=== Q-95 — substrate dependence of the d-parameter reflection plane, s = 0.7 nm ===
+
+  free-surface d_perp(i xi) [Angstrom], repo SRM inversion:
+     xi (eV)          Ir          Au
+        1.00    -0.06653    -0.78667
+        5.00    -0.04497    -0.69755
+        7.58    -0.03825    -0.61238
+       10.00    -0.03285    -0.53615
+       20.00    -0.02032    -0.32819
+       35.00    -0.01238    -0.19846
+
+  (a) LOCAL substrate effect (d = 0), orders vs Ir|Ir:
+    t =  0.5203 nm  Ir|Ir   E = 2.7775018e-02 J/m^2  +0.00000 orders
+    t =  0.5203 nm  Ir|Au   E = 2.4263340e-02 J/m^2  -0.05870 orders
+    t =  0.5203 nm  Au|Ir   E = 1.9554353e-02 J/m^2  -0.15241 orders
+    t =  0.5203 nm  Au|Au   E = 1.5471894e-02 J/m^2  -0.25411 orders
+    t =  2.0000 nm  Ir|Ir   E = 2.7775018e-02 J/m^2  +0.00000 orders
+    t =  2.0000 nm  Ir|Au   E = 2.7184511e-02 J/m^2  -0.00933 orders
+    t =  2.0000 nm  Au|Ir   E = 1.6218551e-02 J/m^2  -0.23364 orders
+    t =  2.0000 nm  Au|Au   E = 1.5471894e-02 J/m^2  -0.25411 orders
+    t =  5.0000 nm  Ir|Ir   E = 2.7775018e-02 J/m^2  +0.00000 orders
+    t =  5.0000 nm  Ir|Au   E = 2.7688698e-02 J/m^2  -0.00135 orders
+    t =  5.0000 nm  Au|Ir   E = 1.5598380e-02 J/m^2  -0.25057 orders
+    t =  5.0000 nm  Au|Au   E = 1.5471894e-02 J/m^2  -0.25411 orders
+
+  (b) per-surface delta_eff [nm] (lower stack carries d; + = plane INTO metal = floor worse):
+    t =  0.5203 nm  B0        Ir|Ir +0.003394  Ir|Au +0.003676  Au|Ir +0.048008  Au|Au +0.056599
+    t =  0.5203 nm  Bfilm     Ir|Ir +0.003394  Ir|Au +0.003613  Au|Ir +0.052309  Au|Au +0.056599
+    t =  0.5203 nm  Bdiff     Ir|Ir +0.003394  Ir|Au +0.004643  Au|Ir +0.052048  Au|Au +0.056599
+    t =  0.5203 nm  Bbound+   Ir|Ir +0.003394  Ir|Au +0.006049  Au|Ir +0.038793  Au|Au +0.056599
+    t =  0.5203 nm  Bbound-   Ir|Ir +0.003394  Ir|Au +0.001496  Au|Ir +0.056315  Au|Au +0.056599
+    t =  2.0000 nm  B0        Ir|Ir +0.003394  Ir|Au +0.003415  Au|Ir +0.055657  Au|Au +0.056599
+    t =  2.0000 nm  Bfilm     Ir|Ir +0.003394  Ir|Au +0.003410  Au|Ir +0.056155  Au|Au +0.056599
+    t =  2.0000 nm  Bdiff     Ir|Ir +0.003394  Ir|Au +0.003489  Au|Ir +0.056124  Au|Au +0.056599
+    t =  2.0000 nm  Bbound+   Ir|Ir +0.003394  Ir|Au +0.003577  Au|Ir +0.054712  Au|Au +0.056599
+    t =  2.0000 nm  Bbound-   Ir|Ir +0.003394  Ir|Au +0.003258  Au|Ir +0.056544  Au|Au +0.056599
+    t =  5.0000 nm  B0        Ir|Ir +0.003394  Ir|Au +0.003395  Au|Ir +0.056511  Au|Au +0.056599
+    t =  5.0000 nm  Bfilm     Ir|Ir +0.003394  Ir|Au +0.003395  Au|Ir +0.056559  Au|Au +0.056599
+    t =  5.0000 nm  Bdiff     Ir|Ir +0.003394  Ir|Au +0.003401  Au|Ir +0.056556  Au|Au +0.056599
+    t =  5.0000 nm  Bbound+   Ir|Ir +0.003394  Ir|Au +0.003407  Au|Ir +0.056431  Au|Au +0.056599
+    t =  5.0000 nm  Bbound-   Ir|Ir +0.003394  Ir|Au +0.003384  Au|Ir +0.056588  Au|Au +0.056599
+
+  FALSIFIERS (substrate comparisons, gap-facing film held fixed):
+    t =  0.5203 nm  B0        Ir|Au vs Ir|Ir: 2.83e-04 nm / 6.17e-04 ord  Au|Ir vs Au|Au: 8.59e-03 nm / 1.44e-02 ord
+    t =  0.5203 nm  Bfilm     Ir|Au vs Ir|Ir: 2.20e-04 nm / 5.33e-04 ord  Au|Ir vs Au|Au: 4.29e-03 nm / 9.77e-03 ord
+    t =  0.5203 nm  Bdiff     Ir|Au vs Ir|Ir: 1.25e-03 nm / 1.91e-03 ord  Au|Ir vs Au|Au: 4.55e-03 nm / 1.01e-02 ord
+    t =  0.5203 nm  Bbound+   Ir|Au vs Ir|Ir: 2.66e-03 nm / 3.78e-03 ord  Au|Ir vs Au|Au: 1.78e-02 nm / 2.45e-02 ord
+    t =  0.5203 nm  Bbound-   Ir|Au vs Ir|Ir: 1.90e-03 nm / 2.30e-03 ord  Au|Ir vs Au|Au: 2.84e-04 nm / 5.46e-03 ord
+    t =  2.0000 nm  B0        Ir|Au vs Ir|Ir: 2.14e-05 nm / 8.92e-05 ord  Au|Ir vs Au|Au: 9.42e-04 nm / 3.23e-03 ord
+    t =  2.0000 nm  Bfilm     Ir|Au vs Ir|Ir: 1.64e-05 nm / 8.29e-05 ord  Au|Ir vs Au|Au: 4.44e-04 nm / 2.67e-03 ord
+    t =  2.0000 nm  Bdiff     Ir|Au vs Ir|Ir: 9.56e-05 nm / 1.84e-04 ord  Au|Ir vs Au|Au: 4.74e-04 nm / 2.71e-03 ord
+    t =  2.0000 nm  Bbound+   Ir|Au vs Ir|Ir: 1.84e-04 nm / 2.97e-04 ord  Au|Ir vs Au|Au: 1.89e-03 nm / 4.29e-03 ord
+    t =  2.0000 nm  Bbound-   Ir|Au vs Ir|Ir: 1.35e-04 nm / 1.12e-04 ord  Au|Ir vs Au|Au: 5.43e-05 nm / 2.23e-03 ord
+    t =  5.0000 nm  B0        Ir|Au vs Ir|Ir: 1.66e-06 nm / 1.27e-05 ord  Au|Ir vs Au|Au: 8.74e-05 nm / 5.72e-04 ord
+    t =  5.0000 nm  Bfilm     Ir|Au vs Ir|Ir: 1.24e-06 nm / 1.22e-05 ord  Au|Ir vs Au|Au: 3.96e-05 nm / 5.17e-04 ord
+    t =  5.0000 nm  Bdiff     Ir|Au vs Ir|Ir: 7.81e-06 nm / 2.05e-05 ord  Au|Ir vs Au|Au: 4.26e-05 nm / 5.20e-04 ord
+    t =  5.0000 nm  Bbound+   Ir|Au vs Ir|Ir: 1.31e-05 nm / 2.72e-05 ord  Au|Ir vs Au|Au: 1.67e-04 nm / 6.64e-04 ord
+    t =  5.0000 nm  Bbound-   Ir|Au vs Ir|Ir: 9.59e-06 nm / 1.59e-06 ord  Au|Ir vs Au|Au: 1.01e-05 nm / 4.83e-04 ord
+
+    F-A  max |delta_eff(sub=Au) - delta_eff(sub=Ir)| = 1.781e-02 nm (physical buried models: 8.590e-03) vs 0.05 nm gate -> PASS (substrate-independent)
+    F-B  max |d(orders)| from the d-parameter interaction = 2.447e-02 (physical: 1.442e-02) vs 0.1 gate -> PASS
+
+  MATERIAL control (Au-faced vs Ir-faced free surface, NOT a substrate effect):
+    delta_eff(Au|Au) = +0.056599 nm  vs  delta_eff(Ir|Ir) = +0.003394 nm  (difference 0.0532 nm)
+
+  P2 flat-pair transfer check: delta_eq(two-surface match) = +0.0033850 nm; this script's one-surface delta_eff(Ir|Ir) = +0.0033935 nm; difference 8.53e-06 nm
+
+  wrote /home/filip/nullbreak/data/artifacts/q95_dparams/interaction.json
