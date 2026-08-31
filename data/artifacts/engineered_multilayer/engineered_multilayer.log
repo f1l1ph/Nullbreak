@@ -1,0 +1,51 @@
+========================================================================
+T1 engineered multilayer vs bulk Ir -- Q-82 corollary check
+========================================================================
+Gates:
+[PASS] G1 nlayer(empty) == frozen Ir|Ir 5 nm record (<=2e-5 rel)  |E|=4.1292821e-04 dev=+7.77e-06
+[PASS] G1b nlayer(empty) == lifshitz_ref same-input (<=2e-5 rel)  dev=+7.78e-06
+[PASS] G2 homogeneous Ir stack == bulk Ir (<=1e-8 rel)  worst=0.00e+00 over N=3,4,5 x t=1,3,7 nm
+[PASS] G3 LOCAL Ir|Ir 0.7 nm == 2.77750e-2 (<=1e-4 rel)  |E|=2.7775183e-02 dev=+6.58e-06
+[PASS] G4 quadrature 64->128 stable (<=1e-4 rel)  dev=2.14e-08 on Ir/Au N=5 L=5nm f=0.9
+[PASS] G5 all eps(i xi) real, >=1, monotone decreasing (Herglotz)  0.01-1000 eV, 400 pts, 4 materials
+[PASS] G6 Q-82 best-overall row reproduced (Ir/Si 5/5 x8 on Ir)  5nm=-0.0096 (Q-82 -0.0096), 0.7nm=-0.0009 (Q-82 -0.0009)
+[PASS] G7 Au-beats-Ir crossing reproduces frozen 0.602 eV  crossing = 0.6033 eV
+
+Sweep:
+  reference Ir|Ir(0.7 nm) = 2.7775183e-02 J/m^2
+  reference Ir|Ir(5.0 nm) = 4.1292821e-04 J/m^2
+  1440 candidates evaluated in 50.4 s
+
+Best per family (orders = log10(|E_stack|/|E_Ir|), same machinery):
+family                                  0.7 nm        5 nm   best design (5 nm)
+-------------------------------------------------------------------------------
+Au/SiO2 on Ir | Ir upper              -0.25114    -0.14055   N=3 L=2.0nm f=0.7 (min feature 0.6 nm, FAB-VIOLATING)
+Au/SiO2 on Au | Ir upper              -0.25415    -0.19001   N=3 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+Au/Si on Ir | Ir upper                -0.21396    -0.09075   N=3 L=2.0nm f=0.3 (min feature 0.6 nm, FAB-VIOLATING)
+Au/Si on Au | Ir upper                -0.21600    -0.13433   N=4 L=5.0nm f=0.1 (min feature 0.5 nm, FAB-VIOLATING)
+Ir/SiO2 on Ir | Ir upper              -0.00002    -0.00036   N=3 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+Ir/SiO2 on Au | Ir upper              -0.00002    -0.00037   N=3 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+Ir/Au on Ir | Ir upper                -0.00001    -0.00014   N=3 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+Ir/Au on Au | Ir upper                -0.00001    -0.00015   N=5 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+Au/SiO2 on Ir | Au upper              -0.38655    -0.27658   N=3 L=2.0nm f=0.7 (min feature 0.6 nm, FAB-VIOLATING)
+Au/SiO2 on Au | Au upper              -0.38656    -0.29998   N=3 L=20.0nm f=0.9 (min feature 2.0 nm, FAB-VIOLATING)
+
+Global best:
+  0.7 nm: -0.000007 orders  Ir/Au N=3 L=20.0 f=0.9 sub=Ir up=Ir  (Q-82 supremum +0.00004)
+  5.0 nm: -0.000145 orders  Ir/Au N=3 L=20.0 f=0.9 sub=Ir up=Ir  (Q-82 supremum +0.00014)
+
+VERDICT: NO ENGINEERED STACK BEATS BULK Ir -- single-material optimality holds for flat geometries (Q-82 S4 lemma)
+
+Quadrature convergence of the global best (64 -> 128):
+  0.7nm: -0.000007 -> -0.000007 (d=-1.05e-09 orders)
+  5.0nm: -0.000145 -> -0.000145 (d=+4.96e-10 orders)
+
+Parallel-EMT eps_eff of the best 5 nm stack (Ir/Au, f_A=0.9) vs eps_Ir:
+  xi [eV]        eps_Ir         eps_A         eps_B       eps_eff    eff/Ir
+     0.30      579.0675      579.0675      810.0675      602.1675    1.0399
+     1.00      101.8222      101.8222       79.5643       99.5964    0.9781
+     7.58        6.5792        6.5792        2.4087        6.1621    0.9366
+    10.00        4.8094        4.8094        1.8103        4.5095    0.9376
+    35.00        1.6521        1.6521        1.0663        1.5936    0.9645
+
+wrote data/artifacts/engineered_multilayer/engineered_multilayer.json  (51.1 s total)
