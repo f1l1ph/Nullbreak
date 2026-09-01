@@ -1,0 +1,47 @@
+[PASS] G0a empty stack @5 nm == 4.129250e-4 (<=1e-4 rel): 4.129282e-04
+[PASS] G0b empty stack @0.7 nm == 2.77750e-2 (<=1e-4 rel): 2.777518e-02
+[PASS] G1 eps_gap=1 callable == vacuum path BIT-IDENTICAL: 0.0e+00
+[PASS] G2 PEC|eps_m=1|PEC closed form (<=2e-3 rel): num -5.41733e-05 cf -5.41747e-05
+[PASS] G2 PEC|eps_m=2|PEC closed form (<=2e-3 rel): num -3.83059e-05 cf -3.83073e-05
+[PASS] G2 PEC|eps_m=4|PEC closed form (<=2e-3 rel): num -2.70860e-05 cf -2.70874e-05
+[PASS] G3 Herglotz He_liq/resonance/Z*=0/g0=0: eps(0)=1.0572 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/resonance/Z*=0/g0=0.1: eps(0)=1.0572 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/resonance/Z*=1/g0=0: eps(0)=2451.9016 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/resonance/Z*=1/g0=0.1: eps(0)=2394.2018 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/fsum/Z*=0/g0=0: eps(0)=1.0572 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/fsum/Z*=0/g0=0.1: eps(0)=1.0572 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/fsum/Z*=1/g0=0: eps(0)=2451.9016 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_liq/fsum/Z*=1/g0=0.1: eps(0)=2394.2018 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/resonance/Z*=0/g0=0: eps(0)=1.0758 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/resonance/Z*=0/g0=0.1: eps(0)=1.0758 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/resonance/Z*=1/g0=0: eps(0)=3227.6462 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/resonance/Z*=1/g0=0.1: eps(0)=3151.6836 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/fsum/Z*=0/g0=0: eps(0)=1.0758 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/fsum/Z*=0/g0=0.1: eps(0)=1.0758 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/fsum/Z*=1/g0=0: eps(0)=3227.6462 eps(1e20)=1.000000
+[PASS] G3 Herglotz He_sol/fsum/Z*=1/g0=0.1: eps(0)=3151.6836 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/resonance/Z*=0/g0=0: eps(0)=1.2478 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/resonance/Z*=0/g0=0.1: eps(0)=1.2478 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/resonance/Z*=1/g0=0: eps(0)=124.8916 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/resonance/Z*=1/g0=0.1: eps(0)=123.1291 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/fsum/Z*=0/g0=0: eps(0)=1.2478 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/fsum/Z*=0/g0=0.1: eps(0)=1.2478 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/fsum/Z*=1/g0=0: eps(0)=124.8916 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ne_sol/fsum/Z*=1/g0=0.1: eps(0)=123.1291 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/resonance/Z*=0/g0=0: eps(0)=1.6993 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/resonance/Z*=0/g0=0.1: eps(0)=1.6993 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/resonance/Z*=1/g0=0: eps(0)=26.5220 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/resonance/Z*=1/g0=0.1: eps(0)=26.1992 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/fsum/Z*=0/g0=0: eps(0)=1.6993 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/fsum/Z*=0/g0=0.1: eps(0)=1.6993 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/fsum/Z*=1/g0=0: eps(0)=26.5220 eps(1e20)=1.000000
+[PASS] G3 Herglotz Ar_sol/fsum/Z*=1/g0=0.1: eps(0)=26.1992 eps(1e20)=1.000000
+[PASS] G4 Debye closed form == quadrature (<=1e-6 rel): max rel 8.0e-10
+[PASS] G4b chi_ph(xi->0) == 3 Omega_p^2/w_D^2 (<=1e-5 rel): 123.8418
+[PASS] G5 liquid-He CM eps_static within 0.5 % of 1.0552: 1.0572
+[PASS] G6 20 nm film on vacuum == bulk @0.7 nm (<=1e-4 rel): rel -8.5e-05
+[PASS] G7 quadrature 64->128 headline orders (<=1e-5): 0.008568 vs 0.008568
+[PASS] G8 Z*=0 phonon-only substrate == vacuum BIT-IDENTICAL: 0.0e+00
+[PASS] G9 |E_vac| <= |E_X| <= |E_Ir-sub| for all X at t*: vac 2.215384e-02 Ir 2.777518e-02
+[PASS] G10 T 4 K -> 300 K (Z*=1, damped) moves <=1e-6 orders: 2.06e-08 orders
+ALL GATES PASS (7.2 s)

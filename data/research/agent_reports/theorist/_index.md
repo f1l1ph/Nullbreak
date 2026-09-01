@@ -8,6 +8,16 @@ This index was created 2026-08-29 alongside Q-57; the folder pre-dates it
 with 27 reports that are indexed by date/filename only. New entries should
 be added here by their author with a one-line verdict.
 
+- `2026-09-01-q100-phonon-substrate.md` — **Q-100**: can the acoustic
+  phonons of a 4 K He/Ne/Ar matrix around the 0.7 nm Ir stack feed the
+  Casimir integrand? **Falsifier NOT FIRED, CLOSED.** Phonon channel is
+  exactly zero (Z* = 0, acoustic sum rule); at a granted Z* = 1 it is
+  +5.9e-6 orders, independent of Θ_D (26–120 K) and T. Whole-substrate
+  electronic effect under the t* film ≤ +0.034 orders and one-signed below
+  the Ir substrate the record assumes; filling the gap is adverse
+  (−0.014…−0.094). Script `scripts/t1_q100_phonon_substrate.py` (46 gates);
+  solver `lifshitz_multilayer.py` gained `eps_gap` + `DebyeSubstrate`;
+  artifact `data/artifacts/q100/`.
 - `2026-08-29-q57-ir-oxidation.md` — **Q-57**: does partially oxidic
   ultrathin Ir (Paul et al. 2023, 32 % oxidic at 0.9 nm ALD Ir) move the
   0.7 nm volumetric floor? Bruggeman + Hashin–Shtrikman + Wiener mixing of
