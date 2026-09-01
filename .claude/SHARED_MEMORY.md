@@ -3854,7 +3854,7 @@ Last updated: 2026-08-31 by Fable (Q-90 engineered multilayer — FALSIFIED, Ir 
   `data/research/agent_reports/theorist/2026-08-31-finite-t-floor.md`. Diary
   `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
 
-Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N8 T=0 bound holds)
+Last updated: 2026-09-01 by Fable (Q-99 topological Ir surface states CLOSED by f-sum bound)
 
 ## 2026-08-31 — Q-89 P3 area-(c) baseline upgrade to `--newest 12` (Fable, CPU-only, no Docker)
 - `scripts/p3_watch_arxiv.py` `--newest` default 5 → 12 (Q-87 §8 rec. 1). Area-(c) arXiv baseline re-taken at 12 with `--rate`: `data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json` (VALID; pointer key `arxiv_c_qei_newest12`; 12-month rates identical to the 08-29 calibration, bands unchanged).
@@ -3892,3 +3892,88 @@ Last updated: 2026-08-31 by Physicist (finite-T Ir floor — T is not a lever; N
 - Reopening: P3 watch §6.2 falsifiers (a)–(d) + the P8 fifth door; ~1 h/month, next 09-25.
 - Framed as input to Filip's committed three-way M-04 pick, not a pre-emption.
 - F1–F4 clean, no portal date, no %-of-the-way. 12.6356 / ±0.1411 / 15.24 / u* untouched.
+
+## 2026-09-01 — Q-99 topological/Dirac Ir surface states: NEGATIVE, closed by an f-sum bound (physicist phase, CPU-only)
+- **Falsifier does NOT fire; axis CLOSED by a BOUND, not by enumeration.**
+  Gate was +0.05 orders at 0.7 nm; best physically-parameterised arm +0.0017;
+  **model-free supremum over the whole class is NEGATIVE (−0.0106 @0.7 nm,
+  −0.0211 @5 nm)**.
+- **The argument in one line: a surface state cannot add electrons.** It can
+  only redistribute the valence oscillator strength of the top Ir(111) atomic
+  layer (9 e⁻/atom × 1.5670e19 m⁻² = 1.4103e20 e⁻/m²; d₁₁₁ = 2.2164 Å). Strip
+  that layer out (Ir recessed by d₁₁₁, gap held) and re-emit ALL of it as a
+  zero-thickness undamped sheet at the outermost plane — all weight at ω→0,
+  the pointwise max of χ_A over every causal passive placement, since |E| is
+  monotone in r² and r in χ_A (gate G8) — and you get −0.0106. Removal alone
+  costs −0.4399; the best possible sheet claws back only 0.4293 of it.
+  Re-emitting at the band median instead is worse still (−0.1154).
+- **GENERAL RESULT worth keeping (companion to Q-69's "doping is a
+  low-frequency lever"): surface-state engineering is a REDISTRIBUTION lever,
+  and redistribution is capped by the top layer's own f-sum. Topology does not
+  change electron count ⇒ Q-99 is a corollary of roadmap P8, not a new door.**
+- Measured candidates (all constructed from ARPES band params — no optical
+  data exists): Varykhalov PRL 108, 066804 (2012) Ir(111) Rashba state
+  E_B = 0.340 eV, α_R = 1.3–1.5 eV·Å, 2δk = 0.075 Å⁻¹ ⇒ m* = 0.19–0.22 mₑ
+  (independently consistent with arXiv:1205.1999's measured 0.18 mₑ),
+  n_s = 3.12e17 m⁻² = **2.21e-3 of one atomic layer** → **+0.0003 / +0.0017**
+  (×29 under the gate, and generous — it double-counts). Under 1 ML graphene
+  (E_B 190 meV) +0.0009; graphene-island-gated resonance (E₀ 160 meV,
+  m* 0.18) +0.0008; band-limited variants smaller.
+- **Sheet response depends only on n_s/m* = E_B/(πħ²) ⇒ INDEPENDENT of α_R.**
+  The literature's 1.3-vs-1.5 eV·Å bracket is irrelevant to pricing and cannot
+  be narrowed by better measurement. Only the band-bottom depth matters.
+- **A single non-degenerate topological Dirac cone is exactly ¼ of graphene**
+  (σ_inter = g e²/16ħ, g=1 vs g=4; ratio 0.25 to machine precision, gate G3).
+  +0.0177 @0.7 nm on the impossible zero-volume arm, +0.0018 with a 3 eV band
+  cutoff. Graphene itself already closed by Q-51/Q-69.
+- Three arms clear +0.05 and NONE is headroom: C-A/C-B (+0.1123/+0.0884)
+  double-count a whole extra atomic layer; D4/D4b (+0.0689/+0.0817) are
+  graphene (brings its own carbon); L/B rows (to +0.2746 / +0.7965) just
+  multiply Ir's electron density = P8 currency, no mechanism.
+- Bonus (modified-ε skin, ε = 1 + k(ε_Ir−1), χ-scaling not literal k·ε_Ir
+  which violates the f-sum): **k* = 1.226 @1 nm, 1.379 @0.3 nm** for +0.05.
+  That is 22.6 % more valence electrons per volume than Ir — forbidden three
+  ways over (Q-81 best 0.583× / kill-bound 0.970×; Q-70 ε ≤ ε_Ir family bound;
+  Q-82 flat-structuring supremum +0.00014).
+- **Note for P8's owner (not a restatement, flag only): on the flat |E_flat|
+  path a ×24 electron density buys +0.797 orders, not +1.85.** P8's cap is on
+  the volumetric floor u — different accounting, no contradiction — but the
+  density→orders exchange rate is if anything worse than the headline on this
+  path. No frozen number changed.
+- **Literature NULL, third consecutive on this axis: no ε(iξ)/ε(ω)/σ(ω) has
+  ever been published for ANY Ir surface state.** Also absent: Bi/Pb/Au-on-Ir
+  giant-Rashba ARPES; "Ir Weyl semimetal" (only bulk IrO₂/IrTe₂ nodal lines);
+  any Casimir calculation using a measured Dirac surface band; Ir QWS ARPES.
+  SrIrO₃/IrO₂ excluded — no optical data + fail the Ir+≤3 nm buildability
+  floor; IrO₂ already priced by Q-70 at −0.22 @0.3 nm.
+- **One un-priced sliver, explicitly NOT claimed closed:** the gyrotropic/
+  θ-term channel is structurally outside scalar reciprocal Lifshitz
+  (docs/t1-weyl-casimir-literature.md, 2026-07-18 — bounded to O(α) per Chern
+  layer, and its sign is REPULSIVE, i.e. wrong direction). Closing it properly
+  needs a 2×2 reflection-matrix Lifshitz kernel + a real θ(iξ) for an
+  Ir-compatible Chern layer; neither exists. Research project, not a sweep.
+- New machinery (reusable): sheet-modified Fresnel pair incl. a **standoff**
+  form (sheet at z=0, vacuum h, substrate below) — needed for any
+  "layer removed and re-emitted" accounting. Pinned by two exact identities
+  (χ_A=0 ⇒ bare; χ_A=0, h ⇒ bare at gap d+2h, both rel.dev exactly 0) and two
+  independent agreements (Q-51 pin P9 non-retarded identity; thin-slab TMM).
+- Pins: **38/38 gates PASS in 1.9 s**; G0 reproduces `lifshitz_ref.
+  lifshitz_E_per_A` **bit-for-bit** (rel. dev. exactly 0 at both gaps);
+  anchors 4.129250e-4 (dev 6e-5) and 2.7775018e-2 local (dev 1.8e-4).
+- Files: `scripts/t1_q99_topological_ir.py`, artifact
+  `data/artifacts/q99/t1_q99_topological_ir.json`, report
+  `data/research/agent_reports/theorist/2026-09-01-q99-topological-ir.md`
+  (+ `_index.md` line). Lit phase:
+  `data/research/agent_reports/researcher/2026-09-01-q99-topological-ir-lit.md`.
+  Frozen invariants (u* 1.4559003e7 / 12.6356 / ±0.1411 / 15.24) untouched;
+  F1–F4 clean, no F3 trigger. **Uncommitted — Mike commits.**
+- MIKE RELAY: "Making iridium's surface 'topological' or graphene-like does
+  not help, and we proved it as a ceiling rather than candidate-by-candidate:
+  a surface state doesn't create electrons, it only rearranges the ones in the
+  top atomic layer, and iridium already uses them about as well as possible.
+  Even ripping out that entire layer and rearranging every electron the single
+  most favourable way physics allows makes the surface very slightly worse
+  (−0.011 orders); the one real iridium surface state anyone has measured
+  carries 0.2 % of a layer's electrons and is worth +0.002 against a +0.05
+  bar. Nobody has ever published the optical response of any iridium surface
+  state — third time we've hit that null on this axis."
