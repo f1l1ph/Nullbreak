@@ -658,6 +658,15 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-09-01 — Q-103 P1 Test 1 re-run: full T_μν + spectral η(ξ) — FALSIFIER DOES NOT FIRE (Fable + Physicist Opus, CPU-only)
+- **Status: DONE**, commit b71ff37 (deliverables) + bookkeeping commit. 37/37 gates, 7 s.
+- Report `data/research/agent_reports/theorist/2026-09-03-p1-stress-tensor.md` (filename date per brief; run 09-01).
+- P1 Test 1 was ALREADY SPENT (Q-18 08-25, P1 08-29, Q-76 08-30) — fourth dispatch of the same test. Only new content: s = 50 nm row (η = 2.589, E/E_PEC 0.435, still mid-crossover) and frequency-resolved η(ξ).
+- Physics: η(ξ) = p_z(ξ)/ρ(ξ) is not bounded by 3 pointwise — η(ξ) → 1 + ξ/(c/2s) at high ξ; η(ξ→0) = 2 exactly. Integrated η ∈ 2.05–2.59; the "3" is retarded-limit only.
+- Falsifier "p_z ≥ ρ": convention-dependent. Literal (repo sign) never fires; magnitude (|p_z| ≥ |ρ|) fires everywhere incl. ideal PEC plates → carries no information. Halt NOT triggered; P1 remains SPENT per 09-05 roadmap.
+- Lesson for queue writer: "ξ_c ≈ 141 eV transport window" recurred a SIXTH time (Q-80/81/82/90/100/103). It is c/2s at 0.7 nm and carries 0.24 % of the integrand. Frozen median is 7.58 eV. Please stop quoting it. Also: check STATE.md for prior P1/Q-76 results before re-dispatching P1 Test 1.
+- Frozen 12.6356 / ±0.1411 / 15.24 untouched. F1–F4 clean.
+
 ## 2026-08-31 — Q-97 Au damping/interband sensitivity: FALSIFIER FIRES (Physicist Opus, CPU-only)
 - **Status: DONE.** Floor 12.6356 and band +-0.1411 move by EXACTLY 0.0000 orders under
   every damped Au model, and that is STRUCTURAL: the N8 record is an Ir/vacuum stack and
