@@ -658,6 +658,15 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-09-01 — Q-104 P1 soliton demand literature audit — FALSIFIER DOES NOT FIRE (Fable + Physicist Opus, CPU-only)
+- **Status: DONE**, commit 3e5eaf3 (deliverables) + bookkeeping commit. 12/12 gates, <1 s.
+- Report `data/research/agent_reports/theorist/2026-09-03-soliton-demand-audit.md` (filename date per brief; run 09-01).
+- Published positive-energy soliton |T00|max = 6.8e35–2.9e43 J/m³ (Lentz 2021, Fuchs+2024, Fell–Heisenberg 2021, Helmerich+2024, Alcubierre control). NO paper prints a peak T00 — all figure-read or derived from quoted M/R/Δ/E_tot. Bobrick–Martire 2021 has no numeric example (its one illustration is 9 orders self-inconsistent).
+- Positive-energy families have NO Ford–Roman-bounded demand (QI bounds negative energy only). Their wall is equation-of-state: 10²²–10²⁶ kg/m³ matter, 5.3–9.1 orders past nuclear density. Only Alcubierre control gets a violation ratio (73 orders, inside Q-77's band).
+- Falsifier |T00|max ≤ 1e12: does NOT fire, nearest miss +23.8 orders. N8 1.456e7 confirmed.
+- New: Warp Factory double-precision floor (1e34) is 66 orders above the QI ceiling ⇒ numerical codes cannot certify QI compliance, only classical energy conditions.
+- Lesson for queue writer: brief asked Q-77 cross-check to 1e-6 but Q-77 prints 5 s.f. (half-ulp 5e-6) — gate set at 5e-6. τ = R/c is the brief's rule, not the repo's Δ/(vc); all three carried.
+
 ## 2026-09-01 — Q-103 P1 Test 1 re-run: full T_μν + spectral η(ξ) — FALSIFIER DOES NOT FIRE (Fable + Physicist Opus, CPU-only)
 - **Status: DONE**, commit b71ff37 (deliverables) + bookkeeping commit. 37/37 gates, 7 s.
 - Report `data/research/agent_reports/theorist/2026-09-03-p1-stress-tensor.md` (filename date per brief; run 09-01).
