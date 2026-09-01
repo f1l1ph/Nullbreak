@@ -3854,7 +3854,7 @@ Last updated: 2026-08-31 by Fable (Q-90 engineered multilayer — FALSIFIED, Ir 
   `data/research/agent_reports/theorist/2026-08-31-finite-t-floor.md`. Diary
   `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
 
-Last updated: 2026-09-01 by Fable (Q-99 topological Ir surface states CLOSED by f-sum bound)
+Last updated: 2026-09-01 by Fable (Q-100 cryogenic phonon substrate CLOSED by symmetry; solver gained eps_gap + DebyeSubstrate)
 
 ## 2026-08-31 — Q-89 P3 area-(c) baseline upgrade to `--newest 12` (Fable, CPU-only, no Docker)
 - `scripts/p3_watch_arxiv.py` `--newest` default 5 → 12 (Q-87 §8 rec. 1). Area-(c) arXiv baseline re-taken at 12 with `--rate`: `data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json` (VALID; pointer key `arxiv_c_qei_newest12`; 12-month rates identical to the 08-29 calibration, bands unchanged).
@@ -3892,6 +3892,35 @@ Last updated: 2026-09-01 by Fable (Q-99 topological Ir surface states CLOSED by 
 - Reopening: P3 watch §6.2 falsifiers (a)–(d) + the P8 fifth door; ~1 h/month, next 09-25.
 - Framed as input to Filip's committed three-way M-04 pick, not a pre-emption.
 - F1–F4 clean, no portal date, no %-of-the-way. 12.6356 / ±0.1411 / 15.24 / u* untouched.
+
+## 2026-09-01 — Q-100 cryogenic phonon substrate / embedding matrix: NEGATIVE, CLOSED (Fable, CPU-only, no Docker)
+- **Falsifier does NOT fire (gate 0.05 orders @0.7 nm). Closed by SYMMETRY:**
+  He/Ne/Ar are monatomic centrosymmetric lattices ⇒ Born effective charge
+  Z* = 0 (acoustic sum rule) ⇒ one-phonon IR activity forbidden ⇒ the acoustic
+  phonon channel is exactly zero in ε(iξ) at any T (gate G8 bit-identical).
+- Granting Z* = 1 anyway: +5.9e-6 orders; Z* = 3: +5.3e-5. Independent of
+  Θ_D (26–120 K) and T (4 vs 300 K: 2e-8) — Ω_p,ion² ∝ m_e/M and the weight
+  sits at meV vs the 7.58 eV band median (enters as Ω_p²/ξ²).
+- Whole substrate (electronic CM ε 1.06/1.25/1.70) under the t* = 0.52 nm
+  film: He +0.003, Ne +0.009, Ar +0.015 (f-sum bracket ≤ +0.034) orders vs
+  film-on-vacuum = 2–32 % of an Ir substrate (+0.098) ⇒ −0.06…−0.10 BELOW
+  the Ir|Ir comparator the record assumes. Gap filled ("embedded"): ADVERSE
+  −0.014 (liq He) / −0.019 (sol He) / −0.050 (Ne) / −0.094 (Ar).
+- **Solver upgrade (reusable):** `lifshitz_nlayer_E_per_A(..., eps_gap=fn)`
+  for a non-vacuum gap medium (PEC|ε_m|PEC closed form pinned), and
+  `DebyeSubstrate` / `make_substrate(name, T, z_star, ...)` for ε(iξ;T) of a
+  cryogenic monatomic solid. Both in `scripts/lifshitz_multilayer.py`,
+  pinned by 5 new tests in `foundry/tests/test_multilayer.py`.
+- **Lesson:** `np.polynomial.legendre.leggauss(n)` is O(n²) — never call it
+  inside a per-ξ loop; cache nodes at construction (was 60 s → 0.01 s).
+- **Brief artefacts (record for the queue writer):** "4.129e-4 @0.7 nm" is the
+  5 nm record (FIFTH repetition; 0.7 nm LOCAL = 2.77750e-2); Θ_D He/Ne/Ar =
+  26/75/92 K, not 90–120; solid He needs ≥ 25 bar; L&L "Fluid Mechanics §72"
+  is not a Debye reference; κ_th(T) has no Lifshitz channel.
+- Report `data/research/agent_reports/theorist/2026-09-01-q100-phonon-substrate.md`;
+  script `scripts/t1_q100_phonon_substrate.py` (46 gates PASS, 7.2 s);
+  artifact `data/artifacts/q100/`; diary `2026-09-01-q100-phonon-substrate`.
+  12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean.
 
 ## 2026-09-01 — Q-99 topological/Dirac Ir surface states: NEGATIVE, closed by an f-sum bound (physicist phase, CPU-only)
 - **Falsifier does NOT fire; axis CLOSED by a BOUND, not by enumeration.**
