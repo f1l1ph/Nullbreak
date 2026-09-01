@@ -237,3 +237,45 @@ def test_run_one_layered_failure_default_run_id(tmp_path, monkeypatch):
         ml.run_one_layered("Au", "Si", 10.0, 0.0, timeout=5)   # no run_id
     saved = list((tmp_path / "failures").glob("row-*.log"))
     assert len(saved) == 1
+
+
+# ---------------------------------------------------------------- Q-100 ---
+def test_nlayer_eps_gap_vacuum_is_bit_identical():
+    """eps_gap=None and an explicit eps=1 medium must share every bit."""
+    import numpy as np
+    vac = lambda x: np.ones_like(np.asarray(x, dtype=float))          # noqa: E731
+    a = lifshitz_nlayer_E_per_A(0.7e-9, EPS["Ir"], [], EPS["Ir"])
+    b = lifshitz_nlayer_E_per_A(0.7e-9, EPS["Ir"], [], EPS["Ir"], eps_gap=vac)
+    assert a == b
+
+
+@pytest.mark.parametrize("eps_m", [1.0, 2.0, 4.0])
+def test_nlayer_gap_medium_pec_closed_form(eps_m):
+    """PEC | non-dispersive eps_m | PEC  ->  -pi^2 hbar (c/sqrt eps_m)/(720 d^3)."""
+    import math
+    import numpy as np
+    from lifshitz_multilayer import C, HBAR
+    pec = lambda x: 1e12 * np.ones_like(np.asarray(x, dtype=float))   # noqa: E731
+    med = lambda x: eps_m * np.ones_like(np.asarray(x, dtype=float))  # noqa: E731
+    d = 20e-9
+    e = lifshitz_nlayer_E_per_A(d, pec, [], pec, n_xi=128, n_k=128, eps_gap=med)
+    cf = -math.pi ** 2 * HBAR * (C / math.sqrt(eps_m)) / (720 * d ** 3)
+    assert e == pytest.approx(cf, rel=2e-3)
+
+
+def test_debye_substrate_herglotz_and_zero_effective_charge():
+    import numpy as np
+    from lifshitz_multilayer import debye_phonon_eps_closed, make_substrate
+    xi = np.logspace(10, 20, 2001)
+    for nm in ("He_liq", "Ne_sol", "Ar_sol"):
+        for zs, g0 in ((0.0, 0.0), (1.0, 0.1)):
+            sub = make_substrate(nm, z_star=zs, gamma0_frac=g0)
+            v = sub(xi)
+            assert np.all(v >= 1.0) and np.all(np.diff(v) <= 1e-12 * v[:-1])
+    ne0 = make_substrate("Ne_sol")                       # physical: Z* = 0
+    assert np.all(ne0.chi_phonon(xi) == 0.0)
+    ne1 = make_substrate("Ne_sol", z_star=1.0, gamma0_frac=1e-9)
+    xq = np.array([1e12, 1e14, 1e16])
+    cf = debye_phonon_eps_closed(xq, ne1.omega_p2_ion, ne1.omega_d)
+    assert ne1.chi_phonon(xq) == pytest.approx(cf, rel=1e-6)
+    assert float(ne1.chi_phonon(1e12)) == pytest.approx(float(cf[0]), rel=1e-6)
