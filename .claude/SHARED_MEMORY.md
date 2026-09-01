@@ -658,6 +658,13 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
 
+## 2026-09-01 — Q-105 Feibelman-for-Ir(111) — DISPATCH REFUSED (Fable, verify-briefs, no Opus)
+- Third dispatch of the same item (Q-24 done 08-25, Q-80 refused 08-30). No Feibelman d-parameters exist for Ir or any 5d metal — re-checked by web search today, NULL.
+- New brief artefact: "d_10, d_12, d_11" is LEED interlayer-spacing notation, not Feibelman d⊥/d∥. LEED gives the geometric plane (= definition of s), not the reflection-plane centroid.
+- Stale premise: "currently rigid ±0.1 nm ⇒ ±0.4 orders" has been false since 08-29 — `t1_floor_volumetric.py --rp-mode dparam` is the default, band ±0.1411 vs ±0.3064 (×2.17, 54 % tighter). The brief's "≥50 %" goal was met a month ago.
+- Ruling at the requested path `data/research/agent_reports/theorist/2026-09-03-p2-feibelman.md`. Open remainder RIG-P2 (TD-DFT). Recommend retiring the item; next useful dispatch on this axis = fund a computation.
+- Lesson for queue writer: grep STATE.md / theorist/_index.md before dispatching P1/P2 items (P1 Test 1 ×4, Feibelman-for-Ir ×3 this fortnight).
+
 ## 2026-09-01 — Q-104 P1 soliton demand literature audit — FALSIFIER DOES NOT FIRE (Fable + Physicist Opus, CPU-only)
 - **Status: DONE**, commit 3e5eaf3 (deliverables) + bookkeeping commit. 12/12 gates, <1 s.
 - Report `data/research/agent_reports/theorist/2026-09-03-soliton-demand-audit.md` (filename date per brief; run 09-01).
