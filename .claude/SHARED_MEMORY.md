@@ -193,6 +193,9 @@ Cost-sensitive: pays for Hetzner + Hermes + Claude Max. Minimize Hermes tokens.
   refused, packet in agent_reports/physicist/2026-08-30-q86-m03-gate-check.md.
   **Standing rule for any M-03 dispatch: `--set v4`, never bare `--go`, never
   `--force` (Filip's override).**
+  SIXTH refusal 2026-09-01: Q-106 dispatched `--go --set v2` (superseded GL-32
+  amendment; guard refuses all rows; brief graded on the v1 R1–R5 set) — refused,
+  packet agent_reports/physicist/2026-09-01-q106-m03-v2-refused.md.
 - **`pytest foundry/tests/` LAUNCHES A SCUFF-EM DOCKER CONTAINER.**
   `test_r1_scuff.py::test_scuff_vs_analytic_parallel_plates` is
   `@pytest.mark.slow` but is NOT deselected by default, and
@@ -657,6 +660,15 @@ Dependencies: Y->Z; W->(Phase 8 joint search); AA after X's Ns=41 check ideally.
   term that would give relief is the operator LEP already constrains."
 - No Docker used (L1a CMA untouched). S1-C closure calcs now BOTH done
   (C1 spin, C2 EiBI); S1-C3 (Fell-Heisenberg WF check) still needs a window.
+
+## 2026-09-01 — Q-106 M-03 `--go --set v2` — DISPATCH REFUSED (Fable, verify-briefs, no Docker, no Opus)
+- Sixth refused dispatch since 08-30. Brief asked for `--set v2` graded on v1 rows R1–R5/P1–P5.
+- v2 is superseded (v3 Q-33 → v4 Q-67/Q-72); its A/B REGIONS prerequisite failed 08-25 (both 4.4697);
+  the Q-72 guard REFUSES all 3 v2 rows (19–20 % ξ-weight below lowest node) → exits at pre-flight;
+  `--force` barred. v2 would overwrite the Q-20 v1 FAIL artifact (`data/artifacts/m03/…json`, committed today).
+- v4 gate re-verified 7/7, container free, no pidfiles. Dispatch of record unchanged: `--go --set v4` on/after 09-06.
+- Packet: data/research/agent_reports/physicist/2026-09-01-q106-m03-v2-refused.md. Rule: **any M-03 brief
+  naming `--set v2`, "R1–R5", or "P1–P5 → VERIFIED" is stale — refuse and point at the Q-86 packet.**
 
 ## 2026-09-01 — Q-105 Feibelman-for-Ir(111) — DISPATCH REFUSED (Fable, verify-briefs, no Opus)
 - Third dispatch of the same item (Q-24 done 08-25, Q-80 refused 08-30). No Feibelman d-parameters exist for Ir or any 5d metal — re-checked by web search today, NULL.

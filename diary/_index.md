@@ -10,6 +10,7 @@ date: 2026-07-09
 Session logs. Newest first.
 
 ## 2026-09
+- [[2026-09-01-q106-m03-v2-refused]] — **Q-106 M-03 `--go --set v2` REFUSED (verify-briefs).** v2 superseded by v3/v4, A/B prerequisite failed, Q-72 guard refuses all rows, brief graded on the v1 R1–R5 set; v4 gate 7/7, dispatch of record `--go --set v4` on/after 09-06 unchanged.
 - [[2026-09-01-q105-dispatch-refused]] — **Q-105 Feibelman-for-Ir(111) REFUSED (verify-briefs), third dispatch of the same item.** No d-parameters exist for any 5d metal (re-checked NULL today); "d_10/d_12/d_11" is LEED interlayer notation, not d⊥/d∥; the "rigid ±0.1 nm / ±0.4 orders" premise is stale since 08-29 (d-param band ±0.1411 already default, ×2.17 tighter). Open remainder RIG-P2. No Opus spent. 12.6356/15.24 untouched
 - [[2026-09-01-q101-heusler-ir]] — **Q-101: Ir-based Heusler / half-Heusler alloys CLOSED (negative).** A Heusler is a substitutional dilution of Ir: n_val/n_val,Ir ≤ 0.846 (0.803 deposited, Ir₂MnAl) ⇒ like-for-like −0.0486 @0.7 nm, class-typical −0.0131, hybrid bound ≤ +0.0097 vs the +0.05 gate; raw free-electron ceiling +0.0917 overstates Ir itself by +0.1266 so it cannot resolve the gate. Literature NULL (22 papers, zero optical numbers). Brief's ω_p 9.03 eV = Rakić Au, ε(0) 2.60 undefined. 49 gates. 12.6356/15.24 untouched. CPU-only, no Docker
 

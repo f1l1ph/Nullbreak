@@ -1,0 +1,145 @@
+flat_pec_0p7: E/A=-1.297853e+00 ratio=1.0271 ci_hit=True warn=0 wall=403.6s rss=NoneGB
+flat_au_50: E/A=-1.313782e-06 ratio=1.0660 ci_hit=True warn=0 wall=587.1s rss=NoneGB
+Traceback (most recent call last):
+  File "/home/filip/nullbreak/scripts/t1_m03_scuff.py", line 173, in run_row
+    subprocess.run(["docker", "run", "--rm", f"--cidfile={cid}",
+  File "/home/filip/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '--cidfile=/tmp/tmpcjia5u28/cid', '-v', '/tmp/tmpcjia5u28:/work', '-w', '/work', 'nullbreak/scuffem:latest', 'bash', '-lc', "set -e; gmsh -2 plate.geo -format msh2 -o plate.msh >>log 2>&1; TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; $TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat --BZIMethod CC --BZIOrder 9 --FileBase run >>log 2>&1"]' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/filip/nullbreak/scripts/t1_m03_scuff.py", line 312, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/filip/nullbreak/scripts/t1_m03_scuff.py", line 289, in main
+    r = run_row(name, mat, gap, film, mesh_n, timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/filip/nullbreak/scripts/t1_m03_scuff.py", line 185, in run_row
+    raise RuntimeError(
+RuntimeError: flat_ir_0p7: CalledProcessError; log saved to /home/filip/nullbreak/data/t1_surrogate/m03-failures/flat_ir_0p7-20260825T083936046891.log; tail:
+plate.msh' [Gmsh 4.12.1, 1 node, max. 1 thread]
+Info    : Started on Tue Aug 25 08:39:35 2026
+Info    : Reading 'plate.geo'...
+Info    : Done reading 'plate.geo'
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 30%] Meshing curve 2 (Extruded)
+Info    : [ 50%] Meshing curve 3 (Extruded)
+Info    : [ 80%] Meshing curve 4 (Extruded)
+Info    : Done meshing 1D (Wall 0.000253636s, CPU 0s)
+Info    : Meshing 2D...
+Info    : Meshing surface 5 (Extruded)
+Info    : Done meshing 2D (Wall 0.00180265s, CPU 2.3e-05s)
+Info    : 25 nodes 52 elements
+Info    : Writing 'plate.msh'...
+Info    : Done writing 'plate.msh'
+Info    : Stopped on Tue Aug 25 08:39:35 2026 (From start: Wall 0.0293768s, CPU 0.070417s)
+error: plates.scuffgeo:6: plates.scuffgeo:6: junk at end of line (aborting)
+
+resume: keeping ['flat_au_50', 'flat_pec_0p7']
+flat_ir_0p7: E/A=-1.717775e-02 ratio=0.6185 ci_hit=False warn=0 wall=581.9s rss=NoneGB
+film_ir_0p7_n4: E/A=-7.530332e-02 ratio=3.9971 ci_hit=False warn=0 wall=952.0s rss=NoneGB
+film_ir_0p7_n6: E/A=-7.202461e-02 ratio=3.8230 ci_hit=None warn=0 wall=4422.4s rss=NoneGB
+
+aborted: None
+{
+  "flat_pec_0p7": {
+    "ratio_vs_ref": 1.027144215936357,
+    "ci_hit": true,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "flat_au_50": {
+    "ratio_vs_ref": 1.0659597780021368,
+    "ci_hit": true,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "flat_ir_0p7": {
+    "ratio_vs_ref": 0.6185438238312742,
+    "ci_hit": false,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "film_ir_0p7_n4": {
+    "ratio_vs_ref": 3.9970532931840244,
+    "ci_hit": false,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "film_ir_0p7_n6": {
+    "ratio_vs_ref": 3.8230209459920435,
+    "ci_hit": null,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "phi": {
+    "value": 4.383771779715162,
+    "pred": 0.6903,
+    "ci_hit": false
+  },
+  "mesh_drift": {
+    "value": 0.9564598381791032,
+    "ci_hit": true
+  }
+}
+resume: keeping ['film_ir_0p7_n4', 'film_ir_0p7_n6', 'flat_au_50', 'flat_ir_0p7', 'flat_pec_0p7']
+ab_film_variant_A: E/A=-5.186584e-06 ratio=4.4697 ci_hit=False warn=0 wall=854.2s rss=NoneGB
+ab_film_variant_B: E/A=-5.186584e-06 ratio=4.4697 ci_hit=False warn=0 wall=1102.8s rss=NoneGB
+
+aborted: None
+{
+  "flat_pec_0p7": {
+    "ratio_vs_ref": 1.027144215936357,
+    "ci_hit": true,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "flat_au_50": {
+    "ratio_vs_ref": 1.0659597780021368,
+    "ci_hit": true,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "flat_ir_0p7": {
+    "ratio_vs_ref": 0.6185438238312742,
+    "ci_hit": false,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "film_ir_0p7_n4": {
+    "ratio_vs_ref": 3.9970532931840244,
+    "ci_hit": false,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "film_ir_0p7_n6": {
+    "ratio_vs_ref": 3.8230209459920435,
+    "ci_hit": null,
+    "g3_ok": true,
+    "warnings": 0
+  },
+  "ab_film_variant_A": {
+    "ratio_vs_ref": 4.469674782909264,
+    "ci_hit": false,
+    "g3_ok": false,
+    "warnings": 0
+  },
+  "ab_film_variant_B": {
+    "ratio_vs_ref": 4.469674782909264,
+    "ci_hit": false,
+    "g3_ok": false,
+    "warnings": 0
+  },
+  "phi": {
+    "value": 4.383771779715162,
+    "pred": 0.6903,
+    "ci_hit": false
+  },
+  "mesh_drift": {
+    "value": 0.9564598381791032,
+    "ci_hit": true
+  }
+}
