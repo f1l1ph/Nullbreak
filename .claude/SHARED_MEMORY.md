@@ -3854,7 +3854,7 @@ Last updated: 2026-08-31 by Fable (Q-90 engineered multilayer — FALSIFIED, Ir 
   `data/research/agent_reports/theorist/2026-08-31-finite-t-floor.md`. Diary
   `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
 
-Last updated: 2026-09-01 by Fable (Q-100 cryogenic phonon substrate CLOSED by symmetry; solver gained eps_gap + DebyeSubstrate)
+Last updated: 2026-09-01 by Fable (Q-101 Ir-Heusler alloys CLOSED by valence-electron-density bound; literature NULL)
 
 ## 2026-08-31 — Q-89 P3 area-(c) baseline upgrade to `--newest 12` (Fable, CPU-only, no Docker)
 - `scripts/p3_watch_arxiv.py` `--newest` default 5 → 12 (Q-87 §8 rec. 1). Area-(c) arXiv baseline re-taken at 12 with `--rate`: `data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json` (VALID; pointer key `arxiv_c_qei_newest12`; 12-month rates identical to the 08-29 calibration, bands unchanged).
@@ -4006,3 +4006,25 @@ Last updated: 2026-09-01 by Fable (Q-100 cryogenic phonon substrate CLOSED by sy
   carries 0.2 % of a layer's electrons and is worth +0.002 against a +0.05
   bar. Nobody has ever published the optical response of any iridium surface
   state — third time we've hit that null on this axis."
+
+## 2026-09-01 — Q-101 Ir-based Heusler / half-Heusler alloys: NEGATIVE, CLOSED (Fable + Sonnet researcher + Opus physicist, CPU-only, no Docker)
+- Falsifier (beat bulk Ir by ≥ 0.05 orders in |E_flat| @0.7 nm) does NOT fire. A Heusler is a substitutional
+  dilution of Ir: ε(iξ) is f-sum-capped by n_val and every Ir-Heusler has n_val/n_val,Ir ≤ 0.846
+  (0.803 densest deposited, Ir₂MnAl). Like-for-like −0.0486 @0.7; class-typical Drude+Lorentz −0.0131 @0.7 /
+  +0.0073 @5; hybrid bound over deposited structures ≤ +0.0097; 18-VEC semiconductors −0.0085.
+- Raw undamped free-electron ceiling (+0.0917) is NOT evidence: it overstates Ir itself by +0.1266 — slack
+  2.5× the gate. Stated as a limitation in the report §0; closure rests on the physical arms.
+- Class absolute ceiling = 0.73 % of one order vs the 12.6356 gap. Corollary of roadmap P8 (supply = electron
+  count; alloying subtracts electrons) — same conclusion as Q-81 (lanthanides) and Q-99 (surface states).
+- Literature NULL (fourth on this axis): 22 Ir-Heusler papers 2008–2026, zero ε/σ/n,k/ω_p/ρ; IrVSi, IrTiSi,
+  IrTiP, Ir₂VAl have no papers at all. IrZrSb (Physica B 2026) claims a DFT ε(ω) but is paywalled — UNVERIFIED.
+- Lessons: (1) researcher JSON came back with all lattice constants null — physicist pulled a from Materials
+  Project + OQMD OPTIMADE itself (AFLOW returned 500s); brief crystallography sourcing explicitly next time.
+  (2) Brief artefacts again: "ω_p ≥ 9.03 eV" is Rakić-1998 Au (Ir fit = 8.97152 eV); "ε(0) = 2.60" is undefined
+  for a Drude metal (ε_Ir(iξ_c)=2.486). Anchors were quoted correctly for the first time in five dispatches.
+  (3) Two gate failures were real physics (valence-only ceiling is not a ceiling above 35 eV; Ir core weight
+  = 1.82× valence) — documented, not tuned away.
+- Files: theorist report `data/research/agent_reports/theorist/2026-09-01-q101-heusler-ir.md`, lit
+  `…/researcher/2026-09-01-q101-heusler-ir-lit.md`, `data/research/q101_candidates.json`,
+  `scripts/t1_q101_heusler_ir.py` (49 gates PASS, 2.9 s), `data/artifacts/q101/`. Commits 9eef3c8, 5f786b2.
+- 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean. Next: Q-102 (M-03 preflight).
