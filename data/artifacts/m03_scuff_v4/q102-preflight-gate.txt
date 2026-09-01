@@ -1,0 +1,5 @@
+7/7 PASS
+# Q-102 M-03 v4 preflight gate, 2026-09-01, CPU-only, no Docker, 3.1 s
+# python scripts/t1_m03_scuff.py --preflight --set v4 -> "pre-flight: ALL ROWS OK"
+# rows: flat_pec_0p7_v4 (legacy, below=0.0861, quad=0.99992) | flat_ir_0p7_v4 | film_ir_far7_n4_v4 | film_ir_0p7_n4_v4 | film_ir_0p7_n6_v4 | flat_ir_0p7_v4_cc11 | flat_ir_0p7_v4_cc13 (material rule, below=0.0130, quad=0.9998); two-gap pair shares xi grid: YES
+# M-03 unblocked for 2026-09-06 dispatch (V3_NOT_BEFORE still governs --go)

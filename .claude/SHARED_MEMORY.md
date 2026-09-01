@@ -3854,7 +3854,7 @@ Last updated: 2026-08-31 by Fable (Q-90 engineered multilayer — FALSIFIED, Ir 
   `data/research/agent_reports/theorist/2026-08-31-finite-t-floor.md`. Diary
   `2026-08-31-finite-t-floor`. F1–F4 clean, no new F3.
 
-Last updated: 2026-09-01 by Fable (Q-101 Ir-Heusler alloys CLOSED by valence-electron-density bound; literature NULL)
+Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unblocked for 09-06 dispatch)
 
 ## 2026-08-31 — Q-89 P3 area-(c) baseline upgrade to `--newest 12` (Fable, CPU-only, no Docker)
 - `scripts/p3_watch_arxiv.py` `--newest` default 5 → 12 (Q-87 §8 rec. 1). Area-(c) arXiv baseline re-taken at 12 with `--rate`: `data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json` (VALID; pointer key `arxiv_c_qei_newest12`; 12-month rates identical to the 08-29 calibration, bands unchanged).
@@ -4028,3 +4028,12 @@ Last updated: 2026-09-01 by Fable (Q-101 Ir-Heusler alloys CLOSED by valence-ele
   `…/researcher/2026-09-01-q101-heusler-ir-lit.md`, `data/research/q101_candidates.json`,
   `scripts/t1_q101_heusler_ir.py` (49 gates PASS, 2.9 s), `data/artifacts/q101/`. Commits 9eef3c8, 5f786b2.
 - 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean. Next: Q-102 (M-03 preflight).
+
+## 2026-09-01 — Q-102 M-03 CPU pre-gate: 7/7 PASS, M-03 unblocked for 2026-09-06 (Fable, CPU-only, no Docker, 3 s)
+- `python scripts/t1_m03_scuff.py --preflight --set v4` → ALL ROWS OK; identical to Q-86 (08-30), nothing drifted.
+  Gate file `data/artifacts/m03_scuff_v4/q102-preflight-gate.txt` = "7/7 PASS"; log alongside.
+- Dispatch of record unchanged (Q-86 packet): `setsid python scripts/t1_m03_scuff.py --go --set v4 > data/artifacts/m03_scuff_v4/t1_m03_scuff_v4.log 2>&1 &`
+  on/after 2026-09-06 UTC, no live pidfile, `docker ps` empty. `V3_NOT_BEFORE` still refuses `--go` today.
+- For Mike/Filip in one line: "The seven QC gates for the 3-D solver certification run all pass; the run is cleared
+  to start on the 6th. It certifies the bound's numerics — it cannot raise the floor."
+- 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean, no F3. Queue: Q-102 DONE; next item per TASK_QUEUE.

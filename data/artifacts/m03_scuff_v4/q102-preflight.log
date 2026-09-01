@@ -1,0 +1,10 @@
+pre-flight xi-rule guard (no Docker):
+  flat_pec_0p7_v4        rule=legacy    below=0.0861 quad=0.99992 xi_lo=22.067 eV (111.83 scuff)  PASS
+  flat_ir_0p7_v4         rule=material  below=0.0130 quad=0.99983 xi_lo=0.146 eV (0.74 scuff)  PASS
+  film_ir_far7_n4_v4     rule=material  below=0.0130 quad=0.99984 xi_lo=0.137 eV (0.69 scuff)  PASS
+  film_ir_0p7_n4_v4      rule=material  below=0.0130 quad=0.99984 xi_lo=0.137 eV (0.69 scuff)  PASS
+  film_ir_0p7_n6_v4      rule=material  below=0.0130 quad=0.99984 xi_lo=0.137 eV (0.69 scuff)  PASS
+  flat_ir_0p7_v4_cc11    rule=material  below=0.0130 quad=0.99983 xi_lo=0.146 eV (0.74 scuff)  PASS
+  flat_ir_0p7_v4_cc13    rule=material  below=0.0130 quad=0.99983 xi_lo=0.146 eV (0.74 scuff)  PASS
+  two-gap pair shares the xi grid exactly: YES
+pre-flight: ALL ROWS OK
