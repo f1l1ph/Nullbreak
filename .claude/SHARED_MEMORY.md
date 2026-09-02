@@ -4141,4 +4141,5 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
 - Lesson for queue writer (4th this fortnight): grep STATE.md / theorist/_index.md before dispatching a "NEW HYPOTHESIS";
   the film-ε, P1-Test-1 and Feibelman axes are all spent. Stop quoting 141 eV and any "ε at 141 eV".
 
+- 2026-09-02 (Claude): Q-114 M-04 proof skeleton DONE — physicist/2026-09-15-m04-proof-skeleton.md, commit 4c94190. Part A (T1 supply) 6 lemmas/6 falsifiers, Part B (T2 demand) 6/6, joint hinge = staticity/τ⁻⁴, 13-row falsifier register, 11 referee-asks not on frozen record. Filip writes the prose for M-04 09-30. Brief artefacts: 'p1-test2-demand-ceiling.md' is Q-77 not Q-108; 'Q-88' = 2026-08-31-finite-t-floor.md.
 - 2026-09-02 (Claude): Q-113 S1-D dashboard DONE + FROZEN for 09-12 VC review — coordinator/2026-09-12-s1d-crossing-chart.md, scripts/t2_s1d_dashboard.py --check 15/15. Crossing zone EMPTY (nearest Γ_ρ 28.67, 16 orders short); P1 test silent; S1-B placeholder (not run). Re-run only if Q-112 09-11 re-check finds S1-B.
