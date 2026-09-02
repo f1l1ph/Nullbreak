@@ -1,0 +1,165 @@
+{
+ "task": "Q-109",
+ "window": "submittedDate:[202608150000 TO 202609022359]",
+ "fetched": "2026-09-02T03:47:33Z",
+ "results": [
+  {
+   "key": "S1 stationary worldline (Q-87 rec C-9)",
+   "query": "(all:\"stationary worldline\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S2 QI smearing/sampling",
+   "query": "(all:\"quantum inequality\" AND (all:smearing OR all:sampling OR all:worldline)) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S2b QEI any",
+   "query": "(all:\"quantum energy inequalit\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S3 Ir film dielectric",
+   "query": "(all:iridium AND all:film) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S3b Ir optical",
+   "query": "(all:iridium AND (all:optical OR all:dielectric OR all:permittivity)) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S4 monolayer metal film eps",
+   "query": "(all:monolayer AND (all:gold OR all:platinum OR all:iridium) AND (all:\"dielectric function\" OR all:permittivity)) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S4b ultrathin metal film optical",
+   "query": "(all:\"ultrathin\" AND all:metal AND all:film AND (all:\"dielectric function\" OR all:\"optical constants\")) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S5 soliton positive energy",
+   "query": "(all:soliton AND all:\"positive energy\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 1,
+   "entries": [
+    {
+     "id": "2609.00423v1",
+     "date": "2026-08-31",
+     "title": "Positive energy from timelike singularities",
+     "abstract": "The energy of various asymptotically AdS and asymptotically flat solutions to the Einstein equations with time-translational invariance and a timelike singularity is computed, spaces with Kasner timelike singularities and black holes with negative masses among them. The definition used for gravitational energy is the on-shell Hamiltonian of the physical classical action proposed by Hawking and Horowitz thirty years ago and which agrees with the Abbott-Deser and ADM expressions. To deal with the singularity, a timelike regulating cut-off boundary surrounding the singularity compatible with a well-defined foliation in constant-time slices is introduced, so calculations are performed at a finite value of the regulating parameter, which is set to zero in the final expression for the energy. In all instances considered, the energy contribution from the singularity is finite and positive, its "
+    }
+   ]
+  },
+  {
+   "key": "S6 warp positive energy",
+   "query": "(all:warp AND all:\"positive energy\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S6b warp drive any",
+   "query": "(all:\"warp drive\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S7 dynamical Casimir negative energy (Q-87 rec C-10)",
+   "query": "(all:\"dynamical Casimir\" AND all:\"negative energy\") AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "S8 Casimir ultrathin/monolayer",
+   "query": "(all:Casimir AND (all:ultrathin OR all:monolayer OR all:\"few-layer\")) AND submittedDate:[202608150000 TO 202609022359]",
+   "total": 0,
+   "entries": []
+  },
+  {
+   "key": "B-4 retry (monolayer dielectric metal, all-time)",
+   "query": "all:monolayer AND all:\"dielectric function\" AND all:metal",
+   "total": 31,
+   "entries": [
+    {
+     "id": "2607.05371v1",
+     "date": "2026-07-06",
+     "title": "Dielectric function in WSe2",
+     "abstract": "We develop a Hartree-Fock numerical method for computing the band structure of a two-dimensional Wigner crystal in an electron gas at zero temperature. The ground state is assumed to be fully spin-polarized. Single-particle excitation spectra are evaluated in spin-conserving channel. As an application, we use the developed code to compute the static dielectric function epsilon(q,0) of a Wigner-crystal state formed in a two-dimensional transition-metal dichalcogenide, specifically monolayer WSe2. The dielectric response is obtained from the Hartree-Fock band structure and eigenfunctions through a static Lindhard-type polarizability. The method provides a theoretical tool for investigating screening, band-structure reconstruction, and interaction effects in low-density two-dimensional systems, with possible relevance for future experimental studies."
+    },
+    {
+     "id": "2606.16665v4",
+     "date": "2026-06-15",
+     "title": "Effect of the hyperbolic photon mode on a proximate material",
+     "abstract": "The hyperbolic mode (HM) refers to a polariton mode where the dielectric function is negative in some direction of propagation. Within a frequency window the light occupies a greatly expanded region in momentum space. We compute the photon density of states and find that the zero point fluctuation in the RMS electric field can reach $MV/cm$, comparable to the largest field used in pump probe experiments in the THz scale. The HM in hexagonal Boron Nitride (hBN) has been under intense study and we consider placing a material directly on top of or sandwiched between hBN crystals. We consider two examples. First the material is a metal and we calculate the modification of the quasi-particle spectral weight, Fermi velocity and pairing interaction. Next we consider a material that is close to the Mott transition. We find that a substantial shift in the metal-insulator transition is possible, b"
+    },
+    {
+     "id": "2606.09192v1",
+     "date": "2026-06-08",
+     "title": "BSE+ calculations for 2D materials: a unified description of excitons and plasmons",
+     "abstract": "The Bethe-Salpeter equation (BSE) accurately describes low-energy optical spectra in materials with strong excitonic effects, but its high computational cost limits the number of electron-hole transitions that can be included. Neglecting high-energy transitions leads to an underestimation of the real part of the dielectric function, often producing a spurious plasmon peak in the BSE electron energy loss spectrum (EELS). The recently introduced BSE+ method addresses this by combining a four-point BSE-like equation for the irreducible polarisability with a two-point Dyson equation that includes the high-energy transitions at the Random Phase Approximation (RPA) level. Here, we present a detailed account of the method, extend it to two-dimensional materials, and apply it to a set of transition metal dichalcogenide monolayers. BSE+ preserves the excitonic features of the BSE at low energies "
+    },
+    {
+     "id": "2511.18147v1",
+     "date": "2025-11-22",
+     "title": "Effect of two-dimensional nonlocal screening on mobility of electrons in transition-metal dichalcogenide monolayers",
+     "abstract": "A new mechanism for charge carrier scattering in transition-metal dichalcogenide monolayers is proposed on the basis of the theory of two-dimensional nonlocal screening developed for the dielectric function of thin-layer insulating materials (P. Cudazzo et al. PRB 84, 085406 (2011)). The expressions for the transport relaxation time and for the electron mobility are obtained for electrons scattering on Coulomb impurity centers in monolayers of transition-metal dichalcogenide on various substrates. It is found that taking nonlocal screening into account increases the mobility of electrons by several times. Although the value of the mobility decreases with increasing temperature, the relative enhancement due to nonlocal screening grows 6-9 times at room temperature, in the case of SiO$_2$ substrate."
+    },
+    {
+     "id": "2507.00567v2",
+     "date": "2025-07-01",
+     "title": "Plasmonic detection of Rashba spin-orbit coupling in monolayer transition-metal dichalcogenides",
+     "abstract": "Rashba spin-orbit coupling (RSOC) induces strong momentum-dependent spin splitting and plays a crucial role in fields like spintronics and topological photonics. We here theoretically investigate the collective excitations in monolayer transition metal dichalcogenides (ML-TMDs) hosting RSOC, and conceive an approach to precisely quantify the strength of RSOC using plasmons. We determine the electron energy loss function (EELF) and plasmon dispersions for n-type ML-TMD from the dynamic dielectric function in the framework of the standard random phase approximation (RPA). In this system, both optical and acoustic plasmon modes are observed in the EELF and plasmon dispersions. Moreover, the plasmonic and spectral properties are tunable by electron density and dependent on RSOC. Crucially, we identify a minimum energy gap between the two plasmon modes to serve as a direct spectral signature "
+    },
+    {
+     "id": "2411.01162v1",
+     "date": "2024-11-02",
+     "title": "Magneto-optical conductivity of monolayer transition metal dichalcogenides in the presence of proximity-induced exchange interaction and external electrical field",
+     "abstract": "We theoretically investigate the magneto-optical (MO) properties of monolayer (ML) transition metal dichalcogenides (TMDs) in the presence of external electrical and quantizing magnetic fields and of the proximity-induced exchange interaction. The corresponding Landau Level (LL) structure is studied by solving the Schr\u00f6dinger equation and the spin polarization in ML-TMDs under the action of the magnetic field is evaluated.The impact of trigonal warping on LLs and MO absorption is examined. Furthermore, the longitudinal MO conductivity is calculated through the dynamical dielectric function under the standard random-phase approximation (RPA) with the Kubo formula. We take ML-MoS$_2$ as an example to examine the effects of proximity-induced exchange interaction, external electrical and magnetic fields on the MO conductivity induced via intra- and interband electronic transitions among the "
+    },
+    {
+     "id": "2408.03288v4",
+     "date": "2024-08-06",
+     "title": "Ambient condition superconductivity via engineered polaronic environment",
+     "abstract": "A vanishing dielectric function is required for longitudinal plasmonic or polaronic modes in a polarizable uniform medium and, in general, heralds the presence of singular charge fluctuations. It is also known that a vanishing dielectric function of an environment strengthens Cooper pairing in a superconductor via resonant anti-shielding (RAS), regardless of pairing origin. We combine these notions in a strategy to strongly enhance superconductivity. Specifically, we propose a superlattice of an ultrathin superconductor film in direct contact with a monolayer of a metal-organic framework material. This structure possesses a momentum-independent and resonant effective dielectric function, a key feature for RAS-enhanced superconductivity. We show that the superlattice facilitates near perfect volumetric intermixing between the superconductor and the engineered dielectric environment. To es"
+    },
+    {
+     "id": "2303.14830v1",
+     "date": "2023-03-26",
+     "title": "Quasiparticle and excitonic properties of monolayer SrTiO$_3$",
+     "abstract": "Strontium titanate SrTiO$_3$ is one of the most studied and paradigmatic transition metal oxides. Recently, a breakthrough has been achieved with the fabrication of freestanding SrTiO$_3$ ultrathin films down to the monolayer limit. However, the many-body effects on the quasiparticle and optical properties of monolayer SrTiO$_3$ remain unexplored. Using state-of-the-art many-body perturbation theory in the GW approximation combined with the Bethe-Salpeter equation, we study the quasiparticle band structure, optical and excitonic properties of monolayer SrTiO$_3$. We show that quasiparticle corrections significantly alter the band structure topology; however, the widely used diagonal $G_0W_0$ approach yields unphysical band dispersions. The correct band dispersions are restored only by taking into account the off-diagonal elements of the self-energy. The optical properties are studied bot"
+    },
+    {
+     "id": "2207.13580v1",
+     "date": "2022-07-27",
+     "title": "Determination of Thickness-dependent Damping Constant and Plasma Frequency for Ultrathin Ag and Au Films: Nanoscale Dielectric Function",
+     "abstract": "There is an ever increasing interest in the development of plasmonic 2D nanomaterials, with widespread applications in optoelectronics, high resolution microscopy, imaging and sensing, among others. With the current ability of ultrathin noble metal film deposition down to a few monolayers in thickness, there is a need for an analytical expression of the thickness dependent complex dielectric function for predicting optical properties for arbitrary thicknesses. The free and bound electron contributions to the dielectric function are dealt with independently, since their influences affect separate wavelengths ranges. The former is dealt within the Drude model framework for large wavelengths with appropriately addressed damping constant and plasma frequency parameters to account for thickness dependence. Applying our previously developed method, we determine these parameters for specific fi"
+    },
+    {
+     "id": "2201.00113v1",
+     "date": "2022-01-01",
+     "title": "Electronic and Optical properties of Metallic Nitride: A comparative study between the MN (M=Al, Ga, In, Tl) monolayers",
+     "abstract": "The electronic and the optical properties of metallic nitride (MN) monolayers are studied using a DFT formalism. In most of these monolayers, the electron density of the metallic atoms is much higher than that of the nitride atoms, and ionic, covalent, and metallic bonds are found in M-N bonds, resulting in fascinating electronic and optical properties. The optical band gap is varied from almost $0.0$ to $3.0$~eV for the MN monolayers depending on the bond type between the metallic and the nitride atoms, as well as the contribution of the type of orbitals around the Fermi energy. The optical properties such as the dielectric function, the excitation spectra, the refractive index, the reflectivity, and the optical conductivity of MN monolayers are calculated. The excitation energy and static dielectric constant are found to be inversely proportional to the band gap at low photon energy. T"
+    },
+    {
+     "id": "2108.04573v2",
+     "date": "2021-08-10",
+     "title": "Probing the Local Dielectric Function by Near Field Optical Microscopy Operating in the Visible Spectral Range",
+     "abstract": "The optoelectronic properties of nanoscale systems such as carbon nanotubes (CNTs), graphene nanoribbons and transition metal dichalcogenides (TMDCs) are determined by their dielectric function. This complex, frequency dependent function is affected by excitonic resonances, charge transfer effects, doping, sample stress and strain, and surface roughness. Knowledge of the dielectric function grants access to a material's transmissive and absorptive characteristics. Here we introduce the dual scanning near field optical microscope (dual s-SNOM) for imaging local dielectric variations and extracting dielectric function values using a mathematical inversion method. To demonstrate our approach, we studied a monolayer of WS$_2$ on bulk Au and identified two areas with differing levels of charge transfer. Our measurements are corroborated by atomic force microscopy (AFM), Kelvin force probe mic"
+    },
+    {
+     "id": "2105.14958v1",
+     "date": "2021-05-31",
+     "title": "Biphenylene monolayer as a two-dimensional nonbenzenoid carbon allotrope: A first-principles study",
+     "abstract": "In a very recent accomplishment, the two-dimensional form of Biphenylene network (BPN) has been successfully fabricated [Fan et al., Science, 372, 852-856 (2021)]. Motivated by this exciting experimental result on 2D layered BPN structure, herein we perform detailed density functional theory-based first-principles calculations, for the first time, in order to gain insight into the structural, electronic and optical properties of this promising nanomaterial. Our theoretica results reveal the BPN structure is constructed from three rings of tetragon, hexagon and octagon, meanwhile the electron localization function shows very strong bonds between the C atoms in the structure. The dynamical stability of BPN is verified via the phonon band dispersion calculations. The mechanical properties reveal the brittle behavior of BPN monolayer. The Youngs modulus has been computed as 0.1 TPa, which is"
+    }
+   ]
+  }
+ ]
+}

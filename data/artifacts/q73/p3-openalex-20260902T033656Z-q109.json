@@ -1,0 +1,2093 @@
+{
+ "run": {
+  "run_id": "p3-openalex-20260902T033656Z-q109",
+  "source": "openalex",
+  "timestamp": "2026-09-02T03:36:56Z",
+  "config_version": "1.0",
+  "valid": true,
+  "invalid_controls": [],
+  "protocol": "docs/p3-literature-watch-protocol.md (Q-73); rubric+report of record: docs/lit-watch-protocol.md (Q-25, FROZEN)",
+  "since": "2015-01-01",
+  "newest_n": 5,
+  "blocked": false,
+  "rate_since": null
+ },
+ "rows": [
+  {
+   "id": "A-CTRL-1",
+   "area": "a_ir_optics",
+   "label": "iridium (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "iridium",
+   "count": 22975,
+   "newest": [
+    {
+     "id": "10.48683/1926.00130487",
+     "title": "In-situ soft X-ray spectroscopy of OER metal oxide electrocatalysts for water splitting",
+     "date": "2027-01-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48683/1926.00130487",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22216233",
+     "title": "Closing the dissolution channel: carbon-solubility engineering of Ni-based alloy catalysts for coking resistance in dry reforming of methane",
+     "date": "2026-09-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22216233",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22216232",
+     "title": "Closing the dissolution channel: carbon-solubility engineering of Ni-based alloy catalysts for coking resistance in dry reforming of methane",
+     "date": "2026-09-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22216232",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1002/ange.2982207",
+     "title": "Controllable Dearomative Photocycloaddition of Triplet Benzenes With Allenes",
+     "date": "2026-08-31",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22180942",
+     "title": "Percolation Thresholds for Walker-Delta Inter-Satellite Link Networks: A Closed-Form Approximation",
+     "date": "2026-08-30",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22180942",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:35Z"
+  },
+  {
+   "id": "A-CTRL-2",
+   "area": "a_ir_optics",
+   "label": "ellipsometry (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "ellipsometry",
+   "count": 11383,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21285455",
+     "title": "Wafer-Scale Top-Down Patterning of Metal Halide Perovskites",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://publications.rwth-aachen.de/record/1038841",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22211501",
+     "title": "Wafer-Scale Top-Down Patterning of Metal Halide Perovskites",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22211501",
+     "cited_by": 0
+    },
+    {
+     "id": "10.3390/molecules31173043",
+     "title": "Influence of the Structure of Perfluoroalkylsilanes Self-Assembled Monolayers on Tribological Properties of TiOx-Incorporated Diamond-like Carbon Coatings",
+     "date": "2026-08-30",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.3390/molecules31173043",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1117/12.3106004",
+     "title": "Exposure of highly reflective far-ultraviolet coatings to LEO environment for TRL advancement for the Habitable Worlds Observatory",
+     "date": "2026-08-28",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.60893/figshare.jap.32915279.v1",
+     "title": "Supporting Information",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.60893/figshare.jap.32915279.v1",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:37Z"
+  },
+  {
+   "id": "A-CTRL-3",
+   "area": "a_ir_optics",
+   "label": "optical constants (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"optical constants\"",
+   "count": 5288,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22212862",
+     "title": "Data and analysis for \"Cryogenic Enhancement of Electron Spin Polarization from a Strained GaAs/GaAsP Superlattice Photocathode\"",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22212862",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22212861",
+     "title": "Data and analysis for \"Cryogenic Enhancement of Electron Spin Polarization from a Strained GaAs/GaAsP Superlattice Photocathode\"",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22212861",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1117/12.3106004",
+     "title": "Exposure of highly reflective far-ultraviolet coatings to LEO environment for TRL advancement for the Habitable Worlds Observatory",
+     "date": "2026-08-28",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1063/5.0340518",
+     "title": "Non-zero numerical aperture-corrected data analysis for imaging ellipsometry",
+     "date": "2026-08-27",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1063/5.0344660",
+     "title": "Machine learning enhanced prediction of optical properties via reverse Monte Carlo method",
+     "date": "2026-08-24",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:39Z"
+  },
+  {
+   "id": "A-CTRL-4",
+   "area": "a_ir_optics",
+   "label": "gold + dielectric function (Q-68 anchor)",
+   "control": true,
+   "source": "openalex",
+   "query": "gold AND \"dielectric function\"",
+   "count": 282,
+   "newest": [
+    {
+     "id": "10.1002/smll.202513532",
+     "title": "Broadband and Enhanced Second\u2010Harmonic Generation in Metallic 3R\u2010TaS 2",
+     "date": "2026-08-14",
+     "oa_status": "hybrid",
+     "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smll.202513532",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21505426",
+     "title": "R-P05 Hardening Closure of the Boundary Vacuum Reduction of Non-Ideal Casimir Force to Background Equations and the Upper Bound",
+     "date": "2026-07-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21505426",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21505425",
+     "title": "R-P05 Hardening Closure of the Boundary Vacuum Reduction of Non-Ideal Casimir Force to Background Equations and the Upper Bound",
+     "date": "2026-07-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21505425",
+     "cited_by": 0
+    },
+    {
+     "id": "10.15625/0868-3166/23866",
+     "title": "Calculating Size-Dependent Hamaker Constants for Gold, Silver, and Copper Nanoparticles in Aqueous Media",
+     "date": "2026-06-16",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.15625/0868-3166/23866",
+     "cited_by": 0
+    },
+    {
+     "id": "10.26565/2312-4334-2026-2-28",
+     "title": "Investigation of Structural, Optoelectronic and Photovoltaic Performance of Cu\u2082SnS\u2083 Compound: Combined DFT and SCAPS-1D Simulations",
+     "date": "2026-06-10",
+     "oa_status": "diamond",
+     "oa_url": "https://periodicals.karazin.ua/eejp/article/download/29369/25502",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:41Z"
+  },
+  {
+   "id": "A-1",
+   "area": "a_ir_optics",
+   "label": "Ir optical constants",
+   "control": false,
+   "source": "openalex",
+   "query": "iridium AND \"optical constants\"",
+   "count": 11,
+   "newest": [
+    {
+     "id": "10.35848/1347-4065/ae9dcd",
+     "title": "Design and spectroscopic characterization of a multilayer optical cavity structure for iridium optical transition-edge sensors",
+     "date": "2026-08-24",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.35848/1347-4065/ae9dcd",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/oe.595748",
+     "title": "Optical constants of Sc, V, Cr, Co, Ni, Nb, Mo, Rh, Pd, Hf, W, Re, Os, Ir, Pt, Au, and ZrO 2 in the extreme ultraviolet range",
+     "date": "2026-06-23",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/oe.595748",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/ome.495250",
+     "title": "High-temperature electrical and optical properties of sputtered iridium at wavelengths of 300 nm to 15 \u00b5m",
+     "date": "2023-06-27",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.495250",
+     "cited_by": 0
+    },
+    {
+     "id": "10.3390/coatings13040787",
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles Grown via Atomic Layer Deposition",
+     "date": "2023-04-18",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2079-6412/13/4/787/pdf?version=1681870525",
+     "cited_by": 15
+    },
+    {
+     "id": "10.48550/arxiv.2210.05369",
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles by Atomic Layer deposition",
+     "date": "2022-10-11",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2210.05369",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:43Z"
+  },
+  {
+   "id": "A-2",
+   "area": "a_ir_optics",
+   "label": "Ir dielectric function",
+   "control": false,
+   "source": "openalex",
+   "query": "iridium AND \"dielectric function\"",
+   "count": 2,
+   "newest": [
+    {
+     "id": "10.21926/rpm.2204019",
+     "title": "Optical, Charge Transport, Thermal, Magnetic, Plasmonic, and Quantum Mechanical Properties of Iridium",
+     "date": "2022-10-12",
+     "oa_status": "hybrid",
+     "oa_url": "https://www.lidsen.com/journals/rpm/rpm-04-04-019/rpm.2204019.pdf",
+     "cited_by": 1
+    },
+    {
+     "id": "10.1016/j.mssp.2022.106577",
+     "title": "Investigating the optoelectronic and thermoelectric nature of IrSbX (X = S, Se, and Te) TMC's semiconductors: By employing the accurate modified Becke-Johnson exchange potential",
+     "date": "2022-02-16",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 16
+    }
+   ],
+   "fetched": "2026-09-02T03:35:45Z"
+  },
+  {
+   "id": "A-3",
+   "area": "a_ir_optics",
+   "label": "Ir ellipsometry",
+   "control": false,
+   "source": "openalex",
+   "query": "iridium AND ellipsometry",
+   "count": 24,
+   "newest": [
+    {
+     "id": "10.35848/1347-4065/ae9dcd",
+     "title": "Design and spectroscopic characterization of a multilayer optical cavity structure for iridium optical transition-edge sensors",
+     "date": "2026-08-24",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.35848/1347-4065/ae9dcd",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7134759111",
+     "title": "Entwicklung einer neuen Thiol-induzierten kontrollierten radikalischen Photopolymerisation und von biomimetischen Polymeren zur Steuerung der Bioadh\u00e4sion",
+     "date": "2025-01-06",
+     "oa_status": "green",
+     "oa_url": "https://docserv.uni-duesseldorf.de/servlets/DocumentServlet?id=68026",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1088/1361-6641/ad7ef3",
+     "title": "UV-Enhanced nonlinear optoelectronic features in iridium-doped tin oxide thin films",
+     "date": "2024-09-24",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1088/1361-6641/ad7ef3",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1149/ma2023-02572750mtgabs",
+     "title": "A Revolutionary Approach to Study the Hydrogen Electrode Formation on Different Noble Metals Exposed to Monolayer to Sub-Monolayers Range of Water Using Scanning Kelvin Probe",
+     "date": "2023-12-22",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.apsusc.2023.158356",
+     "title": "Characterization and application of alkanethiolate self-assembled monolayers on Au-coated chips for Ir(IV) and Rh(III) sorption",
+     "date": "2023-09-04",
+     "oa_status": "hybrid",
+     "oa_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0169433223020366-ga1_lrg.jpg",
+     "cited_by": 5
+    }
+   ],
+   "fetched": "2026-09-02T03:35:47Z"
+  },
+  {
+   "id": "A-4",
+   "area": "a_ir_optics",
+   "label": "Ir in the EUV/VUV band (10-25 eV lives here)",
+   "control": false,
+   "source": "openalex",
+   "query": "iridium AND \"extreme ultraviolet\"",
+   "count": 8,
+   "newest": [
+    {
+     "id": "10.1364/oe.595748",
+     "title": "Optical constants of Sc, V, Cr, Co, Ni, Nb, Mo, Rh, Pd, Hf, W, Re, Os, Ir, Pt, Au, and ZrO 2 in the extreme ultraviolet range",
+     "date": "2026-06-23",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/oe.595748",
+     "cited_by": 0
+    },
+    {
+     "id": "10.18725/oparu-60147",
+     "title": "Electronic structure of manganese and manganese oxide nanoparticles on a magnesia thin film surface investigated with a novel femtosecond extreme ultraviolet laser beamline setup",
+     "date": "2026-01-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.18725/oparu-60147",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1021/acs.jpca.2c05562",
+     "title": "Femtosecond Extreme Ultraviolet Spectroscopy of an Iridium Photocatalyst Reveals Oxidation State and Ligand Field Specific Dynamics",
+     "date": "2022-12-08",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 7
+    },
+    {
+     "id": "10.26434/chemrxiv-2022-0gnmb-v2",
+     "title": "Femtosecond extreme ultraviolet spectroscopy of an iridium photocatalyst reveals oxidation state and ligand field specific dynamics",
+     "date": "2022-11-01",
+     "oa_status": "green",
+     "oa_url": "https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/636183ab1db0bda634429e86/original/femtosecond-extreme-ultraviolet-spectroscopy-of-an-iridium-photocatalyst-reveals-oxidation-state-and-ligand-field-specific-dynamics.pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.26434/chemrxiv-2022-0gnmb",
+     "title": "Femtosecond extreme ultraviolet spectroscopy of an iridium photocatalyst reveals oxidation state and ligand field specific dynamics",
+     "date": "2022-08-05",
+     "oa_status": "green",
+     "oa_url": "https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/62ec3c5bab6050e328f266bf/original/femtosecond-extreme-ultraviolet-spectroscopy-of-an-iridium-photocatalyst-reveals-oxidation-state-and-ligand-field-specific-dynamics.pdf",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:49Z"
+  },
+  {
+   "id": "A-5",
+   "area": "a_ir_optics",
+   "label": "platinum-group optical constants (closure query, OpenAlex O7)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"optical constants\" AND (\"platinum group\" OR iridium OR osmium)",
+   "count": 14,
+   "newest": [
+    {
+     "id": "10.35848/1347-4065/ae9dcd",
+     "title": "Design and spectroscopic characterization of a multilayer optical cavity structure for iridium optical transition-edge sensors",
+     "date": "2026-08-24",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.35848/1347-4065/ae9dcd",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/oe.595748",
+     "title": "Optical constants of Sc, V, Cr, Co, Ni, Nb, Mo, Rh, Pd, Hf, W, Re, Os, Ir, Pt, Au, and ZrO 2 in the extreme ultraviolet range",
+     "date": "2026-06-23",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/oe.595748",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/ome.495250",
+     "title": "High-temperature electrical and optical properties of sputtered iridium at wavelengths of 300 nm to 15 \u00b5m",
+     "date": "2023-06-27",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1364/ome.495250",
+     "cited_by": 0
+    },
+    {
+     "id": "10.3390/coatings13040787",
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles Grown via Atomic Layer Deposition",
+     "date": "2023-04-18",
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2079-6412/13/4/787/pdf?version=1681870525",
+     "cited_by": 15
+    },
+    {
+     "id": "10.48550/arxiv.2210.05369",
+     "title": "Linear and Nonlinear Optical Properties of Iridium Nanoparticles by Atomic Layer deposition",
+     "date": "2022-10-11",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2210.05369",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:51Z"
+  },
+  {
+   "id": "A-6",
+   "area": "a_ir_optics",
+   "label": "Feibelman d-parameters",
+   "control": false,
+   "source": "openalex",
+   "query": "Feibelman AND parameters",
+   "count": 74,
+   "newest": [
+    {
+     "id": "10.48550/arxiv.2608.18856",
+     "title": "Perturbation theory of mesoscale plasmonic waveguide with an analytical treatment of nonclassical electromagnetic boundary condition",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2608.18856",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/opticaopen.32660205",
+     "title": "Electromagnetic energy conservation theorem and surface energy transfer under nonclassical electromagnetic boundary condition for mesoscale metallic nanostructures",
+     "date": "2026-06-13",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1364/opticaopen.32660205.v1",
+     "title": "Electromagnetic energy conservation theorem and surface energy transfer under nonclassical electromagnetic boundary condition for mesoscale metallic nanostructures",
+     "date": "2026-06-13",
+     "oa_status": "green",
+     "oa_url": "https://figshare.com/articles/preprint/Electromagnetic_energy_conservation_theorem_and_surface_energy_transfer_under_nonclassical_electromagnetic_boundary_condition_for_mesoscale_metallic_nanostructures/32660205",
+     "cited_by": 0
+    },
+    {
+     "id": "10.48550/arxiv.2605.15716",
+     "title": "Nonlocal Optical Response and Surface Susceptibilities: A Systematic Derivation via Spatial Moment Expansion",
+     "date": "2026-05-15",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48550/arxiv.2605.15716",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7161655584",
+     "title": "Nonlocal Optical Response and Surface Susceptibilities: A Systematic Derivation via Spatial Moment Expansion",
+     "date": "2026-05-15",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2605.15716",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:53Z"
+  },
+  {
+   "id": "A-7",
+   "area": "a_ir_optics",
+   "label": "quantum surface response (the d-parameter measurement route)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"quantum surface response\"",
+   "count": 19,
+   "newest": [
+    {
+     "id": "10.1073/pnas.2501121122",
+     "title": "Broadband measurement of Feibelman\u2019s quantum surface response functions",
+     "date": "2025-06-06",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1073/pnas.2501121122",
+     "cited_by": 2
+    },
+    {
+     "id": "10.1103/physrevlett.134.146901",
+     "title": "Nanoscale Casimir Force Softening Originated from Quantum Surface Responses",
+     "date": "2025-04-07",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 4
+    },
+    {
+     "id": "10.52843/meta-mat.htnfly",
+     "title": "Beyond Closed Wave Systems: Non-Hermiticity and Nanoscale Casimir Force",
+     "date": "2025-02-04",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.48550/arxiv.2409.16616",
+     "title": "Broadband measurement of Feibelman's quantum surface response functions",
+     "date": "2024-09-25",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2409.16616",
+     "cited_by": 1
+    },
+    {
+     "id": "10.48550/arxiv.2403.11849",
+     "title": "Nanoscale Casimir Force Softening Originated from Quantum Surface Responses",
+     "date": "2024-03-18",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2403.11849",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:55Z"
+  },
+  {
+   "id": "B-CTRL-1",
+   "area": "b_thinfilm",
+   "label": "Casimir (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "Casimir",
+   "count": 12519,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.17554790",
+     "title": "UHCT",
+     "date": "2027-11-07",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.17554790",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7168434795",
+     "title": "Een functionele aanpak van het Casimireffect. Van scalairen tot gluonen",
+     "date": "2026-09-25",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22209338",
+     "title": "The Euler Product Bifurcation Theorem: Intrinsic Multiplicative Field Horizons and the Overhaul of Continuous Transcendental Approximations for \u03b6(s)",
+     "date": "2026-09-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22209338",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22216179",
+     "title": "The Euler Product Bifurcation Theorem: Intrinsic Multiplicative Field Horizons and the Overhaul of Continuous Transcendental Approximations for \u03b6(s)",
+     "date": "2026-09-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22216179",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.19417396",
+     "title": "R12 Lattice Verification, Landauer Recombination, and the Zero-Parameter CMB Temperature",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.19417396",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:57Z"
+  },
+  {
+   "id": "B-CTRL-2",
+   "area": "b_thinfilm",
+   "label": "thin film (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"thin film\"",
+   "count": 289546,
+   "newest": [
+    {
+     "id": "10.34901/mul.pub.2026.061",
+     "title": "Diffusive Gradients in Thin Films (DGT) in Amazonian Rivers \u2013 Analysis of Strontium, Barium, and Rare Earth Elements",
+     "date": "2028-01-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.34901/mul.pub.2026.061",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.18769987",
+     "title": "Symposium Name: Photonics in Energy Conversion Materials and Devices - Conference: MATSUS 2026 (25th October 2026)",
+     "date": "2026-10-25",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.18769987",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.18769986",
+     "title": "Symposium Name: Photonics in Energy Conversion Materials and Devices - Conference: MATSUS 2026 (25th October 2026)",
+     "date": "2026-10-25",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.18769986",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7204066125",
+     "title": "Anion-plaats Defect Engineering in SrTiO\u2083 en BaBiO\u2083 Dunne Lagen Gegroeid op Silicium",
+     "date": "2026-09-03",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7145292393",
+     "title": "\u30b3\u30f3\u30d3\u30ca\u30c8\u30ea\u30a2\u30eb\u30a8\u30d4\u30bf\u30ad\u30b7\u30e3\u30eb\u8584\u819c\u306b\u304a\u3051\u308b\u5316\u5b66\u53cd\u5fdc: \u591a\u5143\u7cfb\u7a92\u5316\u7269\u306e\u7d50\u6676\u76f8\u30fb\u7269\u6027\u306e\u30cf\u30a4\u30b9\u30eb\u30fc\u30d7\u30c3\u30c8\u63a2\u7d22",
+     "date": "2026-09-01",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:35:59Z"
+  },
+  {
+   "id": "B-CTRL-3",
+   "area": "b_thinfilm",
+   "label": "dielectric function (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"dielectric function\"",
+   "count": 8827,
+   "newest": [
+    {
+     "id": "10.26434/chemrxiv.15007925/v2",
+     "title": "Light-Driven Electron-Transfer Catalysis on Earth-Abundant CuFeS2 Nanocrystals Probed by Operando SERS",
+     "date": "2026-08-30",
+     "oa_status": "green",
+     "oa_url": "https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15007925/v2",
+     "cited_by": 0
+    },
+    {
+     "id": "10.60893/figshare.jap.32915279.v1",
+     "title": "Supporting Information",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.60893/figshare.jap.32915279.v1",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1063/5.0320613",
+     "title": "Spectroscopic ellipsometry determined dielectric function from 0.74 to 9.25 eV and band-to-band transitions in zirconia thin films fabricated by electron-beam-assisted deposition",
+     "date": "2026-08-27",
+     "oa_status": "hybrid",
+     "oa_url": "https://pubs.aip.org/aip/jap/article-pdf/doi/10.1063/5.0320613/21120710/085702_1_5.0320613.pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.60893/figshare.jap.c.8578283",
+     "title": "Spectroscopic ellipsometry determined dielectric function from 0.74 eV to 9.25 eV and band-to-band transitions in zirconia thin films fabricated by electron-beam-assisted deposition",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.60893/figshare.jap.c.8578283",
+     "cited_by": 0
+    },
+    {
+     "id": "10.60893/figshare.jap.32915279",
+     "title": "Supporting Information",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.60893/figshare.jap.32915279",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:01Z"
+  },
+  {
+   "id": "B-1",
+   "area": "b_thinfilm",
+   "label": "Casimir x thin film x dielectric function",
+   "control": false,
+   "source": "openalex",
+   "query": "Casimir AND \"thin film\" AND \"dielectric function\"",
+   "count": 4,
+   "newest": [
+    {
+     "id": "10.1103/zlvn-r3jy",
+     "title": "Crystallization and oxidation effects on Casimir forces from phase-change Ge 2 Sb 2 Te 5 thin films",
+     "date": "2025-09-15",
+     "oa_status": "green",
+     "oa_url": "https://research.rug.nl/en/publications/fdbb87cb-fd4e-4cb2-9a11-1faff9a25fad",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1103/physrevb.108.125434",
+     "title": "Understanding ice and water film formation on soil particles by combining density functional theory and Casimir-Lifshitz forces",
+     "date": "2023-09-27",
+     "oa_status": "hybrid",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.108.125434",
+     "cited_by": 8
+    },
+    {
+     "id": "10.48550/arxiv.2309.08240",
+     "title": "Understanding ice and water film formation on soil particles by combining DFT and Casimir-Lifshitz forces",
+     "date": "2023-09-15",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2309.08240",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W2801347084",
+     "title": "A study of finite-size, non-perturbative and anisotropic effects on the Lifshitz-van der Waals forces and torque with material dielectric responses from first-principles calculations",
+     "date": "2018-01-01",
+     "oa_status": "green",
+     "oa_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-227041",
+     "cited_by": 1
+    }
+   ],
+   "fetched": "2026-09-02T03:36:03Z"
+  },
+  {
+   "id": "B-2",
+   "area": "b_thinfilm",
+   "label": "ultrathin film dielectric function",
+   "control": false,
+   "source": "openalex",
+   "query": "ultrathin AND \"dielectric function\"",
+   "count": 80,
+   "newest": [
+    {
+     "id": "10.48550/arxiv.2607.20344",
+     "title": "Probing the temperature dependence of dielectric function of ternary transition metal dichalcogenides: towards thermo-driven ultrathin photonic components",
+     "date": "2026-07-22",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48550/arxiv.2607.20344",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7170989691",
+     "title": "Probing the temperature dependence of dielectric function of ternary transition metal dichalcogenides: towards thermo-driven ultrathin photonic components",
+     "date": "2026-07-22",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2607.20344",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1088/1361-6463/ae6aab",
+     "title": "Manipulation of optical properties and band structure engineering of ultrathin nc-Si films due to the hydrogen dilution effect and annealing",
+     "date": "2026-06-22",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1088/1361-6463/ae6aab",
+     "cited_by": 0
+    },
+    {
+     "id": "10.6084/m9.figshare.c.8340037",
+     "title": "Ultraviolet to Infrared Dielectric Function of Ultrathin VO\u2082 Films Grown by Atomic Layer Deposition",
+     "date": "2026-03-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.6084/m9.figshare.c.8340037",
+     "cited_by": 0
+    },
+    {
+     "id": "10.6084/m9.figshare.c.8340037.v1",
+     "title": "Ultraviolet to Infrared Dielectric Function of Ultrathin VO\u2082 Films Grown by Atomic Layer Deposition",
+     "date": "2026-03-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.6084/m9.figshare.c.8340037.v1",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:05Z"
+  },
+  {
+   "id": "B-3",
+   "area": "b_thinfilm",
+   "label": "sub-nanometer Casimir",
+   "control": false,
+   "source": "openalex",
+   "query": "Casimir AND \"sub-nanometer\"",
+   "count": 10,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22064549",
+     "title": "V3 Release September 2026- Quantum Mathematics for Modeling BioPhysics (including BioOS v2 software)",
+     "date": "2026-08-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22064549",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22072014",
+     "title": "Quantum Mathematics for Modeling BioPhysics (including BioOS v2 software)",
+     "date": "2026-08-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22072014",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22072742",
+     "title": "V3 Release September 2026- Quantum Mathematics for Modeling BioPhysics (including BioOS v2 software)",
+     "date": "2026-08-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22072742",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21845125",
+     "title": "On the Nature of Electric Charge Fundamental Principles of Time-Density Cosmology(Universal OS Part XII) An Effective Field Hypothesis for Electric Charge Emergence from Internal Temporal Phase Geomet",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21845125",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21845126",
+     "title": "On the Nature of Electric Charge Fundamental Principles of Time-Density Cosmology(Universal OS Part XII) An Effective Field Hypothesis for Electric Charge Emergence from Internal Temporal Phase Geomet",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21845126",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:07Z"
+  },
+  {
+   "id": "B-4",
+   "area": "b_thinfilm",
+   "label": "monolayer metal dielectric function",
+   "control": false,
+   "source": "openalex",
+   "query": "monolayer AND \"dielectric function\" AND metal",
+   "count": 154,
+   "newest": [
+    {
+     "id": "10.1088/2631-8695/ae9b5d",
+     "title": "Substitutional-Doping-Induced Broadband Optical Absorption and Dielectric Enhancement in 2D CB, CN, and BN Monolayers: A First-Principles Study",
+     "date": "2026-08-18",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1088/2631-8695/ae9b5d",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1088/1402-4896/ae96dc",
+     "title": "First-principles study of the structural, electronic and optical properties of WSe 2 monolayer under biaxial strain",
+     "date": "2026-08-07",
+     "oa_status": "hybrid",
+     "oa_url": "https://iopscience.iop.org/article/10.1088/1402-4896/ae96dc/pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.48550/arxiv.2607.05371",
+     "title": "Dielectric function in WSe2",
+     "date": "2026-07-06",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48550/arxiv.2607.05371",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7167748879",
+     "title": "Dielectric function in WSe2",
+     "date": "2026-07-06",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2607.05371",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1088/1402-4896/ae7eb0",
+     "title": "First-principles study of NO 2 adsorption on monolayer C 3 N doped with transition metals Fe, Co, Ni, Cu, and V",
+     "date": "2026-06-17",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1088/1402-4896/ae7eb0",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:09Z"
+  },
+  {
+   "id": "B-5",
+   "area": "b_thinfilm",
+   "label": "EELS film dielectric function (the measurement route for 2-4 ML)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"electron energy loss\" AND film AND \"dielectric function\"",
+   "count": 45,
+   "newest": [
+    {
+     "id": "10.21203/rs.3.rs-10586508/v1",
+     "title": "Ab Initio Investigation of Structural, Elastic, and Optoelectronic Properties of Oxide Double Perovskites",
+     "date": "2026-08-05",
+     "oa_status": "green",
+     "oa_url": "https://www.researchsquare.com/article/rs-10586508/latest.pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.69626/qa.2026.0001",
+     "title": "Investigation of the Optical Properties of NaGeBr3: A Lead\u2013Free Halide Perovskite for Optoelectronic Applications",
+     "date": "2026-02-09",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.inoche.2026.116300",
+     "title": "Temperature-dependent thin film growth and properties correlation of antimony selenide photoabsorber for solar cells",
+     "date": "2026-02-05",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 3
+    },
+    {
+     "id": "10.1002/pssb.202400689",
+     "title": "Synergistic Investigation of the Optoelectronic and Morphological Properties of Nanostructured SnO2 Thin Films: Theoretical and Experimental Correlation via Density Functional Theory Calculations, Mic",
+     "date": "2025-04-20",
+     "oa_status": "bronze",
+     "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/pssb.202400689",
+     "cited_by": 1
+    },
+    {
+     "id": "10.1016/j.ceramint.2024.11.262",
+     "title": "Structural and optical evolution in CeO2 films induced by aluminum doping: A comprehensive study",
+     "date": "2024-11-18",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 15
+    }
+   ],
+   "fetched": "2026-09-02T03:36:11Z"
+  },
+  {
+   "id": "B-6",
+   "area": "b_thinfilm",
+   "label": "thin metal film percolation optics (the ALD density bracket)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"metal film\" AND percolation AND optical",
+   "count": 34,
+   "newest": [
+    {
+     "id": "10.1016/j.esen.2026.100073",
+     "title": "Metallic interlayers for regulating carrier dynamics and light manipulation in tandem optoelectronic devices",
+     "date": "2026-05-19",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.1016/j.esen.2026.100073",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1038/s41467-025-66123-x",
+     "title": "Emergent scattering regimes in disordered metasurfaces near critical packing",
+     "date": "2025-12-15",
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41467-025-66123-x.pdf",
+     "cited_by": 3
+    },
+    {
+     "id": "10.1016/j.optmat.2025.117765",
+     "title": "Tuning the optical properties of Ag layers in the infrared region via thermally induced ion diffusion",
+     "date": "2025-12-03",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.apsusc.2025.165049",
+     "title": "Controlling the percolation threshold in adhesion-layer-free room-temperature nanosecond pulsed laser deposition of ultrathin gold films",
+     "date": "2025-11-01",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 2
+    },
+    {
+     "id": "10.1002/adma.202506416",
+     "title": "Liquid Bridges Mediate Crack Initiation, Propagation, and Coalescence to Suppress Film Failure within Flexible Electronics",
+     "date": "2025-06-18",
+     "oa_status": "bronze",
+     "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.202506416",
+     "cited_by": 6
+    }
+   ],
+   "fetched": "2026-09-02T03:36:13Z"
+  },
+  {
+   "id": "B-7",
+   "area": "b_thinfilm",
+   "label": "Lifshitz multilayer/thin-film Casimir",
+   "control": false,
+   "source": "openalex",
+   "query": "Lifshitz AND \"thin film\" AND Casimir",
+   "count": 18,
+   "newest": [
+    {
+     "id": "10.1038/s43246-024-00701-2",
+     "title": "Phonon-assisted Casimir interactions between piezoelectric materials",
+     "date": "2024-12-02",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.1038/s43246-024-00701-2",
+     "cited_by": 7
+    },
+    {
+     "id": "10.1002/admi.202400365",
+     "title": "Efficient Reduction of Casimir Forces by Self\u2010Assembled Bio\u2010Molecular Thin Films",
+     "date": "2024-08-09",
+     "oa_status": "gold",
+     "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/admi.202400365",
+     "cited_by": 4
+    },
+    {
+     "id": "10.1007/978-3-031-43052-7_2",
+     "title": "Measurement and Calculation of Casimir Force",
+     "date": "2023-10-17",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1103/physrevb.108.125434",
+     "title": "Understanding ice and water film formation on soil particles by combining density functional theory and Casimir-Lifshitz forces",
+     "date": "2023-09-27",
+     "oa_status": "hybrid",
+     "oa_url": "http://link.aps.org/pdf/10.1103/PhysRevB.108.125434",
+     "cited_by": 8
+    },
+    {
+     "id": "10.48550/arxiv.2309.08240",
+     "title": "Understanding ice and water film formation on soil particles by combining DFT and Casimir-Lifshitz forces",
+     "date": "2023-09-15",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2309.08240",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:15Z"
+  },
+  {
+   "id": "B-8",
+   "area": "b_thinfilm",
+   "label": "Casimir adhesion / contact at closest approach",
+   "control": false,
+   "source": "openalex",
+   "query": "Casimir AND adhesion",
+   "count": 44,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21503025",
+     "title": "Tesla-Casimir Gyroscope concept",
+     "date": "2026-07-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21503025",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21503024",
+     "title": "Tesla-Casimir Gyroscope concept",
+     "date": "2026-07-23",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21503024",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.applthermaleng.2026.131901",
+     "title": "Weak solid\u2013liquid interaction enhances thermal energy transport across a nanogap",
+     "date": "2026-06-13",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.20537687",
+     "title": "Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlled Negative Energy Density Generation",
+     "date": "2026-06-04",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.20537687",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.20537688",
+     "title": "Distributed Casimir-Active Nanostructured Hull Panels as a Candidate Architecture for Controlled Negative Energy Density Generation",
+     "date": "2026-06-04",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.20537688",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:17Z"
+  },
+  {
+   "id": "C-CTRL-1",
+   "area": "c_qei",
+   "label": "energy conditions (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"energy conditions\"",
+   "count": 5908,
+   "newest": [
+    {
+     "id": "10.22108/jssr.2026.148437.1328",
+     "title": "Reconstruction of the depositional conditions of the Eocene siliciclastic deposits in the Zagros (Kashkan Formation, south of Lorestan)",
+     "date": "2026-09-01",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.jmapro.2026.08.068",
+     "title": "Humping suppressing mechanism in high-efficient hybrid laser-arc welding",
+     "date": "2026-08-31",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.1007/s12036-026-10165-0",
+     "title": "Revisiting the cosmological model of Hubble parameter using f(Q) gravity",
+     "date": "2026-08-31",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.55041/ijcope.v2i8.274",
+     "title": "An FKF\u2013AI\u2013Digital Twin Framework for Intelligent Supply-Chain Management",
+     "date": "2026-08-31",
+     "oa_status": "hybrid",
+     "oa_url": "https://doi.org/10.55041/ijcope.v2i8.274",
+     "cited_by": 0
+    },
+    {
+     "id": "10.3390/en19174084",
+     "title": "Digital Outcrop Modeling and Structural Characterization of Continental Shale Reservoirs: A Case Study of the Gulong Shale, Songliao Basin, China",
+     "date": "2026-08-30",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.3390/en19174084",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:19Z"
+  },
+  {
+   "id": "C-CTRL-2",
+   "area": "c_qei",
+   "label": "negative energy density (broad)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"negative energy density\"",
+   "count": 571,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22168155",
+     "title": "Quantum Vacuum Fluctuations in the Interbrane Bulk and the Insufficiency of Q-balls to Sustain Pentadimensional Wormholes",
+     "date": "2026-08-30",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22168155",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22168156",
+     "title": "Quantum Vacuum Fluctuations in the Interbrane Bulk and the Insufficiency of Q-balls to Sustain Pentadimensional Wormholes",
+     "date": "2026-08-30",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22168156",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22166247",
+     "title": "Macroscopic Spacetime Translation via ZPF-Modulated Einstein-Rosen Bridge: A Case Study",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22166247",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22166248",
+     "title": "Macroscopic Spacetime Translation via ZPF-Modulated Einstein-Rosen Bridge: A Case Study",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22166248",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22138688",
+     "title": "Quantum Wormholes in the Lab: Entanglement, Topology, and Traversability \u2014 E8 Intelligence Research",
+     "date": "2026-08-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22138688",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:21Z"
+  },
+  {
+   "id": "C-1",
+   "area": "c_qei",
+   "label": "quantum energy inequality (singular)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"quantum energy inequality\"",
+   "count": 89,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22154676",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154676",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22154677",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154677",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21973623",
+     "title": "Quantum Entanglement and Holographic Duality Enable Lab-Made Traversable Wormhole on Quantum Computer \u2014 E8 Intelligence Research",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21973623",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21973622",
+     "title": "Quantum Entanglement and Holographic Duality Enable Lab-Made Traversable Wormhole on Quantum Computer \u2014 E8 Intelligence Research",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21973622",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21942112",
+     "title": "An Information-Controlled Scalar-Electromagnetic Precursor and Constraints on Traversable Wormholes",
+     "date": "2026-08-15",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21942112",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:23Z"
+  },
+  {
+   "id": "C-2",
+   "area": "c_qei",
+   "label": "quantum energy inequalities (plural)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"quantum energy inequalities\"",
+   "count": 89,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22154676",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154676",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22154677",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154677",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21973623",
+     "title": "Quantum Entanglement and Holographic Duality Enable Lab-Made Traversable Wormhole on Quantum Computer \u2014 E8 Intelligence Research",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21973623",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21973622",
+     "title": "Quantum Entanglement and Holographic Duality Enable Lab-Made Traversable Wormhole on Quantum Computer \u2014 E8 Intelligence Research",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21973622",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21942112",
+     "title": "An Information-Controlled Scalar-Electromagnetic Precursor and Constraints on Traversable Wormholes",
+     "date": "2026-08-15",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21942112",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:25Z"
+  },
+  {
+   "id": "C-3",
+   "area": "c_qei",
+   "label": "quantum null energy condition",
+   "control": false,
+   "source": "openalex",
+   "query": "\"quantum null energy condition\"",
+   "count": 124,
+   "newest": [
+    {
+     "id": "10.22323/1.509.0268",
+     "title": "The quantum focusing conjecture and the improved quantum null energy condition",
+     "date": "2026-08-24",
+     "oa_status": "gold",
+     "oa_url": "https://pos.sissa.it/509/268/pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21637286",
+     "title": "Lab Wormhole Built via Quantum Entanglement and Holographic Duality \u2014 E8 Intelligence Research",
+     "date": "2026-07-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21637286",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21637287",
+     "title": "Lab Wormhole Built via Quantum Entanglement and Holographic Duality \u2014 E8 Intelligence Research",
+     "date": "2026-07-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21637287",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21515307",
+     "title": "Localized Energy Density Concentration of Quintessence as a Support Mechanism for Traversable Morris-Thorne Wormholes",
+     "date": "2026-07-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21515307",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21538174",
+     "title": "Localized Energy Density Concentration of Quintessence as a Support Mechanism for Traversable Morris-Thorne Wormholes",
+     "date": "2026-07-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21538174",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:27Z"
+  },
+  {
+   "id": "C-4",
+   "area": "c_qei",
+   "label": "quantum interest (Ford-Roman follow-on)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"quantum interest conjecture\"",
+   "count": 8,
+   "newest": [
+    {
+     "id": "https://openalex.org/W3135660470",
+     "title": "Investigations into quantum light-matter interactions, their approximations and applications",
+     "date": "2021-01-26",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 1
+    },
+    {
+     "id": "https://openalex.org/W3026048368",
+     "title": "Microscopic Description of the Multiverse",
+     "date": "2020-05-18",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/abs/2005.09182v1",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W3035569569",
+     "title": "Classical Energy Conditions and Quantum Gravity",
+     "date": "2020-05-18",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2005.09182",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W3086670366",
+     "title": "Restoring classical energy conditions at quantized level",
+     "date": "2020-05-18",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2005.09182.pdf",
+     "cited_by": 1
+    },
+    {
+     "id": "10.48550/arxiv.2005.09182",
+     "title": "Restoring Classical Energy Conditions At Microscopic Level",
+     "date": "2020-05-18",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2005.09182",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:29Z"
+  },
+  {
+   "id": "C-5",
+   "area": "c_qei",
+   "label": "averaged null energy condition",
+   "control": false,
+   "source": "openalex",
+   "query": "\"averaged null energy condition\"",
+   "count": 140,
+   "newest": [
+    {
+     "id": "10.6082/pvdcq-zd745",
+     "title": "Non-Existence of Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-08-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.6082/pvdcq-zd745",
+     "cited_by": 0
+    },
+    {
+     "id": "10.6082/r74fw-v2j44",
+     "title": "Non-Existence of Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-08-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.6082/r74fw-v2j44",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1016/j.dark.2026.102440",
+     "title": "First Comprehensive Analysis of Transient Dynamical Wormholes within Euler-Heisenberg Nonlinear Electrodynamics",
+     "date": "2026-08-01",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.48550/arxiv.2607.28738",
+     "title": "Obstructions to Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-07-30",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48550/arxiv.2607.28738",
+     "cited_by": 0
+    },
+    {
+     "id": "https://openalex.org/W7172473262",
+     "title": "Obstructions to Traversable Wormholes in Einstein-Dirac Theory",
+     "date": "2026-07-30",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2607.28738",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:31Z"
+  },
+  {
+   "id": "C-6",
+   "area": "c_qei",
+   "label": "Fewster-line QEI work",
+   "control": false,
+   "source": "openalex",
+   "query": "Fewster AND inequality",
+   "count": 10,
+   "newest": [
+    {
+     "id": "10.1007/jhep08(2025)190",
+     "title": "A quantum energy inequality for a non-commutative QFT",
+     "date": "2025-08-25",
+     "oa_status": "diamond",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007/JHEP08(2025)190.pdf",
+     "cited_by": 0
+    },
+    {
+     "id": "10.48550/arxiv.2503.24068",
+     "title": "A Quantum Energy Inequality for a Non-commutative QFT",
+     "date": "2025-03-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.48550/arxiv.2503.24068",
+     "cited_by": 0
+    },
+    {
+     "id": "10.2139/ssrn.5355989",
+     "title": "Sub-Luminal Warp Metrics from Planck-Scale Entanglement Bias: Alcubierre, Nat\u00e1rio, White and Quantum Inequalities. Also, Superluminal Speculations for Science Fiction Fans",
+     "date": "2025-01-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.2139/ssrn.5355989",
+     "cited_by": 0
+    },
+    {
+     "id": "10.2139/ssrn.5387501",
+     "title": "Sub-Luminal Warp Metrics from Planck-Scale Entanglement Bias: Alcubierre, Nat\u00e1rio, White and Quantum Inequalities. Also, Superluminal Speculations for Science Fiction Fans",
+     "date": "2025-01-01",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.2139/ssrn.5387501",
+     "cited_by": 0
+    },
+    {
+     "id": "10.11606/d.43.2023.tde-25042023-144329",
+     "title": "Teoremas de singularidade e condi\u00e7\u00f5es de energia",
+     "date": "2023-03-10",
+     "oa_status": "gold",
+     "oa_url": "http://www.teses.usp.br/teses/disponiveis/43/43134/tde-25042023-144329/publico/DissertacaoRodrigoOrselli.pdf",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:33Z"
+  },
+  {
+   "id": "C-7",
+   "area": "c_qei",
+   "label": "Ford-Roman named bound",
+   "control": false,
+   "source": "openalex",
+   "query": "\"Ford-Roman\"",
+   "count": 38,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22154676",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154676",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22154677",
+     "title": "Quantum Teleportation of Energy and Macroscopic Tunneling: A New Frontier \u2014 E8 Intelligence Research",
+     "date": "2026-08-29",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22154677",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22131843",
+     "title": "Upper Limit on Late Post-Merger Negative Strain in GW150914 (70-170 ms) and Demonstration of Real Negative Energy in LIGO O3 Squeezed Light - Reproducible Analysis from Itatinga, Brazil",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22131843",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22131842",
+     "title": "Upper Limit on Late Post-Merger Negative Strain in GW150914 (70-170 ms) and Demonstration of Real Negative Energy in LIGO O3 Squeezed Light - Reproducible Analysis from Itatinga, Brazil",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22131842",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1007/s10773-026-06434-x",
+     "title": "Quantum Inequalities From the Second Law",
+     "date": "2026-08-11",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2608.11817",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:34Z"
+  },
+  {
+   "id": "C-8",
+   "area": "c_qei",
+   "label": "sampling function x negative energy (the tau-scaling machinery)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"sampling function\" AND \"negative energy\"",
+   "count": 2,
+   "newest": [
+    {
+     "id": "10.1007/s10701-019-00286-8",
+     "title": "Testing a Quantum Inequality with a Meta-analysis of Data for Squeezed Light",
+     "date": "2019-08-15",
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/1806.01269",
+     "cited_by": 3
+    },
+    {
+     "id": "10.22606/nhmp.2017.11005",
+     "title": "Some Theorems upon Negative Energy Density of a Quantum Free Scalar Field in an Inertial World Line of the Minkowski Space-Time",
+     "date": "2017-06-23",
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.22606/nhmp.2017.11005",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:36Z"
+  },
+  {
+   "id": "D-1",
+   "area": "d_soliton",
+   "label": "warp drive (broad; doubles as this area's green control)",
+   "control": true,
+   "source": "openalex",
+   "query": "\"warp drive\"",
+   "count": 692,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22180322",
+     "title": "A Unified Classification of FTL No Go Results",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22180322",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22184230",
+     "title": "A Unified Classification of FTL No Go Results",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22184230",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22185327",
+     "title": "A Unified Classification of FTL No Go Results",
+     "date": "2026-08-31",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22185327",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22180323",
+     "title": "The Causal Bottleneck A Cross Framework Classification of Faster Than Light Transport No Go Result",
+     "date": "2026-08-30",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22180323",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22111265",
+     "title": "Supplementary Argument 12 to The First SJS Law of the Universe \u2014 On the Warp Drive and the Fundamental Negative-Pole Gathering Force of the Universe: The Ultimate Direction of Humanity's Mastery of th",
+     "date": "2026-08-26",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22111265",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:38Z"
+  },
+  {
+   "id": "D-2",
+   "area": "d_soliton",
+   "label": "warp metric (Q-45 note: ML/Ricci-soliton noise only, never a physics hit)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"warp metric\"",
+   "count": 249,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21971519",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971519",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21971518",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971518",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21868995",
+     "title": "20260810 - The Sat-Shakti Tensor Framework",
+     "date": "2026-08-10",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21868995",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21868996",
+     "title": "20260810 - The Sat-Shakti Tensor Framework",
+     "date": "2026-08-10",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21868996",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21830622",
+     "title": "Acoustic Generation of the Alcubierre Warp Metric: Superluminal Travel via Navier-Stokes Vacuum Hydrodynamics",
+     "date": "2026-08-07",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21830622",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:41Z"
+  },
+  {
+   "id": "D-3",
+   "area": "d_soliton",
+   "label": "Alcubierre (broad; doubles as green control)",
+   "control": true,
+   "source": "openalex",
+   "query": "Alcubierre",
+   "count": 671,
+   "newest": [
+    {
+     "id": "10.13140/rg.2.2.15486.55363",
+     "title": "Alcubierre-Elastic and the Matrix Pompeiu Transform A Mathematical Architecture for Dynamic Relativistic Geometry, Optimization, and Differential Reconstruction Experimental Mathematical Research Prog",
+     "date": "2026-08-30",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.13140/rg.2.2.15486.55363",
+     "cited_by": 0
+    },
+    {
+     "id": "10.13140/rg.2.2.28908.32644",
+     "title": "An Exhaustive Analysis of the Alcubierre-Elastic Architecture and the Matrix Pompeiu Transform From Viscoelastic Cosmology to the Differential Reconstruction of Spacetime Research Report",
+     "date": "2026-08-30",
+     "oa_status": "gold",
+     "oa_url": "https://doi.org/10.13140/rg.2.2.28908.32644",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22134581",
+     "title": "DOI6 FINALE - STIRAPPO Effect (Stretch-Tear Effect) : Correzione Unit\u00e0, Fase Aurea 2.89\u00b0, Sideband 4.83Hz e Soluzione 10^120 = \u03c6^573 [Include DOI7 - Cassaforte Cosmica]",
+     "date": "2026-08-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22134581",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22134582",
+     "title": "DOI6 FINALE - STIRAPPO Effect (Stretch-Tear Effect) : Correzione Unit\u00e0, Fase Aurea 2.89\u00b0, Sideband 4.83Hz e Soluzione 10^120 = \u03c6^573 [Include DOI7 - Cassaforte Cosmica]",
+     "date": "2026-08-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22134582",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22137627",
+     "title": "Resonant Magnetic Propulsion Criterion \u03a6_MAG>1: Pulsed Lenz Braking at 4.83Hz and 8.22Hz for Propellantless Landing on TRAPPIST-1e",
+     "date": "2026-08-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22137627",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:43Z"
+  },
+  {
+   "id": "D-4",
+   "area": "d_soliton",
+   "label": "soliton x negative energy",
+   "control": false,
+   "source": "openalex",
+   "query": "soliton AND \"negative energy\"",
+   "count": 69,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22018517",
+     "title": "PUH Theorem 338 (No Negative Energy Density) \u2014 The Substrate's Energy Density Is a Sum of 248 Squares and Therefore Pointwise Non-Negative; the Warp Question Dissolves Before Any Wave-Speed Argument, ",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22018517",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22018516",
+     "title": "PUH Theorem 338 (No Negative Energy Density) \u2014 The Substrate's Energy Density Is a Sum of 248 Squares and Therefore Pointwise Non-Negative; the Warp Question Dissolves Before Any Wave-Speed Argument, ",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22018516",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21971519",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971519",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21971518",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971518",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21846620",
+     "title": "Phi\u2011Scaled E8 Hyperbolic Lattice as Topologically Protected Quantum Scaffold \u2014 E8 Intelligence Research",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21846620",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:45Z"
+  },
+  {
+   "id": "D-5",
+   "area": "d_soliton",
+   "label": "warp bubble",
+   "control": false,
+   "source": "openalex",
+   "query": "\"warp bubble\"",
+   "count": 300,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22082907",
+     "title": "PUH Theorem 349 (Corrigendum to T338: The Substrate Is Already Quantised) \u2014 T174 Supplies the Ladder, T176 Derives \u210f, T177 Places the Modes on the Shell with a Geometric Cutoff, and T170 Replaces the ",
+     "date": "2026-08-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22082907",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22083126",
+     "title": "PUH Theorem 350 (Positivity Survives Quantisation) \u2014 A Sum of Squares of Hermitian Operators Has Non-Negative Expectation in Every State, the Squeezed Vacuum Gives e^(\u22122r) > 0, and the Loophole Is Nor",
+     "date": "2026-08-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22083126",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22083127",
+     "title": "PUH Theorem 350 (Positivity Survives Quantisation) \u2014 A Sum of Squares of Hermitian Operators Has Non-Negative Expectation in Every State, the Squeezed Vacuum Gives e^(\u22122r) > 0, and the Loophole Is Nor",
+     "date": "2026-08-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22083127",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22082908",
+     "title": "PUH Theorem 349 (Corrigendum to T338: The Substrate Is Already Quantised) \u2014 T174 Supplies the Ladder, T176 Derives \u210f, T177 Places the Modes on the Shell with a Geometric Cutoff, and T170 Replaces the ",
+     "date": "2026-08-24",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22082908",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22018517",
+     "title": "PUH Theorem 338 (No Negative Energy Density) \u2014 The Substrate's Energy Density Is a Sum of 248 Squares and Therefore Pointwise Non-Negative; the Warp Question Dissolves Before Any Wave-Speed Argument, ",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22018517",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:47Z"
+  },
+  {
+   "id": "D-6",
+   "area": "d_soliton",
+   "label": "energy conditions x warp",
+   "control": false,
+   "source": "openalex",
+   "query": "\"energy conditions\" AND warp",
+   "count": 109,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21971519",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971519",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21971518",
+     "title": "PUH Theorem 337 (A Medium Cannot Outrun Itself) \u2014 Because c\u00b2 = 60J/\u03c1 Is Derived Rather Than Imposed, a Superluminal Metric Distortion Is a Superluminal Disturbance of the Lattice; the Surfer Analogy M",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21971518",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21784824",
+     "title": "MIND From Momentum to Metric: Gravitomagnetic Field Generation, Architectural Taxonomy, and the Momentonic Pathway to Spacetime Engineering",
+     "date": "2026-08-03",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21784824",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21785091",
+     "title": "MIND A Momentum-Architecture Perspective on the Alcubierre Metric From Energy Density to Momentum Architecture",
+     "date": "2026-08-03",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21785091",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21784823",
+     "title": "MIND From Momentum to Metric: Gravitomagnetic Field Generation, Architectural Taxonomy, and the Momentonic Pathway to Spacetime Engineering",
+     "date": "2026-08-03",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21784823",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:49Z"
+  },
+  {
+   "id": "D-7",
+   "area": "d_soliton",
+   "label": "warp shell (Bobrick-Martire line)",
+   "control": false,
+   "source": "openalex",
+   "query": "\"warp shell\"",
+   "count": 16,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21978286",
+     "title": "The Einstein adjugate and the Codazzi obstruction: realizability of Riemannian three-manifolds as hypersurfaces of Euclidean four-space",
+     "date": "2026-08-27",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21978286",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21978287",
+     "title": "The Einstein adjugate and the Codazzi obstruction: realizability of Riemannian three-manifolds as hypersurfaces of Euclidean four-space",
+     "date": "2026-08-17",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21978287",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21853092",
+     "title": "Interstellar flight profiles and observational signatures of positive-energy warp shells",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://github.com/yukie-lab/astrogation",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21853091",
+     "title": "Interstellar flight profiles and observational signatures of positive-energy warp shells",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21853091",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.19926309",
+     "title": "Applications of Hopf Solitons in the Global Realism Framework: Interstellar Flight, Interstellar Communication, Interstellar Defense, and Induced Nuclear-Energy Processing",
+     "date": "2026-08-07",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.19926309",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:51Z"
+  },
+  {
+   "id": "D-8",
+   "area": "d_soliton",
+   "label": "positive energy x warp",
+   "control": false,
+   "source": "openalex",
+   "query": "\"positive energy\" AND warp",
+   "count": 117,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.21902631",
+     "title": "Passive Randall\u2013Sundrum and Active AdS\u2013Vaidya Phases in Density-, Entanglement-, and Gain-Gated Bulk-to-Brane Transfer",
+     "date": "2026-08-12",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21902631",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21902630",
+     "title": "Passive Randall\u2013Sundrum and Active AdS\u2013Vaidya Phases in Density-, Entanglement-, and Gain-Gated Bulk-to-Brane Transfer",
+     "date": "2026-08-12",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21902630",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21859482",
+     "title": "The Hyperspherical Radius as Cosmic Time \u2014 a Geometric Hypothesis for Cosmological Expansion and Quantum Nonlocality",
+     "date": "2026-08-09",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21859482",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21853092",
+     "title": "Interstellar flight profiles and observational signatures of positive-energy warp shells",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://github.com/yukie-lab/astrogation",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21853091",
+     "title": "Interstellar flight profiles and observational signatures of positive-energy warp shells",
+     "date": "2026-08-08",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.21853091",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:53Z"
+  },
+  {
+   "id": "D-9",
+   "area": "d_soliton",
+   "label": "exotic matter x soliton",
+   "control": false,
+   "source": "openalex",
+   "query": "\"exotic matter\" AND soliton",
+   "count": 28,
+   "newest": [
+    {
+     "id": "10.5281/zenodo.22018517",
+     "title": "PUH Theorem 338 (No Negative Energy Density) \u2014 The Substrate's Energy Density Is a Sum of 248 Squares and Therefore Pointwise Non-Negative; the Warp Question Dissolves Before Any Wave-Speed Argument, ",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22018517",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.22018516",
+     "title": "PUH Theorem 338 (No Negative Energy Density) \u2014 The Substrate's Energy Density Is a Sum of 248 Squares and Therefore Pointwise Non-Negative; the Warp Question Dissolves Before Any Wave-Speed Argument, ",
+     "date": "2026-08-19",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.22018516",
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.21912029",
+     "title": "davidmdrpi/geometrodynamics: Bulk Antipodal Mechanics",
+     "date": "2026-08-13",
+     "oa_status": "green",
+     "oa_url": "https://github.com/davidmdrpi/geometrodynamics/tree/v1.2.5",
+     "cited_by": 0
+    },
+    {
+     "id": "10.1142/s0217984926501861",
+     "title": "Generalized almost Schouten solitons on perfect fluid spacetimes under f(\u211b)-gravity",
+     "date": "2026-07-18",
+     "oa_status": "closed",
+     "oa_url": null,
+     "cited_by": 0
+    },
+    {
+     "id": "10.5281/zenodo.20429130",
+     "title": "FROM SINGULAR HYDRODYNAMICS TO THE STANDARD MODEL AND COMPRESSIBLE SPACETIME METRIC",
+     "date": "2026-05-28",
+     "oa_status": "green",
+     "oa_url": "https://doi.org/10.5281/zenodo.20429130",
+     "cited_by": 0
+    }
+   ],
+   "fetched": "2026-09-02T03:36:55Z"
+  }
+ ]
+}

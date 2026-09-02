@@ -8,14 +8,21 @@
  "baselines": {
   "arxiv": "data/artifacts/q73/p3-arxiv-20260829T221001Z-cal.json",
   "scholar": "data/artifacts/q73/p3-scholar-20260829T220338Z-cal.json",
-  "openalex": null,
-  "arxiv_c_qei_newest12": "data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json"
+  "openalex": "data/artifacts/q73/p3-openalex-20260902T033656Z-q109.json",
+  "arxiv_c_qei_newest12": "data/artifacts/q73/p3-arxiv-20260831T044356Z-q89-base12c.json",
+  "arxiv_all_newest12": "data/artifacts/q73/p3-arxiv-20260902T034345Z-q109-repaired.json"
  },
- "openalex_status": "BLOCKED (HTTP 429 on first request, 2026-08-29; Q-70 block has not cleared). Use the scholar lane.",
+ "openalex_status": "UNBLOCKED 2026-09-02 (Q-109): first VALID run, all 13 controls non-zero, exit 0. Baseline registered; diff future OpenAlex runs against it. Expect Zenodo/preprint-server noise on every area.",
  "monthly_runner": "Q-25M",
  "newest_default": {
-  "since": "2026-08-31 (Q-89)",
+  "since": "2026-09-02 (Q-109)",
   "value": 12,
-  "note": "arxiv baseline for c_qei re-taken at --newest 12 (rates reproduce 08-29 calibration exactly); a_ir_optics/b_thinfilm/d_warp baselines are still the 08-29 --newest 5 file -- re-take at 12 on the 09-25 Q-25M run. Diff a 12-window run only against a 12-window baseline."
+  "note": "ALL four areas now have a --newest 12 --rate arXiv baseline (arxiv_all_newest12, Q-109, 2026-09-02; B-4 row repaired, see file). Diff the 09-25 Q-25M run against arxiv_all_newest12. The 08-29 --newest 5 file and the 08-31 c_qei-only 12-window file are retained for provenance. Rate bands (recent12) in arxiv_all_newest12 are re-measured for A-1..A-7 and B-1..B-4 only; B-5..D-9 carry the 08-29 values (rate probe halted by the B-4 429) -- run the 09-25 scan with --rate to complete them."
+ },
+ "last_scan": {
+  "task": "Q-109",
+  "date": "2026-09-02",
+  "report": "data/research/agent_reports/coordinator/2026-09-02-q109-p3-watch.md",
+  "next_due": "2026-09-25 (Q-25M)"
  }
 }

@@ -1,0 +1,42 @@
+
+## S1 stationary worldline (Q-87 rec C-9): total=0  [(all:"stationary worldline") AND submittedDate:[202608150000 TO 202609022359]]
+
+## S2 QI smearing/sampling: total=0  [(all:"quantum inequality" AND (all:smearing OR all:sampling OR all:worldline)) AND submittedDate:[202608150000 TO 202609022359]]
+
+## S2b QEI any: total=0  [(all:"quantum energy inequalit") AND submittedDate:[202608150000 TO 202609022359]]
+
+## S3 Ir film dielectric: total=0  [(all:iridium AND all:film) AND submittedDate:[202608150000 TO 202609022359]]
+
+## S3b Ir optical: total=0  [(all:iridium AND (all:optical OR all:dielectric OR all:permittivity)) AND submittedDate:[202608150000 TO 202609022359]]
+
+## S4 monolayer metal film eps: total=0  [(all:monolayer AND (all:gold OR all:platinum OR all:iridium) AND (all:"dielectric function" OR all:permittivity)) AND submittedDate:[202608150000 TO 202609022359]]
+
+## S4b ultrathin metal film optical: total=0  [(all:"ultrathin" AND all:metal AND all:film AND (all:"dielectric function" OR all:"optical constants")) AND submittedDate:[202608150000 TO 202609022359]]
+
+## S5 soliton positive energy: total=1  [(all:soliton AND all:"positive energy") AND submittedDate:[202608150000 TO 202609022359]]
+   2026-08-31 2609.00423v1   Positive energy from timelike singularities
+
+## S6 warp positive energy: total=0  [(all:warp AND all:"positive energy") AND submittedDate:[202608150000 TO 202609022359]]
+
+## S6b warp drive any: total=0  [(all:"warp drive") AND submittedDate:[202608150000 TO 202609022359]]
+
+## S7 dynamical Casimir negative energy (Q-87 rec C-10): total=0  [(all:"dynamical Casimir" AND all:"negative energy") AND submittedDate:[202608150000 TO 202609022359]]
+
+## S8 Casimir ultrathin/monolayer: total=0  [(all:Casimir AND (all:ultrathin OR all:monolayer OR all:"few-layer")) AND submittedDate:[202608150000 TO 202609022359]]
+
+## B-4 retry (monolayer dielectric metal, all-time): total=31  [all:monolayer AND all:"dielectric function" AND all:metal]
+   2026-07-06 2607.05371v1   Dielectric function in WSe2
+   2026-06-15 2606.16665v4   Effect of the hyperbolic photon mode on a proximate material
+   2026-06-08 2606.09192v1   BSE+ calculations for 2D materials: a unified description of excitons and plasmons
+   2025-11-22 2511.18147v1   Effect of two-dimensional nonlocal screening on mobility of electrons in transition-metal dicha
+   2025-07-01 2507.00567v2   Plasmonic detection of Rashba spin-orbit coupling in monolayer transition-metal dichalcogenides
+   2024-11-02 2411.01162v1   Magneto-optical conductivity of monolayer transition metal dichalcogenides in the presence of p
+   2024-08-06 2408.03288v4   Ambient condition superconductivity via engineered polaronic environment
+   2023-03-26 2303.14830v1   Quasiparticle and excitonic properties of monolayer SrTiO$_3$
+   2022-07-27 2207.13580v1   Determination of Thickness-dependent Damping Constant and Plasma Frequency for Ultrathin Ag and
+   2022-01-01 2201.00113v1   Electronic and Optical properties of Metallic Nitride: A comparative study between the MN (M=Al
+   2021-08-10 2108.04573v2   Probing the Local Dielectric Function by Near Field Optical Microscopy Operating in the Visible
+   2021-05-31 2105.14958v1   Biphenylene monolayer as a two-dimensional nonbenzenoid carbon allotrope: A first-principles st
+
+wrote data/artifacts/q73/q109-supplementary-arxiv.json
+EXIT=0

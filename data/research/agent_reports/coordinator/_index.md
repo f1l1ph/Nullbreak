@@ -26,6 +26,14 @@ simulationist reports.
   unchanged.
 - `litwatch-001/` — raw per-area scan files (search logs, negative results)
   supporting the 2026-08-25 literature-watch report.
+- `2026-09-02-q109-p3-watch.md` — Q-109: P3 standing literature watch, scan
+  003, window 2026-08-15 → 09-02, all four areas via the scripted lanes
+  (arXiv `--newest 12 --rate`, OpenAlex — first VALID run, unblocked —,
+  Semantic Scholar) + 13 supplementary windowed arXiv queries. **NEW = NO on
+  all four areas**; 0 REOPENS LEVER, 0 MEASUREMENT INPUT, 12 hits CLOSED
+  (Zenodo noise now reaches OpenAlex). Q-104 closure verified; τ⁻⁴
+  unchallenged; still no Ir ε₂ in 10–25 eV, no 2–4 ML metal-film ε. Registered
+  `arxiv_all_newest12` + OpenAlex baselines for the 09-25 Q-25M run.
 - `2026-09-02-strategic-memo.md` — VC COMMAND 3: strategic decision memo for
   Filip ahead of the 2026-09-02 gate (position 12.15–15.24 orders from ship,
   why T2 stays parked, why declaring the ceiling is premature before M-04,

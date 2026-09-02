@@ -4102,3 +4102,20 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
   `scripts/t1_q107_demand_material_screen.py` (39/39 gates), `data/artifacts/q107/`, diary
   `2026-09-02-q107-demand-material-screen`. 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean, no F3.
 
+
+## 2026-09-02 — Q-109 P3 standing literature watch, scan 003 (Fable in-session, CPU-only, no Docker, ~25 min)
+- Window 2026-08-15 → 09-02, all four P3 areas. **NEW = NO / NO / NO / NO.** 0 REOPENS LEVER, 0 MEASUREMENT INPUT,
+  12 in-window hits CLOSED. Q-104 closure verified (no new positive-energy soliton family; zero "warp drive"
+  arXiv submissions in the window). τ⁻⁴ unchallenged (`"stationary worldline"` = 0, QI × smearing = 0).
+  Still no bulk-density Ir ε₂ in 10–25 eV, no 2–4 ML metal-film ε, no Feibelman d for 5d metals.
+- Pipe: **OpenAlex block has cleared** — first VALID run, registered as baseline in `data/artifacts/q73/baseline_pointer.json`.
+  Caveat: OpenAlex indexes Zenodo ⇒ every area now returns unrefereed noise (E8 "energy teleportation", PUH
+  Theorem series, "FTL no-go classification" with "your QEL formalism" in the abstract). Read, classify, don't relay.
+- arXiv: one HTTP 429 mid-battery (B-4) even at 8 s spacing; re-fetch 15 min later reproduced 08-29 exactly. The
+  battery's `--rate` probe halts after a 429 — rate bands for B-5..D-9 are CARRIED from 08-29 in the repaired file.
+  All-areas `--newest 12` baseline now exists (`arxiv_all_newest12`); 09-25 Q-25M owner diffs against it, runs `--rate`.
+- Brief artefacts (verify-briefs): the "frozen P3 watch query list" is `scripts/p3_watch_queries.json`, NOT
+  `data/research/p3_watch_queries.json` (no such file); the task title said "Q2 2026" — it is the Q3 run; Unpaywall is a
+  DOI-resolution tool, not a discovery tool (protocol §3). Q-87 recs C-9/C-10 still open by design (matrix change).
+- Files: `data/research/agent_reports/coordinator/2026-09-02-q109-p3-watch.md`, `data/artifacts/q73/*q109*`,
+  diary `2026-09-02-q109-p3-watch`. Frozen numbers untouched; F1–F4 clean.

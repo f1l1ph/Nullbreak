@@ -1,0 +1,311 @@
+P3 arXiv watch: 41 queries, spacing 8.0s, rate probe ON (window submittedDate:[202509020000 TO 202609022359])
+A-CTRL-1   CTRL      319  all:iridium
+      newest 2026-08-28 2608.28141v1 Lattice Green's function of the hyperkagome lattice: modular uniformiz
+A-CTRL-2   CTRL      561  all:ellipsometry
+      newest 2026-08-26 2608.25599v1 Optical and magneto-optical interactions in Co-doped CeO$_2$ thin film
+A-CTRL-3   CTRL      303  all:"optical constants"
+      newest 2026-08-31 2608.30547v1 Temperature Dependence of the Refractive Index for AlAsGaSb
+A-CTRL-4   CTRL       42  all:gold AND all:"dielectric function"
+      newest 2026-01-07 2601.04452v1 Processing-Dependent Near-Field Radiative Heat Transfer at Au/SiC Inte
+A-1                    1  all:iridium AND all:"optical constants"
+      newest 2022-10-11 2210.05369v1 Linear and Nonlinear Optical Properties of Iridium Nanoparticles by At
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-2                    0  all:iridium AND all:"dielectric function"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-3                    0  all:iridium AND all:ellipsometry
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-4                    0  all:iridium AND all:"extreme ultraviolet"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-5                    0  all:"optical constants" AND all:"platinum group"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+A-6                   22  all:Feibelman AND all:parameters
+      newest 2026-08-19 2608.18856v1 Perturbation theory of mesoscale plasmonic waveguide with an analytica
+           rate12=3  lambda=0.25/mo  expected band 0..4
+A-7                    4  abs:"quantum surface response"
+      newest 2024-09-25 2409.16616v2 Broadband measurement of Feibelman's quantum surface response function
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-CTRL-1   CTRL     5980  all:Casimir
+      newest 2026-08-31 2608.31104v1 The Dunkl two-photon/Schrödinger algebras and their applications
+B-CTRL-2   CTRL    15130  all:"thin film"
+      newest 2026-09-01 2609.01444v1 Macroscopic simulations of thin film wetting/dewetting using a precurs
+B-CTRL-3   CTRL     1340  all:"dielectric function"
+      newest 2026-08-30 2608.29566v1 Extreme Polarization of the Optical Gap and High-Energy Exciton Landsc
+B-1                    4  all:Casimir AND all:"thin film" AND all:"dielectric function"
+      newest 2023-09-15 2309.08240v1 Understanding ice and water film formation on soil particles by combin
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-2                   11  abs:ultrathin AND abs:"dielectric function"
+      newest 2025-12-03 2512.03710v1 Tailoring the morphology of ultrathin bismuth films around percolation
+           rate12=1  lambda=0.083/mo  expected band 0..3
+B-3                    0  all:Casimir AND all:"sub-nanometer"
+           rate12=0  lambda=0.0/mo  expected band 0..2
+B-4             ERR 429 HTTP Error 429: Unknown Error  all:monolayer AND all:"dielectric function" AND all:metal
+B-5                    7  all:"electron energy loss" AND all:film AND all:"dielectric function"
+      newest 2024-05-30 2405.19966v1 Influence of deposition parameters on the plasmonic properties of gold
+B-6                    1  all:"thin metal film" AND all:percolation AND all:optical
+      newest 2008-08-20 0808.2739v2 Temperature and frequency dependent optical properties of ultra-thin A
+B-7                    8  all:Lifshitz AND all:"thin film" AND all:Casimir
+      newest 2023-09-15 2309.08240v1 Understanding ice and water film formation on soil particles by combin
+B-8                   12  all:Casimir AND all:adhesion
+      newest 2023-03-04 2303.02292v1 Fluctuation-induced dispersion forces on thin DNA films
+C-CTRL-1   CTRL     3519  all:"energy conditions"
+      newest 2026-09-01 2609.00558v1 Iso-$μ/T$ holographic entropy and its attractor for a strongly coupled
+C-CTRL-2   CTRL      263  all:"negative energy density"
+      newest 2026-08-29 2608.29205v1 Yukawa modification of Traversable Wormholes supported by Holographic 
+C-1                   50  all:"quantum energy inequality"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+C-2                   50  all:"quantum energy inequalities"
+      newest 2026-04-05 2604.04173v4 Spatial Localization of Relativistic Quantum Systems: The Commutativit
+C-3                   56  abs:"quantum null energy condition"
+      newest 2026-07-08 2607.07799v1 No off-diagonal quantum focusing for Rényi divergences
+C-4                   14  abs:"quantum interest"
+      newest 2020-05-18 2005.09182v8 Restoring Classical Energy Conditions At Microscopic Level
+C-5                  113  abs:"averaged null energy condition"
+      newest 2026-07-30 2607.28738v1 Obstructions to Traversable Wormholes in Einstein-Dirac Theory
+C-6                   45  all:Fewster AND all:inequality
+      newest 2025-03-31 2503.24068v2 A Quantum Energy Inequality for a Non-commutative QFT
+C-7                    7  all:"Ford-Roman"
+      newest 2026-08-12 2608.11817v1 Quantum Inequalities from the Second Law
+C-8                    3  abs:"sampling function" AND abs:"negative energy"
+      newest 2018-06-03 1806.01269v2 Testing a Quantum Inequality with a Meta-analysis of Data from Squeeze
+D-1        CTRL      120  all:"warp drive"
+      newest 2026-08-11 2608.10800v1 Radiative Signatures from Warp Drives Traveling Through the Earth's At
+D-2                   69  all:"warp metric"
+      newest 2026-07-02 2607.01777v2 Scene-Conditioned PINN-GNN for Multipath RF Maps: Cross-Scene Generati
+D-3        CTRL      153  all:alcubierre
+      newest 2026-08-08 2608.08213v2 Exploring Particle Geodesics in a Warp Drive Spacetime
+D-4                   31  abs:soliton AND abs:"negative energy"
+      newest 2026-02-12 2602.12210v1 Stress stability criterion of $U(1)$ gauged non-topological solitons i
+D-5                   29  abs:"warp bubble"
+      newest 2026-08-08 2608.08213v2 Exploring Particle Geodesics in a Warp Drive Spacetime
+D-6                   77  abs:"energy conditions" AND abs:warp
+      newest 2026-06-21 2606.22531v3 Steering a warp drive without exotic matter
+D-7                    2  all:"warp shell"
+      newest 2026-05-25 2605.25417v2 On the boundary cost of source-consistent warp shells
+D-8                   10  abs:"positive energy" AND abs:warp
+      newest 2026-06-21 2606.22531v3 Steering a warp drive without exotic matter
+D-9                    2  abs:"exotic matter" AND abs:soliton
+      newest 2025-05-24 2505.20331v2 Stable soliton dark matter wormhole in non-minimally coupled $f({\cal 
+
+wrote data/artifacts/q73/p3-arxiv-20260902T034345Z-q109.json
+
+=== BASELINE DIFF vs p3-arxiv-20260829T221001Z-cal (2026-08-29T22:10:01Z, valid=True) ===
+A-CTRL-1       318 ->     319 (delta 1, band<= None)
+    NEW 2026-08-28 2608.28141v1       Lattice Green's function of the hyperkagome lattice: modular uniformization at l
+    NEW 2026-05-05 2605.03382v1       CRT: Collision-Tolerant Residence Time for Deterministic Transmission in LEO Sat
+    NEW 2026-03-31 2603.29766v1       Fisher Information Limits of Satellite RF Fingerprint Identifiability for Authen
+    NEW 2026-03-12 2603.12062v1       Systematic Security Analysis of the Iridium Satellite Radio Link
+    NEW 2026-02-28 2603.03360v1       High Resolution Microscopy and Raman Spectroscopic Studies on the Freshest Mukun
+    NEW 2026-02-04 2602.05075v1       Optimizing Mission Planning for Multi-Debris Rendezvous Using Reinforcement Lear
+    NEW 2026-01-07 2601.03765v2       Mechanistic Insights into Chemical Exchange during the Signal Amplification by R
+A-CTRL-2       561 ->     561 (delta 0, band<= None)
+    NEW 2026-07-09 2607.08881v1       High density two-component glasses of organic semiconductors prepared by physica
+    NEW 2026-07-03 2607.03077v1       Complex Refractive Index Determination via Microspectroscopy Through Magnifying 
+    NEW 2026-06-23 2606.24674v1       Thermal stability of vapor-deposited stable glasses of an organic semiconductor
+    NEW 2026-06-18 2606.20349v1       Effective masses, Burstein-Moss shift, and bandgap renormalization in degenerate
+    NEW 2026-05-12 2605.12611v1       Visible-NIR-Frequency Hyperbolic Response in Nodal-Line Semimetal PbTaSe$_2$
+    NEW 2026-05-04 2605.03748v1       Ultraviolet Exciton-Polaritons in Silver Phenylthiolate
+    NEW 2026-04-16 2604.15553v1       Hole concentrations in doped gray α-Sn on InSb and CdTe measured with infrared e
+A-CTRL-3       302 ->     303 (delta 1, band<= None)
+    NEW 2026-08-31 2608.30547v1       Temperature Dependence of the Refractive Index for AlAsGaSb
+    NEW 2026-07-24 2607.22169v2       Dust characterization of the HD 163296 disk with high-resolution multi-wavelengt
+    NEW 2026-07-06 2607.04671v1       Critically coupled zeroth-order resonance for ultrathin nonlinear photonics
+    NEW 2026-06-24 2606.25661v1       Optical constants of Ih, Ic, and amorphous H$_2$O ices in the THz and IR ranges
+    NEW 2026-06-20 2606.22154v1       Structure-driven analog optical control in ion-pumped SrFeO$_{3-δ}$ thin-film de
+    NEW 2026-06-19 2606.21529v1       Implications of self-consistent H$_2$O ice optical constants on radiative transf
+    NEW 2026-06-12 2606.14527v1       Extreme-ultraviolet optical response of atomically-thin molybdenum disulfide
+    NEW 2026-06-11 2606.13143v1       A first-principles approach for predicting infrared optical properties of solids
+A-CTRL-4        42 ->      42 (delta 0, band<= None)
+    NEW 2023-09-26 2309.14889v1       Electronic and optical properties of core-shell InAlN nanorods: a comparative st
+    NEW 2022-07-27 2207.13580v1       Determination of Thickness-dependent Damping Constant and Plasma Frequency for U
+    NEW 2022-03-01 2203.00754v1       Ultimate limit for optical losses in gold, revealed by quantitative near-field m
+    NEW 2022-01-13 2201.07002v1       Doping-Dependent Optical Response of a Hybrid Transparent Conductive Oxide/Plasm
+    NEW 2021-11-18 2111.09760v1       Electron energy loss spectroscopy of bulk gold with ultrasoft pseudopotentials a
+    NEW 2021-06-12 2106.06725v1       Exploring the route from leaky Berreman modes to bound states in continuum
+    NEW 2021-06-08 2106.04032v3       Effects of a non-causal electromagnetic response on the linear momentum transfer
+A-6             22 ->      22 (delta 0, band<= 4)
+    NEW 2024-11-05 2411.02990v2       Quantum surface effects on quantum emitters coupled to surface plasmon polariton
+    NEW 2024-09-25 2409.16616v2       Broadband measurement of Feibelman's quantum surface response functions
+    NEW 2024-06-03 2406.01310v3       Nonclassical optical response of particle plasmons with quantum informed local o
+    NEW 2023-11-10 2311.06030v1       Quantum-informed plasmonics for strong coupling: the role of electron spill-out
+    NEW 2023-08-17 2308.09134v1       Nonlocal effects in atom-plasmon interactions
+    NEW 2023-01-24 2301.10040v2       Interrogating Quantum Nonlocal Effects in Nanoplasmonics through Electron-Beam S
+    NEW 2022-02-08 2202.03902v1       Nanoscale electromagnetism with the boundary element method
+B-CTRL-1      5975 ->    5980 (delta 5, band<= None)
+    NEW 2026-08-31 2608.31104v1       The Dunkl two-photon/Schrödinger algebras and their applications
+    NEW 2026-08-31 2608.30447v1       Examples of Gribov copies in the presence of planar boundaries, and an emergent 
+    NEW 2026-08-31 2608.30438v1       Evanescent-mode Casimir-Josephson force and gate-controlled resonances in ballis
+    NEW 2026-08-29 2608.29429v1       Quantum optomechanics with arbitrary mirror displacement: nonlinear Langevin equ
+    NEW 2026-08-28 2608.28494v1       Casimir-electrostatic pull-in in nanoelectromechanical actuators: Differentiable
+    NEW 2026-08-20 2608.20311v1       Imaging the vacuum fluctuations of a quantum field
+    NEW 2026-08-20 2608.20268v1       Learning Potts Models and $Z_3$ Toric Codes: Higher and Ordinary Nishimori Criti
+B-CTRL-2     15113 ->   15130 (delta 17, band<= None) [WINDOW-TRUNCATED: raise --newest]
+    NEW 2026-09-01 2609.01444v1       Macroscopic simulations of thin film wetting/dewetting using a precursor film mo
+    NEW 2026-09-01 2609.01302v1       Thickness-Dependent Orbital-to-Spin Torque Signatures in Cr/Gd/Co Thin Films
+    NEW 2026-09-01 2609.01130v1       Design and Physical Constraints of Synthetic-Frequency Photonic Switching Fabric
+    NEW 2026-09-01 2609.00864v1       Independent Tuning of Surface Acoustic-Waves and Spin-Waves via Buffer-Layer Eng
+    NEW 2026-09-01 2609.00542v1       Heavily Sr-Doped La$_{2}$SrNi$_{2}$O$_{7-δ}$ as a Tetragonal Ruddlesden-Popper P
+    NEW 2026-09-01 2609.00511v1       XUV Transmission Spectroscopy Using a Tabletop High-Harmonic Source
+    NEW 2026-08-31 2608.31146v1       Integrated Microwave Photonics: From Material Platforms to Systems-on-Chip
+    NEW 2026-08-31 2608.31042v1       Feasibility of Capillary-Driven Orbital Liquid Mirror Telescopes
+    NEW 2026-08-31 2608.30600v1       Layer Axial Phonons and Dipolar Thermal Response in Centrosymmetric Thin Films
+    NEW 2026-08-29 2608.29469v1       Artificial Intelligence in a Photonic Temporal Processor
+    NEW 2026-08-29 2608.29338v1       Analogue Phase Change Computational Memory with High Precision Reads and Energy 
+    NEW 2026-08-28 2608.28583v1       Layer-Controlled Intermolecular Coupling and Many-Body Effects in C$_{60}$ Films
+B-CTRL-3      1339 ->    1340 (delta 1, band<= None)
+    NEW 2026-08-30 2608.29566v1       Extreme Polarization of the Optical Gap and High-Energy Exciton Landscape in CrS
+    NEW 2026-08-04 2608.03759v2       AFLOW-EMERALD: ElectroMagnetic modes EngineeRing in Advanced LayereD materials
+    NEW 2026-07-26 2607.23409v1       Tailoring the Frequency-Dependent Optical Response of Hematite through Mono- and
+    NEW 2026-07-25 2607.23013v1       Investigating planar Proca metamaterials in nonlinear (2+1)-Electrodynamics
+    NEW 2026-07-23 2607.21246v1       Machine learning based prediction of optical properties in two-dimensional Mo-W-
+    NEW 2026-07-22 2607.20344v1       Probing the temperature dependence of dielectric function of ternary transition 
+    NEW 2026-07-22 2607.20240v1       Role of Resonant $\mathbf{k}$-Points in the Transient Optical Response of Pumped
+B-2             11 ->      11 (delta 0, band<= 3)
+    NEW 2022-07-27 2207.13580v1       Determination of Thickness-dependent Damping Constant and Plasma Frequency for U
+    NEW 2021-05-31 2105.14689v2       A method to restore the intrinsic dielectric functions of 2D materials in period
+    NEW 2019-04-16 1904.07951v1       Optical Properties of Bismuth Nanostructures Towards the Ultrathin Film Regime
+    NEW 2017-03-17 1703.06786v1       Anisotropic mechanical and optical response and negative Poissons ratio in Mo2C 
+    NEW 2014-04-22 1404.5641v1        Quantum Size Effect on Dielectric Properties of Ultrathin Metallic Film: A First
+    NEW 2012-12-03 1212.0406v2        Casimir Force between Atomically Thin Gold Films
+B-5              7 ->       7 (delta 0, band<= 2)
+    NEW 2013-01-23 1301.5620v1        Stratified Graphene-Noble Metal Systems for Low-Loss Plasmonics Applications
+    NEW 2013-01-02 1301.0184v1        Spatially resolved quantum plasmon modes in metallic nano-films from first princ
+B-7              8 ->       8 (delta 0, band<= 2)
+    NEW 2010-11-24 1011.5433v2        Lifshitz theory of van der Waals pressure in dissipative media
+    NEW 2009-05-11 0905.1477v1        Size quantization effects in thin film Casimir interaction
+    NEW 2005-11-07 0511066v1          Casimir-like tunneling-induced electronic forces
+B-8             12 ->      12 (delta 0, band<= 2)
+    NEW 2014-06-22 1406.5713v1        Coarse grained molecular simulations of membrane adhesion domains
+    NEW 2012-01-13 1201.2801v2        Metamaterial 'Gecko Toe': Optically-Controlled Adhesion to Any Surface
+    NEW 2011-07-26 1107.5126v1        Statistical thermodynamics of adhesion points in supported membranes
+    NEW 2009-06-07 0906.1381v1        Influence of water adsorbed on gold on van der Waals/Casimir forces
+    NEW 2007-08-16 0708.2264v1        Influence of random roughness on the adhesion between metal surfaces due to capi
+    NEW 2000-08-06 0008096v1          Metastability and the Casimir Effect in Micromechanical Systems
+    NEW 2000-08-03 0008051v2          Stiction, Adhesion Energy and the Casimir Effect in Micromechanical Systems
+C-CTRL-1      3514 ->    3519 (delta 5, band<= None)
+    NEW 2026-09-01 2609.00558v1       Iso-$μ/T$ holographic entropy and its attractor for a strongly coupled quantum f
+    NEW 2026-08-31 2608.31134v1       A Full Characterization of the Dirichlet Carleson embedding $\operatorname{id}: 
+    NEW 2026-08-31 2608.30802v1       Chiral Color Ice: Exact Local Handedness Constraints and Möbius Zero Modes in Fr
+    NEW 2026-08-28 2609.00029v1       Influence of Generalized Ghost Dark Energy on Wormhole Geometry
+    NEW 2026-08-25 2608.27485v1       Finite-domain inverse reconstruction of a Morris--Thorne-type wormhole candidate
+    NEW 2026-08-24 2608.23528v1       From arithmetic spectra to a quantum-corrected black hole geometry
+    NEW 2026-08-24 2608.23091v1       Gravitationally-decoupled hairy black holes: probing geometric, optical, and qua
+C-CTRL-2       262 ->     263 (delta 1, band<= None)
+    NEW 2026-08-29 2608.29205v1       Yukawa modification of Traversable Wormholes supported by Holographic Dark Energ
+    NEW 2026-05-25 2606.02611v1       Spacetime triple wormhole
+    NEW 2026-03-17 2603.16395v2       Violation of cosmic censorship in Einstein-Maxwell-Scalar models with fractional
+    NEW 2026-03-13 2603.13210v1       Challenging the Weak Cosmic Censorship with Phantom Fields
+    NEW 2026-02-27 2602.24019v2       Freezing lakes as analogue models of $Λ$CDM cosmology and beyond
+    NEW 2026-02-12 2602.12210v1       Stress stability criterion of $U(1)$ gauged non-topological solitons in the 3+1 
+    NEW 2026-02-09 2602.08974v2       Bounce, Turnaround, and the Anisotropy Problem in Cyclic Cosmology on a Brane wi
+C-1             50 ->      50 (delta 0, band<= 4)
+    NEW 2024-05-09 2405.05963v2       Wormhole restrictions from quantum energy inequalities
+    NEW 2023-12-13 2312.14960v2       Numerical results on Quantum Energy Inequalities in Integrable Models at the Two
+    NEW 2023-08-29 2308.15218v3       Stress tensor bounds on quantum fields
+    NEW 2023-03-13 2303.06788v1       A generalization of the Hawking black hole area theorem
+    NEW 2023-01-25 2302.00063v2       Quantum energy inequalities in integrable models with several particle species a
+    NEW 2023-01-04 2301.01698v2       Quantum Energy Inequalities along stationary worldlines
+    NEW 2022-12-14 2212.07377v2       A quantum energy inequality in the Sine--Gordon model
+C-2             50 ->      50 (delta 0, band<= 4)
+    NEW 2024-05-09 2405.05963v2       Wormhole restrictions from quantum energy inequalities
+    NEW 2023-12-13 2312.14960v2       Numerical results on Quantum Energy Inequalities in Integrable Models at the Two
+    NEW 2023-08-29 2308.15218v3       Stress tensor bounds on quantum fields
+    NEW 2023-03-13 2303.06788v1       A generalization of the Hawking black hole area theorem
+    NEW 2023-01-25 2302.00063v2       Quantum energy inequalities in integrable models with several particle species a
+    NEW 2023-01-04 2301.01698v2       Quantum Energy Inequalities along stationary worldlines
+    NEW 2022-12-14 2212.07377v2       A quantum energy inequality in the Sine--Gordon model
+C-3             56 ->      56 (delta 0, band<= 4)
+    NEW 2025-05-26 2505.20191v1       The modular Hamiltonian in asymptotically flat spacetime conformal to Minkowski
+    NEW 2025-03-27 2503.21385v1       Modular Time Evolution and the QNEC
+    NEW 2025-03-21 2503.17448v2       Quantum null energy condition in quenched 2d CFTs
+    NEW 2025-03-06 2503.04651v2       A New Proof of the QNEC
+    NEW 2024-12-17 2412.13256v2       Generalized Clausius inequalities and entanglement production in holographic two
+    NEW 2024-10-23 2410.18192v3       Discrete Max-Focusing
+    NEW 2024-04-25 2404.16946v1       Bounds on $T\bar {T}$ deformation from entanglement
+C-4             14 ->      14 (delta 0, band<= 2)
+    NEW 2010-01-07 1001.1180v1        The quantum interest conjecture in (3+1)-dimensional Minkowski space
+    NEW 2008-08-14 0808.1931v2        Quantum Interest in (3+1) dimensional Minkowski space
+    NEW 2006-12-11 0612064v1          Averaged Energy Inequalities for Non-Minimally Coupled Classical Scalar Fields
+    NEW 2006-06-02 0606009v2          Averaged Energy Inequalities for the Non-Minimally Coupled Classical Scalar Fiel
+    NEW 2002-06-21 0206066v2          Quantum interest in two dimensions
+    NEW 2000-01-05 0001009v1          Quantum Inequalities in Curved Two Dimensional Spacetimes
+    NEW 1999-08-30 9908073v2          Quantum inequalities and `quantum interest' as eigenvalue problems
+C-5            114 ->     113 (delta -1, band<= 5)
+    NEW 2025-12-16 2512.14389v1       Holography and the Swampland: Constraints on Quantum Gravity from Holographic Pr
+    NEW 2025-11-12 2511.09815v2       Traversable wormhole with double trace deformations via gravitational shear and 
+    NEW 2025-10-15 2510.13971v2       Open case for a closed universe
+    NEW 2025-09-22 2509.18273v3       Cyclic Kruskal Universe: a quantum-corrected Schwarzschild black hole in unitary
+    NEW 2025-08-23 2508.17139v1       Thermal Correlators and Black Holes: From Infinity to Singularity
+    NEW 2025-07-12 2507.09327v1       Possible Formation of Traversable Wormholes and Their Thermodynamic Analysis in 
+    NEW 2025-05-14 2505.09720v3       Violation of energy conditions and the gravitational radius of the proton
+    NEW 2025-03-21 2503.17448v2       Quantum null energy condition in quenched 2d CFTs
+C-6             45 ->      45 (delta 0, band<= 2)
+    NEW 2019-03-31 1904.00419v1       Classical and quantum strong energy inequalities and the Hawking singularity the
+    NEW 2018-09-13 1809.05047v2       Quantum strong energy inequalities
+    NEW 2017-09-06 1709.01760v2       Quantum Energy Inequalities in Pre-Metric Electrodynamics
+    NEW 2016-01-26 1601.06936v2       The split property for quantum field theories in flat and curved spacetimes
+    NEW 2015-07-22 1507.06299v1       Averaged null energy condition and quantum inequalities in curved spacetime
+    NEW 2014-04-25 1404.6541v1        Quantum inequality for a scalar field with a background potential
+    NEW 2013-04-29 1304.7682v2        Quantum Energy Inequality for the Massive Ising Model
+C-7              8 ->       7 (delta -1, band<= 3)
+    NEW 2004-01-07 0401023v2          Static and dynamic traversable wormhole geometries satisfying the Ford-Roman con
+    NEW 1998-06-09 9806049v1          Averaged Energy Conditions in 4D Evaporating Black Hole Backgrounds
+    NEW 1997-06-02 9706006v2          Quantum inequalities in two dimensional Minkowski spacetime
+D-1            120 ->     120 (delta 0, band<= None)
+    NEW 2026-03-22 2603.21352v3       Tamm-Rubilar branch diagnostics for Drummond-Hathrell photon propagation: Schwar
+    NEW 2026-02-20 2602.18023v5       Observer-robust energy condition verification for warp drive spacetimes
+    NEW 2026-02-18 2602.16495v1       General formalism, classification, and demystification of the current warp-drive
+    NEW 2026-02-17 2603.04430v2       Flowers: A Warp Drive for Neural PDE Solvers
+    NEW 2025-12-23 2512.20738v1       Visualization and analysis of the curvature invariants in the Alcubierre warp-dr
+    NEW 2025-12-22 2512.19837v1       A Closer Look at Natário's Zero-Expansion Warp Drive
+    NEW 2025-12-19 2512.18008v1       A warp drive with predominantly positive invariant energy density and global Haw
+D-2             69 ->      69 (delta 0, band<= 4)
+    NEW 2026-07-02 2607.01777v2       Scene-Conditioned PINN-GNN for Multipath RF Maps: Cross-Scene Generation and In-
+    NEW 2024-10-16 2410.12779v4       Geometry-Aware Generative Autoencoders for Warped Riemannian Metric Learning and
+    NEW 2024-07-14 2407.10337v2       Gradient Einstein-type warped products: rigidity, existence and nonexistence res
+    NEW 2024-06-05 2406.02899v2       Entanglement Entropy and Thermal Phase Transitions from Curvature Singularities
+    NEW 2024-05-31 2405.21032v1       Scale hierarchies near the conifold
+    NEW 2023-08-16 2308.08305v2       Warped geometric information on the optimisation of Euclidean functions
+    NEW 2023-05-04 2305.03736v1       Warp drive solutions in spherical coordinates with anisotropic matter configurat
+    NEW 2023-02-20 2302.13826v3       Influence of anisotropic matter on the Alcubierre metric and other related metri
+D-3            153 ->     153 (delta 0, band<= None)
+    NEW 2026-02-20 2602.18023v5       Observer-robust energy condition verification for warp drive spacetimes
+    NEW 2026-01-13 2601.08197v1       A natural explanation of the Galactic Magnetic Fields from multistate Scalar Fie
+    NEW 2025-12-23 2512.20738v1       Visualization and analysis of the curvature invariants in the Alcubierre warp-dr
+    NEW 2025-12-22 2512.19837v1       A Closer Look at Natário's Zero-Expansion Warp Drive
+    NEW 2025-12-19 2512.18008v1       A warp drive with predominantly positive invariant energy density and global Haw
+    NEW 2025-12-14 2512.12541v1       Matching the Alcubierre and Minkowski spacetimes
+    NEW 2025-12-08 2512.08095v2       Noble gravitational atoms: Self-gravitating black hole scalar wigs with angular 
+    NEW 2025-11-23 2511.18251v1       Violations of the Weak Energy Condition for Lentz Warp Drives
+D-4             31 ->      31 (delta 0, band<= 3)
+    NEW 2023-04-18 2304.09201v2       A Positive Energy Theorem for AdS Solitons
+    NEW 2022-11-23 2211.12689v2       Theory and phenomenology of stressed wave-dark-matter soliton
+    NEW 2022-07-01 2207.00211v1       Quantum nucleation of topological solitons
+    NEW 2021-04-13 2104.06488v4       Positive Energy Warp Drive from Hidden Geometric Structures
+    NEW 2020-06-12 2006.07125v2       Breaking the Warp Barrier: Hyper-Fast Solitons in Einstein-Maxwell-Plasma Theory
+    NEW 2016-06-25 1606.07870v2       Hairy AdS Solitons
+    NEW 2016-03-29 1603.08624v1       Geodesic Motions in AdS Soliton Background Space-time
+D-5             29 ->      29 (delta 0, band<= 4)
+    NEW 2024-08-08 2408.04495v4       Black Holes, Warp Drives, and Energy Conditions
+    NEW 2023-11-12 2311.06757v2       Black Holes and Warp Drive
+    NEW 2022-05-31 2205.15950v2       ADM mass in warp drive spacetimes
+    NEW 2022-02-09 2203.05989v2       Superluminal Geometrodynamics of Braneworld Hyperdrive via Brane-Bulk Interactio
+    NEW 2021-08-24 2108.10960v1       Perfect fluid warp drive solutions with the cosmological constant
+    NEW 2021-03-26 2103.14725v1       Curvature Invariants for Wormholes and Warped Spacetimes
+    NEW 2021-03-09 2103.05610v1       Warp drive basics
+D-6             77 ->      77 (delta 0, band<= 5)
+    NEW 2026-02-20 2602.18023v5       Observer-robust energy condition verification for warp drive spacetimes
+    NEW 2025-10-30 2510.26675v1       The Penrose singularity theorem, MOTS stability, and horizon topology in weighte
+    NEW 2025-10-15 2510.16011v1       Almost Gradient Ricci Solitons on Static Spacetime
+    NEW 2025-09-15 2509.11936v1       On the Geometry of $\varphi$-Static Perfect Fluid Space-Times
+    NEW 2025-05-14 2505.09692v3       Scale without Conformal Invariance in bottom-up Holography
+    NEW 2024-12-27 2412.19773v2       On the uplift of 4D wormholes in Braneworld models and their 5D structure
+    NEW 2024-11-16 2411.10804v2       Gravitational lensing and deflection angles of generalised Ellis-Bronnikov wormh
+    NEW 2024-08-08 2408.04495v4       Black Holes, Warp Drives, and Energy Conditions
+D-8             10 ->      10 (delta 0, band<= 3)
+    NEW 2021-02-12 2102.06824v2       Introducing Physical Warp Drives
+    NEW 2020-08-15 2008.06793v3       New Chiral Gravity
+    NEW 2020-06-18 2006.10762v2       Warping Wormholes with Dust: a Metric Construction of the Python's Lunch
+    NEW 2014-02-18 1402.4522v2        An exposition on Friedmann Cosmology with Negative Energy Densities
+    NEW 1999-05-21 9905084v5          A `warp drive' with more reasonable total energy requirements
+--- 190 new items in the newest-N windows, 0 queries over band ---
+EXIT=3
