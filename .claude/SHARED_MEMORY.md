@@ -4119,3 +4119,9 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
   DOI-resolution tool, not a discovery tool (protocol §3). Q-87 recs C-9/C-10 still open by design (matrix change).
 - Files: `data/research/agent_reports/coordinator/2026-09-02-q109-p3-watch.md`, `data/artifacts/q73/*q109*`,
   diary `2026-09-02-q109-p3-watch`. Frozen numbers untouched; F1–F4 clean.
+
+## 2026-09-02 — Q-110 VC M-04 pathway commitment (physicist Opus + Fable review, CPU-only, no Docker)
+- Delivered early: `data/vc/deliverables/2026-09-05-m04-pathway-commitment.md` (due 09-05 23:59Z; funding-pause trigger 09-06 00:00Z MET). Commit 960663c.
+- Path B COMMITTED (M-04 written static-wall proof 09-30, Filip owns, physicist drafts, zero cash); T2 standing zero-cash programme; Path A CONDITIONAL on Filip's M-04 pick — no € cost band on record, none invented.
+- Synthesis only, every figure spot-checked against Q-98/Q-96/Q-85/STATE Q-77/Q-108. Lesson: `data/*` is gitignored — VC deliverables need `git add -f`.
+- Next on the frozen calendar: S1-B/S1-D 09-12 · M-03 09-15/16 · P3 watch 09-25 · M-04 09-30 (Filip) · hard stop 10-07.
