@@ -4125,3 +4125,18 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
 - Path B COMMITTED (M-04 written static-wall proof 09-30, Filip owns, physicist drafts, zero cash); T2 standing zero-cash programme; Path A CONDITIONAL on Filip's M-04 pick — no € cost band on record, none invented.
 - Synthesis only, every figure spot-checked against Q-98/Q-96/Q-85/STATE Q-77/Q-108. Lesson: `data/*` is gitignored — VC deliverables need `git add -f`.
 - Next on the frozen calendar: S1-B/S1-D 09-12 · M-03 09-15/16 · P3 watch 09-25 · M-04 09-30 (Filip) · hard stop 10-07.
+
+## 2026-09-02 — Q-111 thin-film Ir ε(iξ) at 0.7 nm — RULING: duplicate, axis already priced (Fable in-session, CPU-only, no Docker, ~20 min)
+- Third dispatch of the film-ε axis (Q-36 08-27, ultrathin audit 09-12). Nothing moves: 12.6356 / ±0.1411 / 15.24 / u* untouched.
+- Brief artefacts (verify-briefs): "ξ_c = 141 eV" SEVENTH recurrence; "bulk ε_audit = 76.0 at 141 eV" is impossible —
+  ε_Ir(i·141 eV) = 1.078, 76.0 is the 1.23 eV value; the "≥ 90 % of bulk at 141 eV ⇒ CLOSED" gate is DEGENERATE (ε → 1
+  there, ratio ≥ 0.935 for any film, even one 90 % missing); "10 % weaker ε → 0.2 orders" is −0.034 on the record.
+  Materials Project dielectric = non-metals only; "GDFT" not a database; N8 cell is Ir/vacuum (no SiO₂/Si substrate);
+  Ir-on-Ir at 0.7 nm is homoepitaxy = bulk; no measured Ir film < 5.7 nm has ρ > 20 g/cm³.
+- Data: still no 0.5–0.7 nm Ir ε anywhere (Q-109 scan today + web pass). Every measured Ir film ≤ 4 nm < 90 % bulk; full
+  impact already on disk (`film_eps_gap/sensitivity.json`, `ir_film_eps_audit/audit.json`): −0.034 … −0.587, one-sided down,
+  dominated by Q-31's +0.33…+0.52. DFT remainder = RIG-P2 (Q-105), already open.
+- Files: theorist `2026-09-14-q111-thin-film-ir-eps.md`, `scripts/t1_q111_brief_check.py` (7/7), `data/artifacts/q111/`,
+  diary `2026-09-02-q111-thin-film-ir-eps`. `data/*` is gitignored → `git add -f`.
+- Lesson for queue writer (4th this fortnight): grep STATE.md / theorist/_index.md before dispatching a "NEW HYPOTHESIS";
+  the film-ε, P1-Test-1 and Feibelman axes are all spent. Stop quoting 141 eV and any "ε at 141 eV".
