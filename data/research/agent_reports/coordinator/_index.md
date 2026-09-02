@@ -84,3 +84,7 @@ simulationist reports.
   kill-bound inputs unaffected); (C) Fewster–Thompson eq. (1.11) transcribed
   with ‖g″‖² and A‖g′‖² swapped — literal reading would imply τ-power 2.
   "Verdicts stand" line WITHHELD; Q-81/Q-82/Q-87 left OPEN for the owner.
+- [2026-09-12-q112-s1b-status.md](2026-09-12-q112-s1b-status.md) — Q-112
+  S1-B completion check for the S1-D freeze. Check 1 (09-02): `data/t2_search/demand/`
+  absent, S1-B not run, NO branch, Q-108 table unchanged (null row already emitted).
+  Re-check 09-11 23:59Z; if still absent S1-D carries the null row.
