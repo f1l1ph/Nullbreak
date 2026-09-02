@@ -4075,6 +4075,16 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
   to start on the 6th. It certifies the bound's numerics — it cannot raise the floor."
 - 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean, no F3. Queue: Q-102 DONE; next item per TASK_QUEUE.
 
+## 2026-09-02 — Q-108 demand-ceiling audit, all T2 families: DONE (Fable + Opus physicist agent, CPU-only, no Docker, 2.6 s)
+- Consolidation of Q-77 (six on-disk families) + Q-104 (six literature rows) into one table + log-log plot against the
+  A/τ⁴ Ford–Roman ceiling and the u* = 1.4559003e7 J/m³ N8 floor. Nothing new: every row 70.4–77.1 orders above its own
+  ceiling (τ = Δ/0.1c), Γ_ρ 28.7–36.3 above u*. Q-77 rows reproduced ≤ 0.05 orders; 25/25 gates.
+- S1-B `vdb_pocket` row = NOT AVAILABLE (campaign never ran; data/t2_search/demand/ absent). Re-run
+  `scripts/t2_demand_ceiling_all_families.py` before the 09-09 freeze if S1-B lands; else S1-D says "not run".
+- Report data/research/agent_reports/theorist/2026-09-10-q108-demand-ceiling-all.md, artifact data/artifacts/p1/
+  demand_ceiling_all_families.{json,png}, commit 5800497. Frozen 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean.
+- Lesson: "P1 Test 2" is spent (Q-77); future demand-side briefs should ask for the S1-B fill-in only, not a re-audit.
+
 ## 2026-09-02 — Q-107 demand-side material screen: HYPOTHESIS FALSIFIED (Fable in-session, CPU-only, no Docker, no Opus, ~2 s)
 - Verify-briefs ruling: the demand side (T2 ρ_req, τ, Δ and the Ford–Roman A/τ⁴ ceiling) has NO material argument.
   A material enters the ledger once, via the Lifshitz supply integral ⇒ "demand-side gain vs Ir" ≡ 0 for every
