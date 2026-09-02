@@ -88,3 +88,12 @@ simulationist reports.
   S1-B completion check for the S1-D freeze. Check 1 (09-02): `data/t2_search/demand/`
   absent, S1-B not run, NO branch, Q-108 table unchanged (null row already emitted).
   Re-check 09-11 23:59Z; if still absent S1-D carries the null row.
+- [2026-09-12-s1d-crossing-chart.md](2026-09-12-s1d-crossing-chart.md) — Q-113 / Q-37
+  S1-D three-panel crossing dashboard, FROZEN for the 09-12 VC review (built 09-02).
+  PNG embedded; script `scripts/t2_s1d_dashboard.py --check` 15/15 PASS. Crossing zone
+  (Γ_ρ ≤ 12.6356) EMPTY over 15 rows, nearest Helmerich 2024 Alcubierre control at
+  Γ_ρ 28.67 (16.0 short). Panel 1 supply ladder (u* 1.456e7, buildable 3.615e4, PEC
+  volumetric ceilings, F–R at τ = s/c); panel 2 Q-108 12 families Δ 70.4–77.1 above own
+  ceiling, P1 demand test silent; panel 3 S1-A bounded (1.36e40 floor, levers ≤ 0.32),
+  S1-B placeholder (prereg 31.3–31.7, S-1 cap L ≤ 0.25 untested, no number), S1-C3
+  falsified on CPU. Re-run only if Q-112's 09-11 re-check finds S1-B data.

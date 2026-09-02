@@ -1,0 +1,438 @@
+{
+ "task": "Q-113 / S1-D three-panel crossing dashboard (freeze 2026-09-12 00:00Z)",
+ "generated_by": "scripts/t2_s1d_dashboard.py",
+ "is_consolidation_not_discovery": true,
+ "constants": {
+  "hbar": 1.054571817e-34,
+  "c": 299792458.0,
+  "A_qi": 3.717796232968147e-62,
+  "u_star_Jm3": 14559003.0,
+  "u_buildable_Jm3": 36146.91387733077,
+  "ship_Jm3": 6.2912862511577235e+19,
+  "t_star_07nm_nm": 0.52,
+  "freeze_bar_orders": 15.0
+ },
+ "inputs": {
+  "q108": "data/artifacts/p1/demand_ceiling_all_families.json",
+  "n8": "data/artifacts/n8/t1_floor_volumetric.json",
+  "s1a": {
+   "TOV / Mshell_t": "data/t2_search/boundary/tov_mshell/summary.json",
+   "POLY / Gamma_p": "data/t2_search/boundary/poly_gamma/summary.json",
+   "POLY / Mshell_p (ext.)": "data/t2_search/boundary/poly_mshell_ext/summary.json"
+  },
+  "s1b_dir": "data/t2_search/demand",
+  "s1b_dir_exists": false
+ },
+ "panel1_supply": [
+  {
+   "label": "SHIP target 700 kg/m\u00b3",
+   "u": 6.2912862511577235e+19,
+   "kind": "target",
+   "src": "FILIP RULING 2026-08-19 (CLAUDE.md)"
+  },
+  {
+   "label": "PEC ceiling @ 0.7 nm (period 1.22 nm)",
+   "u": 1035643209.5841528,
+   "kind": "ceiling",
+   "src": "\u03c0\u00b2\u0127c/(720 s\u00b3) / (s + t*), lever-roadmap \u00a7PEC"
+  },
+  {
+   "label": "Ford\u2013Roman @ \u03c4 = 0.7 nm / c",
+   "u": 1250766482.4995594,
+   "kind": "qi",
+   "src": "A/\u03c4\u2074, qi-analysis \u00a71.2"
+  },
+  {
+   "label": "Lifshitz Ir floor 0.7 nm (u*, certified)",
+   "u": 14559003.0,
+   "kind": "supply",
+   "src": "N8 t1_floor_volumetric.json; Q-108 constants"
+  },
+  {
+   "label": "PEC ceiling @ 5 nm (period 10 nm)",
+   "u": 346700.20598606754,
+   "kind": "ceiling",
+   "src": "\u03c0\u00b2\u0127c/(720 s\u00b3) / period"
+  },
+  {
+   "label": "Ford\u2013Roman @ \u03c4 = 5 nm / c",
+   "u": 480494.4519170306,
+   "kind": "qi",
+   "src": "A/\u03c4\u2074"
+  },
+  {
+   "label": "Lifshitz Ir 5 nm (buildable)",
+   "u": 36146.91387733077,
+   "kind": "supply",
+   "src": "N8 record a_buildable"
+  },
+  {
+   "label": "dark energy (cosmological, o.o.m.)",
+   "u": 1.8e-09,
+   "kind": "reference",
+   "src": "08-25 S1-D chart"
+  }
+ ],
+ "orders": {
+  "ship_above_u_star": 12.635607810345274,
+  "ship_above_buildable": 15.24066822150814,
+  "pec_headroom_07nm_orders": 1.852078526450899,
+  "pec_headroom_5nm_orders": 0.9818828753232262,
+  "fr_over_pec_07nm_ratio": 1.4430976449481838,
+  "dark_energy_below_ship": 28.543466940766805
+ },
+ "panel2_demand": [
+  {
+   "name": "lentz_smoothed champion",
+   "short": "lentz_smoothed champ (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 2.2104761005853565e+40,
+   "tau_v": 1.4143117636401647e-08,
+   "tau_c": 1.4143117636401647e-09,
+   "delta_m": 0.424,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 70.37638085534822,
+   "margin_ceiling_tau_c": 66.37638085534822,
+   "gamma_rho": 33.181354188200196,
+   "orders_above_ship": 20.545746377854925
+  },
+  {
+   "name": "gen_alcubierre best",
+   "short": "gen_alcubierre best (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 2.201e+39,
+   "tau_v": 1.3999685075466442e-07,
+   "tau_c": 1.3999685075466442e-08,
+   "delta_m": 4.197,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 73.35680752465156,
+   "margin_ceiling_tau_c": 69.35680752465156,
+   "gamma_rho": 32.17948840702851,
+   "orders_above_ship": 19.543880596683238
+  },
+  {
+   "name": "gen_alcubierre util-opt",
+   "short": "gen_alcubierre util-opt (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 2.4451446640082563e+39,
+   "tau_v": 1.3999685075466442e-07,
+   "tau_c": 1.3999685075466442e-08,
+   "delta_m": 4.197,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 73.40249204082245,
+   "margin_ceiling_tau_c": 69.40249204082245,
+   "gamma_rho": 32.2251729231994,
+   "orders_above_ship": 19.589565112854125
+  },
+  {
+   "name": "warp_shell_tov best",
+   "short": "warp_shell_tov (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 1.4628335123235273e+39,
+   "tau_v": 1.796576216737247e-07,
+   "tau_c": 1.796576216737247e-08,
+   "delta_m": 5.386,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 73.61269190266681,
+   "margin_ceiling_tau_c": 69.61269190266681,
+   "gamma_rho": 32.00206326558776,
+   "orders_above_ship": 19.366455455242484
+  },
+  {
+   "name": "warp_shell_poly eos-floor",
+   "short": "warp_shell_poly (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 3.0618708376657736e+41,
+   "tau_v": 1.6678204759907602e-07,
+   "tau_c": 1.6678204759907603e-08,
+   "delta_m": 5.0,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 75.80429848901339,
+   "margin_ceiling_tau_c": 71.80429848901339,
+   "gamma_rho": 34.322855230892216,
+   "orders_above_ship": 21.687247420546946
+  },
+  {
+   "name": "warp_shell const-density D3",
+   "short": "const-density D3 (repo)",
+   "group": "repo (on-disk T2 search)",
+   "rho_req": 1.5580253772186046e+41,
+   "tau_v": 1.6678204759907602e-07,
+   "tau_c": 1.6678204759907603e-08,
+   "delta_m": 5.0,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 75.51088614980723,
+   "margin_ceiling_tau_c": 71.51088614980723,
+   "gamma_rho": 34.02944289168607,
+   "orders_above_ship": 21.39383508134079
+  },
+  {
+   "name": "Lentz 2021 hyperbolic positive-energy soliton  [v_s = c (paper regime)]",
+   "short": "Lentz 2021 @ v=c [lit,+E]",
+   "group": "literature (published solitons)",
+   "rho_req": 4.2674664108282505e+41,
+   "tau_v": 3.3356409519815205e-08,
+   "tau_c": 3.3356409519815204e-09,
+   "delta_m": 1.0,
+   "qi_bounded": false,
+   "positive_energy_claim": true,
+   "margin_ceiling_tau_v": 73.15260171672635,
+   "margin_ceiling_tau_c": 69.15260171672635,
+   "gamma_rho": 34.46703847594925,
+   "orders_above_ship": 21.831430665603982
+  },
+  {
+   "name": "Lentz 2021 hyperbolic positive-energy soliton  [v_s = 0.1 c (repo regime)]",
+   "short": "Lentz 2021 @ v=0.1c [lit,+E]",
+   "group": "literature (published solitons)",
+   "rho_req": 4.267466410828251e+39,
+   "tau_v": 3.3356409519815205e-08,
+   "tau_c": 3.3356409519815204e-09,
+   "delta_m": 1.0,
+   "qi_bounded": false,
+   "positive_energy_claim": true,
+   "margin_ceiling_tau_v": 71.15260171672635,
+   "margin_ceiling_tau_c": 67.15260171672635,
+   "gamma_rho": 32.46703847594925,
+   "orders_above_ship": 19.831430665603982
+  },
+  {
+   "name": "Fuchs et al. 2024 constant-velocity physical warp shell (BM Class I)  [beta_warp = 0.02 interior shift [quoted]]",
+   "short": "Fuchs 2024 warp shell [lit,+E]",
+   "group": "literature (published solitons)",
+   "rho_req": 1.37626193286657e+40,
+   "tau_v": 3.3356409519815204e-07,
+   "tau_c": 3.3356409519815205e-08,
+   "delta_m": 10.0,
+   "qi_bounded": false,
+   "positive_energy_claim": true,
+   "margin_ceiling_tau_v": 75.66113270279475,
+   "margin_ceiling_tau_c": 71.66113270279475,
+   "gamma_rho": 32.97556946201765,
+   "orders_above_ship": 20.339961651672375
+  },
+  {
+   "name": "Fell & Heisenberg 2021 positive-energy warp drive (hidden geometric structures)  [Fig. 2 configuration; no R, w or v_s printed in the paper]",
+   "short": "Fell\u2013Heisenberg 2021 [lit,+E]",
+   "group": "literature (published solitons)",
+   "rho_req": 2.876016571957817e+43,
+   "tau_v": 3.054451335184102e-08,
+   "tau_c": 3.054451335184102e-09,
+   "delta_m": 0.9157014736162239,
+   "qi_bounded": false,
+   "positive_energy_claim": true,
+   "margin_ceiling_tau_v": 74.8282386417758,
+   "margin_ceiling_tau_c": 70.8282386417758,
+   "gamma_rho": 36.29565974865092,
+   "orders_above_ship": 23.66005193830565
+  },
+  {
+   "name": "Helmerich et al. 2024 Lentz-inspired metric (Warp Factory evaluation)  [published parameter set; the direct analogue of the repo's lentz_smoothed]",
+   "short": "Helmerich 2024 Lentz-insp. [lit]",
+   "group": "literature (published solitons)",
+   "rho_req": 1.203863471680606e+38,
+   "tau_v": 3.3356409519815204e-07,
+   "tau_c": 3.3356409519815205e-08,
+   "delta_m": 10.0,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 73.60300884229217,
+   "margin_ceiling_tau_c": 69.60300884229217,
+   "gamma_rho": 30.917445601515073,
+   "orders_above_ship": 18.2818377911698
+  },
+  {
+   "name": "Alcubierre 1994 at Helmerich et al. 2024 published parameters (exotic control)  [NEGATIVE-energy control row - the only row that gets a genuine QI violation ratio]",
+   "short": "Helmerich 2024 Alcubierre ctrl [lit]",
+   "group": "literature (published solitons)",
+   "rho_req": 6.775075645914612e+35,
+   "tau_v": 8.895042538617389e-06,
+   "tau_c": 8.895042538617389e-07,
+   "delta_m": 266.6666666666667,
+   "qi_bounded": true,
+   "positive_energy_claim": false,
+   "margin_ceiling_tau_v": 77.05722068295348,
+   "margin_ceiling_tau_c": 73.05722068295348,
+   "gamma_rho": 28.66778251308727,
+   "orders_above_ship": 16.032174702741997
+  }
+ ],
+ "p1_falsifier": {
+  "name": "P1 demand test (Q-77/Q-104/Q-108)",
+  "rule": "any family with Gamma_rho = log10(rho_req/u*) < 15.00, or any QI-bounded row BELOW its own Ford-Roman ceiling A/tau^4 => FREEZE; treated as F3 bug, not discovery",
+  "min_gamma_rho": 28.66778251308727,
+  "min_gamma_family": "Helmerich 2024 Alcubierre ctrl [lit]",
+  "min_margin_ceiling_tau_v": 70.37638085534822,
+  "fires": false
+ },
+ "panel3_s1a_curves": {
+  "TOV / Mshell_t": {
+   "family": "warp_shell_tov",
+   "lever": "Mshell_t",
+   "lever_values": [
+    1e+25,
+    2.131663116533844e+25,
+    4.543987642390781e+25,
+    9.686250859270007e+25,
+    2.0647823694199963e+26,
+    4.401420420561964e+26,
+    9.382345570870821e+26,
+    2e+27
+   ],
+   "best_floor": [
+    7.950698766258198e+40,
+    7.918163090849184e+40,
+    7.84945518067061e+40,
+    7.701193240179046e+40,
+    7.397044230904287e+40,
+    7.030710942315694e+40,
+    5.79839302357886e+40,
+    4.191240994320834e+40
+   ],
+   "n_points": 16,
+   "n_failed_points": 0,
+   "verify_required_points": [],
+   "source": "data/t2_search/boundary/tov_mshell/summary.json"
+  },
+  "POLY / Gamma_p": {
+   "family": "warp_shell_poly",
+   "lever": "Gamma_p",
+   "lever_values": [
+    1.5,
+    1.828520481306713,
+    2.228991433705423,
+    2.71717099279172,
+    3.3122685410214365,
+    4.037700577897068,
+    4.922012136045827,
+    6.0
+   ],
+   "best_floor": [
+    2.6780228963997367e+40,
+    1.5383380408786671e+40,
+    1.4311871710843797e+40,
+    1.6597421123964613e+40,
+    2.0720619924139738e+40,
+    2.3699984234090173e+40,
+    2.741146312186292e+40,
+    2.9632818622491886e+40
+   ],
+   "n_points": 16,
+   "n_failed_points": 0,
+   "verify_required_points": [],
+   "source": "data/t2_search/boundary/poly_gamma/summary.json"
+  },
+  "POLY / Mshell_p (ext.)": {
+   "family": "warp_shell_poly",
+   "lever": "Mshell_p",
+   "lever_values": [
+    3.6e+27,
+    4.397e+27,
+    5.371e+27,
+    6.55e+27
+   ],
+   "best_floor": [
+    1.3638074334375322e+40,
+    2.1834694882814997e+40,
+    2.8113654457097647e+40,
+    1.873808110004063e+41
+   ],
+   "n_points": 10,
+   "n_failed_points": 2,
+   "verify_required_points": [],
+   "source": "data/t2_search/boundary/poly_mshell_ext/summary.json"
+  }
+ },
+ "panel3_s1a_summary": {
+  "TOV / Mshell_t": {
+   "best_floor": 4.191240994320834e+40,
+   "worst_floor": 7.950698766258198e+40,
+   "lever_response_orders": 0.27806266607404123,
+   "best_orders_above_u_star": 33.45921099774867,
+   "best_orders_above_zero_ref_1Jm3": 40.622342633273504,
+   "n_points": 16,
+   "n_failed_points": 0
+  },
+  "POLY / Gamma_p": {
+   "best_floor": 1.4311871710843797e+40,
+   "worst_floor": 2.9632818622491886e+40,
+   "lever_response_orders": 0.3160765281495914,
+   "best_orders_above_u_star": 32.992564799110895,
+   "best_orders_above_zero_ref_1Jm3": 40.15569643463573,
+   "n_points": 16,
+   "n_failed_points": 0
+  },
+  "POLY / Mshell_p (ext.)": {
+   "best_floor": 1.3638074334375322e+40,
+   "worst_floor": 1.873808110004063e+41,
+   "lever_response_orders": 1.1379720610433366,
+   "best_orders_above_u_star": 32.97162141771393,
+   "best_orders_above_zero_ref_1Jm3": 40.13475305323877,
+   "n_points": 10,
+   "n_failed_points": 2
+  }
+ },
+ "panel3_s1b": {
+  "status": "NOT RUN",
+  "detail": "data/t2_search/demand absent",
+  "curve": null,
+  "files": [],
+  "q108_row": {
+   "name": "S1-B vdb_pocket (split-shell pocket family)",
+   "group": "repo (planned campaign)",
+   "status": "NOT AVAILABLE -- campaign not run as of 2026-09-02",
+   "rho_req": null,
+   "delta_m": null,
+   "tau_v": null,
+   "tau_c": null,
+   "margin_ceiling_tau_v": null,
+   "margin_ceiling_tau_c": null,
+   "margin_supply": null,
+   "qi_bounded": null,
+   "positive_energy_claim": false,
+   "source": "data/t2_search/demand/ does not exist (checked False at runtime); no vdb_pocket family- directory under data/t2_search/",
+   "note": "S1-B is the one unrun T2 candidate; it lands on the S1-D chart 2026-09-12 and is reported 'not run' if the container is incomplete.  prob(Gamma_rho < 12.6) ~ 0 by its own pre-registration (coordinator/2026-08-29-s1b-success-thresholds.md).  NO NUMBER IS ENTERED HERE.",
+   "demand_dir_exists": false
+  },
+  "prereg_forecast_gamma_rho": [
+   31.3,
+   31.7
+  ],
+  "prereg_forecast_rho_Jm3": [
+   2.9049030029418912e+38,
+   7.296786437941147e+38
+  ],
+  "pocket_branch_penalty_orders": [
+   2.3,
+   2.6
+  ],
+  "falsifier_S1": {
+   "name": "S1-B S-1 lever cap",
+   "rule": "paired lever L = |E-|_pocket / |E-|_baseline <= 0.25 at >= 1 V_min (grid-demonstrable x4 floor, Ns >= 51); N-1b: L > 0.25 at every V_min => no lever",
+   "cap": 0.25,
+   "status": "UNTESTED \u2014 campaign not run"
+  }
+ },
+ "panel3_s1c3": {
+  "status": "FALSIFIED on CPU (2026-08-25); container confirmation NOT on disk",
+  "mechanism": "integration-by-parts identity: irrotational flat-slice shift => total Eulerian energy == 0, so positive-semi-definite rho_E is impossible; m=n=1 transcription has sign-changing rho_E",
+  "report": "data/research/agent_reports/simulationist/2026-08-25-s1c3-fell-heisenberg-scrutiny.md",
+  "reference_row_rho_req": 2.876016571957817e+43,
+  "reference_row_gamma_rho": 36.29565974865092
+ },
+ "crossing": {
+  "zone_definition": "Gamma_rho <= log10(SHIP/u*) = 12.6356 (demand at or below the ship target)",
+  "any_row_in_zone": false,
+  "nearest_row": "Helmerich 2024 Alcubierre ctrl [lit]",
+  "nearest_gamma_rho": 28.66778251308727,
+  "nearest_orders_short_of_zone": 16.032174702741997,
+  "n_rows_scanned": 15
+ },
+ "firewall": "F1 no source claimed; F2 n/a; F3 every demand row sits >= 70 orders above its own Ford-Roman ceiling and >= 28 orders above u* \u2014 a crossing would be a bug; F4 no dates promised."
+}
