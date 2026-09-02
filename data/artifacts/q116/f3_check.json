@@ -1,0 +1,716 @@
+{
+  "task": "Q-116",
+  "generated_utc": "2026-09-02T16:44:12.765403+00:00",
+  "convention": {
+    "bound": "|rho_QI(tau)| = 3 hbar c / (32 pi^2 (c tau)^4) = A / tau^4",
+    "A_recomputed": 3.717796232968147e-62,
+    "A_frozen": 3.717796e-62,
+    "field": "massless minimally coupled scalar, 4D Minkowski",
+    "sampling": "Lorentzian, Ford & Roman 1995; docs/qi-analysis.md 1.2",
+    "caveat": "static Casimir is governed by the Ford-Roman DIFFERENCE inequality; the naive Minkowski-vacuum bound is quoted here as a conservative arithmetic check only"
+  },
+  "frozen_inputs": {
+    "E_flat_0p7nm_Jm2": -0.027775,
+    "E_PEC_0p7nm_Jm2": -1.2636,
+    "E_flat_5nm_Jm2": -0.000412925,
+    "u_star_Jm3": 14559000.0,
+    "u_star_full_Jm3": 14559003.0,
+    "rhobar_pair_Jm3": -39679000.0,
+    "p_z_pair_Jm3": -81290000.0,
+    "eta": 2.0487,
+    "s_gap_m": 7e-10,
+    "t_film_m": 5.201e-10,
+    "period_m": 1.2201e-09,
+    "orders_floor": 12.6356,
+    "band_half_orders": 0.1411,
+    "ir_omega_p_rad_s": 1.36301e+16,
+    "ir_gamma_rad_s": 339944000000000.0
+  },
+  "derived_lengths": {
+    "n_e_m3": 5.83734043649933e+28,
+    "EF_eV": 5.487151504145252,
+    "lambda_TF_m": 5.884905633350329e-11,
+    "skin_depth_m": 2.199488323636657e-08
+  },
+  "f3_rows": [
+    {
+      "label": "R1 u* @ tau=s/c",
+      "delta_m": 7e-10,
+      "delta_nm": 0.7,
+      "delta_note": "gap s = 0.7 nm (the vacuum boundary layer)",
+      "tau_s": 2.334948666387064e-18,
+      "rho_config_Jm3": 14559000.0,
+      "rho_note": "certified N8 per-cell |u| (J/m^3)",
+      "rho_qi_Jm3": 1250766482.4995594,
+      "ratio": 0.011640062476654294,
+      "expect": "WITHIN",
+      "verdict": "WITHIN",
+      "comment": "primary row: the certified floor against its own gap-crossing light time"
+    },
+    {
+      "label": "R2 u* @ tau=Lambda/c",
+      "delta_m": 1.2201e-09,
+      "delta_nm": 1.2201,
+      "delta_note": "N8 period Lambda = s + t = 1.2201 nm",
+      "tau_s": 4.069815525512653e-18,
+      "rho_config_Jm3": 14559000.0,
+      "rho_note": "certified N8 per-cell |u|",
+      "rho_qi_Jm3": 135514786.824623,
+      "ratio": 0.10743477033869071,
+      "expect": "WITHIN",
+      "verdict": "WITHIN",
+      "comment": "the volumetric convention's own cell length (E/A divided by this)"
+    },
+    {
+      "label": "R3 pair rhobar @ tau=s/c",
+      "delta_m": 7e-10,
+      "delta_nm": 0.7,
+      "delta_note": "gap s = 0.7 nm",
+      "tau_s": 2.334948666387064e-18,
+      "rho_config_Jm3": 39679000.0,
+      "rho_note": "flat Ir pair, gap-attributed |E/A|/s",
+      "rho_qi_Jm3": 1250766482.4995594,
+      "ratio": 0.03172374744221208,
+      "expect": "WITHIN",
+      "verdict": "WITHIN",
+      "comment": "the densest defensible real-Ir density in the frozen record"
+    },
+    {
+      "label": "R4 pair |p_z| @ tau=s/c",
+      "delta_m": 7e-10,
+      "delta_nm": 0.7,
+      "delta_note": "gap s = 0.7 nm",
+      "tau_s": 2.334948666387064e-18,
+      "rho_config_Jm3": 81290000.0,
+      "rho_note": "flat Ir pair, exact |T_zz| (tension)",
+      "rho_qi_Jm3": 1250766482.4995594,
+      "ratio": 0.06499214772492805,
+      "expect": "WITHIN",
+      "verdict": "WITHIN",
+      "comment": "stress component, not energy density; included as a stress test"
+    },
+    {
+      "label": "R5 u* @ tau=lam_TF/c",
+      "delta_m": 5.884905633350329e-11,
+      "delta_nm": 0.05884905633350329,
+      "delta_note": "Ir Thomas-Fermi screening length",
+      "tau_s": 1.9629932229150106e-19,
+      "rho_config_Jm3": 14559000.0,
+      "rho_note": "certified N8 per-cell |u|",
+      "rho_qi_Jm3": 25038619595355.938,
+      "ratio": 5.814617672733182e-07,
+      "expect": "WITHIN",
+      "verdict": "WITHIN",
+      "comment": "the METAL-side boundary layer; shorter tau => weaker constraint"
+    },
+    {
+      "label": "R6 PEC ideal @ tau=s/c",
+      "delta_m": 7e-10,
+      "delta_nm": 0.7,
+      "delta_note": "gap s = 0.7 nm",
+      "tau_s": 2.334948666387064e-18,
+      "rho_config_Jm3": 1805142857.1428573,
+      "rho_note": "ideal PEC Casimir density pi^2 hbar c/(720 s^4)",
+      "rho_qi_Jm3": 1250766482.4995594,
+      "ratio": 1.4432293177023898,
+      "expect": "NEAR-SATURATION",
+      "verdict": "NEAR-SATURATION",
+      "comment": "EXPECTED O(1) excess: the naive Minkowski bound is the wrong comparison object for a Casimir vacuum; Ford-Roman DIFFERENCE inequality applies"
+    },
+    {
+      "label": "R7 u* @ tau=(c/omega_p)/c",
+      "delta_m": 2.199488323636657e-08,
+      "delta_nm": 21.994883236366572,
+      "delta_note": "retardation length c/omega_p = 22.0 nm -- NOT a boundary layer",
+      "tau_s": 7.336703325727617e-17,
+      "rho_config_Jm3": 14559000.0,
+      "rho_note": "certified N8 per-cell |u|",
+      "rho_qi_Jm3": 1283.162773499777,
+      "ratio": 11346.183275166946,
+      "expect": "EXCEEDS",
+      "verdict": "EXCEEDS",
+      "comment": "MISAPPLIED-TAU. c/omega_p is the vdW->retarded crossover scale, not a layer thickness of the static configuration. Reported so the failure mode is on the record: a large Delta manufactures an apparent violation. This row is a BUG DEMO, never a result (F3)."
+    }
+  ],
+  "gates": [
+    {
+      "gate": "G1 A_QI prefactor",
+      "pass_": true,
+      "got": "3.717796e-62",
+      "want": "3.717796e-62 (docs/qi-analysis.md 1.2)",
+      "note": "3 hbar / (32 pi^2 c^3)"
+    },
+    {
+      "gate": "G2 PEC density two routes",
+      "pass_": true,
+      "got": "1.80514e+09 vs 1.80498e+09",
+      "want": "rel dev < 2e-3",
+      "note": "|E_PEC|/s  vs  pi^2 hbar c/(720 s^4)"
+    },
+    {
+      "gate": "G3 E_flat/E_PEC = 2.198%",
+      "pass_": true,
+      "got": "0.02198",
+      "want": "0.02198",
+      "note": "p1-test1-tmuv 2.1"
+    },
+    {
+      "gate": "G4 u* x Lambda = E_add",
+      "pass_": true,
+      "got": "1.77634e-02 J/m^2",
+      "want": "1.7762e-2 J/m^2 (p1-test1 2.2 record path)",
+      "note": "confirms u* = E_add / (s+t), the repo volumetric convention"
+    },
+    {
+      "gate": "G5 p_z = eta x rhobar",
+      "pass_": true,
+      "got": "8.12904e+07",
+      "want": "8.12900e+07",
+      "note": "eta = 2.0487, NOT 2 (vdW) and NOT 3 (PEC)"
+    },
+    {
+      "gate": "G6 records distinct",
+      "pass_": true,
+      "got": "|E(0.7)/E(5)| = 67.26",
+      "want": "> 60",
+      "note": "recurring brief artefact guard: 4.129250e-4 is the 5 nm record"
+    },
+    {
+      "gate": "R1 u* @ tau=s/c verdict",
+      "pass_": true,
+      "got": "WITHIN",
+      "want": "WITHIN",
+      "note": "ratio = 1.1640e-02"
+    },
+    {
+      "gate": "R2 u* @ tau=Lambda/c verdict",
+      "pass_": true,
+      "got": "WITHIN",
+      "want": "WITHIN",
+      "note": "ratio = 1.0743e-01"
+    },
+    {
+      "gate": "R3 pair rhobar @ tau=s/c verdict",
+      "pass_": true,
+      "got": "WITHIN",
+      "want": "WITHIN",
+      "note": "ratio = 3.1724e-02"
+    },
+    {
+      "gate": "R4 pair |p_z| @ tau=s/c verdict",
+      "pass_": true,
+      "got": "WITHIN",
+      "want": "WITHIN",
+      "note": "ratio = 6.4992e-02"
+    },
+    {
+      "gate": "R5 u* @ tau=lam_TF/c verdict",
+      "pass_": true,
+      "got": "WITHIN",
+      "want": "WITHIN",
+      "note": "ratio = 5.8146e-07"
+    },
+    {
+      "gate": "R6 PEC ideal @ tau=s/c verdict",
+      "pass_": true,
+      "got": "NEAR-SATURATION",
+      "want": "NEAR-SATURATION",
+      "note": "ratio = 1.4432e+00"
+    },
+    {
+      "gate": "R7 u* @ tau=(c/omega_p)/c verdict",
+      "pass_": true,
+      "got": "EXCEEDS",
+      "want": "EXCEEDS",
+      "note": "ratio = 1.1346e+04"
+    },
+    {
+      "gate": "G14 only MISAPPLIED-TAU exceeds",
+      "pass_": true,
+      "got": "['R7 u* @ tau=(c/omega_p)/c']",
+      "want": "['R7 u* @ tau=(c/omega_p)/c']",
+      "note": "if any physically-defended row exceeds, THAT IS A BUG (F3)"
+    },
+    {
+      "gate": "G15 bound monotone in tau",
+      "pass_": true,
+      "got": "strictly decreasing",
+      "want": "strictly decreasing",
+      "note": "sanity on the tau^-4 scaling over the 4 distinct Delta values"
+    },
+    {
+      "gate": "G18 PEC ratio = 32 pi^4 / 2160",
+      "pass_": true,
+      "got": "1.44323",
+      "want": "1.44310 (exact, gap-independent)",
+      "note": "(pi^2/720)/(3/32pi^2): the naive-FR near-saturation of an ideal Casimir cavity is a pure number, independent of d -- so it is a statement about the CONVENTION, not about our configuration"
+    },
+    {
+      "gate": "G16 lambda_TF in [0.04,0.10] nm",
+      "pass_": true,
+      "got": "0.0588 nm",
+      "want": "[0.04, 0.10] nm",
+      "note": "derived from the FROZEN Ir omega_p = 1.36301e16 rad/s"
+    },
+    {
+      "gate": "G17 c/omega_p in [20,30] nm",
+      "pass_": true,
+      "got": "21.99 nm",
+      "want": "[20, 30] nm",
+      "note": "the vdW -> retarded crossover; 0.7 nm is deep in the vdW limit"
+    }
+  ],
+  "gates_pass": 18,
+  "gates_total": 18,
+  "all_pass": true,
+  "metrology": {
+    "pressure": {
+      "exact_Pa": 81290000.0,
+      "eta": 2.0487,
+      "vdw_bracket_2E_over_d_Pa": 79357142.85714287,
+      "pec_bracket_3E_over_d_Pa": 119035714.28571431,
+      "note": "frozen exact T_zz used in the report; brackets shown for context"
+    },
+    "pfa": [
+      {
+        "R_m": 1e-08,
+        "R_nm": 10.0,
+        "F_N": 1.74515471906913e-09,
+        "F_nN": 1.7451547190691301,
+        "dFdz_N_per_m": 5.107601336206286,
+        "d_over_R": 0.06999999999999999,
+        "pfa_footprint_nm": 3.7416573867739418,
+        "stable_qplus_k1800": true,
+        "stable_soft_k1": false
+      },
+      {
+        "R_m": 1e-07,
+        "R_nm": 100.0,
+        "F_N": 1.74515471906913e-08,
+        "F_nN": 17.4515471906913,
+        "dFdz_N_per_m": 51.07601336206286,
+        "d_over_R": 0.007,
+        "pfa_footprint_nm": 11.83215956619923,
+        "stable_qplus_k1800": true,
+        "stable_soft_k1": false
+      },
+      {
+        "R_m": 1e-06,
+        "R_nm": 1000.0,
+        "F_N": 1.74515471906913e-07,
+        "F_nN": 174.515471906913,
+        "dFdz_N_per_m": 510.76013362062855,
+        "d_over_R": 0.0007,
+        "pfa_footprint_nm": 37.41657386773941,
+        "stable_qplus_k1800": true,
+        "stable_soft_k1": false
+      },
+      {
+        "R_m": 1e-05,
+        "R_nm": 10000.0,
+        "F_N": 1.7451547190691304e-06,
+        "F_nN": 1745.1547190691304,
+        "dFdz_N_per_m": 5107.601336206286,
+        "d_over_R": 7e-05,
+        "pfa_footprint_nm": 118.32159566199232,
+        "stable_qplus_k1800": false,
+        "stable_soft_k1": false
+      }
+    ],
+    "electrostatics": [
+      {
+        "V_V": 0.01,
+        "P_es_Pa": 903.4885523265307,
+        "frac_of_casimir": 1.1114387407141478e-05
+      },
+      {
+        "V_V": 0.03,
+        "P_es_Pa": 8131.396970938776,
+        "frac_of_casimir": 0.0001000294866642733
+      },
+      {
+        "V_V": 0.1,
+        "P_es_Pa": 90348.85523265309,
+        "frac_of_casimir": 0.001111438740714148
+      },
+      {
+        "V_V": 0.3,
+        "P_es_Pa": 813139.6970938776,
+        "frac_of_casimir": 0.01000294866642733
+      },
+      {
+        "V_V": 1.0,
+        "P_es_Pa": 9034885.523265308,
+        "frac_of_casimir": 0.11114387407141478
+      }
+    ],
+    "V_for_1pct": 0.2999557797826501,
+    "roughness": [
+      {
+        "sigma_nm": 0.01,
+        "dE_over_E": 0.0006373338459183674,
+        "pct": 0.06373338459183674
+      },
+      {
+        "sigma_nm": 0.03,
+        "dE_over_E": 0.005736004613265308,
+        "pct": 0.5736004613265308
+      },
+      {
+        "sigma_nm": 0.05,
+        "dE_over_E": 0.01593334614795919,
+        "pct": 1.593334614795919
+      },
+      {
+        "sigma_nm": 0.1,
+        "dE_over_E": 0.06373338459183676,
+        "pct": 6.373338459183676
+      },
+      {
+        "sigma_nm": 0.2216,
+        "dE_over_E": 0.31297272744621063,
+        "pct": 31.29727274462106
+      }
+    ],
+    "ir111_step_nm": 0.22164476834189734,
+    "gap_calibration": [
+      {
+        "dd_nm": 0.005,
+        "pct": 1.4633571428571428
+      },
+      {
+        "dd_nm": 0.01,
+        "pct": 2.9267142857142856
+      },
+      {
+        "dd_nm": 0.02,
+        "pct": 5.853428571428571
+      },
+      {
+        "dd_nm": 0.033999999999999996,
+        "pct": 9.950828571428572
+      },
+      {
+        "dd_nm": 0.05,
+        "pct": 14.633571428571429
+      },
+      {
+        "dd_nm": 0.1,
+        "pct": 29.267142857142858
+      }
+    ],
+    "dd_for_10pct_nm": 0.03416800898130522,
+    "relaxed_gaps": [
+      {
+        "d_nm": 0.7,
+        "pct_per_0p05nm": 14.633571428571429,
+        "dd_for_10pct_nm": 0.03416800898130522
+      },
+      {
+        "d_nm": 1.0,
+        "pct_per_0p05nm": 10.2435,
+        "dd_for_10pct_nm": 0.0488114414018646
+      },
+      {
+        "d_nm": 2.0,
+        "pct_per_0p05nm": 5.12175,
+        "dd_for_10pct_nm": 0.0976228828037292
+      },
+      {
+        "d_nm": 3.0,
+        "pct_per_0p05nm": 3.4145,
+        "dd_for_10pct_nm": 0.14643432420559377
+      },
+      {
+        "d_nm": 5.0,
+        "pct_per_0p05nm": 2.0486999999999997,
+        "dd_for_10pct_nm": 0.24405720700932299
+      }
+    ],
+    "theory_band_pct": {
+      "plus": 38.388499358417484,
+      "minus": 27.739660113658505,
+      "note": "one-signed +-0.1411 orders on u*"
+    },
+    "tunnelling": {
+      "phi_eV": 5.7,
+      "kappa_inv_nm": 12.23139410041305,
+      "d_contact_nm": 0.3,
+      "G_over_G0": 5.628315432280855e-05,
+      "G_S": 4.360870424905835e-09,
+      "I_at_10mV_A": 4.360870424905835e-11,
+      "decay_per_0p01nm": 0.2170041491192607
+    },
+    "corrugation": {
+      "a_nn_nm": 0.27145829329751553,
+      "G_inv_nm": 26.726748219054222,
+      "damping_exp_minus_G_d": 7.497293461470693e-09
+    },
+    "transducers": [
+      {
+        "name": "qPlus (Giessibl), 4 K",
+        "k_N_per_m": 1800.0,
+        "f0_Hz": 25000.0,
+        "Q": 100000.0,
+        "T_K": 4.0,
+        "force_noise_N_rtHz": 5.031273737381661e-15,
+        "force_noise_fN_rtHz": 5.031273737381661,
+        "df_Hz_for_R100nm": -354.69453723654766,
+        "stable_at_0p7nm_R100nm": true,
+        "snr_1s_R100nm": 3468614.132645724
+      },
+      {
+        "name": "qPlus (Giessibl), 300 K",
+        "k_N_per_m": 1800.0,
+        "f0_Hz": 25000.0,
+        "Q": 20000.0,
+        "T_K": 300.0,
+        "force_noise_N_rtHz": 9.743019697544963e-14,
+        "force_noise_fN_rtHz": 97.43019697544963,
+        "df_Hz_for_R100nm": -354.69453723654766,
+        "stable_at_0p7nm_R100nm": true,
+        "snr_1s_R100nm": 179118.4636020876
+      },
+      {
+        "name": "stiff Si cantilever, 4 K",
+        "k_N_per_m": 40.0,
+        "f0_Hz": 300000.0,
+        "Q": 100000.0,
+        "T_K": 4.0,
+        "force_noise_N_rtHz": 2.165115488343325e-16,
+        "force_noise_fN_rtHz": 0.2165115488343325,
+        "df_Hz_for_R100nm": -191535.05010773573,
+        "stable_at_0p7nm_R100nm": false,
+        "snr_1s_R100nm": 80603308.62093943
+      },
+      {
+        "name": "soft cantilever (Mohideen class), 300 K",
+        "k_N_per_m": 0.01,
+        "f0_Hz": 10000.0,
+        "Q": 30000.0,
+        "T_K": 300.0,
+        "force_noise_N_rtHz": 2.964706481423631e-16,
+        "force_noise_fN_rtHz": 0.2964706481423631,
+        "df_Hz_for_R100nm": -25538006.68103143,
+        "stable_at_0p7nm_R100nm": false,
+        "snr_1s_R100nm": 58864333.78831887
+      },
+      {
+        "name": "MEMS torsional osc. (Decca class), 300 K",
+        "k_N_per_m": 1.4,
+        "f0_Hz": 713.0,
+        "Q": 10000.0,
+        "T_K": 300.0,
+        "force_noise_N_rtHz": 2.275420063192815e-14,
+        "force_noise_fN_rtHz": 22.75420063192815,
+        "df_Hz_for_R100nm": -13006.141973982436,
+        "stable_at_0p7nm_R100nm": false,
+        "snr_1s_R100nm": 766959.3616135962
+      }
+    ],
+    "plate_1cm2": {
+      "area_m2": 0.0001,
+      "force_N": 8129.0,
+      "flatness_for_10pct_nm": 0.03416800898130522
+    }
+  },
+  "budget": {
+    "scenarios": [
+      {
+        "name": "S-A  0.7 nm, single-point absolute, best current practice",
+        "d_nm": 0.7,
+        "terms": [
+          [
+            "absolute gap zero (dd = 0.050 nm)",
+            14.633571428571429,
+            "jellium-edge / reflection-plane ambiguity + junction zero"
+          ],
+          [
+            "tip radius & beyond-PFA",
+            5.0,
+            "R from large-separation electrostatic calibration, dR/R ~ 5 %"
+          ],
+          [
+            "tip apex condition / adsorbate",
+            5.0,
+            "atomically imaged metallic apex, residual facet+contamination"
+          ],
+          [
+            "roughness (sigma = 0.05 nm)",
+            1.5933346147959189,
+            "PFA-level 0.5 eta(eta+1)(sigma/d)^2 on an atomic terrace"
+          ],
+          [
+            "thermal drift + creep (1 pm)",
+            0.2926714285714286,
+            "Createc-class dz < 1 pm at 4 K"
+          ],
+          [
+            "contact / patch potential (30 mV)",
+            0.01,
+            "eps0 V^2/2d^2 vs 81.29 MPa"
+          ],
+          [
+            "finite temperature 4 K vs 300 K",
+            0.4,
+            "Q-88 bracket, <= 0.0017 orders"
+          ]
+        ],
+        "quadrature_pct": 16.337866583948802,
+        "passes_10pct_gate": false,
+        "dominant": "absolute gap zero (dd = 0.050 nm)"
+      },
+      {
+        "name": "S-B  0.7 nm, optimistic (G0 zero + log I(z) fit + heroic tip)",
+        "d_nm": 0.7,
+        "terms": [
+          [
+            "absolute gap zero (dd = 0.030 nm)",
+            8.780142857142858,
+            "best defensible claim: G0 point-contact zero, still model-bound"
+          ],
+          [
+            "tip radius & beyond-PFA",
+            3.0,
+            "aggressive"
+          ],
+          [
+            "tip apex condition / adsorbate",
+            3.0,
+            "aggressive"
+          ],
+          [
+            "roughness (sigma = 0.03 nm)",
+            0.5736004613265306,
+            ""
+          ],
+          [
+            "thermal drift + creep (1 pm)",
+            0.2926714285714286,
+            ""
+          ],
+          [
+            "contact / patch potential (30 mV)",
+            0.01,
+            ""
+          ],
+          [
+            "finite temperature",
+            0.4,
+            ""
+          ]
+        ],
+        "quadrature_pct": 9.780883530958377,
+        "passes_10pct_gate": true,
+        "dominant": "absolute gap zero (dd = 0.030 nm)"
+      },
+      {
+        "name": "S-C  2 nm relaxed target, single-point absolute",
+        "d_nm": 2.0,
+        "terms": [
+          [
+            "absolute gap zero (dd = 0.050 nm)",
+            5.12175,
+            ""
+          ],
+          [
+            "tip radius & beyond-PFA",
+            5.0,
+            ""
+          ],
+          [
+            "tip apex condition / adsorbate",
+            5.0,
+            ""
+          ],
+          [
+            "roughness (sigma = 0.05 nm)",
+            0.19518349031249999,
+            ""
+          ],
+          [
+            "thermal drift + creep (1 pm)",
+            0.102435,
+            ""
+          ],
+          [
+            "contact / patch potential (30 mV)",
+            0.04,
+            "d^-2 vs d^-3 scaling"
+          ],
+          [
+            "finite temperature",
+            0.4,
+            ""
+          ]
+        ],
+        "quadrature_pct": 8.743140887954143,
+        "passes_10pct_gate": true,
+        "dominant": "absolute gap zero (dd = 0.050 nm)"
+      },
+      {
+        "name": "S-D  3 nm relaxed target, single-point absolute",
+        "d_nm": 3.0,
+        "terms": [
+          [
+            "absolute gap zero (dd = 0.050 nm)",
+            3.4145,
+            ""
+          ],
+          [
+            "tip radius & beyond-PFA",
+            5.0,
+            ""
+          ],
+          [
+            "tip apex condition / adsorbate",
+            5.0,
+            ""
+          ],
+          [
+            "roughness (sigma = 0.05 nm)",
+            0.08674821791666668,
+            ""
+          ],
+          [
+            "thermal drift + creep (1 pm)",
+            0.06829,
+            ""
+          ],
+          [
+            "contact / patch potential (30 mV)",
+            0.09,
+            ""
+          ],
+          [
+            "finite temperature",
+            0.4,
+            ""
+          ]
+        ],
+        "quadrature_pct": 7.863784014544889,
+        "passes_10pct_gate": true,
+        "dominant": "tip radius & beyond-PFA"
+      }
+    ],
+    "unquantified": [
+      {
+        "term": "nonlocal / spill-out / tunnelling-mediated force",
+        "status": "UNQUANTIFIED",
+        "note": "Procopio, Villarreal & Mochan, J.Phys.A 39 (2006): electron-tunnelling momentum flux has the same structure as Lifshitz and self-consistent jellium gives a force SIGNIFICANTLY LARGER than local theory at nanometric separations. No Ir number exists. Not placed in quadrature."
+      },
+      {
+        "term": "theory-side band on the comparison number",
+        "status": "+38.4 % / -27.7 %",
+        "note": "frozen +-0.1411 orders, one-signed, on u*. The prediction under test is not specified to 10 %."
+      }
+    ],
+    "gate_pct": 10.0
+  },
+  "firewall": {
+    "F1": "clean",
+    "F2": "clean",
+    "F3": "no violation on any physically-defended row; R7 is a labelled bug demo",
+    "F4": "clean"
+  }
+}

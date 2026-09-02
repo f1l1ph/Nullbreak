@@ -97,3 +97,10 @@ simulationist reports.
   ceiling, P1 demand test silent; panel 3 S1-A bounded (1.36e40 floor, levers ≤ 0.32),
   S1-B placeholder (prereg 31.3–31.7, S-1 cap L ≤ 0.25 untested, no number), S1-C3
   falsified on CPU. Re-run only if Q-112's 09-11 re-check finds S1-B data.
+- `2026-09-15-q116-measurement-protocol.md` — Q-116 cryo-SPM protocol to measure the
+  T1 floor (Ir/vac/Ir @ 0.7 nm, E_flat 2.7775e-2 J/m²). LOW for 10 % absolute at
+  0.7 nm: gap zero must be known to 34 pm (2.93 %/10 pm), theory band is +38/−28 %.
+  MEDIUM for the shape test (0.5–3 nm, d₀ free, η = 2.0487) or 10 % at 2–3 nm. All
+  vacuum/thermal/vibration specs met by 2026 4 K LT-STM; torsion balance ruled out
+  (81 MPa); € A 0.42–0.76 M / B 1.96–3.64 M / C 2.46–5.64 M. F3 check
+  `scripts/t1_q116_f3_check.py` 18/18 PASS (u* = 1.16 % of bound at τ = s/c).
