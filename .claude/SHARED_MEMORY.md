@@ -4074,3 +4074,21 @@ Last updated: 2026-09-01 by Fable (Q-102 M-03 v4 preflight 7/7 PASS, M-03 unbloc
 - For Mike/Filip in one line: "The seven QC gates for the 3-D solver certification run all pass; the run is cleared
   to start on the 6th. It certifies the bound's numerics — it cannot raise the floor."
 - 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean, no F3. Queue: Q-102 DONE; next item per TASK_QUEUE.
+
+## 2026-09-02 — Q-107 demand-side material screen: HYPOTHESIS FALSIFIED (Fable in-session, CPU-only, no Docker, no Opus, ~2 s)
+- Verify-briefs ruling: the demand side (T2 ρ_req, τ, Δ and the Ford–Roman A/τ⁴ ceiling) has NO material argument.
+  A material enters the ledger once, via the Lifshitz supply integral ⇒ "demand-side gain vs Ir" ≡ 0 for every
+  material (checked numerically: spread over 17 ε(iξ) = 0.0 for both T2 families). "1–40 eV band where soliton
+  stresses peak" = the SUPPLY band (83.00 % / 7.58 eV, Q-103) relabelled; the metric's own scale is ħ/τ₀ ≈ 5e-8 eV.
+- Supply priced anyway @0.7 nm vs Ir (orders): W −0.089, Pt −0.076, Rh −0.062, Au corr −0.002, Re/Os like-for-like
+  −0.085/−0.031, Re/Os f-sum CEILINGS +0.066/+0.104 (bounds that overstate Ir itself by +0.127), Ir-doped and
+  Ir–Pt/Au/Rh VCA alloys all ≤ envelope +0.022, PEC +1.66 (×45.49). Net = 0 − penalty ≤ 0.104 ≪ 0.5. Falsifier HOLDS.
+- Brief artefacts (3): "1–40 eV demand frequencies" (none exist), "ρ/p_∥ matching by material" (η is a gap number,
+  η(ξ→0)=2), "valence ≥ 9 e⁻/atom" (Pt 10 / Au 11 both lose to Ir; lever is n_val per volume, Q-101).
+- Rule for any future brief on this axis: asking a material to improve demand matching asks for ∂(demand)/∂ε(iξ) ≡ 0.
+  Fifth NEGATIVE on the Ir supply axis (Q-2, Q-81, Q-99, Q-101, Q-107); next material item should fund a measured
+  Re/Os/thin-film spine under the P3 watch (Q-109) or not be a material screen.
+- Files: `data/research/agent_reports/theorist/2026-09-03-q107-demand-material-screen.md`,
+  `scripts/t1_q107_demand_material_screen.py` (39/39 gates), `data/artifacts/q107/`, diary
+  `2026-09-02-q107-demand-material-screen`. 12.6356 / ±0.1411 / 15.24 / u* untouched; F1–F4 clean, no F3.
+
