@@ -268,6 +268,76 @@ def make_substrate(name, T=4.0, **kw):
     return DebyeSubstrate(name=name, T=T, **RARE_GAS_SOLIDS[name], **kw)
 
 
+# ------------------------------------------------------------------------
+# Q-115 (2026-09-02): Ir film mass density as a free parameter
+# ------------------------------------------------------------------------
+RHO_IR_BULK = 22.56                    # g/cm^3, bulk Ir (CRC)
+
+
+def _ir_params():
+    """Audit-grade Ir fit of record (lifshitz_ref), imported lazily so this
+    module keeps working when invoked from any cwd."""
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lifshitz_ref as L
+    return L.IR_WP, L.IR_G, L.IR_C, L.IR_W
+
+
+def eps_ir_film_density(rho_film, gamma=None, model="chi"):
+    """eps(i xi) for an Ir film of mass density rho_film [g/cm^3].
+
+    The audit fit is a bulk-density (22.56 g/cm^3) fit; a sub-dense film has
+    fewer polarisable atoms per volume.  Three scalings, all reducing to the
+    record bit-for-bit at rho_film == RHO_IR_BULK with gamma None:
+
+      "chi"    chi(i xi) -> f chi(i xi), f = rho/rho_bulk, every term (free +
+               bound) -- dilute-limit / no-local-field; identical to the
+               f_chi channel of t1_film_eps_floor_sensitivity (Q-36).
+      "drude"  only wp^2 -> f wp^2 (free-carrier density n_e ~ rho), bound
+               oscillators untouched -- the f_wp2 channel of Q-36.
+      "cm"     bound part via Clausius-Mossotti local-field scaling,
+               (eps_b-1)/(eps_b+2) -> f (eps_b-1)/(eps_b+2); wp^2 -> f wp^2.
+               Upper edge of the local-field ambiguity for the bound part;
+               sub-dense films only (f > 1 hits the CM pole -> ValueError).
+
+    gamma: Drude damping in rad/s (None -> record IR_G).  Pass the Q-88
+    finite_t_floor.gamma_of_T(T, "film") value for the T-dependent model.
+    rho_film > RHO_IR_BULK is allowed (compressed / hypothetical) so that
+    two-sided derivatives about bulk are available; F3 requires |E| to be
+    monotone in rho for every model (pinned in the Q-115 check battery).
+    """
+    wp, g_rec, cs, ws = _ir_params()
+    g = g_rec if gamma is None else float(gamma)
+    f = float(rho_film) / RHO_IR_BULK
+    if f <= 0:
+        raise ValueError("rho_film must be positive")
+    if model not in ("chi", "drude", "cm"):
+        raise ValueError(f"unknown model {model!r}")
+    if model == "cm" and f > 1.0:
+        # Clausius-Mossotti polarisation catastrophe: the record bound
+        # susceptibility has (eps_b-1)/(eps_b+2) -> 0.96 at low xi, so any
+        # f > ~1.04 drives eps through a pole.  Sub-dense films only.
+        raise ValueError("model='cm' is defined for rho_film <= RHO_IR_BULK only")
+
+    def _eps(xi):
+        xi = np.asarray(xi, dtype=float)
+        # same accumulation order as lifshitz_ref.eps_ir so that f == 1.0
+        # reproduces the record bit-for-bit ("chi", "drude")
+        out = 1.0 + f * (wp ** 2 / (xi * (xi + g)))
+        if model in ("chi", "drude"):
+            fb = f if model == "chi" else 1.0
+            for c, w in zip(cs, ws):
+                out = out + fb * c / (1.0 + (xi / w) ** 2)
+            return out
+        # "cm": local-field scaling of the bound susceptibility
+        bound = np.zeros_like(xi)
+        for c, w in zip(cs, ws):
+            bound = bound + c / (1.0 + (xi / w) ** 2)
+        cm = f * bound / (bound + 3.0)
+        return out + 3.0 * cm / (1.0 - cm)
+    return _eps
+
+
 def main() -> int:
     sys.path.insert(0, "scripts")
     from lifshitz_ref import EPS, lifshitz_E_per_A

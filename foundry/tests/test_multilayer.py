@@ -279,3 +279,30 @@ def test_debye_substrate_herglotz_and_zero_effective_charge():
     cf = debye_phonon_eps_closed(xq, ne1.omega_p2_ion, ne1.omega_d)
     assert ne1.chi_phonon(xq) == pytest.approx(cf, rel=1e-6)
     assert float(ne1.chi_phonon(1e12)) == pytest.approx(float(cf[0]), rel=1e-6)
+
+
+# --- Q-115 (2026-09-02): Ir film density as a free eps parameter ------------
+def test_film_density_bulk_closes_on_record_bit_for_bit():
+    from lifshitz_multilayer import RHO_IR_BULK, eps_ir_film_density
+    import numpy as np
+    xi = np.logspace(11, 19, 300)
+    for model in ("chi", "drude"):
+        dev = np.max(np.abs(eps_ir_film_density(RHO_IR_BULK, model=model)(xi)
+                            / EPS["Ir"](xi) - 1.0))
+        assert dev == 0.0, (model, dev)
+    dev = np.max(np.abs(eps_ir_film_density(RHO_IR_BULK, model="cm")(xi)
+                        / EPS["Ir"](xi) - 1.0))
+    assert dev < 1e-14
+
+
+def test_film_density_energy_monotone_and_cm_pole_guarded():
+    """F3 direction: less matter -> shallower |E|, for every scaling; the
+    Clausius-Mossotti model refuses rho > bulk (polarisation catastrophe)."""
+    from lifshitz_multilayer import RHO_IR_BULK, eps_ir_film_density
+    for model in ("chi", "drude", "cm"):
+        rhos = [18.0, 20.0, RHO_IR_BULK] + ([24.0] if model != "cm" else [])
+        es = [abs(lifshitz_E_per_A(5e-9, eps_ir_film_density(r, model=model)))
+              for r in rhos]
+        assert all(es[i] < es[i + 1] for i in range(len(es) - 1)), (model, es)
+    with pytest.raises(ValueError):
+        eps_ir_film_density(23.0, model="cm")
