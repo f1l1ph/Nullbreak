@@ -36,3 +36,6 @@ Tree carried an uncommitted queue flip (Q-118 → DONE, Q-119 → DISPATCHED) fr
 
 ## Fourth re-dispatch (same day)
 Same verbatim Q-120 brief. Pins re-run: `scripts/t1_q120_strain_tensor.py --check` → ALL PASS (P1–P12, 56 pins). No redo. Reverted cron's Q-118→DONE / Q-119→DISPATCHED flips again (no `q118-anisotropic-materials.md`, no `docs/m04-proof-skeleton.md` on disk). Q-118 is still the next open task.
+
+## Fifth re-dispatch (same day)
+Same verbatim Q-120 brief. Pins re-run: `scripts/t1_q120_strain_tensor.py --check` → ALL PASS (P1–P12, 56 pins). No redo; b037fe3 stands. Reverted cron's Q-118→DONE / Q-119→DISPATCHED flips a fourth time (still no `q118-anisotropic-materials.md`, no `docs/m04-proof-skeleton.md`). Q-118 is still the next open task.
