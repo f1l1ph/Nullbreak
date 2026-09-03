@@ -1,0 +1,31 @@
+# 2026-09-03 — Q-120 re-dispatched after DONE; stray-tree hygiene
+
+**Trigger.** The Q-120 brief (Ir-on-sapphire strain ε tensor) arrived a second
+time, verbatim, after b037fe3/c65220f had landed and STATE.md, TASK_QUEUE.md
+and SHARED_MEMORY.md all said DONE.
+
+**Handling.** Re-ran `scripts/t1_q120_strain_tensor.py --check` → 56/56 PASS.
+Pointed at the existing report; wrote nothing new. Rule recorded in memory:
+when a brief names a task whose git-log line already exists, verify the
+artefact and decline the redo.
+
+**Hygiene.** The autopilot stall-nudge fired on a dirty tree that was not
+Q-120's: five groups of orphaned work from 2026-07-24 → 2026-09-02 that
+earlier sessions referenced from STATE/SHARED_MEMORY but never committed.
+Read every diff first (no deletions, tests 9/9), then committed in coherent
+groups:
+
+| commit | content |
+|---|---|
+| f174ca0 | Ir registered in SCUFF palette (Q-9 ruling 08-19) + 3 pin tests |
+| 0964a72 | multilayer scuffgeo `ENDMATERIALMATERIAL` join fix + 08-20 failure logs |
+| 6a7a45a | L2 two-plate design doc + PFA prereg script (07-24) |
+| ba6df3e | Q-115 run log, Q-66 / M-03 failure logs, S1-B debug dump |
+| 17be58a | `.gitignore` for autopilot / queue-refill cron logs; queue Q-117 DONE, Q-118 DISPATCHED |
+
+The four cron-appended logs (`autopilot*.log`, `queue-refill.log`) are now
+ignored: a committed copy is dirty again within 30 min and would re-trigger
+the same nudge indefinitely.
+
+**Physics untouched.** 12.6356 / ±0.1411 / 15.24 unchanged; F1–F4 clean.
+Next open queue item: Q-121 (beyond-RPA GW corrections to Ir ε).
