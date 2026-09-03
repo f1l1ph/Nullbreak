@@ -50,3 +50,26 @@ def test_scuff_block_shape():
     assert blk.startswith("MATERIAL IRIDIUM")
     assert blk.rstrip().endswith("ENDMATERIAL")
     assert "Eps(w)" in blk
+
+
+def test_material_blocks_registration_pinned():
+    # Palette ruling 2026-08-19: the registered block must be the VERBATIM
+    # generator output, so a --fit refresh cannot silently diverge from it.
+    from run_t1_sweep import MATERIAL_BLOCKS, MATERIAL_NAMES
+    assert MATERIAL_BLOCKS["Ir"] == scuff_material_block()
+    assert MATERIAL_NAMES["Ir"] == "Iridium"
+
+
+def test_sphereplate_eps_ixi_matches_fit():
+    # EPS_IXI is gated by `mat in MATERIAL_BLOCKS`, so every MATERIAL_BLOCKS
+    # key needs a matching entry; pin it to the model of record (block
+    # constants are 6 s.f., hence the loose-ish tolerance).
+    from run_t1_sphereplate import EPS_IXI
+    xi = np.geomspace(1e13, 1e18, 60)
+    assert np.max(np.abs(EPS_IXI["Ir"](xi) / eps_ir_fit(xi) - 1)) < 1e-4
+
+
+def test_lifshitz_ref_eps_matches_fit():
+    from lifshitz_ref import EPS
+    xi = np.geomspace(1e13, 1e18, 60)
+    assert np.max(np.abs(EPS["Ir"](xi) / eps_ir_fit(xi) - 1)) < 1e-4

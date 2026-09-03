@@ -25,6 +25,12 @@ transparent and was caught by the in-flight sanity gate on 2026-07-10.)
 - Si   : SCUFF's own SiliconSlabs model (epsf 1.035, eps0 11.87,
          wp 6.6e15 rad/s).
 - SiO2 : two-oscillator model (IR 1.88e14, UV 2.033e16 rad/s); eps(0) = 3.80.
+- Ir   : Drude + 4 oscillators, KK from primary optical data (Schmitt 2022 +
+         Hass 1967 + Windt 1988 + Henke 1993); audit-grade per the 2026-08-06
+         Ir promotion audit. Block is the verbatim output of
+         `t1_ir_eps_ixi.py --fit` (scuff_material_block), pinned by
+         foundry/tests/test_ir_dielectric.py. Registered 2026-08-19 per
+         Filip's palette ruling.
 
 Half-space slabs (infinite thickness) via the SiliconSlabs REGIONS pattern.
 
@@ -77,6 +83,16 @@ ENDMATERIAL""",
     c4 = 0.0179006;    w4 = 2.35820e17;
     Eps(w) = 1 + c1/(1-(w/w1)^2) + c2/(1-(w/w2)^2) + c3/(1-(w/w3)^2) + c4/(1-(w/w4)^2);
 ENDMATERIAL""",
+    "Ir": """MATERIAL IRIDIUM
+    # Drude + 4 oscillators; KK(Schmitt 2022 + Hass 1967 +
+    # Windt 1988 + Henke 1993). t1_ir_eps_ixi.py --fit.
+    wp = 1.36301e+16;  gamma = 3.39944e+14;
+    c1 = 55.6627;  w1 = 1.03892e+15;
+    c2 = 17.067;  w2 = 4.14677e+15;
+    c3 = 2.05994;  w3 = 2.12911e+16;
+    c4 = 0.218806;  w4 = 1.10776e+17;
+    Eps(w) = 1 - wp^2/(w*(w+i*gamma)) + c1/(1-(w/w1)^2) + c2/(1-(w/w2)^2) + c3/(1-(w/w3)^2) + c4/(1-(w/w4)^2);
+ENDMATERIAL""",
     "SiO2": """MATERIAL SILICA
     cIR = 1.703;       # two-oscillator SiO2: eps(0)=3.80
     wIR = 1.88e14;     # rad/s
@@ -85,7 +101,8 @@ ENDMATERIAL""",
     Eps(w) = 1 + cIR/(1-(w/wIR)^2) + cUV/(1-(w/wUV)^2);
 ENDMATERIAL""",
 }
-MATERIAL_NAMES = {"Au": "Gold", "Si": "Silicon", "SiO2": "Silica"}
+MATERIAL_NAMES = {"Au": "Gold", "Si": "Silicon", "SiO2": "Silica",
+                  "Ir": "Iridium"}
 
 
 def plate_geo(period_um: float) -> str:
