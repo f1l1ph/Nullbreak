@@ -29,3 +29,7 @@ the same nudge indefinitely.
 
 **Physics untouched.** 12.6356 / ±0.1411 / 15.24 unchanged; F1–F4 clean.
 Next open queue item: Q-121 (beyond-RPA GW corrections to Ir ε).
+
+## Second verbatim re-dispatch (later 2026-09-03, Fable)
+Q-120 brief arrived a second time, unchanged. Re-ran `scripts/t1_q120_strain_tensor.py --check`: 56/56 pins PASS (1.4 s). Report, artifacts (`data/artifacts/q120/`) and commit b037fe3 all present. No redo.
+Tree carried an uncommitted queue flip (Q-118 → DONE, Q-119 → DISPATCHED) from the queue-refill cron. Q-118 has NO report on disk and no session is running Q-119 (`herdr agent list`: only vc idle + me). Reverted to HEAD so the queue does not record a DONE that never happened. Q-118 remains the next open item; the √(ε_t ε_z) pre-screen from Q-120 §7 applies.
