@@ -1,0 +1,416 @@
+{
+  "task": "Q-120",
+  "date": "2026-09-03",
+  "gate_orders": 0.05,
+  "falsifier_eps_aniso": 0.1,
+  "record": {
+    "u_star": 14559003.0,
+    "orders": 12.6356,
+    "band": 0.1411,
+    "E_flat_0p7nm": 0.027775
+  },
+  "provenance": {
+    "eps_Ir": "t1_floor_volumetric.eps_ir (byte-untouched)",
+    "C_ij": "MacFarlane, Rayne & Jones, Phys. Lett. 20, 234 (1966)",
+    "epitaxy": "Vo-Van et al., APL 98, 181903 (2011), arXiv:1103.3288 -- Ir FULLY RELAXED on sapphire",
+    "sapphire_eps": "Bergstrom 1997 N-P frequencies + measured n_o/n_e and eps(0) anisotropy",
+    "gruneisen": "CONSTRUCTED, bracket [2/3, 3] (Q-75)"
+  },
+  "flat_baseline_J_per_m2": 0.027775182822947473,
+  "transfer": {
+    "E_amp_flat": 0.6681385280468934,
+    "E_dil_flat": 0.9507260345840319,
+    "E_amp_floor": 0.7396,
+    "E_dil_floor": 1.0517,
+    "T": 1.1065816436366709
+  },
+  "epitaxy": {
+    "a_ir": 3.839,
+    "a_sapphire": 4.7589,
+    "d_ir_111": 2.714582932975156,
+    "d_o_mesh": 2.74755219604651,
+    "relations": [
+      {
+        "label": "OR1 (observed): Ir(111)[1-10] || Al2O3(0001)[1-100]",
+        "a_sub_eff": 2.74755219604651,
+        "note": "Ir on basal O mesh (a/sqrt3)",
+        "misfit": 0.01214524068167631
+      },
+      {
+        "label": "OR2 (30deg rotated): Ir(111)[1-10] || Al2O3(0001)[11-20]",
+        "a_sub_eff": 2.37945,
+        "note": "a/2; not a 1:1 coherent relation",
+        "misfit": -0.12345650925015345
+      }
+    ],
+    "misfit_or1": 0.01214524068167631,
+    "nu_111": 0.20437956204379562,
+    "h_c_nm": {
+      "mb_60deg": 5.657033634929283,
+      "mb_edge": 1.6464932028758112,
+      "people_bean": 66.53094232897641
+    },
+    "t_film_nm": 0.5203,
+    "thermal_residual": {
+      "lo": -0.0015999999999999996,
+      "mid": 0.0005199999999999997,
+      "hi": 0.00264
+    }
+  },
+  "eps_aniso": [
+    {
+      "label": "misfit OR1",
+      "eps_par": 0.01214524068167631,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.04602840970546744,
+        0.03867839826354397,
+        0.030784579284006686,
+        0.022473276070027463,
+        0.011112950967891666
+      ],
+      "at_xi_c": 0.030784579284006686
+    },
+    {
+      "label": "thermal mid",
+      "eps_par": 0.0005199999999999997,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.0020011872934549593,
+        0.0016864748092787491,
+        0.0013340863256061492,
+        0.000980418483437995,
+        0.0004822537834021231
+      ],
+      "at_xi_c": 0.0013340863256061492
+    },
+    {
+      "label": "+2 %",
+      "eps_par": 0.02,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.07503299764357557,
+        0.06292362017043933,
+        0.050286722782531226,
+        0.0365435058734325,
+        0.018136882623498083
+      ],
+      "at_xi_c": 0.050286722782531226
+    },
+    {
+      "label": "-2 %",
+      "eps_par": -0.02,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.0791690258022613,
+        0.06702661305626638,
+        0.052449932015083696,
+        0.03898379716957264,
+        0.01900976429270539
+      ],
+      "at_xi_c": 0.052449932015083696
+    },
+    {
+      "label": "+5 %",
+      "eps_par": 0.05,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.180770390905601,
+        0.15036751213024205,
+        0.12196419117513844,
+        0.08711692832967989,
+        0.043845513033611394
+      ],
+      "at_xi_c": 0.12196419117513844
+    },
+    {
+      "label": "-5 %",
+      "eps_par": -0.05,
+      "xi_eV": [
+        1.0,
+        3.0,
+        7.58,
+        15.0,
+        35.0
+      ],
+      "eps_aniso": [
+        0.2068049307506315,
+        0.17601456258659626,
+        0.13566711181033334,
+        0.10231612519349394,
+        0.049389873197136176
+      ],
+      "at_xi_c": 0.13566711181033334
+    }
+  ],
+  "falsifier_inversion": {
+    "tension": 0.04061119469352076,
+    "compression": 0.03739849636195558
+  },
+  "flat_plate": [
+    {
+      "label": "misfit OR1",
+      "eps_par": 0.01214524068167631,
+      "dlog10_E_aniso": -0.0011724587538607628,
+      "dlog10_E_iso": 0.00018504542741068272,
+      "d_orders_aniso": -0.0012974213349434458,
+      "d_orders_iso": 0.00020476787321156356
+    },
+    {
+      "label": "thermal mid",
+      "eps_par": 0.0005199999999999997,
+      "dlog10_E_aniso": -5.048182706638388e-05,
+      "dlog10_E_iso": 8.460381116621762e-06,
+      "d_orders_aniso": -5.586226316890125e-05,
+      "d_orders_iso": 9.362102441823963e-06
+    },
+    {
+      "label": "thermal hi",
+      "eps_par": 0.00264,
+      "dlog10_E_aniso": -0.0002560238697993837,
+      "dlog10_E_iso": 4.244913239561538e-05,
+      "d_orders_aniso": -0.000283311314652823,
+      "d_orders_iso": 4.697343069729072e-05
+    },
+    {
+      "label": "+2 %",
+      "eps_par": 0.02,
+      "dlog10_E_aniso": -0.0019237488901093526,
+      "dlog10_E_iso": 0.0002910762532661276,
+      "d_orders_aniso": -0.002128785208761429,
+      "d_orders_iso": 0.0003220996387628354
+    },
+    {
+      "label": "-2 %",
+      "eps_par": -0.02,
+      "dlog10_E_aniso": 0.0019625071325817057,
+      "dlog10_E_iso": -0.00036338061566419975,
+      "d_orders_aniso": 0.0021716743684209536,
+      "d_orders_iso": -0.0004021103189473956
+    },
+    {
+      "label": "+5 %",
+      "eps_par": 0.05,
+      "dlog10_E_aniso": -0.00474910227452137,
+      "dlog10_E_iso": 0.0006031241480927587,
+      "d_orders_aniso": -0.00525526940073851,
+      "d_orders_iso": 0.0006674061111134518
+    },
+    {
+      "label": "-5 %",
+      "eps_par": -0.05,
+      "dlog10_E_aniso": 0.004993378209521498,
+      "dlog10_E_iso": -0.0010564824026831456,
+      "d_orders_aniso": 0.005525580666391836,
+      "d_orders_iso": -0.0011690840336343344
+    }
+  ],
+  "stack": [
+    {
+      "t_nm": 0.5203,
+      "E_unstrained": 0.02468575052242482,
+      "E_strained": 0.024689343021477926,
+      "d_orders_strain": 6.993369906118404e-05,
+      "d_orders_template": -0.05666869953386208,
+      "d_orders_total": -0.0565987658348009
+    },
+    {
+      "t_nm": 1.6464932028758112,
+      "E_unstrained": 0.027013464925340746,
+      "E_strained": 0.0269906847465055,
+      "d_orders_strain": -0.0004054411185625058,
+      "d_orders_template": -0.013363780412094847,
+      "d_orders_total": -0.013769221530657353
+    },
+    {
+      "t_nm": 5.657033634929283,
+      "E_unstrained": 0.027702071090306625,
+      "E_strained": 0.027666567736499857,
+      "d_orders_strain": -0.0006163158852083533,
+      "d_orders_template": -0.001266689412681585,
+      "d_orders_total": -0.0018830052978899383
+    }
+  ],
+  "floor_gm": [
+    {
+      "label": "unstrained",
+      "eps_par": 0.0,
+      "u": 14559003.263786077,
+      "d_orders": 7.868728158542505e-09
+    },
+    {
+      "label": "misfit OR1",
+      "eps_par": 0.01214524068167631,
+      "u": 14509333.286623714,
+      "d_orders": -0.0014841787447683994
+    },
+    {
+      "label": "thermal mid",
+      "eps_par": 0.0005199999999999997,
+      "u": 14556858.490022454,
+      "d_orders": -6.397535938531255e-05
+    },
+    {
+      "label": "thermal hi",
+      "eps_par": 0.00264,
+      "u": 14548131.512225928,
+      "d_orders": -0.00032441718836483867
+    },
+    {
+      "label": "+2 %",
+      "eps_par": 0.02,
+      "u": 14477664.834068788,
+      "d_orders": -0.0024331172729764746
+    },
+    {
+      "label": "-2 %",
+      "eps_par": -0.02,
+      "u": 14642803.200558675,
+      "d_orders": 0.0024925899677998896
+    }
+  ],
+  "supremum": [
+    {
+      "bracket": 0.02,
+      "label": "realistic |eps|<=2 %",
+      "sum_rule": true,
+      "sup_dlog10_E": 0.011804530328945927,
+      "corner": [
+        -0.02,
+        0.6666666666666666,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.01092168643224853,
+      "inflation": 1.0808340270684405,
+      "sup_orders_transfer": 0.013062676573763915,
+      "sup_orders_floor_gm": 0.014894388973134987,
+      "q75_scalar_floor_sup": null
+    },
+    {
+      "bracket": 0.02,
+      "label": "realistic |eps|<=2 %",
+      "sum_rule": false,
+      "sup_dlog10_E": 0.030730446053088056,
+      "corner": [
+        -0.02,
+        3.0,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.03743624539697518,
+      "inflation": 0.8208741482277775,
+      "sup_orders_transfer": 0.03400574750311423,
+      "sup_orders_floor_gm": 0.03292432626620984,
+      "q75_scalar_floor_sup": null
+    },
+    {
+      "bracket": 0.05,
+      "label": "extreme |eps|<=5 %",
+      "sum_rule": true,
+      "sup_dlog10_E": 0.031130483393632332,
+      "corner": [
+        -0.05,
+        0.6666666666666666,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.028882332260283097,
+      "inflation": 1.0778382823481583,
+      "sup_orders_transfer": 0.034448421480929754,
+      "sup_orders_floor_gm": 0.03911214217757521,
+      "q75_scalar_floor_sup": null
+    },
+    {
+      "bracket": 0.05,
+      "label": "extreme |eps|<=5 %",
+      "sum_rule": false,
+      "sup_dlog10_E": 0.08042025445620712,
+      "corner": [
+        -0.05,
+        3.0,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.09534372062095423,
+      "inflation": 0.8434771994678453,
+      "sup_orders_transfer": 0.08899157735782899,
+      "sup_orders_floor_gm": 0.08532161547547135,
+      "q75_scalar_floor_sup": null
+    },
+    {
+      "bracket": 0.01214524068167631,
+      "label": "coherent misfit 1.21 %",
+      "sum_rule": true,
+      "sup_dlog10_E": 0.007071059567721319,
+      "corner": [
+        -0.01214524068167631,
+        0.6666666666666666,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.0067259677320560905,
+      "inflation": 1.0513073879347523,
+      "sup_orders_transfer": 0.007824704718701865,
+      "sup_orders_floor_gm": 0.008931151200694681,
+      "q75_scalar_floor_sup": null
+    },
+    {
+      "bracket": 0.01214524068167631,
+      "label": "coherent misfit 1.21 %",
+      "sum_rule": false,
+      "sup_dlog10_E": 0.018443208028172627,
+      "corner": [
+        -0.01214524068167631,
+        3.0,
+        3.0
+      ],
+      "sup_dlog10_E_iso": 0.022624586375718615,
+      "inflation": 0.8151843185945017,
+      "sup_orders_transfer": 0.02040891545374831,
+      "sup_orders_floor_gm": 0.019809626543576826,
+      "q75_scalar_floor_sup": null
+    }
+  ],
+  "q75_reference": {
+    "scalar_floor_sup_2pct": 0.01371,
+    "scalar_floor_sup_5pct": 0.03618,
+    "scalar_free_sup_5pct": 0.10563
+  },
+  "grade": {
+    "gate": 0.05,
+    "gate_fires": false,
+    "sup_orders_5pct": 0.03911214217757521,
+    "sup_orders_2pct": 0.014894388973134987,
+    "falsifier": 0.1,
+    "eps_aniso_at_misfit": 0.030784579284006686,
+    "falsifier_fires": false,
+    "verdict": "CLOSED -- gate does not fire, falsifier does not fire at any reachable strain"
+  },
+  "runtime_s": 23.141971349716187
+}
