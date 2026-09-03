@@ -52,3 +52,8 @@ Thumbs.db
 # runtime artifacts of background sweeps
 data/t1_surrogate/*.pid
 data/t1_surrogate/*.log.bak
+# autopilot / queue-refill cron logs (appended every 30 min — never clean)
+data/t1_surrogate/autopilot.log
+data/t1_surrogate/autopilot-dispatch.log
+data/t1_surrogate/autopilot-launch.log
+data/t1_surrogate/queue-refill.log
