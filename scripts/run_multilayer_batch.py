@@ -108,7 +108,9 @@ def scuffgeo_layered(coat, sub, lx_um, gap_um, iface_disp_um):
     for m in dict.fromkeys((MAT_UPPER, coat, sub)):   # unique, ordered
         mats.append(MATERIAL_BLOCKS[m])
     lattice = f"LATTICE\n\tVECTOR {lx_um!r} 0.0\nENDLATTICE\n"
-    return lattice + "".join(mats) + f"""
+    # MATERIAL_BLOCKS entries carry no trailing newline: join with one,
+    # else "ENDMATERIALMATERIAL ..." (the 2026-07-28 8/8 syntax error).
+    return lattice + "\n".join(mats) + f"""
 REGION UpperSlab MATERIAL {MATERIAL_NAMES[MAT_UPPER]}
 REGION Gap       MATERIAL Vacuum
 REGION Coating   MATERIAL {MATERIAL_NAMES[coat]}

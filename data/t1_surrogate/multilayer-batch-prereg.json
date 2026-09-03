@@ -1,0 +1,77 @@
+{
+ "coordinate": {
+  "upper": "Au",
+  "gap_nm": 50,
+  "lam_over_d": 1.0,
+  "h_over_d": 1.0,
+  "ny": 8,
+  "nwave": 2,
+  "convention": "mean-plane; iface fixed at -(h/2 + t) in flat AND corr"
+ },
+ "rows": {
+  "ML1": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "Si",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.2266465881542534e-06,
+   "flat_ratio_vs_bulk_upper": 0.9952891444595442,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML2": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "Si",
+    "t_nm": 20.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.2301237886861272e-06,
+   "flat_ratio_vs_bulk_upper": 0.9981105112459553,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML3": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Au",
+    "sub": "SiO2",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.2210004814008376e-06,
+   "flat_ratio_vs_bulk_upper": 0.9907079482010601,
+   "eta_interval_no_contrast": [
+    1.5274115815388152,
+    2.217823816618929
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  },
+  "ML4": {
+   "stack": {
+    "upper": "Au",
+    "coat": "Si",
+    "sub": "Au",
+    "t_nm": 10.0
+   },
+   "flat_E_per_A_lifshitz_J_m2": -1.0601861267941475e-06,
+   "flat_ratio_vs_bulk_upper": 0.8602247406015956,
+   "eta_interval_no_contrast": [
+    2.217823816618929,
+    2.2405540102063317
+   ],
+   "hypothesis": "eta outside [lo, hi] (beyond mesh tolerance) = the lateral ridge/groove material contrast is a real lever the flat-stack theory misses"
+  }
+ },
+ "g2_ml": "each flat-stack row: sign negative AND the measured stack/bulk-Au flat ratio within 20% of the coated-Lifshitz ratio (validates multi-region plumbing)",
+ "frozen_utc": "2026-08-20T21:24:18+00:00",
+ "supersedes": "multilayer-batch-prereg.2026-07-18-superseded.json",
+ "refreeze_reason": "Re-frozen 2026-08-20 BEFORE any measurement (0/8 rows of the 2026-07-28 attempt produced data). Commit b34d286 (2026-08-03, primary-source Si eps(i xi) from KK optical data) changed the Si model in BOTH lifshitz_ref.EPS and run_t1_sweep.MATERIAL_BLOCKS; Si-containing anchors moved: ML1 -8.4e-5, ML2 -3.1e-5, ML4 -0.41% relative; ML3 (SiO2) unchanged; eta_interval_no_contrast unchanged for all rows. The 1e-6 drift guard tripped as designed."
+}
