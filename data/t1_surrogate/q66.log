@@ -1,0 +1,235 @@
+comb_d21_coarse: E/A_footprint=-4.153330e-02 panels=48 warn=23 wall=2284.0s rss=NoneGB
+flat_ir_0p7_coarse: E/A_footprint=-2.716032e-02 panels=16 warn=0 wall=158.2s rss=NoneGB
+flat_ir_0p7: E/A_footprint=-1.839667e-02 panels=64 warn=0 wall=945.3s rss=NoneGB
+flat_pec_0p7: E/A_footprint=-1.368375e+00 panels=64 warn=0 wall=638.0s rss=NoneGB
+comb_d21: E/A_footprint=-2.647917e-02 panels=192 warn=135 wall=13199.0s rss=NoneGB
+Traceback (most recent call last):
+  File "/home/filip/nullbreak/scripts/t1_q66_interdigitated.py", line 300, in run_row
+    try:
+        
+  File "/home/filip/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '--cidfile=/tmp/tmpyiv1kep7/cid', '-v', '/tmp/tmpyiv1kep7:/work', '-w', '/work', 'nullbreak/scuffem:latest', 'bash', '-lc', "set -e; gmsh -2 comb_lo.geo -format msh2 -o comb_lo.msh >>log 2>&1; gmsh -2 comb_up.geo -format msh2 -o comb_up.msh >>log 2>&1; TV=''; test -x /usr/bin/time && TV='/usr/bin/time -v'; $TV scuff-cas3D --geometry plates.scuffgeo --Energy --XiFile xi.dat --BZIMethod CC --BZIOrder 9 --FileBase run >>log 2>&1"]' returned non-zero exit status 137.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/filip/nullbreak/scripts/t1_q66_interdigitated.py", line 742, in <module>
+    names = ([n.strip() for n in args.rows.split(",")] if args.rows
+                     ^^^^^^
+  File "/home/filip/nullbreak/scripts/t1_q66_interdigitated.py", line 726, in main
+    print(f"  [{'PASS' if p else 'FAIL'}] P14 {c} F3/PEC bound")
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/filip/nullbreak/scripts/t1_q66_interdigitated.py", line 316, in run_row
+    raise
+^^^^^^^^^
+RuntimeError: comb_pec_d21: CalledProcessError; log /home/filip/nullbreak/data/t1_surrogate/q66-failures/comb_pec_d21-20260829T142825.log; tail:
+: panel integration irregularities detected (/tmp/FIPPI.ImwvEb)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.qt56Tv)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.7f6wZX)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.Pi2lFh)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.D1AaPz)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.y6lSUi)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.xGu26b)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.XO8vOF)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.dL6Obu)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.iKbg8h)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.569Ig7)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.XgYqs7)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.SdWlBo)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.iasVoW)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.5A5zwl)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.JNbHbd)
+WARNING: panel integration irregularities detected (/tmp/FIPPI.SrRdQw)
+
+comb_d07_coarse: E/A_footprint=-2.255021e-02 panels=32 warn=9 wall=1174.8s rss=NoneGB
+{
+  "slot_translucency": {
+    "E_bulk_pair_J_m2": -0.027775175386790505,
+    "E_slot_stack_J_m2": -0.022359639791035276,
+    "E_tooth_pair_J_m2": -0.020996205641317302,
+    "phi_slot": 0.8050224518715088,
+    "phi_tooth": 0.7559342235981995,
+    "n_period": 8,
+    "w_nm": 0.7,
+    "s_nm": 0.7
+  },
+  "G1_flat_vs_m03": {
+    "ratio": 1.0709595435032788,
+    "pass": false,
+    "note": "lattice-shape invariance of E/A"
+  },
+  "comb_d07_coarse": {
+    "E_meas_per_footprint_J_m2": -0.022550213997927813,
+    "E_localadd_per_footprint_J_m2": -0.028526208408080074,
+    "terms": [
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 0.9799999999999999,
+        "tag": "tip<->base",
+        "E_flat_J_m2": -0.027160320433058393,
+        "src": "flat_ir_0p7_coarse",
+        "contrib_J_m2": -0.013580160216529196
+      },
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 0.9799999999999999,
+        "tag": "interlocked sidewalls",
+        "E_flat_J_m2": -0.027160320433058393,
+        "src": "flat_ir_0p7_coarse",
+        "contrib_J_m2": -0.013580160216529196
+      },
+      {
+        "gap_nm": 2.0999999999999996,
+        "area_nm2": 0.9799999999999999,
+        "tag": "base<->base across the slot",
+        "E_flat_J_m2": -0.0027317759500433657,
+        "src": "flat_ir_0p7_coarse*ref(2.0999999999999996/0.7)=0.10058",
+        "contrib_J_m2": -0.0013658879750216828
+      }
+    ],
+    "missing_gaps_nm": [],
+    "X_meas": 0.7905086324595612,
+    "gain_orders": -0.10209338315228747,
+    "facing_area_at_min_gap_nm2": 1.9599999999999997,
+    "cell_footprint_nm2": 1.9599999999999997,
+    "d_ov_nm": 0.7,
+    "E_localadd_film_per_footprint_J_m2": -0.025878382065869135,
+    "X_vs_film_reference": 0.8713919572147122,
+    "translucency_share": 0.9071791699642445,
+    "verdict": "NULL \u2014 below the +0.05-order gate",
+    "G3_per_facing_vs_PEC": {
+      "E_per_facing_J_m2": -0.022550213997927813,
+      "PEC_flat_0p7_J_m2": -1.368375147476139,
+      "pass": true
+    }
+  },
+  "comb_d21": {
+    "E_meas_per_footprint_J_m2": -0.026479170914080887,
+    "E_localadd_per_footprint_J_m2": -0.037097434507458275,
+    "terms": [
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 0.9799999999999999,
+        "tag": "tip<->base",
+        "E_flat_J_m2": -0.018396672662193785,
+        "src": "flat_ir_0p7",
+        "contrib_J_m2": -0.009198336331096893
+      },
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 2.9399999999999995,
+        "tag": "interlocked sidewalls",
+        "E_flat_J_m2": -0.018396672662193785,
+        "src": "flat_ir_0p7",
+        "contrib_J_m2": -0.027595008993290676
+      },
+      {
+        "gap_nm": 3.5,
+        "area_nm2": 0.9799999999999999,
+        "tag": "base<->base across the slot",
+        "E_flat_J_m2": -0.0006081783661414086,
+        "src": "flat_ir_0p7*ref(3.5/0.7)=0.03306",
+        "contrib_J_m2": -0.0003040891830707043
+      }
+    ],
+    "missing_gaps_nm": [],
+    "X_meas": 0.7137736413755881,
+    "gain_orders": -0.14643949394900238,
+    "facing_area_at_min_gap_nm2": 3.9199999999999995,
+    "cell_footprint_nm2": 1.9599999999999997,
+    "d_ov_nm": 2.0999999999999996,
+    "E_localadd_film_per_footprint_J_m2": -0.031717027313362796,
+    "X_vs_film_reference": 0.8348566419061874,
+    "translucency_share": 0.85496551808687,
+    "verdict": "NULL \u2014 below the +0.05-order gate",
+    "G3_per_facing_vs_PEC": {
+      "E_per_facing_J_m2": -0.013239585457040444,
+      "PEC_flat_0p7_J_m2": -1.368375147476139,
+      "pass": true
+    },
+    "stereology": {
+      "sigma_comb_per_nm": 0.4404734629681038,
+      "sigma_planar_per_nm": 0.8194811461759592,
+      "ratio": 0.537502863883491,
+      "z_repeat_nm": 4.54056865656133
+    },
+    "volumetric": {
+      "E_comb_over_E_flat": 1.4393456577882748,
+      "u_comb_per_u_flatpair_per_m": 220236731.4840519,
+      "u_comb_over_u_planar[record_0.6808]": 0.5681936054490783,
+      "orders[record_0.6808]": -0.24550365821217934,
+      "u_comb_over_u_planar[stack_0.7295]": 0.5302621063601541,
+      "orders[stack_0.7295]": -0.27550940736511836
+    }
+  },
+  "comb_d21_coarse": {
+    "E_meas_per_footprint_J_m2": -0.041533298548435196,
+    "E_localadd_per_footprint_J_m2": -0.05476958942350457,
+    "terms": [
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 0.9799999999999999,
+        "tag": "tip<->base",
+        "E_flat_J_m2": -0.027160320433058393,
+        "src": "flat_ir_0p7_coarse",
+        "contrib_J_m2": -0.013580160216529196
+      },
+      {
+        "gap_nm": 0.7,
+        "area_nm2": 2.9399999999999995,
+        "tag": "interlocked sidewalls",
+        "E_flat_J_m2": -0.027160320433058393,
+        "src": "flat_ir_0p7_coarse",
+        "contrib_J_m2": -0.04074048064958759
+      },
+      {
+        "gap_nm": 3.5,
+        "area_nm2": 0.9799999999999999,
+        "tag": "base<->base across the slot",
+        "E_flat_J_m2": -0.0008978971147755788,
+        "src": "flat_ir_0p7_coarse*ref(3.5/0.7)=0.03306",
+        "contrib_J_m2": -0.0004489485573877894
+      }
+    ],
+    "missing_gaps_nm": [],
+    "X_meas": 0.758327732334817,
+    "gain_orders": -0.12014306140793594,
+    "facing_area_at_min_gap_nm2": 3.9199999999999995,
+    "cell_footprint_nm2": 1.9599999999999997,
+    "d_ov_nm": 2.0999999999999996,
+    "E_localadd_film_per_footprint_J_m2": -0.04682611039687174,
+    "X_vs_film_reference": 0.8869687914802734,
+    "translucency_share": 0.8549655180868699,
+    "verdict": "NULL \u2014 below the +0.05-order gate",
+    "G3_per_facing_vs_PEC": {
+      "E_per_facing_J_m2": -0.020766649274217598,
+      "PEC_flat_0p7_J_m2": -1.368375147476139,
+      "pass": true
+    },
+    "stereology": {
+      "sigma_comb_per_nm": 0.4404734629681038,
+      "sigma_planar_per_nm": 0.8194811461759592,
+      "ratio": 0.537502863883491,
+      "z_repeat_nm": 4.54056865656133
+    },
+    "volumetric": {
+      "E_comb_over_E_flat": 1.529190299900977,
+      "u_comb_per_u_flatpair_per_m": 220236731.4840519,
+      "u_comb_over_u_planar[record_0.6808]": 0.6036605211660031,
+      "orders[record_0.6808]": -0.2192072256711129,
+      "u_comb_over_u_planar[stack_0.7295]": 0.5633613198215419,
+      "orders[stack_0.7295]": -0.24921297482405194
+    }
+  },
+  "mesh_drift_X": {
+    "coarse_over_fine": 1.0624204767121466
+  },
+  "marginal_sidewall_coarse": {
+    "dE_meas_J_m2": -0.018983084550507383,
+    "dE_localadd_J_m2": -0.026243381015424505,
+    "efficiency_vs_bulk": 0.7233475191077745,
+    "efficiency_vs_film": 0.898543285875,
+    "extra_sidewall_nm_per_period": 2.8000000000000003
+  }
+}
