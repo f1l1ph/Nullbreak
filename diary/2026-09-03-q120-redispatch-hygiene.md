@@ -42,3 +42,8 @@ Same verbatim Q-120 brief. Pins re-run: `scripts/t1_q120_strain_tensor.py --chec
 
 ## Sixth re-dispatch (same day)
 Same verbatim Q-120 brief. Pins re-run: `scripts/t1_q120_strain_tensor.py --check` → ALL PASS (P1–P12, 56 pins). No redo; b037fe3 stands. Reverted cron's Q-118→DONE / Q-119→DISPATCHED flips a fifth time (still no `q118-anisotropic-materials.md`, no `docs/m04-proof-skeleton.md`). Q-118 is still the next open task.
+
+## 2026-09-06 — redispatch 22
+Same verbatim Q-120 brief a 22nd time. `--check` ALL PASS, no new work.
+Cron diff this time only appended Q-159 (Drude spatial nonlocality, PENDING)
+and did not flip Q-118/Q-119 — kept as-is, no revert needed.
