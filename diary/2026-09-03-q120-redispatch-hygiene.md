@@ -47,3 +47,9 @@ Same verbatim Q-120 brief. Pins re-run: `scripts/t1_q120_strain_tensor.py --chec
 Same verbatim Q-120 brief a 22nd time. `--check` ALL PASS, no new work.
 Cron diff this time only appended Q-159 (Drude spatial nonlocality, PENDING)
 and did not flip Q-118/Q-119 — kept as-is, no revert needed.
+
+## 2026-09-06 — redispatch 25
+Same verbatim Q-120 brief a 25th time. `--check` ALL PASS, no new work.
+Cron flipped Q-118→DONE / Q-119→DISPATCHED again with no deliverable on
+disk — reverted. Q-118 (with the √(ε_t ε_z) pre-screen) and Q-159 remain
+the open items.
