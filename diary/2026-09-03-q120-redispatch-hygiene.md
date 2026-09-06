@@ -53,3 +53,9 @@ Same verbatim Q-120 brief a 25th time. `--check` ALL PASS, no new work.
 Cron flipped Q-118→DONE / Q-119→DISPATCHED again with no deliverable on
 disk — reverted. Q-118 (with the √(ε_t ε_z) pre-screen) and Q-159 remain
 the open items.
+
+## 2026-09-06 — redispatch 26
+Same verbatim Q-120 brief a 26th time. `--check` ALL PASS, no new work.
+Cron flipped Q-118→DONE / Q-119→DISPATCHED again with no deliverable on
+disk — reverted. Q-118 (with the √(ε_t ε_z) pre-screen) and Q-159 remain
+the open items.
