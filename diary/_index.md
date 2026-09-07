@@ -127,3 +127,4 @@ Session logs. Newest first.
 - [2026-09-03 Q-120 re-dispatch + tree hygiene](2026-09-03-q120-redispatch-hygiene.md) — Q-120 brief re-sent after DONE (pins 56/56, declined redo); five orphaned work groups 07-24→09-02 committed (Ir palette, scuffgeo join fix, L2 design, stray logs); autopilot cron logs gitignored.
 - [2026-09-07 Q-120 71st redispatch](2026-09-07-q120-71st-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
 - [2026-09-07 Q-120 93rd redispatch](2026-09-07-q120-93rd-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
+- [2026-09-07 Q-120 94th redispatch](2026-09-07-q120-94th-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
