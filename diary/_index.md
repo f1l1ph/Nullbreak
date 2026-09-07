@@ -126,3 +126,4 @@ Session logs. Newest first.
 - [2026-09-03 Q-120 strained-Ir ε tensor on sapphire](2026-09-03-q120-strain-ir-tensor.md) — tensor corollary of Q-75; misfit +1.21 % tension, film relaxes; ε_aniso 0.031 vs 0.10; sup +0.0089/+0.0149/+0.0391 vs +0.05 gate — neither fires; strain axis stays closed.
 - [2026-09-03 Q-120 re-dispatch + tree hygiene](2026-09-03-q120-redispatch-hygiene.md) — Q-120 brief re-sent after DONE (pins 56/56, declined redo); five orphaned work groups 07-24→09-02 committed (Ir palette, scuffgeo join fix, L2 design, stray logs); autopilot cron logs gitignored.
 - [2026-09-07 Q-120 71st redispatch](2026-09-07-q120-71st-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
+- [2026-09-07 Q-120 93rd redispatch](2026-09-07-q120-93rd-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
