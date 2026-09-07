@@ -128,3 +128,4 @@ Session logs. Newest first.
 - [2026-09-07 Q-120 71st redispatch](2026-09-07-q120-71st-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
 - [2026-09-07 Q-120 93rd redispatch](2026-09-07-q120-93rd-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
 - [2026-09-07 Q-120 94th redispatch](2026-09-07-q120-94th-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
+- [2026-09-07 Q-120 99th redispatch](2026-09-07-q120-99th-redispatch.md) — declined; pins pass; Q-118/Q-119 flips reverted
