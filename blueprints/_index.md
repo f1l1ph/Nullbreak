@@ -16,3 +16,4 @@ Implementation specs. A narrative argues *why*; a blueprint specifies *what to b
 - [[20_foundry]] — T1 Casimir inverse-design loop (status: planned)
 - [[30_ignition]] — T2 metric search via Warp Factory (status: planned)
 - [[40_surrogate]] — the ML model (status: planned)
+- [[50_human-spaceflight]] — flight comparison and read-only telemetry experiment (status: proposed)

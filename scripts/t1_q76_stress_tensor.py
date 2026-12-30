@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Q-76 (P1 Test 1, extended) — full Casimir stress tensor with error bands.
 
+Scope note (2026-12-31). The archived rho and NEC columns use an assigned
+interaction energy per gap volume. For dispersive media these cannot establish
+the sign of the local vacuum stress. See docs/local-stress-review.md and
+scripts/nullbreak_local.py for the separate midpoint calculation.
+
 WHAT IS NEW vs Q-18 / the 2026-08-29 P1 report
 ----------------------------------------------
 Q-18 (`scripts/t1_stress_tensor.py`) put the first p_z / p_par on the record,

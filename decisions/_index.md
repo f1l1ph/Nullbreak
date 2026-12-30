@@ -11,7 +11,7 @@ Directional choices. Never deleted, only superseded.
 
 ## Proposed (awaiting Filip)
 
-- (none)
+- [[2026-12-31-flight-baseline]] — independent human spaceflight goal and uncrewed telemetry experiment.
 
 ## Active
 

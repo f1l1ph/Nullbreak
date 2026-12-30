@@ -22,6 +22,17 @@ Point-to-point spacetime transport R&D. Open by default — result → hash on-c
 # python -m harness.runner --queue redis://localhost --artifact-store data/artifacts/
 ```
 
-**Sprint 0 status:** R1–R3 not started. ADR-001 pending.
+## Research checks
+
+[Local stress review](docs/local-stress-review.md) covers the distinction between binding energy and local energy density, the archived numerical comparisons and the [Lean proofs](formal/Nullbreak.lean). Run the independent midpoint calculations with Python, NumPy and SciPy.
+
+```sh
+python scripts/nullbreak_local.py
+python -m pytest foundry/tests/test_local_stress.py
+```
+
+## Proposed flight experiment
+
+[Human spaceflight baseline](blueprints/50_human-spaceflight.md) compares a 100 km peak with 400 km orbit and proposes an uncrewed telemetry experiment. Run `lean formal/Telemetry.lean` to check the timestamp model.
 
 Real physics. No mysticism, no free energy, no reactionless thrust.
